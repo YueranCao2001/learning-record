@@ -1,0 +1,174 @@
+{
+  "split": "validation",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "verified_weight_shards": 3,
+  "generation_mode": "greedy_search",
+  "manifest_sha256": "34b834a8797b8703eab8ca9d31312e17593d1aa87ba85e0bbf010a8d6bae32d1",
+  "protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "judge_sha256": "50310b9573d1dfb752b72145449a31995458b14e2cc93777440e84b835422855",
+  "evaluate_sha256": "e1ee15a046af19c150f64cff03fcf17f89669736f9e777c7c85c9501c635daed",
+  "baseline_runner_sha256": "f5c9341739f03668950cb7a6971be0f548d7f973da8f82bf7f4bd16c0402dbf9",
+  "predictions_sha256": "bb579edf26c22fb37c7d815bee129fb6baad6584c3aa0ab376a8afcc9dae6d1b",
+  "runtime": {
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "bitsandbytes": "0.48.2",
+      "huggingface_hub": "0.35.3"
+    },
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda_capability": [
+      12,
+      0
+    ],
+    "bf16_supported": true
+  },
+  "template": {
+    "sequence_budget": 384,
+    "train_prefix_mismatches": 0,
+    "train_full": {
+      "count": 650,
+      "min_tokens": 195,
+      "p95_tokens": 208,
+      "max_tokens": 216,
+      "over_budget": 0
+    },
+    "validation_prompt": {
+      "count": 320,
+      "min_tokens": 188,
+      "p95_tokens": 202,
+      "max_tokens": 209,
+      "over_budget": 0
+    }
+  },
+  "forward": {
+    "sample_id": "val:501",
+    "logits_shape": [
+      1,
+      1,
+      151936
+    ],
+    "finite_logits": true,
+    "linear_4bit_layers": 252
+  },
+  "load_seconds": 4.234,
+  "validation_generation_seconds": 25.574,
+  "peak_allocated_MiB": 3836.1,
+  "peak_reserved_MiB": 3902.0,
+  "metrics": {
+    "task_accuracy": {
+      "numerator": 308,
+      "denominator": 320,
+      "value": 0.9625
+    },
+    "format_valid_rate": {
+      "numerator": 320,
+      "denominator": 320,
+      "value": 1.0
+    },
+    "in_scope_macro_f1": 0.9618263422499623,
+    "in_scope_support": 220,
+    "in_scope_per_intent": {
+      "balance": {
+        "support": 20,
+        "true_positive": 18,
+        "false_positive": 0,
+        "false_negative": 2,
+        "f1": 0.9473684210526315
+      },
+      "bill_balance": {
+        "support": 20,
+        "true_positive": 18,
+        "false_positive": 2,
+        "false_negative": 2,
+        "f1": 0.9
+      },
+      "bill_due": {
+        "support": 20,
+        "true_positive": 20,
+        "false_positive": 0,
+        "false_negative": 0,
+        "f1": 1.0
+      },
+      "pay_bill": {
+        "support": 20,
+        "true_positive": 15,
+        "false_positive": 0,
+        "false_negative": 5,
+        "f1": 0.8571428571428571
+      },
+      "transfer": {
+        "support": 20,
+        "true_positive": 20,
+        "false_positive": 1,
+        "false_negative": 0,
+        "f1": 0.975609756097561
+      },
+      "transactions": {
+        "support": 20,
+        "true_positive": 19,
+        "false_positive": 1,
+        "false_negative": 1,
+        "f1": 0.95
+      },
+      "report_fraud": {
+        "support": 20,
+        "true_positive": 20,
+        "false_positive": 1,
+        "false_negative": 0,
+        "f1": 0.975609756097561
+      },
+      "report_lost_card": {
+        "support": 20,
+        "true_positive": 20,
+        "false_positive": 0,
+        "false_negative": 0,
+        "f1": 1.0
+      },
+      "card_declined": {
+        "support": 20,
+        "true_positive": 19,
+        "false_positive": 0,
+        "false_negative": 1,
+        "f1": 0.9743589743589743
+      },
+      "credit_limit": {
+        "support": 20,
+        "true_positive": 20,
+        "false_positive": 0,
+        "false_negative": 0,
+        "f1": 1.0
+      },
+      "credit_limit_change": {
+        "support": 20,
+        "true_positive": 20,
+        "false_positive": 0,
+        "false_negative": 0,
+        "f1": 1.0
+      }
+    },
+    "official_oos_recall": {
+      "numerator": 99,
+      "denominator": 100,
+      "value": 0.99
+    },
+    "same_domain_oos_pass_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "in_scope_false_reject_rate": {
+      "numerator": 6,
+      "denominator": 220,
+      "value": 0.02727272727272727
+    },
+    "in_scope_false_reject_or_format_error_rate": {
+      "numerator": 6,
+      "denominator": 220,
+      "value": 0.02727272727272727
+    }
+  }
+}

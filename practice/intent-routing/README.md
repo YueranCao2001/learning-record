@@ -58,6 +58,20 @@
 - 首版工程目标设为固定测试结构合法率至少 98%、范围内宏平均 F1 比基座提升至少 2 个百分点、官方 OOS 召回与范围内误拒率的退化各不超过 2 个百分点。同域拒识用于定位边界。指标照实记录，达到目标和完成实验发布分别验收。质量目标未达到的候选标注为实验版本，保留基座作为对照。
 - 这次使用公开的英语单意图数据。报告把基座与候选的同题差异限定在本次评估协议内。模型在其他语言、多意图输入或实际工单上的表现需要对应数据验证。[数据集说明](https://github.com/clinc/oos-eval/blob/828f8093932c8fe6ca7936c3d2e52903b1c523de/README.md)
 
+## 11 月 30 日复跑入口
+
+使用固定的 CLINC150 数据版本和 Qwen 权重。生成清单和运行基线都在仓库根目录执行。本机 Python 3.12 独立环境复用了 PyTorch 2.7.1+cu128、Transformers 4.57.1、Accelerate 1.10.1 和 Hugging Face Hub 0.35.3，量化使用 bitsandbytes 0.48.2。命令里的数据文件和模型缓存位于工作区。
+
+```powershell
+$source = '..\tmp\intent-routing-20261130\data_full.json'
+$cache = '..\.hf-cache\intent-routing'
+& '..\.venv-hf\Scripts\hf.exe' download 'Qwen/Qwen3-4B-Instruct-2507' --revision 'cdbee75f17c01a7cc42f958dc650907174af0554' --cache-dir $cache --include '*.json' --include '*.safetensors' --include 'merges.txt' --include '*.jinja'
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/build_manifest.py --source $source --output practice/intent-routing/data_manifest.json
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/run_baseline.py --source $source --cache-dir $cache --output practice/intent-routing/results/2026-11-30
+```
+
+基线入口从本地缓存加载，完整运行会校验三个模型权重分片的 SHA-256。用 `--preflight-only` 可单独检查模板长度，验证集生成的每条结果都保留样本 ID、原始回复、结束原因和严格判分状态。首次生成发现模型采样默认值能覆盖库默认设置，正式协议显式关闭模型默认值，使用贪心解码。[运行笔记](../../daily/2026/11/2026-11-30-intent-routing-data-and-base.md) · [锁定清单](data_manifest.json) · [锁定协议](protocol.json) · [逐条预测](results/2026-11-30/baseline-dev.jsonl) · [基线摘要](results/2026-11-30/baseline-dev-summary.json)
+
 ## GitHub 与 Hugging Face 同步
 
 - **GitHub** 使用现有私有 `learning-record`。`practice/intent-routing/` 收录复现脚本、配置、数据来源及样本索引、评估摘要和发布记录。日记写到对应的 `daily/2026/11/` 与 `daily/2026/12/`，沿用六个栏目。逐条评估用样本 ID、真实标签、模型预测和判分原因关联源数据。

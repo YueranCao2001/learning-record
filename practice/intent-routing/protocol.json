@@ -1,0 +1,24 @@
+{
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "weights_sha256": {
+    "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+    "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+    "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
+  },
+  "system_prompt": "Classify the customer's message. Return a JSON object with exactly one key, \"intent\", and one exact label from the list below. Output only the object.\nbalance: ask for a bank account balance.\nbill_balance: ask how much is owed on a bill or card statement.\nbill_due: ask when a bill or card payment is due.\npay_bill: make or schedule a bill payment.\ntransfer: move money between accounts or to another person.\ntransactions: ask about transactions or purchase history.\nreport_fraud: report suspected fraud or an unauthorized transaction.\nreport_lost_card: report a card lost or stolen.\ncard_declined: ask about a declined card payment.\ncredit_limit: ask about the current card credit limit.\ncredit_limit_change: request to raise or lower the card credit limit.\nout_of_scope: the request does not match any supported intent.",
+  "sequence_budget": 384,
+  "quantization": {"type": "nf4", "double_quant": true, "compute_dtype": "bfloat16"},
+  "attention_implementation": "sdpa",
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 32,
+    "bos_token_id": 151643,
+    "eos_token_id": [151645, 151643],
+    "pad_token_id": 151643
+  }
+}
