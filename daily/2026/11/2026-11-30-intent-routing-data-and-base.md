@@ -47,7 +47,41 @@
 | 范围内误拒率 | 6/220，2.73% |
 | 范围内误拒或格式错误率 | 6/220，2.73% |
 
-12 条任务错误中，6 条是范围内误拒，5 条是范围内错类，1 条是官方 OOS 被接收为 `bill_due`（`oos_val:11`）。在 20 条 `pay_bill` 中有 5 条错误，其中 2 条误判为 `bill_balance`（例如 `val:744`），2 条误拒，1 条误判为 `transfer`。这些 ID 为之后逐题对照提供了检查入口。用清单独立核对 320 条预测的顺序、标签及覆盖率，再从逐条结果重算各类 TP、FP、FN 和分母。逐条记录与汇总一致，9 项判分和评估回归测试通过。[逐题结果](../../../practice/intent-routing/results/2026-11-30/baseline-dev.jsonl) · [基线摘要](../../../practice/intent-routing/results/2026-11-30/baseline-dev-summary.json)
+用清单独立核对 320 条预测的顺序、标签及覆盖率，再从逐条结果重算各类 TP、FP、FN 和分母。逐条记录与汇总一致，9 项判分和评估回归测试通过。[逐题结果](../../../practice/intent-routing/results/2026-11-30/baseline-dev.jsonl) · [基线摘要](../../../practice/intent-routing/results/2026-11-30/baseline-dev-summary.json)
+
+### 逐题复核基座的 12 个错误
+
+复核以已冻结的逐题 JSONL 为输入。12 个错误的输出均为合法 JSON，6 条范围内误拒，5 条范围内错类，1 条官方 OOS 漏拒。下表列出全部样本 ID，可用于 adapter 评估后的逐题解释。
+
+| 参考标签 | 基座预测 | 条数 | 样本 ID |
+| --- | --- | ---: | --- |
+| `balance` | `out_of_scope` | 2 | `val:505`、`val:508` |
+| `bill_balance` | `out_of_scope` | 1 | `val:2568` |
+| `bill_balance` | `transactions` | 1 | `val:2567` |
+| `card_declined` | `report_fraud` | 1 | `val:2982` |
+| `pay_bill` | `bill_balance` | 2 | `val:743`、`val:744` |
+| `pay_bill` | `out_of_scope` | 2 | `val:741`、`val:750` |
+| `pay_bill` | `transfer` | 1 | `val:757` |
+| `transactions` | `out_of_scope` | 1 | `val:681` |
+| `out_of_scope` | `bill_due` | 1 | `oos_val:11` |
+
+`pay_bill` 的 TP、FP、FN 分别为 15、0、5，单类 F1 为 85.71%，是本轮 11 类中最低的一类。它的错判还给 `bill_balance` 增加 2 个 FP，给 `transfer` 增加 1 个 FP。`bill_due` 的范围内 F1 为 100%，但官方 OOS 样本 `oos_val:11` 仍被接收为该标签。这个错误反映在官方 OOS 召回率。
+
+按 ID 回查原句后，`val:743` 和 `val:744` 都在寻求处理公用事业账单的帮助，表达相近，属于同一类语义混淆。`val:757` 明确提到从储蓄账户付款给账单商户，适合检查模型能否区分支付目的与资金来源。`val:741` 在同一句中提到账单到期和借款，单意图参考标签对这类输入的覆盖有限。`oos_val:11` 问的是近期是否有财报到披露时间，与账单到期共享时间措辞，业务对象属于范围外。[固定来源与行号映射](../../../practice/intent-routing/data_manifest.json)
+
+做一次离线假设计算。把这 5 条 `pay_bill` 错误改成参考标签，保留其余 315 条预测，重新计算后，范围内宏 F1 从 96.18% 到 98.13%，提高 1.95 个百分点。增量来自 `pay_bill` 漏判减少，以及 `bill_balance`、`transfer` 的误报减少。这组计算量化了验证集上该错误簇对指标的影响。实际 adapter 要按全量 320 条 ID 对齐，同时记录修复和退化。
+
+### 周二训练的监督边界预检
+
+用锁定 tokenizer 重新编码 650 条训练对话。将生成提示的 token 数记为 `p`，把助手答案后的首个 `151645` 位置记为 `e`。这次预检将从零起算的 `p` 到 `e` 设为监督位置，提示和 EOS 后的模板换行设为 `-100`。逐条解码 `[p, e)` 均得到参考 JSON，650 条的 EOS 后各有 1 个换行 token。
+
+| 每条可监督 token 数（含 EOS） | 样本数 |
+| ---: | ---: |
+| 6 | 150 |
+| 7 | 200 |
+| 8 | 300 |
+
+全训练集按这套边界合计 4,700 个可监督 token。例如 `train:2561` 的完整序列有 204 个 token，监督位置为 197 至 202，位置 203 为模板换行。因 causal LM 的标签移位，第一个答案标签在位置 197，由位置 196 的 logits 预测。以上数据来自静态 token 与标签掩码检查，实际 loss、梯度和权重更新在周二验收。
 
 ## 遇到的问题
 
@@ -63,4 +97,4 @@
 
 ## 下一步
 
-12 月 1 日在今天的锁定基座与训练清单上跑一个真实 optimizer step。先检查同一模板下监督位置仅覆盖助手答案，再检查 loss、梯度和 LoRA 参数更新，记录峰值显存。保存 adapter 后从新进程重载，用固定探针核对可生成且通过严格 JSON 判分。[周二验收要求](../../../practice/intent-routing/README.md#五天的验收)
+12 月 1 日在今天的锁定基座与训练清单上跑一个真实 optimizer step。先对照今天预检的监督区间核对实际 batch 的 `labels`，再检查 loss、梯度和 LoRA 参数更新，记录峰值显存。保存 adapter 后从新进程重载，用固定探针核对生成和严格 JSON 判分。[周二验收要求](../../../practice/intent-routing/README.md#五天的验收)
