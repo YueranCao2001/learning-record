@@ -32,7 +32,7 @@
 | 11 月 30 日，周一 | 冻结数据和评估协议 | 生成样本清单与标签规则，核验跨拆分重复、输出校验和模板长度。确认量化前向可运行，归档验证集基线和逐条判分。 |
 | 12 月 1 日，周二 | 跑通可重载的一步训练 | 确认监督仅覆盖助手答案，loss 与梯度有限，adapter 参数更新。记录峰值显存，从新进程加载保存的 adapter，用固定探针生成可校验的 JSON。 |
 | 12 月 1 日，周二 | 形成一个候选 adapter | 完成一次固定预算训练并记录步数、监督 token 和显存，在同一验证集对比基座与候选，冻结 adapter。 |
-| 12 月 2 日，周三 | 接续固定测试对照 | 同一基座修订、精度、提示、解码和判分器下评估两组，唯一模型侧变量为 adapter。归档逐题预测、修复与退化、易混意图及拒识样例。 |
+| 12 月 1 日，周二 | 完成固定测试对照 | 同一基座修订、精度、提示、解码和判分器下评估两组，归档 570 条配对。候选通过 3 项门槛，官方 OOS 召回退化超限，定位为实验版本。 |
 | 12 月 4 日，周五 | 完成双平台发布和回读 | Hugging Face 上传私有实验 adapter 与模型卡。从指定 HF commit 重新下载，核验文件 SHA-256 并用固定基座复跑探针。GitHub 补上两个平台的版本指针和阶段结论。 |
 
 ### 每天的笔记证据
@@ -44,7 +44,7 @@
 | 11 月 30 日 · 数据契约与基座 | `data_manifest.json` 记录数据版本、SHA-256、逐类计数、样本 ID、去重规则和排除数。`baseline-dev.jsonl` 记录基座、固定提示、判分器版本与验证集逐条结果。 | 清单可重建，验证集基线已归档，量化前向通过后进入一步训练。 |
 | 12 月 1 日 · 一步训练与重载 | `smoke.json` 保存包版本、GPU 和精度、实际序列长度、助手监督 token 数、loss、梯度、adapter 参数变化、显存峰值及新进程重载结果。 | 监督位置正确，loss 与梯度为有限值，adapter 有更新并能重载后确认正式配置。 |
 | 12 月 1 日 · 固定预算训练与验证 | `train_summary.json` 记录基座、配置、实际更新数、监督 token、耗时、显存和 adapter 哈希。`candidate-dev-summary.json` 留下同一验证集上的配对结果。 | 候选、样本清单、提示、解码及评分规则冻结后开启两组测试。 |
-| 12 月 2 日 · 固定测试评估 | `eval_summary.json` 记各指标的分母和变化。逐题 JSONL 留样本 ID、真实标签、两组输出状态和判分原因，再补易混意图、修复及退化各一例。 | 按冻结阈值记录达标情况，留好供 Hugging Face 模型卡使用的摘要。 |
+| 12 月 1 日 · 固定测试评估 | `eval_summary.json` 记录各指标分母、达标情况和配对变化。`fixed-paired.jsonl` 留下 570 条样本的真实标签及两组回复与判分。 | 模型卡采用实验版本定位并引用固定测试结果。 |
 | 12 月 4 日 · 双平台回读 | `release.json` 记录实际训练代码的 GitHub commit、HF repo 与 commit、文件 SHA-256 及下载重载结果。 | 从锁定版本重载成功后写发布状态，并让两个平台能定位到同一次实验。 |
 
 如果某天的验收条件没有满足，笔记记录实际失败和定位证据。下一次更新继续同一个目标。固定测试和同域拒识测试都留到候选、提示、解码及判分器冻结后。看过测试预测后产生的新方案，需要新的锁定确认集才能给出确认结果。
@@ -122,6 +122,21 @@ $originalAdapter = '..\tmp\intent-routing-20261201\candidate-epoch-01\adapter'
 ```
 
 [OOS 误接复核报告](results/2026-12-01/candidate/oos-regression-audit.json)
+
+## 固定测试复跑入口
+
+固定测试实际运行于 12 月 1 日。先校验冻结候选、数据清单及协议，并复现基座、候选在已归档验证集各 8 条结果。复跑用独立输出目录。
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$source = '..\tmp\intent-routing-20261130\data_full.json'
+$cache = '..\.hf-cache\intent-routing'
+$adapter = '..\tmp\intent-routing-20261201\candidate-epoch-01\adapter'
+$out = '..\tmp\intent-routing-20261201\fixed-repro'
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/evaluate_fixed_test.py --source $source --cache-dir $cache --adapter $adapter --output $out
+```
+
+候选范围内宏 F1 提升 2.67 个百分点，官方 OOS 召回下降 3.50 个百分点，超过原定 2 个百分点的退化上限。固定测试 4 项门槛通过 3 项，候选保留为实验版本。[验收汇总](results/2026-12-01/fixed-test/eval_summary.json) · [逐题配对](results/2026-12-01/fixed-test/fixed-paired.jsonl)
 
 ## GitHub 与 Hugging Face 同步
 
