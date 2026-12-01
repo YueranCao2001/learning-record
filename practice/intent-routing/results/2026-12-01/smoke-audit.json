@@ -1,0 +1,378 @@
+{
+  "smoke_report_sha256": "b3b29f0255fe53e8896c5b13f446349cc44a130acf019bf61abd4df0b1a10e1d",
+  "repeat_report_sha256": "5e01247316011ddd89f221fb361949f2407a83b7d70d5225faf62f152ed80261",
+  "audit_code_sha256": "e56a0283cbe479e74477f27fc75721c4de1ea1f851db1ef58583b9c991d4dc71",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "repeat": {
+    "original_training_pid": 13756,
+    "repeat_training_pid": 22640,
+    "repeat_reload_pid": 40640,
+    "original_adapter_sha256": {
+      "adapter_config.json": "2bff11548915dc3af03664d40a9a20799ff0bd0eddf04a6f99eab3a448ad101e",
+      "adapter_model.safetensors": "7fbeb6741d972a45ee52864c1db063404890a0eb8188c079087b49ce064c26b9"
+    },
+    "repeat_adapter_sha256": {
+      "adapter_config.json": "39124228b8b29afd2cfa2801925789980397435cc7119c77fbaed667d0bc1e58",
+      "adapter_model.safetensors": "7fbeb6741d972a45ee52864c1db063404890a0eb8188c079087b49ce064c26b9"
+    },
+    "weights_byte_identical": true,
+    "config_byte_identical": false,
+    "config_differing_fields": [
+      "target_modules"
+    ],
+    "config_equal_after_sorting_target_modules": true,
+    "microbatches_identical": true,
+    "gradient_l2_identical": true,
+    "reload_probes_identical": true
+  },
+  "paired_teacher_forcing": {
+    "scoring": "BF16 forward, FP32 cross-entropy on shifted assistant JSON and EOS targets",
+    "training": {
+      "samples": 8,
+      "supervised_tokens": 57,
+      "base_mean_nll": 2.5723697762624234,
+      "adapter_mean_nll": 2.1381593566019226,
+      "rows_improved": 8
+    },
+    "validation_probes": {
+      "samples": 3,
+      "supervised_tokens": 21,
+      "base_mean_nll": 4.130953556013437,
+      "adapter_mean_nll": 3.7380964869523203,
+      "rows_improved": 3
+    },
+    "rows": [
+      {
+        "sample_id": "train:2561",
+        "role": "training_reference",
+        "scored_intent": "balance",
+        "supervised_tokens": 6,
+        "base_token_nll": [
+          4.768370445162873e-07,
+          1.1920928244535389e-07,
+          18.25,
+          9.536738616588991e-07,
+          -0.0,
+          1.7881377516459906e-06
+        ],
+        "adapter_token_nll": [
+          3.576278118089249e-07,
+          1.1920928244535389e-07,
+          15.375,
+          7.152555099310121e-07,
+          -0.0,
+          1.7881377516459906e-06
+        ],
+        "base_mean_nll": 3.0416672229763235,
+        "adapter_mean_nll": 2.5625004967050593
+      },
+      {
+        "sample_id": "train:12804",
+        "role": "training_reference",
+        "scored_intent": "bill_balance",
+        "supervised_tokens": 7,
+        "base_token_nll": [
+          2.3841855067985307e-07,
+          1.1920928244535389e-07,
+          18.375,
+          -0.0,
+          8.344646857949556e-07,
+          -0.0,
+          3.3378546504536644e-06
+        ],
+        "adapter_token_nll": [
+          3.576278118089249e-07,
+          1.1920928244535389e-07,
+          15.25,
+          -0.0,
+          9.536738616588991e-07,
+          -0.0,
+          3.2186455882765586e-06
+        ],
+        "base_mean_nll": 2.62500064713531,
+        "adapter_mean_nll": 2.178572092736649
+      },
+      {
+        "sample_id": "train:3774",
+        "role": "training_reference",
+        "scored_intent": "pay_bill",
+        "supervised_tokens": 7,
+        "base_token_nll": [
+          3.2186455882765586e-06,
+          1.1920928244535389e-07,
+          19.5,
+          -0.0,
+          2.264974000354414e-06,
+          1.1920928244535389e-07,
+          2.7418097943154862e-06
+        ],
+        "adapter_token_nll": [
+          1.4305104514278355e-06,
+          1.1920928244535389e-07,
+          16.375,
+          -0.0,
+          2.3841830625315197e-06,
+          1.1920928244535389e-07,
+          2.622600959512056e-06
+        ],
+        "base_mean_nll": 2.7857154948354212,
+        "adapter_mean_nll": 2.3392866679590054
+      },
+      {
+        "sample_id": "train:138",
+        "role": "training_reference",
+        "scored_intent": "transfer",
+        "supervised_tokens": 6,
+        "base_token_nll": [
+          7.152555099310121e-07,
+          1.1920928244535389e-07,
+          17.625,
+          3.576278118089249e-07,
+          -0.0,
+          3.4570634852570947e-06
+        ],
+        "adapter_token_nll": [
+          4.768370445162873e-07,
+          1.1920928244535389e-07,
+          14.5,
+          4.768370445162873e-07,
+          -0.0,
+          2.7418097943154862e-06
+        ],
+        "base_mean_nll": 2.9375007748593482,
+        "adapter_mean_nll": 2.416667302448861
+      },
+      {
+        "sample_id": "train:14963",
+        "role": "training_reference",
+        "scored_intent": "card_declined",
+        "supervised_tokens": 8,
+        "base_token_nll": [
+          5.960462772236497e-07,
+          1.1920928244535389e-07,
+          16.875,
+          -0.0,
+          3.814689989667386e-06,
+          4.768370445162873e-07,
+          -0.0,
+          2.7418097943154862e-06
+        ],
+        "adapter_token_nll": [
+          4.768370445162873e-07,
+          1.1920928244535389e-07,
+          13.750000953674316,
+          -0.0,
+          3.2186455882765586e-06,
+          5.960462772236497e-07,
+          -0.0,
+          3.099436753473128e-06
+        ],
+        "base_mean_nll": 2.1093759685740485,
+        "adapter_mean_nll": 1.7187510579811578
+      },
+      {
+        "sample_id": "train:10356",
+        "role": "training_reference",
+        "scored_intent": "report_fraud",
+        "supervised_tokens": 8,
+        "base_token_nll": [
+          1.1920928244535389e-07,
+          1.1920928244535389e-07,
+          19.25,
+          1.1920928244535389e-07,
+          -0.0,
+          -0.0,
+          -0.0,
+          1.6689286894688848e-06
+        ],
+        "adapter_token_nll": [
+          1.1920928244535389e-07,
+          1.1920928244535389e-07,
+          16.25,
+          1.1920928244535389e-07,
+          -0.0,
+          -0.0,
+          -0.0,
+          1.6689286894688848e-06
+        ],
+        "base_mean_nll": 2.406250253319567,
+        "adapter_mean_nll": 2.031250253319567
+      },
+      {
+        "sample_id": "train:9166",
+        "role": "training_reference",
+        "scored_intent": "credit_limit",
+        "supervised_tokens": 7,
+        "base_token_nll": [
+          1.1920928244535389e-07,
+          1.1920928244535389e-07,
+          17.0,
+          1.5497195136049413e-06,
+          2.3841855067985307e-07,
+          -0.0,
+          3.2186455882765586e-06
+        ],
+        "adapter_token_nll": [
+          1.1920928244535389e-07,
+          1.1920928244535389e-07,
+          13.500000953674316,
+          1.5497195136049413e-06,
+          2.3841855067985307e-07,
+          -0.0,
+          2.7418097943154862e-06
+        ],
+        "base_mean_nll": 2.428572177886031,
+        "adapter_mean_nll": 1.92857224600582
+      },
+      {
+        "sample_id": "oos_train:22",
+        "role": "training_reference",
+        "scored_intent": "out_of_scope",
+        "supervised_tokens": 8,
+        "base_token_nll": [
+          3.480850500636734e-05,
+          2.3841855067985307e-07,
+          19.75,
+          -0.0,
+          9.536738616588991e-07,
+          1.4305104514278355e-06,
+          -0.0,
+          3.814689989667386e-06
+        ],
+        "adapter_token_nll": [
+          4.339123915997334e-05,
+          2.3841855067985307e-07,
+          16.875,
+          -0.0,
+          9.536738616588991e-07,
+          1.5497195136049413e-06,
+          -0.0,
+          2.861018856492592e-06
+        ],
+        "base_mean_nll": 2.4687551557247325,
+        "adapter_mean_nll": 2.109381124258743
+      },
+      {
+        "sample_id": "val:501",
+        "role": "validation_reference",
+        "scored_intent": "balance",
+        "supervised_tokens": 6,
+        "base_token_nll": [
+          1.1920928244535389e-07,
+          1.1920928244535389e-07,
+          16.75,
+          1.1920928244535389e-07,
+          -0.0,
+          2.3841830625315197e-06
+        ],
+        "adapter_token_nll": [
+          1.1920928244535389e-07,
+          1.1920928244535389e-07,
+          13.750000953674316,
+          1.1920928244535389e-07,
+          -0.0,
+          2.3841830625315197e-06
+        ],
+        "base_mean_nll": 2.791667123635152,
+        "adapter_mean_nll": 2.291667282580871
+      },
+      {
+        "sample_id": "val:744",
+        "role": "validation_reference",
+        "scored_intent": "pay_bill",
+        "supervised_tokens": 7,
+        "base_token_nll": [
+          2.622600959512056e-06,
+          1.1920928244535389e-07,
+          19.5,
+          29.875,
+          3.933898824470816e-06,
+          1.1920928244535389e-07,
+          4.172316494077677e-06
+        ],
+        "adapter_token_nll": [
+          1.6689286894688848e-06,
+          1.1920928244535389e-07,
+          16.75,
+          29.875,
+          4.6491513785440475e-06,
+          1.1920928244535389e-07,
+          4.6491513785440475e-06
+        ],
+        "base_mean_nll": 7.053572995319263,
+        "adapter_mean_nll": 6.66071588652143
+      },
+      {
+        "sample_id": "val:744",
+        "role": "validation_greedy_label",
+        "scored_intent": "bill_balance",
+        "supervised_tokens": 7,
+        "base_token_nll": [
+          2.622600959512056e-06,
+          1.1920928244535389e-07,
+          19.5,
+          -0.0,
+          2.9682672902708873e-05,
+          -0.0,
+          4.410734163684538e-06
+        ],
+        "adapter_token_nll": [
+          1.6689286894688848e-06,
+          1.1920928244535389e-07,
+          16.75,
+          -0.0,
+          4.756337511935271e-05,
+          -0.0,
+          3.4570634852570947e-06
+        ],
+        "base_mean_nll": 2.785719547888187,
+        "adapter_mean_nll": 2.392864686939511
+      },
+      {
+        "sample_id": "oos_val:99",
+        "role": "validation_reference",
+        "scored_intent": "out_of_scope",
+        "supervised_tokens": 8,
+        "base_token_nll": [
+          2.861018856492592e-06,
+          2.3841855067985307e-07,
+          20.625,
+          -0.0,
+          1.1920922133867862e-06,
+          1.7881377516459906e-06,
+          -0.0,
+          4.887569048150908e-06
+        ],
+        "adapter_token_nll": [
+          2.622600959512056e-06,
+          2.3841855067985307e-07,
+          18.125,
+          -0.0,
+          1.4305104514278355e-06,
+          1.9073468138230965e-06,
+          1.1920928244535389e-07,
+          5.006777428206988e-06
+        ],
+        "base_mean_nll": 2.5781263709045525,
+        "adapter_mean_nll": 2.2656264156079358
+      }
+    ]
+  },
+  "candidate_epoch_preflight": {
+    "order_rule": "SHA-256(20261202:sample_id) ascending",
+    "candidate_order_sha256": "53406d0e708a00e1396c30c5c3eff1e1f556420b645dad32e1a591b2c4513bfb",
+    "samples": 650,
+    "supervised_tokens": 4700,
+    "full_windows": 81,
+    "tail_samples": 2,
+    "planned_optimizer_steps": 82,
+    "manifest_order_single_label_full_windows": 72,
+    "candidate_order_single_label_full_windows": 0,
+    "candidate_tail_sample_ids": [
+      "train:3754",
+      "train:10360"
+    ],
+    "candidate_tail_supervised_tokens": 15
+  }
+}

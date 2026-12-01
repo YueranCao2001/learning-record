@@ -86,6 +86,16 @@ $run = '..\tmp\intent-routing-20261201\smoke-repro'
 
 运行清单记录实际 loss、梯度、LoRA 张量变化、CUDA 峰值及独立进程结果。一步 adapter 保存在运行目录。后续固定预算训练从锁定基座新建候选。[运行笔记](../../daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md) · [实测报告](results/2026-12-01/smoke.json)
 
+分别运行两次并保留各自的 `smoke.json` 和 `adapter` 目录后，可用下面的命令复核权重指纹与 assistant/EOS 的 NLL。
+
+```powershell
+$first = '..\tmp\intent-routing-20261201\smoke-01'
+$repeat = '..\tmp\intent-routing-20261201\smoke-02-audit'
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/audit_qlora_smoke.py --source $source --cache-dir $cache --first-report 'practice/intent-routing/results/2026-12-01/smoke.json' --repeat-report "$repeat\smoke.json" --adapter "$first\adapter" --repeat-adapter "$repeat\adapter" --output "$repeat\smoke-audit.json"
+```
+
+复核报告还保存一轮训练的排序预检，包括候选顺序 SHA-256、累计窗口数和尾批监督 token。[独立复跑与数值复核报告](results/2026-12-01/smoke-audit.json)
+
 ## GitHub 与 Hugging Face 同步
 
 - **GitHub** 使用现有私有 `learning-record`。`practice/intent-routing/` 收录复现脚本、配置、数据来源及样本索引、评估摘要和发布记录。日记写到对应的 `daily/2026/11/` 与 `daily/2026/12/`，沿用六个栏目。逐条评估用样本 ID、真实标签、模型预测和判分原因关联源数据。
