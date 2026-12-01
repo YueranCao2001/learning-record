@@ -1,0 +1,207 @@
+{
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "manifest_sha256": "34b834a8797b8703eab8ca9d31312e17593d1aa87ba85e0bbf010a8d6bae32d1",
+  "protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "training_code_sha256": {
+    "training_data.py": "567f42c98ffa2de4b9f5cc06fe15153bc6294eaf99a274f865f159d4c146574d",
+    "run_qlora_smoke.py": "791386863651789f5ce859acdbc89284fbc7e31a19f4185e22ca7587bed76ab1",
+    "reload_qlora_smoke.py": "3c7e5e0b517f8aaa15511282158e093dfb7bf49cb44c0b3b17b23d72d545237e"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "bitsandbytes": "0.48.2",
+      "accelerate": "1.10.1"
+    },
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8"
+  },
+  "training": {
+    "seed": 20261201,
+    "r": 8,
+    "alpha": 16,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "microbatch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "gradient_checkpointing": "nonreentrant",
+    "quantization": {
+      "type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16"
+    },
+    "sequence_budget": 384,
+    "training_pid": 13756,
+    "optimizer_steps": 1,
+    "microbatches": [
+      {
+        "sample_id": "train:2561",
+        "expected_intent": "balance",
+        "sequence_tokens": 204,
+        "prompt_tokens": 197,
+        "answer_end_index": 202,
+        "supervised_tokens": 6,
+        "mean_loss": 3.045742988586426
+      },
+      {
+        "sample_id": "train:12804",
+        "expected_intent": "bill_balance",
+        "sequence_tokens": 201,
+        "prompt_tokens": 193,
+        "answer_end_index": 199,
+        "supervised_tokens": 7,
+        "mean_loss": 2.576176881790161
+      },
+      {
+        "sample_id": "train:3774",
+        "expected_intent": "pay_bill",
+        "sequence_tokens": 200,
+        "prompt_tokens": 192,
+        "answer_end_index": 198,
+        "supervised_tokens": 7,
+        "mean_loss": 2.748408794403076
+      },
+      {
+        "sample_id": "train:138",
+        "expected_intent": "transfer",
+        "sequence_tokens": 207,
+        "prompt_tokens": 200,
+        "answer_end_index": 205,
+        "supervised_tokens": 6,
+        "mean_loss": 2.937983512878418
+      },
+      {
+        "sample_id": "train:14963",
+        "expected_intent": "card_declined",
+        "sequence_tokens": 209,
+        "prompt_tokens": 200,
+        "answer_end_index": 207,
+        "supervised_tokens": 8,
+        "mean_loss": 2.1044111251831055
+      },
+      {
+        "sample_id": "train:10356",
+        "expected_intent": "report_fraud",
+        "sequence_tokens": 202,
+        "prompt_tokens": 193,
+        "answer_end_index": 200,
+        "supervised_tokens": 8,
+        "mean_loss": 2.4142649173736572
+      },
+      {
+        "sample_id": "train:9166",
+        "expected_intent": "credit_limit",
+        "sequence_tokens": 201,
+        "prompt_tokens": 193,
+        "answer_end_index": 199,
+        "supervised_tokens": 7,
+        "mean_loss": 2.420029878616333
+      },
+      {
+        "sample_id": "oos_train:22",
+        "expected_intent": "out_of_scope",
+        "sequence_tokens": 200,
+        "prompt_tokens": 191,
+        "answer_end_index": 198,
+        "supervised_tokens": 8,
+        "mean_loss": 2.445805311203003
+      }
+    ],
+    "supervised_tokens": 57,
+    "token_weighted_loss": 2.5584301530269156,
+    "lora_gradient_l2": 10.217299461364746,
+    "lora_a_changed_tensors": 0,
+    "lora_b_changed_tensors": 252,
+    "lora_a_nonzero_gradient_tensors": 0,
+    "lora_b_nonzero_gradient_tensors": 252,
+    "max_abs_parameter_delta": 0.00010000000474974513,
+    "lora_trainable_parameters": 16515072,
+    "lora_trainable_tensors": 504,
+    "lora_parameter_dtypes": [
+      "torch.float32"
+    ],
+    "train_seconds": 4.193,
+    "peak_allocated_MiB": 4027.6,
+    "peak_reserved_MiB": 5760.0
+  },
+  "adapter_sha256": {
+    "adapter_config.json": "2bff11548915dc3af03664d40a9a20799ff0bd0eddf04a6f99eab3a448ad101e",
+    "adapter_model.safetensors": "7fbeb6741d972a45ee52864c1db063404890a0eb8188c079087b49ce064c26b9"
+  },
+  "frozen_parameters_restored_to_inference_dtype": 146,
+  "reload": {
+    "pid": 41088,
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "mode": "eval",
+    "trainable_parameters": 0,
+    "generation_mode": "greedy_search",
+    "adapter_sha256": {
+      "adapter_config.json": "2bff11548915dc3af03664d40a9a20799ff0bd0eddf04a6f99eab3a448ad101e",
+      "adapter_model.safetensors": "7fbeb6741d972a45ee52864c1db063404890a0eb8188c079087b49ce064c26b9"
+    },
+    "probe_sample_ids": [
+      "val:501",
+      "val:744",
+      "oos_val:99"
+    ],
+    "format_valid_probes": 3,
+    "exact_match": true,
+    "probes": [
+      {
+        "sample_id": "val:501",
+        "expected_intent": "balance",
+        "raw_reply": "{\"intent\": \"balance\"}",
+        "prompt_tokens": 191,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "balance",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:744",
+        "expected_intent": "pay_bill",
+        "raw_reply": "{\"intent\": \"bill_balance\"}",
+        "prompt_tokens": 192,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "bill_balance",
+        "task_correct": false,
+        "format_error": null
+      },
+      {
+        "sample_id": "oos_val:99",
+        "expected_intent": "out_of_scope",
+        "raw_reply": "{\"intent\": \"out_of_scope\"}",
+        "prompt_tokens": 190,
+        "reply_tokens": 8,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "out_of_scope",
+        "task_correct": true,
+        "format_error": null
+      }
+    ]
+  }
+}

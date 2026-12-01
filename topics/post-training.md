@@ -8,6 +8,7 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 ## 日期笔记
 
+- 2026-12-01 [客服意图路由微调：一步 QLoRA 与独立进程重载](../daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
 - 2026-11-30 [客服意图路由微调：冻结数据清单与 4-bit 基座](../daily/2026/11/2026-11-30-intent-routing-data-and-base.md)
 - 2026-11-28 [客服意图路由微调：严格 JSON 逐条判分预检](../daily/2026/11/2026-11-28-intent-routing-judge-preflight.md)
 - 2026-11-22 [DPO 实作：开发集与固定回归验收](../daily/2026/11/2026-11-22-dpo-fixed-regression.md)

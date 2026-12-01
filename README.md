@@ -129,6 +129,7 @@
 - [本地推理实作：容量与过载恢复阶段验收](daily/2026/11/2026-11-27-local-inference-stage-acceptance.md)
 - [客服意图路由微调：严格 JSON 逐条判分预检](daily/2026/11/2026-11-28-intent-routing-judge-preflight.md)
 - [客服意图路由微调：冻结数据清单与 4-bit 基座](daily/2026/11/2026-11-30-intent-routing-data-and-base.md)
+- [客服意图路由微调：一步 QLoRA 与独立进程重载](daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
 
 ## 提交约定
 

@@ -72,6 +72,20 @@ $cache = '..\.hf-cache\intent-routing'
 
 基线入口从本地缓存加载，完整运行会校验三个模型权重分片的 SHA-256。用 `--preflight-only` 可单独检查模板长度，验证集生成的每条结果都保留样本 ID、原始回复、结束原因和严格判分状态。首次生成发现模型采样默认值能覆盖库默认设置，正式协议显式关闭模型默认值，使用贪心解码。[运行笔记](../../daily/2026/11/2026-11-30-intent-routing-data-and-base.md) · [锁定清单](data_manifest.json) · [锁定协议](protocol.json) · [逐条预测](results/2026-11-30/baseline-dev.jsonl) · [基线摘要](results/2026-11-30/baseline-dev-summary.json)
 
+## 12 月 1 日复跑入口
+
+一步训练使用已锁定的 NF4 基座、数据清单和模板。训练脚本选取 8 个固定训练样本，逐条累计梯度后执行一次 AdamW 更新。脚本保存 adapter 后启动一个独立的 Python 进程读取文件，按周一解码协议复现三条固定验证探针。每次复跑给 `--work-dir` 使用新的目录。
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$source = '..\tmp\intent-routing-20261130\data_full.json'
+$cache = '..\.hf-cache\intent-routing'
+$run = '..\tmp\intent-routing-20261201\smoke-repro'
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/run_qlora_smoke.py --source $source --cache-dir $cache --work-dir $run --report "$run\smoke.json"
+```
+
+运行清单记录实际 loss、梯度、LoRA 张量变化、CUDA 峰值及独立进程结果。一步 adapter 保存在运行目录。后续固定预算训练从锁定基座新建候选。[运行笔记](../../daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md) · [实测报告](results/2026-12-01/smoke.json)
+
 ## GitHub 与 Hugging Face 同步
 
 - **GitHub** 使用现有私有 `learning-record`。`practice/intent-routing/` 收录复现脚本、配置、数据来源及样本索引、评估摘要和发布记录。日记写到对应的 `daily/2026/11/` 与 `daily/2026/12/`，沿用六个栏目。逐条评估用样本 ID、真实标签、模型预测和判分原因关联源数据。
