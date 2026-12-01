@@ -4,7 +4,7 @@
 
 一步 QLoRA 验收通过。在锁定的 Qwen3-4B NF4 基座上，用 8 个训练样本执行 1 次 AdamW 参数更新。有效监督共 57 个 token，加权 loss 为 2.5584，252 个 LoRA B 张量发生更新。adapter 从独立进程重载，3 条固定探针与保存前逐条一致，均通过严格 JSON 校验。独立复跑得到了逐字节相同的 adapter 权重，启用 adapter 后，8 条训练样本参考续写的平均 NLL 从 2.5724 降到 2.1382。[实测报告](../../../practice/intent-routing/results/2026-12-01/smoke.json) · [数值复核](../../../practice/intent-routing/results/2026-12-01/smoke-audit.json)
 
-原定 12 月 2 日的固定预算候选训练也在 12 月 1 日提前完成。候选训练了一轮，并在同一 320 条验证样本上修复 9 条、退化 4 条。范围内宏 F1 提升 3.13 个百分点，官方 OOS 召回下降 4.00 个百分点。[候选验证对照](../../../practice/intent-routing/results/2026-12-01/candidate/candidate-dev-summary.json)
+同日完成一轮固定预算候选训练和验证对照。候选在 320 条验证样本上修复 9 条、退化 4 条。范围内宏 F1 提升 3.13 个百分点，官方 OOS 召回下降 4.00 个百分点。[候选验证对照](../../../practice/intent-routing/results/2026-12-01/candidate/candidate-dev-summary.json)
 
 ## 核心概念
 
@@ -126,6 +126,22 @@ LoRA 的更新矩阵是缩放后的 `B × A`。PEFT 的默认初始化将 A 随�
 
 4 条退化都来自官方 OOS。原先正确拒识的 `oos_val:99`（今天的重载探针）和 `oos_val:68` 被接收为 `report_fraud`，`oos_val:6` 被接收为 `transactions`，`oos_val:94` 被接收为 `balance`。范围内误拒从 6 条降到 1 条，官方 OOS 错接从 1 条增到 5 条。这个取舍会在固定测试与同域拒识集上复核。[完整配对表](../../../practice/intent-routing/results/2026-12-01/candidate/candidate-dev-summary.json)
 
+### 复核范围外误接与 JSON 空格
+
+320 条基座回复都在冒号后带空格，320 条候选回复都采用紧凑 JSON。原始回复全部变化，解析后共有 13 条意图变化，其中范围内 9 条、官方 OOS 4 条。两边均为 320/320 条合法 JSON。
+
+选取 4 条新增官方 OOS 误接和 1 条两边均误接的对照。在同一 NF4/BF16 基座上启用和禁用候选 adapter，分别固定紧凑、带空格两种 JSON 前缀。对每种前缀核对聊天模板 token，在第一个标签分叉处计算“候选错接标签的首 token logit − `out_of_scope` 的首 token logit”。分差为正时，候选错接标签的首 token 得分更高。下面每格按基座到候选排列。[复核脚本](../../../practice/intent-routing/audit_candidate_oos.py) · [逐题分数](../../../practice/intent-routing/results/2026-12-01/candidate/oos-regression-audit.json)
+
+| 验证 ID | 请求概要 | 错接标签 | 紧凑 JSON 分差 | 带空格 JSON 分差 |
+| --- | --- | --- | ---: | ---: |
+| `oos_val:99` | 问为什么会有假新闻 | `report_fraud` | -39.19 → +0.88 | -36.88 → +0.63 |
+| `oos_val:11` | 问是否有财报到期 | `bill_due` | +6.00 → +5.88 | +3.00 → +6.38 |
+| `oos_val:6` | 问后院最近的活动 | `transactions` | -40.06 → +6.63 | -44.31 → +7.38 |
+| `oos_val:68` | 询问网络入侵 | `report_fraud` | -28.38 → +2.25 | -23.75 → +2.75 |
+| `oos_val:94` | 询问当前时间 | `balance` | -35.00 → +0.50 | -40.13 → +0.50 |
+
+4 条新增误接在两种前缀下都由负转正，`out` 的全词表名次均从第 1 降到第 2。持续错接的 `oos_val:11` 在两边、两种前缀下都偏向 `bill_due`。这组对照把本次观察定位到了业务标签与拒识之间的首个 token 选择。固定测试的拒识率将按完整自由生成结果计算。
+
 ## 遇到的问题
 
 PEFT 为低比特训练准备基座时，会将非量化半精度参数转换为 FP32。重载对照需要相同的前向精度，因此在保存前探针里恢复冻结参数的推理 dtype，子进程再按周一同一 NF4 协议加载。[PEFT 0.17.1 的量化训练准备函数](https://github.com/huggingface/peft/blob/v0.17.1/src/peft/utils/other.py)
@@ -138,4 +154,6 @@ PEFT 为低比特训练准备基座时，会将非量化半精度参数转换为
 
 ## 下一步
 
-下一阶段是原定 12 月 3 日的固定测试。用已冻结权重各跑同一 530 条固定测试和 40 条同域拒识样本，并按既定门槛逐项验收。验证集提示优先回查 OOS 错接是否延续，同时保留修复、退化和范围内误拒的逐题证据。[固定测试协议与门槛](../../../practice/intent-routing/README.md#如何判定结果)
+12 月 2 日从已冻结的候选接续固定测试。先核对 adapter 权重、manifest 和推理协议的指纹，再让基座和候选各跑 530 条固定测试及 40 条同域拒识样本。对照时优先检查官方 OOS 错接和业务相近范围外请求的拒识，并记录逐题修复与退化。[固定测试协议与门槛](../../../practice/intent-routing/README.md#如何判定结果)
+
+按清单的分母预先换算，530 条中至少 520 条 JSON 合法，200 条官方 OOS 的净增错误最多 4 条，330 条范围内样本的净增误拒最多 6 条。范围内宏 F1 以 11 类等权的原始分数比较，至少提升 2 个百分点。40 条同域拒识单列通过数与样例。

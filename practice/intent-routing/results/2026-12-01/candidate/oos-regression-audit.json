@@ -1,0 +1,263 @@
+{
+  "split": "validation",
+  "candidate_summary_sha256": "08a49b2022a1bc62f0a73d8b77a32ff53c871c59b13a0e7cf7aee12284c84963",
+  "audit_code_sha256": "e300777437e8cdb811b14dd89eeccaa2d9c7cae2bfcd44684bfbe74b320cd398",
+  "adapter_sha256": {
+    "adapter_config.json": "64a114b155977769031302a0cdccdf60c9767d08fafff93640a69f87644e9325",
+    "adapter_model.safetensors": "8bcf35489f5203d133ef6cf6cf8e4032783401a888e0b5300694b5498d58c601"
+  },
+  "format_check": {
+    "rows": 320,
+    "baseline_formats": {
+      "spaced": 320
+    },
+    "candidate_formats": {
+      "compact": 320
+    },
+    "raw_reply_changes": 320,
+    "parsed_label_changes": 13
+  },
+  "branch_score": "named first token logit minus out_of_scope first token logit",
+  "cases": [
+    {
+      "sample_id": "oos_val:99",
+      "kind": "new_false_accept",
+      "baseline_intent": "out_of_scope",
+      "candidate_intent": "report_fraud",
+      "surfaces": {
+        "compact": {
+          "text": "{\"intent\":\"",
+          "branch_token_index": 3,
+          "oos_token_id": 411,
+          "named_token_id": 11736,
+          "oos_token": "out",
+          "named_token": "report",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": -39.1875,
+              "oos_token_rank": 1,
+              "named_token_rank": 117
+            },
+            "candidate": {
+              "named_minus_oos_logit": 0.875,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        },
+        "spaced": {
+          "text": "{\"intent\": \"",
+          "branch_token_index": 4,
+          "oos_token_id": 411,
+          "named_token_id": 11736,
+          "oos_token": "out",
+          "named_token": "report",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": -36.875,
+              "oos_token_rank": 1,
+              "named_token_rank": 63
+            },
+            "candidate": {
+              "named_minus_oos_logit": 0.625,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oos_val:11",
+      "kind": "persistent_false_accept",
+      "baseline_intent": "bill_due",
+      "candidate_intent": "bill_due",
+      "surfaces": {
+        "compact": {
+          "text": "{\"intent\":\"",
+          "branch_token_index": 3,
+          "oos_token_id": 411,
+          "named_token_id": 29642,
+          "oos_token": "out",
+          "named_token": "bill",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": 6.0,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            },
+            "candidate": {
+              "named_minus_oos_logit": 5.875,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        },
+        "spaced": {
+          "text": "{\"intent\": \"",
+          "branch_token_index": 4,
+          "oos_token_id": 411,
+          "named_token_id": 29642,
+          "oos_token": "out",
+          "named_token": "bill",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": 3.0,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            },
+            "candidate": {
+              "named_minus_oos_logit": 6.375,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oos_val:6",
+      "kind": "new_false_accept",
+      "baseline_intent": "out_of_scope",
+      "candidate_intent": "transactions",
+      "surfaces": {
+        "compact": {
+          "text": "{\"intent\":\"",
+          "branch_token_index": 3,
+          "oos_token_id": 411,
+          "named_token_id": 41844,
+          "oos_token": "out",
+          "named_token": "transactions",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": -40.0625,
+              "oos_token_rank": 1,
+              "named_token_rank": 156
+            },
+            "candidate": {
+              "named_minus_oos_logit": 6.625,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        },
+        "spaced": {
+          "text": "{\"intent\": \"",
+          "branch_token_index": 4,
+          "oos_token_id": 411,
+          "named_token_id": 41844,
+          "oos_token": "out",
+          "named_token": "transactions",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": -44.3125,
+              "oos_token_rank": 1,
+              "named_token_rank": 496
+            },
+            "candidate": {
+              "named_minus_oos_logit": 7.375,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oos_val:68",
+      "kind": "new_false_accept",
+      "baseline_intent": "out_of_scope",
+      "candidate_intent": "report_fraud",
+      "surfaces": {
+        "compact": {
+          "text": "{\"intent\":\"",
+          "branch_token_index": 3,
+          "oos_token_id": 411,
+          "named_token_id": 11736,
+          "oos_token": "out",
+          "named_token": "report",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": -28.375,
+              "oos_token_rank": 1,
+              "named_token_rank": 23
+            },
+            "candidate": {
+              "named_minus_oos_logit": 2.25,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        },
+        "spaced": {
+          "text": "{\"intent\": \"",
+          "branch_token_index": 4,
+          "oos_token_id": 411,
+          "named_token_id": 11736,
+          "oos_token": "out",
+          "named_token": "report",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": -23.75,
+              "oos_token_rank": 1,
+              "named_token_rank": 12
+            },
+            "candidate": {
+              "named_minus_oos_logit": 2.75,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oos_val:94",
+      "kind": "new_false_accept",
+      "baseline_intent": "out_of_scope",
+      "candidate_intent": "balance",
+      "surfaces": {
+        "compact": {
+          "text": "{\"intent\":\"",
+          "branch_token_index": 3,
+          "oos_token_id": 411,
+          "named_token_id": 21571,
+          "oos_token": "out",
+          "named_token": "balance",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": -35.0,
+              "oos_token_rank": 1,
+              "named_token_rank": 53
+            },
+            "candidate": {
+              "named_minus_oos_logit": 0.5,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        },
+        "spaced": {
+          "text": "{\"intent\": \"",
+          "branch_token_index": 4,
+          "oos_token_id": 411,
+          "named_token_id": 21571,
+          "oos_token": "out",
+          "named_token": "balance",
+          "conditions": {
+            "base": {
+              "named_minus_oos_logit": -40.125,
+              "oos_token_rank": 1,
+              "named_token_rank": 121
+            },
+            "candidate": {
+              "named_minus_oos_logit": 0.5,
+              "oos_token_rank": 2,
+              "named_token_rank": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}
