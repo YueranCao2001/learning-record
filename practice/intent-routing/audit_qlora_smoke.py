@@ -4,12 +4,13 @@ import argparse
 import hashlib
 import json
 import math
+from contextlib import nullcontext
 from pathlib import Path
 
 from reload_qlora_smoke import ADAPTER_FILES
 from run_baseline import load_samples, sha256, write_json
 from run_qlora_smoke import load_nf4_base, read_project_inputs
-from training_data import make_training_example
+from training_data import TrainingExample, make_training_example
 
 
 def inspect_repeat(first, repeated, first_adapter, repeat_adapter):
@@ -137,6 +138,142 @@ def summarize_reference(rows):
     }
 
 
+def replay_label_branch(model, tokenizer, protocol, manifest, source, smoke):
+    """Score the label branch after the prefix the frozen decoder actually emitted."""
+    import torch
+    from transformers import GenerationConfig
+
+    decoding = protocol["decoding"]
+    config = GenerationConfig(**{
+        key: value for key, value in decoding.items()
+        if key not in {"batch_size", "padding_side", "use_model_defaults"}
+    })
+    if decoding["use_model_defaults"] or config.get_generation_mode().value != "greedy_search":
+        raise ValueError("The replay needs the frozen greedy decoder")
+    probe_rows = smoke["reload"]["probes"]
+    if not 0 < len(probe_rows) <= decoding["batch_size"]:
+        raise ValueError("Replay requires all original probes in one batch")
+    validation = {row[0]: row for row in load_samples(manifest["splits"], source, "validation")}
+    dialogs, prompts = [], []
+    for row in probe_rows:
+        _, query, reference = validation[row["sample_id"]]
+        if reference != row["expected_intent"]:
+            raise ValueError("The replay reference differs from the locked manifest")
+        messages = [
+            {"role": "system", "content": protocol["system_prompt"]},
+            {"role": "user", "content": query},
+        ]
+        dialogs.append(messages)
+        prompts.append(tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True))
+    batch = tokenizer.pad(
+        [{"input_ids": prompt, "attention_mask": [1] * len(prompt)} for prompt in prompts],
+        return_tensors="pt",
+    ).to(model.device)
+    for input_ids, mask, prompt in zip(batch["input_ids"], batch["attention_mask"], prompts, strict=True):
+        if input_ids[mask.bool()].tolist() != prompt:
+            raise RuntimeError("Left-padded replay prompt differs from the frozen token IDs")
+    prompt_width = batch["input_ids"].shape[1]
+    eos = config.eos_token_id[0]
+
+    contrasts = []
+    for index, (row, prompt) in enumerate(zip(probe_rows, prompts, strict=True)):
+        if row["task_correct"] or not row["format_valid"]:
+            continue
+        wrong = row["raw_reply"]
+        literal = json.dumps(row["predicted_intent"])
+        if wrong.count(literal) != 1:
+            raise ValueError("Expected one literal label in the archived reply")
+        correct = wrong.replace(literal, json.dumps(row["expected_intent"]), 1)
+        alternatives = {"reference": correct, "greedy": wrong}
+        targets = {
+            role: tokenizer(text, add_special_tokens=False).input_ids + [eos]
+            for role, text in alternatives.items()
+        }
+        for role, text in alternatives.items():
+            if tokenizer.decode(targets[role][:-1], clean_up_tokenization_spaces=False) != text:
+                raise ValueError("Scored answer does not reproduce the archived whitespace")
+            full = tokenizer.apply_chat_template(
+                [*dialogs[index], {"role": "assistant", "content": text}],
+                tokenize=True, add_generation_prompt=False,
+            )
+            expected = prompt + targets[role]
+            if full[:len(expected)] != expected:
+                raise ValueError("Scored answer and EOS do not align with the frozen chat template")
+        branch = next(
+            i for i, (a, b) in enumerate(zip(targets["reference"], targets["greedy"])) if a != b
+        )
+        contrasts.append((index, row["sample_id"], prompt, alternatives, targets, branch))
+    if not contrasts:
+        return []
+
+    reports = [{
+        "sample_id": sample_id,
+        "branch_token_index": branch,
+        "rank_convention": "1 plus the number of strictly larger decoder scores",
+        "shared_emitted_prefix": tokenizer.decode(
+            targets["greedy"][:branch], clean_up_tokenization_spaces=False,
+        ),
+        "reference_answer": answers["reference"],
+        "greedy_answer": answers["greedy"],
+        "conditions": {},
+    } for _, sample_id, _, answers, targets, branch in contrasts]
+    for enabled in (False, True):
+        condition = "adapter" if enabled else "base"
+        with nullcontext() if enabled else model.disable_adapter():
+            with torch.inference_mode():
+                replay = model.generate(
+                    **batch, generation_config=config, use_model_defaults=False,
+                    output_scores=True, return_dict_in_generate=True,
+                )
+            if not torch.equal(replay.sequences[:, :prompt_width], batch["input_ids"]):
+                raise RuntimeError("Generated sequences do not preserve the padded prompt")
+            for report, (index, _, prompt, _, targets, branch) in zip(reports, contrasts, strict=True):
+                suffix = replay.sequences[index, prompt_width:].tolist()
+                if suffix[:branch] != targets["greedy"][:branch] or len(replay.scores) <= branch:
+                    raise RuntimeError("Greedy replay did not reach the archived label prefix")
+                finish = next((i for i, token in enumerate(suffix) if token in config.eos_token_id), None)
+                if finish is None or finish <= branch:
+                    raise RuntimeError("Replay did not produce a label followed by EOS")
+                if enabled and suffix[:finish + 1] != targets["greedy"]:
+                    raise RuntimeError("Archived answer tokens differ from the emitted greedy tokens")
+                decoder_scores = replay.scores[branch][index].float()
+                if suffix[branch] != int(decoder_scores.argmax().item()):
+                    raise RuntimeError("Stored decoder scores do not reproduce the greedy choice")
+                log_probs = decoder_scores.log_softmax(-1)
+                roles = ("reference", "greedy")
+                examples = [
+                    TrainingExample(
+                        prompt + targets[role], [-100] * len(prompt) + targets[role],
+                        len(prompt), len(prompt) + len(targets[role]) - 1,
+                    )
+                    for role in roles
+                ]
+                token_losses = score_answers(model, examples)
+                scores = {}
+                for role, losses in zip(roles, token_losses, strict=True):
+                    token_id = targets[role][branch]
+                    score = decoder_scores[token_id]
+                    scores[role] = {
+                        "token_id": token_id,
+                        "token": tokenizer.decode([token_id], clean_up_tokenization_spaces=False),
+                        "decoder_score": float(score.item()),
+                        "rank": 1 + int((decoder_scores > score).sum().item()),
+                        "nll_at_branch": float(-log_probs[token_id].item()),
+                        "full_answer_mean_nll": math.fsum(losses) / len(losses),
+                    }
+                report["conditions"][condition] = {
+                    "emitted_answer": tokenizer.decode(
+                        suffix[:finish], skip_special_tokens=False, clean_up_tokenization_spaces=False,
+                    ),
+                    "emitted_branch_token_id": suffix[branch],
+                    "greedy_minus_reference_decoder_score": (
+                        scores["greedy"]["decoder_score"] - scores["reference"]["decoder_score"]
+                    ),
+                    **scores,
+                }
+    return reports
+
+
 def check_epoch_order(tokenizer, protocol, manifest, source):
     records = []
     for sample_id, query, intent in load_samples(manifest["splits"], source, "train"):
@@ -185,6 +322,7 @@ def main():
     base = load_nf4_base(snapshot, protocol)
     model = PeftModel.from_pretrained(base, args.adapter, local_files_only=True, is_trainable=False).eval()
     rows = paired_answers(model, tokenizer, protocol, manifest, source, first)
+    branch = replay_label_branch(model, tokenizer, protocol, manifest, source, first)
     write_json(args.output, {
         "smoke_report_sha256": sha256(args.first_report),
         "repeat_report_sha256": sha256(args.repeat_report),
@@ -197,6 +335,7 @@ def main():
             "validation_probes": summarize_reference([row for row in rows if row["role"] == "validation_reference"]),
             "rows": rows,
         },
+        "greedy_label_branch": branch,
         "candidate_epoch_preflight": check_epoch_order(tokenizer, protocol, manifest, source),
     })
     print(f"wrote audit with {len(rows)} paired answers to {args.output}", flush=True)

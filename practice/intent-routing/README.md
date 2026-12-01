@@ -94,7 +94,7 @@ $repeat = '..\tmp\intent-routing-20261201\smoke-02-audit'
 & '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/audit_qlora_smoke.py --source $source --cache-dir $cache --first-report 'practice/intent-routing/results/2026-12-01/smoke.json' --repeat-report "$repeat\smoke.json" --adapter "$first\adapter" --repeat-adapter "$repeat\adapter" --output "$repeat\smoke-audit.json"
 ```
 
-复核报告还保存一轮训练的排序预检，包括候选顺序 SHA-256、累计窗口数和尾批监督 token。[独立复跑与数值复核报告](results/2026-12-01/smoke-audit.json)
+复核报告记录错例在实际贪心前缀处的标签 token 分数、名次和保留空格的续写 NLL，也保存一轮训练的候选顺序 SHA-256、累计窗口数和尾批监督 token。[独立复跑与数值复核报告](results/2026-12-01/smoke-audit.json)
 
 ## GitHub 与 Hugging Face 同步
 

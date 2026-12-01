@@ -1,7 +1,7 @@
 {
   "smoke_report_sha256": "b3b29f0255fe53e8896c5b13f446349cc44a130acf019bf61abd4df0b1a10e1d",
   "repeat_report_sha256": "5e01247316011ddd89f221fb361949f2407a83b7d70d5225faf62f152ed80261",
-  "audit_code_sha256": "e56a0283cbe479e74477f27fc75721c4de1ea1f851db1ef58583b9c991d4dc71",
+  "audit_code_sha256": "8cd8a0c2b0083b6dd22820696fc99976d20f13f9c2957f1bc848414ab7012168",
   "model_id": "Qwen/Qwen3-4B-Instruct-2507",
   "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
   "repeat": {
@@ -359,6 +359,60 @@
       }
     ]
   },
+  "greedy_label_branch": [
+    {
+      "sample_id": "val:744",
+      "branch_token_index": 4,
+      "rank_convention": "1 plus the number of strictly larger decoder scores",
+      "shared_emitted_prefix": "{\"intent\": \"",
+      "reference_answer": "{\"intent\": \"pay_bill\"}",
+      "greedy_answer": "{\"intent\": \"bill_balance\"}",
+      "conditions": {
+        "base": {
+          "emitted_answer": "{\"intent\": \"bill_balance\"}",
+          "emitted_branch_token_id": 29642,
+          "greedy_minus_reference_decoder_score": 30.0,
+          "reference": {
+            "token_id": 13890,
+            "token": "pay",
+            "decoder_score": 21.0,
+            "rank": 24,
+            "nll_at_branch": 30.0,
+            "full_answer_mean_nll": 3.7031264305087728
+          },
+          "greedy": {
+            "token_id": 29642,
+            "token": "bill",
+            "decoder_score": 51.0,
+            "rank": 1,
+            "nll_at_branch": -0.0,
+            "full_answer_mean_nll": 8.299715687165587e-06
+          }
+        },
+        "adapter": {
+          "emitted_answer": "{\"intent\": \"bill_balance\"}",
+          "emitted_branch_token_id": 29642,
+          "greedy_minus_reference_decoder_score": 30.0,
+          "reference": {
+            "token_id": 13890,
+            "token": "pay",
+            "decoder_score": 21.0,
+            "rank": 24,
+            "nll_at_branch": 30.0,
+            "full_answer_mean_nll": 3.7343763858050902
+          },
+          "greedy": {
+            "token_id": 29642,
+            "token": "bill",
+            "decoder_score": 51.0,
+            "rank": 1,
+            "nll_at_branch": -0.0,
+            "full_answer_mean_nll": 8.448728123333638e-06
+          }
+        }
+      }
+    }
+  ],
   "candidate_epoch_preflight": {
     "order_rule": "SHA-256(20261202:sample_id) ascending",
     "candidate_order_sha256": "53406d0e708a00e1396c30c5c3eff1e1f556420b645dad32e1a591b2c4513bfb",
