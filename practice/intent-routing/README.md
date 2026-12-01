@@ -1,6 +1,6 @@
 # 客服意图路由微调计划
 
-计划周期为 2026 年 11 月 30 日至 12 月 4 日。沿用本机单卡训练和日期笔记流程，新项目用公开的英语客服查询做一次可复现的 QLoRA 对照。要回答的问题是，在相同的提示和解码条件下，adapter 能否提升银行与信用卡意图识别，同时保留对范围外问题的拒识能力。周五交付可从 Hugging Face 下载重载的私有实验版本，以及 GitHub 上指向同一版本的代码、配置和评估记录。
+原计划周期为 2026 年 11 月 30 日至 12 月 4 日，实际于 12 月 1 日完成发布与回读。项目使用公开英语客服查询进行单卡 QLoRA 对照，检查 adapter 能否提升银行与信用卡意图识别，同时保留范围外拒识能力。Hugging Face 提供私有实验版 adapter，GitHub 归档训练、评估和回读记录。
 
 ## 任务与数据
 
@@ -33,7 +33,7 @@
 | 12 月 1 日，周二 | 跑通可重载的一步训练 | 确认监督仅覆盖助手答案，loss 与梯度有限，adapter 参数更新。记录峰值显存，从新进程加载保存的 adapter，用固定探针生成可校验的 JSON。 |
 | 12 月 1 日，周二 | 形成一个候选 adapter | 完成一次固定预算训练并记录步数、监督 token 和显存，在同一验证集对比基座与候选，冻结 adapter。 |
 | 12 月 1 日，周二 | 完成固定测试对照 | 同一基座修订、精度、提示、解码和判分器下评估两组，归档 570 条配对。候选通过 3 项门槛，官方 OOS 召回退化超限，定位为实验版本。 |
-| 12 月 4 日，周五 | 完成双平台发布和回读 | Hugging Face 上传私有实验 adapter 与模型卡。从指定 HF commit 重新下载，核验文件 SHA-256 并用固定基座复跑探针。GitHub 补上两个平台的版本指针和阶段结论。 |
+| 12 月 1 日，周二 | 完成双平台发布和回读 | 将实验 adapter 发布到私有 Hugging Face，从固定提交下载 4 个文件并复现 16 条验证输出。GitHub 归档两平台版本指针及回读结果。 |
 
 ### 每天的笔记证据
 
@@ -45,7 +45,7 @@
 | 12 月 1 日 · 一步训练与重载 | `smoke.json` 保存包版本、GPU 和精度、实际序列长度、助手监督 token 数、loss、梯度、adapter 参数变化、显存峰值及新进程重载结果。 | 监督位置正确，loss 与梯度为有限值，adapter 有更新并能重载后确认正式配置。 |
 | 12 月 1 日 · 固定预算训练与验证 | `train_summary.json` 记录基座、配置、实际更新数、监督 token、耗时、显存和 adapter 哈希。`candidate-dev-summary.json` 留下同一验证集上的配对结果。 | 候选、样本清单、提示、解码及评分规则冻结后开启两组测试。 |
 | 12 月 1 日 · 固定测试评估 | `eval_summary.json` 记录各指标分母、达标情况和配对变化。`fixed-paired.jsonl` 留下 570 条样本的真实标签及两组回复与判分。 | 模型卡采用实验版本定位并引用固定测试结果。 |
-| 12 月 4 日 · 双平台回读 | `release.json` 记录实际训练代码的 GitHub commit、HF repo 与 commit、文件 SHA-256 及下载重载结果。 | 从锁定版本重载成功后写发布状态，并让两个平台能定位到同一次实验。 |
+| 12 月 1 日 · 双平台回读 | `release.json` 记录 GitHub 固定评估与模型卡 commit、HF repo 与 commit、4 个文件的 SHA-256 及重载结果。 | 两平台可定位同一实验，实验版状态沿用固定测试结论。 |
 
 如果某天的验收条件没有满足，笔记记录实际失败和定位证据。下一次更新继续同一个目标。固定测试和同域拒识测试都留到候选、提示、解码及判分器冻结后。看过测试预测后产生的新方案，需要新的锁定确认集才能给出确认结果。
 
@@ -148,8 +148,17 @@ $out = '..\tmp\intent-routing-20261201\fixed-repro'
 
 ## GitHub 与 Hugging Face 同步
 
-[实验模型卡草稿](model-card-draft.md)已按固定测试结果核对，供后续发布与回读使用。
+[实验模型卡源文件](model-card-draft.md)经核对后按原字节用于 Hugging Face 发布。[固定提交上的模型卡](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/blob/359c05578cbe0d1e123afc8a0e234c7336a5331d/README.md)
 
 - **GitHub** 使用现有私有 `learning-record`。`practice/intent-routing/` 收录复现脚本、配置、数据来源及样本索引、评估摘要和发布记录。日记写到对应的 `daily/2026/11/` 与 `daily/2026/12/`，沿用六个栏目。逐条评估用样本 ID、真实标签、模型预测和判分原因关联源数据。
-- **Hugging Face** 拟建独立私有模型仓库 `YueranCao2001/qwen3-4b-clinc-intent-qlora`，延续已有私有发布方式。首版上传 `adapter_model.safetensors`、`adapter_config.json`、模型卡和评估摘要。模型卡写明基座 revision、数据出处、训练环境、测试分母和适用范围。已经核验本机 HF 账号和旧私有仓库可读，新仓写权限在本项目首次上传时核验。[HF 上传指南](https://huggingface.co/docs/hub/models-uploading) · [模型卡说明](https://huggingface.co/docs/hub/model-cards)
-- 发布时先固定 GitHub 的训练与评估代码 commit。HF 模型卡链接该 commit。回读成功后，在 GitHub 发布记录写入 Hugging Face 仓库名、commit SHA、文件 SHA-256 和回读结果。这样可以从任一平台定位复现所需的同一版本。
+- **Hugging Face** 已发布 `YueranCao2001/qwen3-4b-clinc-intent-qlora` 私有实验版，提交为 `359c05578cbe0d1e123afc8a0e234c7336a5331d`。四个文件从该提交重新下载并通过 SHA-256 检查。[私有实验版](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/tree/359c05578cbe0d1e123afc8a0e234c7336a5331d)
+- HF 模型卡引用仓库里的固定评估与训练证据。GitHub 发布记录保存 HF 提交、4 个文件的 SHA-256、16 条独立重载探针及未达标的拒识门槛。[发布与回读记录](results/2026-12-01/release.json)
+
+在新目录复跑发布回读，脚本检查私有仓库身份、当前文件树和候选指纹。完整发布已经存在时，使用其提交重新下载。重载用离线基座缓存运行，输出另存到复跑目录。
+
+```powershell
+$release = '..\tmp\intent-routing-20261201\hf-release-repro'
+$adapter = '..\tmp\intent-routing-20261201\candidate-epoch-01\adapter'
+& '..\.venv-hf\Scripts\python.exe' -B practice/intent-routing/publish_hf_release.py --adapter $adapter --work-dir $release
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/verify_hf_release.py --source '..\tmp\intent-routing-20261130\data_full.json' --cache-dir '..\.hf-cache\intent-routing' --downloaded "$release\downloaded" --receipt "$release\receipt.json" --work-dir "$release\probe-work" --output "$release\release.json"
+```

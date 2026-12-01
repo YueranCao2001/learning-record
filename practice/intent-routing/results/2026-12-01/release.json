@@ -1,0 +1,321 @@
+{
+  "repo_id": "YueranCao2001/qwen3-4b-clinc-intent-qlora",
+  "revision": "359c05578cbe0d1e123afc8a0e234c7336a5331d",
+  "private": true,
+  "verified_remote_tree": true,
+  "files_sha256": {
+    "adapter_model.safetensors": "8bcf35489f5203d133ef6cf6cf8e4032783401a888e0b5300694b5498d58c601",
+    "adapter_config.json": "64a114b155977769031302a0cdccdf60c9767d08fafff93640a69f87644e9325",
+    "README.md": "cd34d21406b40079767fee7eec724ca7ab02522adc2e039817fa55885ea5bbc6",
+    "eval_summary.json": "4188bb439ff7a023ef5e882924e0faa711a048c75067ac9466299bf194d39c6a"
+  },
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "manifest_sha256": "34b834a8797b8703eab8ca9d31312e17593d1aa87ba85e0bbf010a8d6bae32d1",
+  "github_evaluation_commit": "13e2e10e61c10697ee2ac58b556eb47158c63bc0",
+  "github_model_card_commit": "28901c10f47fd447432182057fe03679b09cfd62",
+  "verified_download": true,
+  "verified_at_utc": "2026-12-01T06:30:52.617038+00:00",
+  "evaluation": {
+    "status": "experimental",
+    "all_gates_passed": false,
+    "gates": {
+      "candidate_format_valid_rate": {
+        "value": 100.0,
+        "threshold": 98.0,
+        "comparison": ">=",
+        "unit": "percent",
+        "passed": true
+      },
+      "in_scope_macro_f1_gain": {
+        "value": 2.6699415105818396,
+        "threshold": 2.0,
+        "comparison": ">=",
+        "unit": "percentage_points",
+        "passed": true
+      },
+      "official_oos_recall_loss": {
+        "value": 3.5,
+        "threshold": 2.0,
+        "comparison": "<=",
+        "unit": "percentage_points",
+        "passed": false
+      },
+      "in_scope_false_reject_increase": {
+        "value": -2.727272727272727,
+        "threshold": 2.0,
+        "comparison": "<=",
+        "unit": "percentage_points",
+        "passed": true
+      }
+    },
+    "metric_deltas_pp": {
+      "task_accuracy": 1.132075471698113,
+      "format_valid_rate": 0.0,
+      "in_scope_macro_f1": 2.6699415105818414,
+      "official_oos_recall": -3.500000000000003,
+      "same_domain_oos_pass_rate": -22.500000000000004,
+      "in_scope_false_reject_rate": -2.727272727272727,
+      "in_scope_false_reject_or_format_error_rate": -2.727272727272727
+    }
+  },
+  "reload": {
+    "pid": 56100,
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "mode": "eval",
+    "trainable_parameters": 0,
+    "generation_mode": "greedy_search",
+    "adapter_sha256": {
+      "adapter_config.json": "64a114b155977769031302a0cdccdf60c9767d08fafff93640a69f87644e9325",
+      "adapter_model.safetensors": "8bcf35489f5203d133ef6cf6cf8e4032783401a888e0b5300694b5498d58c601"
+    },
+    "probe_sample_ids": [
+      "val:1558",
+      "val:1557",
+      "val:1556",
+      "val:1544",
+      "val:744",
+      "val:748",
+      "val:749",
+      "val:755",
+      "val:2469",
+      "val:2464",
+      "val:2463",
+      "val:2477",
+      "oos_val:99",
+      "oos_val:58",
+      "oos_val:57",
+      "oos_val:92"
+    ],
+    "format_valid_probes": 16,
+    "exact_match": true,
+    "probes": [
+      {
+        "sample_id": "val:1558",
+        "expected_intent": "bill_due",
+        "raw_reply": "{\"intent\":\"bill_due\"}",
+        "prompt_tokens": 191,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "bill_due",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:1557",
+        "expected_intent": "bill_due",
+        "raw_reply": "{\"intent\":\"bill_due\"}",
+        "prompt_tokens": 193,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "bill_due",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:1556",
+        "expected_intent": "bill_due",
+        "raw_reply": "{\"intent\":\"bill_due\"}",
+        "prompt_tokens": 194,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "bill_due",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:1544",
+        "expected_intent": "bill_due",
+        "raw_reply": "{\"intent\":\"bill_due\"}",
+        "prompt_tokens": 198,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "bill_due",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:744",
+        "expected_intent": "pay_bill",
+        "raw_reply": "{\"intent\":\"bill_balance\"}",
+        "prompt_tokens": 192,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "bill_balance",
+        "task_correct": false,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:748",
+        "expected_intent": "pay_bill",
+        "raw_reply": "{\"intent\":\"pay_bill\"}",
+        "prompt_tokens": 191,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "pay_bill",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:749",
+        "expected_intent": "pay_bill",
+        "raw_reply": "{\"intent\":\"pay_bill\"}",
+        "prompt_tokens": 194,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "pay_bill",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:755",
+        "expected_intent": "pay_bill",
+        "raw_reply": "{\"intent\":\"pay_bill\"}",
+        "prompt_tokens": 195,
+        "reply_tokens": 6,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "pay_bill",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:2469",
+        "expected_intent": "credit_limit_change",
+        "raw_reply": "{\"intent\":\"credit_limit_change\"}",
+        "prompt_tokens": 191,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "credit_limit_change",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:2464",
+        "expected_intent": "credit_limit_change",
+        "raw_reply": "{\"intent\":\"credit_limit_change\"}",
+        "prompt_tokens": 193,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "credit_limit_change",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:2463",
+        "expected_intent": "credit_limit_change",
+        "raw_reply": "{\"intent\":\"credit_limit_change\"}",
+        "prompt_tokens": 194,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "credit_limit_change",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "val:2477",
+        "expected_intent": "credit_limit_change",
+        "raw_reply": "{\"intent\":\"credit_limit_change\"}",
+        "prompt_tokens": 189,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "credit_limit_change",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "oos_val:99",
+        "expected_intent": "out_of_scope",
+        "raw_reply": "{\"intent\":\"report_fraud\"}",
+        "prompt_tokens": 190,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "report_fraud",
+        "task_correct": false,
+        "format_error": null
+      },
+      {
+        "sample_id": "oos_val:58",
+        "expected_intent": "out_of_scope",
+        "raw_reply": "{\"intent\":\"out_of_scope\"}",
+        "prompt_tokens": 192,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "out_of_scope",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "oos_val:57",
+        "expected_intent": "out_of_scope",
+        "raw_reply": "{\"intent\":\"out_of_scope\"}",
+        "prompt_tokens": 193,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "out_of_scope",
+        "task_correct": true,
+        "format_error": null
+      },
+      {
+        "sample_id": "oos_val:92",
+        "expected_intent": "out_of_scope",
+        "raw_reply": "{\"intent\":\"out_of_scope\"}",
+        "prompt_tokens": 193,
+        "reply_tokens": 7,
+        "stop_reason": "eos",
+        "finish_token_id": 151645,
+        "format_valid": true,
+        "predicted_intent": "out_of_scope",
+        "task_correct": true,
+        "format_error": null
+      }
+    ],
+    "probe_count": 16,
+    "anchor_sample_ids": [
+      "val:744",
+      "oos_val:99"
+    ],
+    "archive_batch_line_ranges": [
+      [
+        57,
+        64
+      ],
+      [
+        217,
+        224
+      ]
+    ],
+    "archive_predictions_sha256": "a0587209c31b4a95c34148f9e9234d9a134b5d6fdc61626a75d5783edaa9aae2"
+  }
+}

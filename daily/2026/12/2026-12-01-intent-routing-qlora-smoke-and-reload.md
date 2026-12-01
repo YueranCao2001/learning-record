@@ -8,6 +8,8 @@
 
 原定 12 月 3 日的固定测试也在 12 月 1 日完成。候选的范围内宏 F1 提升 2.67 个百分点，官方 OOS 召回下降 3.50 个百分点。4 项门槛通过 3 项，OOS 召回退化超限，候选定位为实验版本。[固定测试结论](../../../practice/intent-routing/results/2026-12-01/fixed-test/eval_summary.json)
 
+私有实验版发布与回读同日完成。按固定的 Hugging Face 提交下载 4 个文件，SHA-256 全部一致，独立进程复现 16 条验证输出。[Hugging Face 固定提交](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/tree/359c05578cbe0d1e123afc8a0e234c7336a5331d) · [发布和回读记录](../../../practice/intent-routing/results/2026-12-01/release.json)
+
 ## 核心概念
 
 监督从助手 JSON 的第一个 token 到结束符 `151645`。系统提示、用户输入、助手起始标记及结束符后的模板换行均用 `-100` 屏蔽。causal LM 按下一 token 对齐，答案首 token 由前一个位置的 logits 预测。累计梯度时，每个 microbatch 的平均 loss 乘以该批有效 token 数占 57 的比例，使每个监督 token 权重相同。[监督构造](../../../practice/intent-routing/training_data.py) · [Transformers 4.57.1 的 causal loss](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/loss/loss_utils.py)
@@ -187,16 +189,26 @@ LoRA 的更新矩阵是缩放后的 `B × A`。PEFT 的默认初始化将 A 随�
 
 主测试正确率的区间跨过 0，范围内宏 F1 的区间全为正。官方 OOS 召回与同域拒识通过率的区间全为负。区间反映本次固定分层构成下逐题重采样的波动，可能低估同模板样本之间的相关性。验收沿用预先冻结的门槛和本次实测值。官方 OOS 实测下降 3.50 个百分点，仍超过 2 个百分点上限。[复核报告与双向配对计数](../../../practice/intent-routing/results/2026-12-01/fixed-test/post_eval_review.json)
 
+### 私有发布与独立下载回读
+
+用当前已登录账号创建计划中的私有模型仓库，在同一次提交上传 `adapter_model.safetensors`、`adapter_config.json`、模型卡 `README.md` 和固定测试 `eval_summary.json`。发布前核对训练与评估指纹，发布后核对仓库私有状态、提交文件树及 4 个文件的 SHA-256。指定发布提交下载到独立空目录，权重文件为 66,126,768 字节，SHA-256 为 `8bcf35489f5203d133ef6cf6cf8e4032783401a888e0b5300694b5498d58c601`。[固定提交文件树](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/tree/359c05578cbe0d1e123afc8a0e234c7336a5331d) · [Hugging Face 固定版本下载文档](https://huggingface.co/docs/huggingface_hub/en/guides/download)
+
+从新 Python 进程加载刚下载的 adapter 和锁定 NF4/BF16 基座。复放归档验证结果中的第 57–64 行和第 217–224 行，保留原来的每批 8 条和左填充。16 条的原始文本、token 数、结束符及严格判分逐条一致，JSON 合法 16/16。探针 `val:744` 仍输出 `bill_balance`，`oos_val:99` 仍输出 `report_fraud`，两条原有错误也被准确复现。[复跑入口](../../../practice/intent-routing/README.md#github-与-hugging-face-同步)
+
+发布记录串起 HF commit `359c05578cbe0d1e123afc8a0e234c7336a5331d`、GitHub 中的评估代码及模型卡来源，以及下载文件的指纹和探针结果。实验版模型卡保留官方 OOS 退化超限及 `freeze_account` 拒识下降的结论。[模型卡](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/blob/359c05578cbe0d1e123afc8a0e234c7336a5331d/README.md) · [发布证据](../../../practice/intent-routing/results/2026-12-01/release.json)
+
 ## 遇到的问题
 
 PEFT 为低比特训练准备基座时，会将非量化半精度参数转换为 FP32。重载对照需要相同的前向精度，因此在保存前探针里恢复冻结参数的推理 dtype，子进程再按周一同一 NF4 协议加载。[PEFT 0.17.1 的量化训练准备函数](https://github.com/huggingface/peft/blob/v0.17.1/src/peft/utils/other.py)
 
 `val:744` 的 JSON 合法，但仍把付款相关请求识别为账单余额。它是周一已定位的易混样本。这次观察用于检查序列化前后一致性，候选的修复与退化将在完整验证集按 ID 对照。[周一错例复盘](../11/2026-11-30-intent-routing-data-and-base.md#逐题复核基座的-12-个错误)
 
+下载模型卡时发生一次读取超时，Hub 客户端自动续传。复核通过后才开始本地重载。
+
 ## 今日总结
 
-一步训练与重载、固定预算候选训练、验证配对与固定测试均已完成。固定测试的范围内分类收益达到目标，官方 OOS 召回退化超限，同域拒识也下降。候选按项目约定作为实验版本，基座作为对照。
+一步训练与重载、固定预算训练、验证配对、固定测试及私有发布回读均已完成。固定测试的范围内分类收益达到目标，官方 OOS 召回退化超限，同域拒识也下降。发布记录将候选定位为可回读的实验版本。
 
 ## 下一步
 
-下一阶段是原定 12 月 4 日的双平台发布与回读。已在本地解析并核对模型卡草稿，写明实验版本、官方 OOS 门槛失败、`freeze_account` 退化和适用范围，并引用同一冻结 adapter 指纹与固定测试记录。发布阶段用指定的 Hugging Face commit 重新下载，在锁定基座上核对文件指纹与固定探针，再归档两个平台的提交指针。[模型卡草稿](../../../practice/intent-routing/model-card-draft.md) · [双平台同步方案](../../../practice/intent-routing/README.md#github-与-hugging-face-同步)
+后续拒识优化从开发样本开始，重点诊断 `freeze_account` 类似请求和官方 OOS 的错误接收。优化后先冻结新方案，再用独立确认集验收。本次发布提交和固定测试继续提供可追溯对照。[固定测试的选择规则](../../../practice/intent-routing/README.md#五天的验收)
