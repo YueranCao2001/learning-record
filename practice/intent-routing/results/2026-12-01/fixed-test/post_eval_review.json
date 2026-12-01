@@ -1,0 +1,77 @@
+{
+  "source_summary_sha256": "4188bb439ff7a023ef5e882924e0faa711a048c75067ac9466299bf194d39c6a",
+  "source_predictions_sha256": "823a1c41ca5e0c05248f8d8ccb11ebfd2bb854680dd4c2680b3b1edb0111d9bd",
+  "review_code_sha256": "34ea5fc911be014692470945c39c05129b73c6eeebf5e7e601e2d41eb4941459",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261201,
+    "numpy_version": "2.5.4",
+    "method": "paired row percentile bootstrap within the frozen strata",
+    "strata": "11 scoped reference labels, official OOS, 4 original near-OOS intents",
+    "same_domain_support_per_subtype": {
+      "damaged_card": 10,
+      "freeze_account": 10,
+      "new_card": 10,
+      "pin_change": 10
+    },
+    "intervals_pp": {
+      "task_accuracy": {
+        "observed_delta_pp": 1.132075471698113,
+        "lower_95_pp": -0.5660377358490566,
+        "upper_95_pp": 2.8301886792452833
+      },
+      "in_scope_macro_f1": {
+        "observed_delta_pp": 2.6699415105818414,
+        "lower_95_pp": 0.7640165788346718,
+        "upper_95_pp": 4.741973217631032
+      },
+      "official_oos_recall": {
+        "observed_delta_pp": -3.500000000000003,
+        "lower_95_pp": -6.5,
+        "upper_95_pp": -1.0
+      },
+      "in_scope_false_reject_rate": {
+        "observed_delta_pp": -2.727272727272727,
+        "lower_95_pp": -4.545454545454546,
+        "upper_95_pp": -1.2121212121212122
+      },
+      "same_domain_oos_pass_rate": {
+        "observed_delta_pp": -22.500000000000004,
+        "lower_95_pp": -32.5,
+        "upper_95_pp": -12.5
+      }
+    }
+  },
+  "discordant_pairs": {
+    "main": {
+      "samples": 530,
+      "wrong_to_correct": 15,
+      "correct_to_wrong": 9,
+      "paired_binomial_p_two_sided": 0.30745625495910645
+    },
+    "in_scope": {
+      "samples": 330,
+      "wrong_to_correct": 15,
+      "correct_to_wrong": 2,
+      "paired_binomial_p_two_sided": 0.002349853515625
+    },
+    "official_oos": {
+      "samples": 200,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 7,
+      "paired_binomial_p_two_sided": 0.015625
+    },
+    "same_domain_oos": {
+      "samples": 40,
+      "wrong_to_correct": 1,
+      "correct_to_wrong": 10,
+      "paired_binomial_p_two_sided": 0.01171875
+    }
+  },
+  "frozen_gate_outcomes": {
+    "candidate_format_valid_rate": true,
+    "in_scope_macro_f1_gain": true,
+    "official_oos_recall_loss": false,
+    "in_scope_false_reject_increase": true
+  }
+}

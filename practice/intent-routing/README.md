@@ -138,7 +138,17 @@ $out = '..\tmp\intent-routing-20261201\fixed-repro'
 
 候选范围内宏 F1 提升 2.67 个百分点，官方 OOS 召回下降 3.50 个百分点，超过原定 2 个百分点的退化上限。固定测试 4 项门槛通过 3 项，候选保留为实验版本。[验收汇总](results/2026-12-01/fixed-test/eval_summary.json) · [逐题配对](results/2026-12-01/fixed-test/fixed-paired.jsonl)
 
+可在 CPU 上从归档结果复跑分层配对区间。每条抽样同时保留两组预测，范围内按真实标签分层，官方 OOS 和同域类别保留各自的样本数。
+
+```powershell
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/review_fixed_evaluation.py --output '..\tmp\intent-routing-20261201\post_eval_review_repro.json'
+```
+
+[配对区间与复核数据](results/2026-12-01/fixed-test/post_eval_review.json)
+
 ## GitHub 与 Hugging Face 同步
+
+[实验模型卡草稿](model-card-draft.md)已按固定测试结果核对，供后续发布与回读使用。
 
 - **GitHub** 使用现有私有 `learning-record`。`practice/intent-routing/` 收录复现脚本、配置、数据来源及样本索引、评估摘要和发布记录。日记写到对应的 `daily/2026/11/` 与 `daily/2026/12/`，沿用六个栏目。逐条评估用样本 ID、真实标签、模型预测和判分原因关联源数据。
 - **Hugging Face** 拟建独立私有模型仓库 `YueranCao2001/qwen3-4b-clinc-intent-qlora`，延续已有私有发布方式。首版上传 `adapter_model.safetensors`、`adapter_config.json`、模型卡和评估摘要。模型卡写明基座 revision、数据出处、训练环境、测试分母和适用范围。已经核验本机 HF 账号和旧私有仓库可读，新仓写权限在本项目首次上传时核验。[HF 上传指南](https://huggingface.co/docs/hub/models-uploading) · [模型卡说明](https://huggingface.co/docs/hub/model-cards)
