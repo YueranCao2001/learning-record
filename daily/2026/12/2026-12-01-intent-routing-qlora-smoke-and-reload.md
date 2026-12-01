@@ -4,6 +4,8 @@
 
 一步 QLoRA 验收通过。在锁定的 Qwen3-4B NF4 基座上，用 8 个训练样本执行 1 次 AdamW 参数更新。有效监督共 57 个 token，加权 loss 为 2.5584，252 个 LoRA B 张量发生更新。adapter 从独立进程重载，3 条固定探针与保存前逐条一致，均通过严格 JSON 校验。独立复跑得到了逐字节相同的 adapter 权重，启用 adapter 后，8 条训练样本参考续写的平均 NLL 从 2.5724 降到 2.1382。[实测报告](../../../practice/intent-routing/results/2026-12-01/smoke.json) · [数值复核](../../../practice/intent-routing/results/2026-12-01/smoke-audit.json)
 
+原定 12 月 2 日的固定预算候选训练也在 12 月 1 日提前完成。候选训练了一轮，并在同一 320 条验证样本上修复 9 条、退化 4 条。范围内宏 F1 提升 3.13 个百分点，官方 OOS 召回下降 4.00 个百分点。[候选验证对照](../../../practice/intent-routing/results/2026-12-01/candidate/candidate-dev-summary.json)
+
 ## 核心概念
 
 监督从助手 JSON 的第一个 token 到结束符 `151645`。系统提示、用户输入、助手起始标记及结束符后的模板换行均用 `-100` 屏蔽。causal LM 按下一 token 对齐，答案首 token 由前一个位置的 logits 预测。累计梯度时，每个 microbatch 的平均 loss 乘以该批有效 token 数占 57 的比例，使每个监督 token 权重相同。[监督构造](../../../practice/intent-routing/training_data.py) · [Transformers 4.57.1 的 causal loss](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/loss/loss_utils.py)
@@ -93,6 +95,37 @@ LoRA 的更新矩阵是缩放后的 `B × A`。PEFT 的默认初始化将 A 随�
 
 同样保留输出中的空格，对预设参考答案 `pay_bill` 做 teacher forcing 时，含 EOS 的 8-token 平均 NLL 从 3.7031 变为 3.7344 nats/token。紧凑 JSON 上测到的下降对应另一套分词序列。真实格式下，参考续写的 NLL 略升，实际贪心分差为 30.00，仍选择了 `bill`。这给完整验证集上的错例分析留下两个可复查的观察点，即生成时的分支选择和给定格式的续写分数。[实际生成分数与续写 NLL](../../../practice/intent-routing/results/2026-12-01/smoke-audit.json)
 
+### 提前执行固定预算训练
+
+以周一锁定的 NF4 基座重新初始化 LoRA。沿用 `r=8`、`alpha=16`、学习率 `1e-4`，使用一个 AdamW 实例跑完整轮。按 `SHA-256(20261202:sample_id)` 形成全局顺序，实跑顺序指纹与预检一致。81 个完整窗口每窗 8 条，最后一个窗口只有 `train:3754` 与 `train:10360`，按该窗口的 15 个监督 token 归一化。[训练脚本](../../../practice/intent-routing/train_candidate.py) · [复跑入口](../../../practice/intent-routing/README.md#固定预算候选复跑入口)
+
+| 训练记录 | 实测 |
+| --- | ---: |
+| 样本数 / 监督 token | 650 / 4,700 |
+| AdamW 更新 | 82 次 |
+| 全轮在线 token 加权 loss | 0.0616 |
+| 各步 LoRA 梯度 L2 范围 | 0.000463–15.9649 |
+| 训练循环耗时 | 264.934 秒 |
+| CUDA 已分配 / 保留峰值 | 4,027.6 / 5,696 MiB |
+
+训练耗时是从首个窗口前同步到最后一次更新后同步，显存峰值在加载基座前重置。AdamW 的参数状态都记录了 82 步。另从保存的权重文件逐张量读取，252 个 LoRA B 张量均有限且非零。候选权重 SHA-256 为 `8bcf35489f5203d133ef6cf6cf8e4032783401a888e0b5300694b5498d58c601`，文件位于本机的 `tmp/intent-routing-20261201/candidate-epoch-01/adapter/`。[训练逐步记录及指纹](../../../practice/intent-routing/results/2026-12-01/candidate/train_summary.json)
+
+### 同一验证集上的修复与退化
+
+在独立进程加载候选，沿用同一基座 revision、NF4/BF16 推理、模板、左填充、每批 8 条与贪心解码。核对了两份 JSONL 的 SHA-256、320 个 ID 和参考标签，逐条用同一严格判分器，并从逐条结果独立重算指标和配对计数。[验证脚本](../../../practice/intent-routing/evaluate_candidate.py) · [逐条结果](../../../practice/intent-routing/results/2026-12-01/candidate/candidate-dev.jsonl)
+
+| 验证集指标 | 基座 | 候选 | 变化（百分点） |
+| --- | ---: | ---: | ---: |
+| 任务正确率 | 96.25%（308/320） | 97.81%（313/320） | +1.56 |
+| 严格 JSON 合法率 | 100.00%（320/320） | 100.00%（320/320） | 0.00 |
+| 范围内宏 F1（220 条，11 类等权） | 96.18% | 99.31% | +3.13 |
+| 官方 OOS 召回 | 99.00%（99/100） | 95.00%（95/100） | -4.00 |
+| 范围内误拒 | 2.73%（6/220） | 0.45%（1/220） | -2.27 |
+
+配对明细为 304 条都正确、3 条都错误、9 条修复和 4 条退化。9 条修复都属于范围内，包含从 `bill_balance` 改为 `pay_bill` 的 `val:743`。`val:744` 仍输出 `bill_balance`。
+
+4 条退化都来自官方 OOS。原先正确拒识的 `oos_val:99`（今天的重载探针）和 `oos_val:68` 被接收为 `report_fraud`，`oos_val:6` 被接收为 `transactions`，`oos_val:94` 被接收为 `balance`。范围内误拒从 6 条降到 1 条，官方 OOS 错接从 1 条增到 5 条。这个取舍会在固定测试与同域拒识集上复核。[完整配对表](../../../practice/intent-routing/results/2026-12-01/candidate/candidate-dev-summary.json)
+
 ## 遇到的问题
 
 PEFT 为低比特训练准备基座时，会将非量化半精度参数转换为 FP32。重载对照需要相同的前向精度，因此在保存前探针里恢复冻结参数的推理 dtype，子进程再按周一同一 NF4 协议加载。[PEFT 0.17.1 的量化训练准备函数](https://github.com/huggingface/peft/blob/v0.17.1/src/peft/utils/other.py)
@@ -101,10 +134,8 @@ PEFT 为低比特训练准备基座时，会将非量化半精度参数转换为
 
 ## 今日总结
 
-助手监督计数、有限 loss 和梯度、LoRA 实际更新、文件校验和独立进程重载全部通过。独立复跑复现了权重与探针结果。`val:744` 已定位到贪心解码的首个标签 token，后续可在完整候选训练后回查同一位置。
+一步训练与重载验收通过。固定预算阶段也已完成一轮训练、独立验证配对和候选权重冻结。验证集上的分类净增 5 条，收益集中在范围内任务，官方 OOS 错接增加。
 
 ## 下一步
 
-12 月 2 日从同一锁定基座新建候选，按计划训练一轮。650 条、每 8 条累计一次，预期为 81 个完整窗口和 1 个两条尾批，共 82 个 optimizer step、4,700 个监督 token。尾批要按该批实际有效 token 数归一化。
-
-排序预检发现，按 manifest 原顺序有 72/81 个完整窗口只包含一个标签。拟按 `SHA-256(20261202:sample_id)` 排序，全量保留 650 条，预检的同标签完整窗口数为 0，尾批 `train:3754` 与 `train:10360` 合计 15 个监督 token。正式训练归档顺序指纹、实际步数、监督 token、耗时与显存。用同一 320 条验证集和解码协议对比，再冻结用于周四的 adapter。[排序与预算预检](../../../practice/intent-routing/results/2026-12-01/smoke-audit.json) · [周三验收要求](../../../practice/intent-routing/README.md#五天的验收)
+下一阶段是原定 12 月 3 日的固定测试。用已冻结权重各跑同一 530 条固定测试和 40 条同域拒识样本，并按既定门槛逐项验收。验证集提示优先回查 OOS 错接是否延续，同时保留修复、退化和范围内误拒的逐题证据。[固定测试协议与门槛](../../../practice/intent-routing/README.md#如何判定结果)

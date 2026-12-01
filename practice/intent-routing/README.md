@@ -96,6 +96,22 @@ $repeat = '..\tmp\intent-routing-20261201\smoke-02-audit'
 
 复核报告记录错例在实际贪心前缀处的标签 token 分数、名次和保留空格的续写 NLL，也保存一轮训练的候选顺序 SHA-256、累计窗口数和尾批监督 token。[独立复跑与数值复核报告](results/2026-12-01/smoke-audit.json)
 
+## 固定预算候选复跑入口
+
+原定 12 月 2 日的候选训练和验证配对在 12 月 1 日提前执行。选用同一冻结基座，新建 LoRA，按预检的全局 SHA-256 顺序消费一轮训练清单。使用同一个 AdamW，处理完 81 个完整累计窗口和两条尾批后保存 candidate adapter。验证脚本从新进程加载该 adapter，以周一锁定的 320 条验证集和逐条结果作为对照。
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$source = '..\tmp\intent-routing-20261130\data_full.json'
+$cache = '..\.hf-cache\intent-routing'
+$run = '..\tmp\intent-routing-20261201\candidate-repro'
+$out = "$run\reports"
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/train_candidate.py --source $source --cache-dir $cache --work-dir $run --report "$out\train_summary.json"
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/evaluate_candidate.py --source $source --cache-dir $cache --adapter "$run\adapter" --train-summary "$out\train_summary.json" --output $out
+```
+
+每次复跑使用新的 `--work-dir`。实跑 82 步、4,700 个监督 token。验证准确率由 308/320 提升到 313/320，范围内宏 F1 提升 3.13 个百分点，官方 OOS 召回下降 4 个百分点。候选权重按训练报告中的 SHA-256 冻结，供固定测试复核。[候选训练报告](results/2026-12-01/candidate/train_summary.json) · [验证集对照](results/2026-12-01/candidate/candidate-dev-summary.json) · [候选逐条结果](results/2026-12-01/candidate/candidate-dev.jsonl)
+
 ## GitHub 与 Hugging Face 同步
 
 - **GitHub** 使用现有私有 `learning-record`。`practice/intent-routing/` 收录复现脚本、配置、数据来源及样本索引、评估摘要和发布记录。日记写到对应的 `daily/2026/11/` 与 `daily/2026/12/`，沿用六个栏目。逐条评估用样本 ID、真实标签、模型预测和判分原因关联源数据。
