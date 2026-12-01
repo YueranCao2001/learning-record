@@ -146,15 +146,35 @@ $out = '..\tmp\intent-routing-20261201\fixed-repro'
 
 [配对区间与复核数据](results/2026-12-01/fixed-test/post_eval_review.json)
 
+## v2 拒识补训与确认
+
+补训以原 650 条加入 160 条训练拆分中的 OOS，固定保留第 60、85、102 步，按原验证集选择第 85 步。新确认集按 SHA-256 预先锁定，330 条范围内、200 条官方 OOS、40 条同域拒识与原训练、验证及固定测试均无 ID 或归一化文本重叠。
+
+范围内宏 F1 从 95.60% 提升到 98.34%，官方 OOS 由 198/200 变为 196/200，范围内误拒由 6/330 降为 1/330，JSON 合法 530/530。原四项验收门槛全部通过，同域拒识由 27/40 提升到 32/40。[冻结清单](results/2026-12-01/rejection-v2/confirmation_manifest.json) · [开发集选择](results/2026-12-01/rejection-v2/selection.json) · [确认报告](results/2026-12-01/rejection-v2/confirmation/confirmation-summary.json)
+
+本地复跑需要下载 v2 发布版本，将 `$adapter` 指向下载目录，并为 `--output` 使用新目录。确认运行会检查已归档的训练、选择和开发集指纹，并先复现基座与候选各 8 条原始输出。
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$source = '..\tmp\intent-routing-20261130\data_full.json'
+$cache = '..\.hf-cache\intent-routing'
+$adapter = '..\tmp\intent-routing-20261201\rejection-v2-release-02\download'
+$record = 'practice/intent-routing/results/2026-12-01/rejection-v2'
+$out = '..\tmp\intent-routing-20261201\rejection-v2-confirmation-repro'
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/build_confirmation_manifest.py --source $source --output "$out\manifest.json"
+& '..\.venv-intent\Scripts\python.exe' -B practice/intent-routing/evaluate_rejection_confirmation.py --source $source --cache-dir $cache --adapter $adapter --training-summary "$record/selected_training_summary.json" --candidate-dev "$record/development" --manifest "$out\manifest.json" --selection "$record/selection.json" --output "$out\results"
+```
+
 ## GitHub 与 Hugging Face 同步
 
 [实验模型卡源文件](model-card-draft.md)经核对后按原字节用于 Hugging Face 发布。[固定提交上的模型卡](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/blob/359c05578cbe0d1e123afc8a0e234c7336a5331d/README.md)
 
-- **GitHub** 使用现有私有 `learning-record`。`practice/intent-routing/` 收录复现脚本、配置、数据来源及样本索引、评估摘要和发布记录。日记写到对应的 `daily/2026/11/` 与 `daily/2026/12/`，沿用六个栏目。逐条评估用样本 ID、真实标签、模型预测和判分原因关联源数据。
+- **GitHub** 使用现有公开仓库 `learning-record`。`practice/intent-routing/` 收录复现脚本、配置、数据来源及样本索引、评估摘要和发布记录。日记写到对应的 `daily/2026/11/` 与 `daily/2026/12/`，沿用六个栏目。逐条评估用样本 ID、真实标签、模型预测和判分原因关联源数据。
 - **Hugging Face** 已发布 `YueranCao2001/qwen3-4b-clinc-intent-qlora` 私有实验版，提交为 `359c05578cbe0d1e123afc8a0e234c7336a5331d`。四个文件从该提交重新下载并通过 SHA-256 检查。[私有实验版](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/tree/359c05578cbe0d1e123afc8a0e234c7336a5331d)
 - HF 模型卡引用仓库里的固定评估与训练证据。GitHub 发布记录保存 HF 提交、4 个文件的 SHA-256、16 条独立重载探针及未达标的拒识门槛。[发布与回读记录](results/2026-12-01/release.json)
+- 通过确认的 v2 发布到同一私有仓库的 `rejection-v2` 分支。四个文件按提交重新下载，哈希全部一致，新进程重载逐条复现 16 条开发集探针。[v2 私有版本](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/tree/86119ee629bcddd4b324961185a239e02cbdc8cd) · [v2 模型卡](model-card-rejection-v2.md) · [v2 发布与回读](results/2026-12-01/rejection-v2/release.json)
 
-在新目录复跑发布回读，脚本检查私有仓库身份、当前文件树和候选指纹。完整发布已经存在时，使用其提交重新下载。重载用离线基座缓存运行，输出另存到复跑目录。
+在新目录复跑首版发布回读，脚本检查私有仓库身份、当前文件树和候选指纹。完整发布已经存在时，使用其提交重新下载。重载用离线基座缓存运行，输出另存到复跑目录。
 
 ```powershell
 $release = '..\tmp\intent-routing-20261201\hf-release-repro'

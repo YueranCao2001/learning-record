@@ -1,0 +1,1638 @@
+{
+  "started_utc": "2026-12-01T08:34:10.200874+00:00",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "manifest_sha256": "34b834a8797b8703eab8ca9d31312e17593d1aa87ba85e0bbf010a8d6bae32d1",
+  "protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "config": {
+    "epochs": 1,
+    "microbatch": 1,
+    "accumulation": 8,
+    "rank": 8,
+    "alpha": 16,
+    "lora_dropout": 0.0,
+    "init_seed": 20261201,
+    "order_seed": 20261202,
+    "selection_seed": "20261201-rejection-v2-train",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "bias": "none",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "gradient_clip": null,
+    "learning_rate_schedule": "constant",
+    "gradient_checkpointing": "nonreentrant",
+    "quantization": {
+      "type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16"
+    },
+    "sequence_budget": 384,
+    "additional_oos_quotas": {
+      "freeze_account": 20,
+      "pin_change": 20,
+      "new_card": 20,
+      "damaged_card": 20,
+      "time": 20,
+      "calendar": 20,
+      "order_status": 20,
+      "taxes": 20
+    },
+    "predeclared_intermediate_checkpoints": [
+      60,
+      85
+    ]
+  },
+  "config_sha256": "cf165b7e97d28d8d97067e47ac48191a2355717ed229fb17baa10314e7669714",
+  "budget": {
+    "samples": 810,
+    "supervised_tokens": 5980,
+    "planned_optimizer_steps": 102,
+    "tail_sample_ids": [
+      "train:3754",
+      "train:10360"
+    ],
+    "tail_supervised_tokens": 15,
+    "candidate_order_sha256": "70e20b33549899e9b340759c0278c743df5d34033ce6f81ca5f05c1f22041433",
+    "label_counts": {
+      "balance": 50,
+      "bill_balance": 50,
+      "bill_due": 50,
+      "card_declined": 50,
+      "credit_limit": 50,
+      "credit_limit_change": 50,
+      "out_of_scope": 260,
+      "pay_bill": 50,
+      "report_fraud": 50,
+      "report_lost_card": 50,
+      "transactions": 50,
+      "transfer": 50
+    }
+  },
+  "additional_oos_training_samples": [
+    {
+      "sample_id": "train:2705",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2718",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2772",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2799",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2761",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2749",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2789",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2734",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2742",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2727",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2709",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2725",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2706",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2795",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2722",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2733",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2740",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2731",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2792",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:2711",
+      "source_intent": "freeze_account",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9527",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9546",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9528",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9537",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9506",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9561",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9596",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9551",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9550",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9569",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9518",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9547",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9592",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9553",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9552",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9536",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9575",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9540",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9545",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9514",
+      "source_intent": "pin_change",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4178",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4172",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4163",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4175",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4110",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4112",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4141",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4160",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4184",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4102",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4181",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4159",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4186",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4173",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4123",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4191",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4131",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4104",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4121",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:4185",
+      "source_intent": "new_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7916",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7917",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7904",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7945",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7989",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7951",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7969",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7936",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7913",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7911",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7993",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7987",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7935",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7960",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7919",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7954",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7982",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7924",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7925",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:7961",
+      "source_intent": "damaged_card",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1473",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1485",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1465",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1480",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1464",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1487",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1481",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1490",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1407",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1410",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1496",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1449",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1463",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1432",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1403",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1489",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1439",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1411",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1495",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:1440",
+      "source_intent": "time",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5639",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5649",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5632",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5621",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5672",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5640",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5666",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5685",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5691",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5683",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5674",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5618",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5675",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5690",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5630",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5681",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5688",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5653",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5607",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:5608",
+      "source_intent": "calendar",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9467",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9410",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9408",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9476",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9420",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9422",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9456",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9445",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9423",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9438",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9431",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9430",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9404",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9458",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9477",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9459",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9495",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9468",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9439",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:9451",
+      "source_intent": "order_status",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10974",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10961",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10945",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10992",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10938",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10924",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10935",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10904",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10906",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10910",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10998",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10958",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10933",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10913",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10900",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10993",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10930",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10966",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10914",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "sample_id": "train:10901",
+      "source_intent": "taxes",
+      "expected_intent": "out_of_scope"
+    }
+  ],
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "peft": "0.17.1",
+      "bitsandbytes": "0.48.2"
+    }
+  },
+  "training_code_sha256": {
+    "train_rejection_candidate.py": "589a65175dea2fa76592304940deb369496379311f504073181188d15ff2e634",
+    "train_candidate.py": "f45c96661498b6d119417cba024d32a7df229d63c2ec71da765a6eb35605bb1e",
+    "training_data.py": "567f42c98ffa2de4b9f5cc06fe15153bc6294eaf99a274f865f159d4c146574d",
+    "run_qlora_smoke.py": "791386863651789f5ce859acdbc89284fbc7e31a19f4185e22ca7587bed76ab1",
+    "build_manifest.py": "ca6a3c3f7a61bbcc162a9c274c868e4e0218a901d1eeaa97de6e7af5aaf7fc4f"
+  },
+  "checkpoint_step": 102,
+  "training": {
+    "optimizer_steps": 102,
+    "trained_samples": 810,
+    "supervised_tokens": 5980,
+    "epoch_token_weighted_loss": 0.06778875246315533,
+    "gradient_l2_min": 0.0002350462891627103,
+    "gradient_l2_max": 16.167856216430664,
+    "lora_trainable_parameters": 16515072,
+    "nonzero_lora_b_tensors": 252,
+    "train_seconds": 346.61,
+    "peak_allocated_MiB": 4027.6,
+    "peak_reserved_MiB": 5696.0,
+    "step_history": [
+      {
+        "step": 1,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 2.4516206030118264,
+        "gradient_l2": 10.271544456481934
+      },
+      {
+        "step": 2,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 1.3824238918595395,
+        "gradient_l2": 16.167856216430664
+      },
+      {
+        "step": 3,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.6129306826659555,
+        "gradient_l2": 5.846473217010498
+      },
+      {
+        "step": 4,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 6.020825743630145e-06,
+        "gradient_l2": 0.0002350462891627103
+      },
+      {
+        "step": 5,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 7.690548674693927e-05,
+        "gradient_l2": 0.006852456834167242
+      },
+      {
+        "step": 6,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 1.267244040152081e-05,
+        "gradient_l2": 0.0013858334859833121
+      },
+      {
+        "step": 7,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.09545308898296312,
+        "gradient_l2": 5.945006847381592
+      },
+      {
+        "step": 8,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.09814155034429582,
+        "gradient_l2": 2.583293914794922
+      },
+      {
+        "step": 9,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 6.270803351071663e-05,
+        "gradient_l2": 0.006092227529734373
+      },
+      {
+        "step": 10,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.07519415803112604,
+        "gradient_l2": 8.064353942871094
+      },
+      {
+        "step": 11,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.004548050612480068,
+        "gradient_l2": 0.6047905087471008
+      },
+      {
+        "step": 12,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.00024331088946487176,
+        "gradient_l2": 0.02371312491595745
+      },
+      {
+        "step": 13,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.0010674941171904114,
+        "gradient_l2": 0.12229549139738083
+      },
+      {
+        "step": 14,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 3.269151314574022e-05,
+        "gradient_l2": 0.0035201353020966053
+      },
+      {
+        "step": 15,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 2.6979240396567697e-05,
+        "gradient_l2": 0.0013818935258314013
+      },
+      {
+        "step": 16,
+        "samples": 8,
+        "supervised_tokens": 62,
+        "token_weighted_loss": 0.0029071284525050414,
+        "gradient_l2": 1.2402710914611816
+      },
+      {
+        "step": 17,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.06939780891757363,
+        "gradient_l2": 6.942263603210449
+      },
+      {
+        "step": 18,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 8.082295250366362e-05,
+        "gradient_l2": 0.005933127831667662
+      },
+      {
+        "step": 19,
+        "samples": 8,
+        "supervised_tokens": 63,
+        "token_weighted_loss": 0.37315835307209266,
+        "gradient_l2": 3.399627208709717
+      },
+      {
+        "step": 20,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 6.178096277596379e-05,
+        "gradient_l2": 0.004865927156060934
+      },
+      {
+        "step": 21,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.04375607037607175,
+        "gradient_l2": 1.955702304840088
+      },
+      {
+        "step": 22,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.00011908458678558338,
+        "gradient_l2": 0.0112305311486125
+      },
+      {
+        "step": 23,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.00022725574672222137,
+        "gradient_l2": 0.02189609408378601
+      },
+      {
+        "step": 24,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.0015785518458034831,
+        "gradient_l2": 0.15190963447093964
+      },
+      {
+        "step": 25,
+        "samples": 8,
+        "supervised_tokens": 62,
+        "token_weighted_loss": 0.0012317766982784136,
+        "gradient_l2": 0.1071145236492157
+      },
+      {
+        "step": 26,
+        "samples": 8,
+        "supervised_tokens": 56,
+        "token_weighted_loss": 0.006223182715205308,
+        "gradient_l2": 0.6010326743125916
+      },
+      {
+        "step": 27,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.0011134026184057195,
+        "gradient_l2": 0.33162957429885864
+      },
+      {
+        "step": 28,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.00048168373893427315,
+        "gradient_l2": 0.05542672052979469
+      },
+      {
+        "step": 29,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.00023236822124120214,
+        "gradient_l2": 0.019618865102529526
+      },
+      {
+        "step": 30,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 9.70455962886805e-05,
+        "gradient_l2": 0.007947569712996483
+      },
+      {
+        "step": 31,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.000593464364723523,
+        "gradient_l2": 0.04782918095588684
+      },
+      {
+        "step": 32,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.00013601385504252427,
+        "gradient_l2": 0.008250574581325054
+      },
+      {
+        "step": 33,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.00015355644310317476,
+        "gradient_l2": 0.009178632870316505
+      },
+      {
+        "step": 34,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.00013309306316506607,
+        "gradient_l2": 0.007862508296966553
+      },
+      {
+        "step": 35,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.00010271159693123384,
+        "gradient_l2": 0.0065316748805344105
+      },
+      {
+        "step": 36,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.00017912315781329395,
+        "gradient_l2": 0.00869173277169466
+      },
+      {
+        "step": 37,
+        "samples": 8,
+        "supervised_tokens": 55,
+        "token_weighted_loss": 8.668226265316744e-05,
+        "gradient_l2": 0.00462080305442214
+      },
+      {
+        "step": 38,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.00010444818771843685,
+        "gradient_l2": 0.0064391884952783585
+      },
+      {
+        "step": 39,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 7.165383291673303e-05,
+        "gradient_l2": 0.003940938040614128
+      },
+      {
+        "step": 40,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 7.681114874361872e-05,
+        "gradient_l2": 0.004642861895263195
+      },
+      {
+        "step": 41,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 7.535527809029762e-05,
+        "gradient_l2": 0.00402267137542367
+      },
+      {
+        "step": 42,
+        "samples": 8,
+        "supervised_tokens": 62,
+        "token_weighted_loss": 0.00010038448160611876,
+        "gradient_l2": 0.006358806975185871
+      },
+      {
+        "step": 43,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.0024221984963176137,
+        "gradient_l2": 0.3937685191631317
+      },
+      {
+        "step": 44,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.009983274658440941,
+        "gradient_l2": 1.8382518291473389
+      },
+      {
+        "step": 45,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.0001000960877718171,
+        "gradient_l2": 0.0065173860639333725
+      },
+      {
+        "step": 46,
+        "samples": 8,
+        "supervised_tokens": 64,
+        "token_weighted_loss": 0.08468813071135628,
+        "gradient_l2": 1.415236473083496
+      },
+      {
+        "step": 47,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.00010961957426237253,
+        "gradient_l2": 0.0062224529683589935
+      },
+      {
+        "step": 48,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.08564448865054147,
+        "gradient_l2": 4.319949626922607
+      },
+      {
+        "step": 49,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.012314949149469135,
+        "gradient_l2": 0.9847261309623718
+      },
+      {
+        "step": 50,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.0001999898384383414,
+        "gradient_l2": 0.01595315709710121
+      },
+      {
+        "step": 51,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.004635430698927246,
+        "gradient_l2": 1.3007333278656006
+      },
+      {
+        "step": 52,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.007302971536558027,
+        "gradient_l2": 2.687695264816284
+      },
+      {
+        "step": 53,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.00037318873530654075,
+        "gradient_l2": 0.04185975342988968
+      },
+      {
+        "step": 54,
+        "samples": 8,
+        "supervised_tokens": 62,
+        "token_weighted_loss": 0.00019908464732467225,
+        "gradient_l2": 0.013917073607444763
+      },
+      {
+        "step": 55,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.0007824205595776826,
+        "gradient_l2": 0.09003163874149323
+      },
+      {
+        "step": 56,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.0002348144516872708,
+        "gradient_l2": 0.013987477868795395
+      },
+      {
+        "step": 57,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.20811610259491622,
+        "gradient_l2": 2.228484630584717
+      },
+      {
+        "step": 58,
+        "samples": 8,
+        "supervised_tokens": 62,
+        "token_weighted_loss": 0.0027537694148768136,
+        "gradient_l2": 0.2069728523492813
+      },
+      {
+        "step": 59,
+        "samples": 8,
+        "supervised_tokens": 54,
+        "token_weighted_loss": 0.09108931954546683,
+        "gradient_l2": 7.2360992431640625
+      },
+      {
+        "step": 60,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.0011705769372240052,
+        "gradient_l2": 0.11179175227880478
+      },
+      {
+        "step": 61,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.0006753044775299107,
+        "gradient_l2": 0.043764878064394
+      },
+      {
+        "step": 62,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.0011416005906759329,
+        "gradient_l2": 0.08589716255664825
+      },
+      {
+        "step": 63,
+        "samples": 8,
+        "supervised_tokens": 62,
+        "token_weighted_loss": 0.000325508895442791,
+        "gradient_l2": 0.018648045137524605
+      },
+      {
+        "step": 64,
+        "samples": 8,
+        "supervised_tokens": 56,
+        "token_weighted_loss": 0.0003561797119410974,
+        "gradient_l2": 0.02242414467036724
+      },
+      {
+        "step": 65,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.06651484417453868,
+        "gradient_l2": 2.335789203643799
+      },
+      {
+        "step": 66,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.00045698062216009325,
+        "gradient_l2": 0.026080289855599403
+      },
+      {
+        "step": 67,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.0004031042675099646,
+        "gradient_l2": 0.02260425128042698
+      },
+      {
+        "step": 68,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.0003760785163097755,
+        "gradient_l2": 0.022461337968707085
+      },
+      {
+        "step": 69,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.1686693942040923,
+        "gradient_l2": 5.219338417053223
+      },
+      {
+        "step": 70,
+        "samples": 8,
+        "supervised_tokens": 61,
+        "token_weighted_loss": 0.00045150535521822695,
+        "gradient_l2": 0.026335012167692184
+      },
+      {
+        "step": 71,
+        "samples": 8,
+        "supervised_tokens": 54,
+        "token_weighted_loss": 0.2019103966649035,
+        "gradient_l2": 1.972930669784546
+      },
+      {
+        "step": 72,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.0030221642025596443,
+        "gradient_l2": 0.16935023665428162
+      },
+      {
+        "step": 73,
+        "samples": 8,
+        "supervised_tokens": 56,
+        "token_weighted_loss": 0.02161637903399034,
+        "gradient_l2": 0.8994740843772888
+      },
+      {
+        "step": 74,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.007166244709169713,
+        "gradient_l2": 0.435908704996109
+      },
+      {
+        "step": 75,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.29719983750807216,
+        "gradient_l2": 2.578538179397583
+      },
+      {
+        "step": 76,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.03566881986058681,
+        "gradient_l2": 0.9478879570960999
+      },
+      {
+        "step": 77,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.01083938563163629,
+        "gradient_l2": 0.6425504684448242
+      },
+      {
+        "step": 78,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.005297128482836119,
+        "gradient_l2": 0.3240317106246948
+      },
+      {
+        "step": 79,
+        "samples": 8,
+        "supervised_tokens": 55,
+        "token_weighted_loss": 0.002209483986635777,
+        "gradient_l2": 0.12498301267623901
+      },
+      {
+        "step": 80,
+        "samples": 8,
+        "supervised_tokens": 57,
+        "token_weighted_loss": 0.001951782760187869,
+        "gradient_l2": 0.10724885016679764
+      },
+      {
+        "step": 81,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.06882830236718292,
+        "gradient_l2": 0.9574810862541199
+      },
+      {
+        "step": 82,
+        "samples": 8,
+        "supervised_tokens": 64,
+        "token_weighted_loss": 0.0029939652858956833,
+        "gradient_l2": 0.17898723483085632
+      },
+      {
+        "step": 83,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.0006662847227451462,
+        "gradient_l2": 0.03389820083975792
+      },
+      {
+        "step": 84,
+        "samples": 8,
+        "supervised_tokens": 56,
+        "token_weighted_loss": 0.018323816717968712,
+        "gradient_l2": 0.6591150164604187
+      },
+      {
+        "step": 85,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.00013240075337913975,
+        "gradient_l2": 0.008244747295975685
+      },
+      {
+        "step": 86,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.00015481938204049646,
+        "gradient_l2": 0.012474208138883114
+      },
+      {
+        "step": 87,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.05652307805638853,
+        "gradient_l2": 1.009068250656128
+      },
+      {
+        "step": 88,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.04138186533252034,
+        "gradient_l2": 2.6958794593811035
+      },
+      {
+        "step": 89,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.0038289792015536376,
+        "gradient_l2": 0.7050065398216248
+      },
+      {
+        "step": 90,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.0012756500116665847,
+        "gradient_l2": 0.0744868665933609
+      },
+      {
+        "step": 91,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.0011609920135830683,
+        "gradient_l2": 0.07294369488954544
+      },
+      {
+        "step": 92,
+        "samples": 8,
+        "supervised_tokens": 58,
+        "token_weighted_loss": 0.05182930269940447,
+        "gradient_l2": 1.876943826675415
+      },
+      {
+        "step": 93,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.0016818524775355738,
+        "gradient_l2": 0.09352089464664459
+      },
+      {
+        "step": 94,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.000540138022558294,
+        "gradient_l2": 0.0318957157433033
+      },
+      {
+        "step": 95,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.00016500874581821737,
+        "gradient_l2": 0.011167511343955994
+      },
+      {
+        "step": 96,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.004332196073183865,
+        "gradient_l2": 0.6042690277099609
+      },
+      {
+        "step": 97,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.004103482159257124,
+        "gradient_l2": 0.19653764367103577
+      },
+      {
+        "step": 98,
+        "samples": 8,
+        "supervised_tokens": 59,
+        "token_weighted_loss": 0.009665016319374092,
+        "gradient_l2": 0.4818362891674042
+      },
+      {
+        "step": 99,
+        "samples": 8,
+        "supervised_tokens": 56,
+        "token_weighted_loss": 0.007937179833593941,
+        "gradient_l2": 0.8162221312522888
+      },
+      {
+        "step": 100,
+        "samples": 8,
+        "supervised_tokens": 60,
+        "token_weighted_loss": 0.006471178334337916,
+        "gradient_l2": 0.7009926438331604
+      },
+      {
+        "step": 101,
+        "samples": 8,
+        "supervised_tokens": 56,
+        "token_weighted_loss": 0.0015962594686941753,
+        "gradient_l2": 0.09284819662570953
+      },
+      {
+        "step": 102,
+        "samples": 2,
+        "supervised_tokens": 15,
+        "token_weighted_loss": 0.0006508606408412257,
+        "gradient_l2": 0.053616590797901154
+      }
+    ]
+  },
+  "adapter_sha256": {
+    "adapter_config.json": "dab4a89339210baecc1517d5c03b081368919aa914797f991cbd23894a1e7e29",
+    "adapter_model.safetensors": "b6767eed6bed40f563d7b192ef03035a52ca4def2a4393f1a66962889233edf4"
+  },
+  "adapter_bytes": {
+    "adapter_config.json": 1016,
+    "adapter_model.safetensors": 66126768
+  }
+}

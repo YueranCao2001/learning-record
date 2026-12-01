@@ -1,0 +1,185 @@
+{
+  "frozen_utc": "2026-12-01T08:57:25.388432+00:00",
+  "method": "adapter_only",
+  "selected_stage": "step-85",
+  "selected_step": 85,
+  "selection_rule": "Only original development split. Among four-gate passes rank by official OOS recall, scoped macro-F1 gain, then earlier step.",
+  "all_development_checkpoints": [
+    {
+      "stage": "step-60",
+      "step": 60,
+      "development_summary_sha256": "471eda021e66c7186c7bc0dc4cdbe07d084ce76bb44430f2fe98efb19eb5488e",
+      "adapter_sha256": {
+        "adapter_config.json": "dab4a89339210baecc1517d5c03b081368919aa914797f991cbd23894a1e7e29",
+        "adapter_model.safetensors": "26852a30c96d67677425ab6139ab4ecee1ef8d447fa1c6689c3f6538509f8fbc"
+      },
+      "macro_f1_gain_pp": -0.2444709761783015,
+      "official_oos": {
+        "numerator": 100,
+        "denominator": 100,
+        "value": 1.0
+      },
+      "scope_false_reject": {
+        "numerator": 9,
+        "denominator": 220,
+        "value": 0.04090909090909091
+      },
+      "accuracy": {
+        "numerator": 307,
+        "denominator": 320,
+        "value": 0.959375
+      },
+      "gates": {
+        "candidate_format_valid_rate": {
+          "value": 100.0,
+          "threshold": 98.0,
+          "comparison": ">=",
+          "unit": "percent",
+          "passed": true
+        },
+        "in_scope_macro_f1_gain": {
+          "value": -0.24447097617829325,
+          "threshold": 2.0,
+          "comparison": ">=",
+          "unit": "percentage_points",
+          "passed": false
+        },
+        "official_oos_recall_loss": {
+          "value": -1.0,
+          "threshold": 2.0,
+          "comparison": "<=",
+          "unit": "percentage_points",
+          "passed": true
+        },
+        "in_scope_false_reject_increase": {
+          "value": 1.3636363636363635,
+          "threshold": 2.0,
+          "comparison": "<=",
+          "unit": "percentage_points",
+          "passed": true
+        }
+      },
+      "passed": false
+    },
+    {
+      "stage": "step-85",
+      "step": 85,
+      "development_summary_sha256": "4488891870e5af642eece16c5cf2326ec85b04e37585728d38aeedbbb90d73d4",
+      "adapter_sha256": {
+        "adapter_config.json": "dab4a89339210baecc1517d5c03b081368919aa914797f991cbd23894a1e7e29",
+        "adapter_model.safetensors": "05b2bf6227114c33ddecf91eb3f511f3f4fa230f40be49e76b357315ed559d84"
+      },
+      "macro_f1_gain_pp": 2.403705824758451,
+      "official_oos": {
+        "numerator": 99,
+        "denominator": 100,
+        "value": 0.99
+      },
+      "scope_false_reject": {
+        "numerator": 2,
+        "denominator": 220,
+        "value": 0.00909090909090909
+      },
+      "accuracy": {
+        "numerator": 315,
+        "denominator": 320,
+        "value": 0.984375
+      },
+      "gates": {
+        "candidate_format_valid_rate": {
+          "value": 100.0,
+          "threshold": 98.0,
+          "comparison": ">=",
+          "unit": "percent",
+          "passed": true
+        },
+        "in_scope_macro_f1_gain": {
+          "value": 2.403705824758456,
+          "threshold": 2.0,
+          "comparison": ">=",
+          "unit": "percentage_points",
+          "passed": true
+        },
+        "official_oos_recall_loss": {
+          "value": 0.0,
+          "threshold": 2.0,
+          "comparison": "<=",
+          "unit": "percentage_points",
+          "passed": true
+        },
+        "in_scope_false_reject_increase": {
+          "value": -1.8181818181818181,
+          "threshold": 2.0,
+          "comparison": "<=",
+          "unit": "percentage_points",
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "final",
+      "step": 102,
+      "development_summary_sha256": "bd2ac90226e877f3b224ed9e1f8f9c651a3fe5b3106dbe99df9e1e53dcd258e9",
+      "adapter_sha256": {
+        "adapter_config.json": "dab4a89339210baecc1517d5c03b081368919aa914797f991cbd23894a1e7e29",
+        "adapter_model.safetensors": "b6767eed6bed40f563d7b192ef03035a52ca4def2a4393f1a66962889233edf4"
+      },
+      "macro_f1_gain_pp": 1.1305361305361195,
+      "official_oos": {
+        "numerator": 100,
+        "denominator": 100,
+        "value": 1.0
+      },
+      "scope_false_reject": {
+        "numerator": 7,
+        "denominator": 220,
+        "value": 0.031818181818181815
+      },
+      "accuracy": {
+        "numerator": 311,
+        "denominator": 320,
+        "value": 0.971875
+      },
+      "gates": {
+        "candidate_format_valid_rate": {
+          "value": 100.0,
+          "threshold": 98.0,
+          "comparison": ">=",
+          "unit": "percent",
+          "passed": true
+        },
+        "in_scope_macro_f1_gain": {
+          "value": 1.1305361305361306,
+          "threshold": 2.0,
+          "comparison": ">=",
+          "unit": "percentage_points",
+          "passed": false
+        },
+        "official_oos_recall_loss": {
+          "value": -1.0,
+          "threshold": 2.0,
+          "comparison": "<=",
+          "unit": "percentage_points",
+          "passed": true
+        },
+        "in_scope_false_reject_increase": {
+          "value": 0.45454545454545453,
+          "threshold": 2.0,
+          "comparison": "<=",
+          "unit": "percentage_points",
+          "passed": true
+        }
+      },
+      "passed": false
+    }
+  ],
+  "adapter_sha256": {
+    "adapter_config.json": "dab4a89339210baecc1517d5c03b081368919aa914797f991cbd23894a1e7e29",
+    "adapter_model.safetensors": "05b2bf6227114c33ddecf91eb3f511f3f4fa230f40be49e76b357315ed559d84"
+  },
+  "development_summary_sha256": "4488891870e5af642eece16c5cf2326ec85b04e37585728d38aeedbbb90d73d4",
+  "training_summary_sha256": "2318596359ed4b53bc51783520eb1d105fe701a99610df2de8b49e4cf3be37fc",
+  "confirmation_manifest_sha256": "fddee507f18be06873b8eb5adcee727fdfc3c626d84766d0b31729041d711020",
+  "confirmation_runner_sha256": "7cfd9fa2262a46cf2f81442d5bdb519414cd47c24a512c0e79959871d114a8dc"
+}

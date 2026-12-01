@@ -10,6 +10,8 @@
 
 私有实验版发布与回读同日完成。按固定的 Hugging Face 提交下载 4 个文件，SHA-256 全部一致，独立进程复现 16 条验证输出。[Hugging Face 固定提交](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/tree/359c05578cbe0d1e123afc8a0e234c7336a5331d) · [发布和回读记录](../../../practice/intent-routing/results/2026-12-01/release.json)
 
+针对拒识退化补训后，第 85 步的 v2 adapter 在另行冻结的 570 条确认样本上通过全部四项门槛。范围内宏 F1 提升 2.74 个百分点，官方 OOS 召回下降 1.00 个百分点，同域拒识增加 5 条。[v2 独立确认报告](../../../practice/intent-routing/results/2026-12-01/rejection-v2/confirmation/confirmation-summary.json)
+
 ## 核心概念
 
 监督从助手 JSON 的第一个 token 到结束符 `151645`。系统提示、用户输入、助手起始标记及结束符后的模板换行均用 `-100` 屏蔽。causal LM 按下一 token 对齐，答案首 token 由前一个位置的 logits 预测。累计梯度时，每个 microbatch 的平均 loss 乘以该批有效 token 数占 57 的比例，使每个监督 token 权重相同。[监督构造](../../../practice/intent-routing/training_data.py) · [Transformers 4.57.1 的 causal loss](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/loss/loss_utils.py)
@@ -197,6 +199,30 @@ LoRA 的更新矩阵是缩放后的 `B × A`。PEFT 的默认初始化将 A 随�
 
 发布记录串起 HF commit `359c05578cbe0d1e123afc8a0e234c7336a5331d`、GitHub 中的评估代码及模型卡来源，以及下载文件的指纹和探针结果。实验版模型卡保留官方 OOS 退化超限及 `freeze_account` 拒识下降的结论。[模型卡](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/blob/359c05578cbe0d1e123afc8a0e234c7336a5331d/README.md) · [发布证据](../../../practice/intent-routing/results/2026-12-01/release.json)
 
+### v2 拒识补训与独立确认
+
+保持 NF4/BF16 基座、模板、解码和判分一致。重新初始化 LoRA，在原 650 条上增加 160 条来自 CLINC 原训练拆分的 OOS 样本。八个原始意图各取 20 条，包括 `freeze_account`、`pin_change`、`new_card`、`damaged_card` 和时间、日程、订单状态、税务类范围外请求。完整训练 810 条、5,980 个监督 token、102 步。预先保留第 60、85 步和最终权重，仅用原 320 条开发集复跑和选择。[训练清单和轨迹](../../../practice/intent-routing/results/2026-12-01/rejection-v2/train_summary.json)
+
+| 开发集检查点 | 范围内宏 F1 变化（百分点） | 官方 OOS 正确数 | 四项门槛 |
+| --- | ---: | ---: | --- |
+| 第 60 步 | −0.24 | 100/100 | 宏 F1 未达标 |
+| 第 85 步 | +2.40 | 99/100 | 全部通过 |
+| 第 102 步 | +1.13 | 100/100 | 宏 F1 未达标 |
+
+确认集在模型打分前冻结，与原清单 1,540 条及新增训练记录在 ID 和归一化文本上零重叠。主确认集包括 CLINC 原训练拆分中本项目此前未用的 330 条范围内样本，以及原 `oos_test` 中此前未用的 200 条。另从四类原测试拆分中取 40 条同域拒识样本。第 85 步用过 680 条、5,029 个监督 token，先锁定权重、协议和开发集证据，再跑确认集。基座与候选各复现一批开发集原始输出，随后按同一批次各推理 570 条。[确认集清单](../../../practice/intent-routing/results/2026-12-01/rejection-v2/confirmation_manifest.json) · [冻结选择](../../../practice/intent-routing/results/2026-12-01/rejection-v2/selection.json)
+
+| 确认集指标 | 基座 | v2 | 门槛 |
+| --- | ---: | ---: | --- |
+| 范围内宏 F1 | 95.60% | 98.34% | 至少提升 2 个百分点 |
+| 严格 JSON 合法率 | 99.62%（528/530） | 100.00%（530/530） | 至少 98% |
+| 官方 OOS 召回率 | 99.00%（198/200） | 98.00%（196/200） | 最多下降 2 个百分点 |
+| 范围内误拒率 | 1.82%（6/330） | 0.30%（1/330） | 最多增加 2 个百分点 |
+| 同域拒识通过率 | 67.50%（27/40） | 80.00%（32/40） | 独立诊断 |
+
+四项门槛均通过。逐题核对范围内修复 13 条、退化 1 条，官方 OOS 修复 1 条、退化 3 条，同域拒识修复 5 条。官方 OOS 净增 2 条漏拒，低于允许的 4 条。确认记录覆盖同域负例已包含在补训里的四个原始类别，其中样本与实际训练记录分离。[570 条确认配对](../../../practice/intent-routing/results/2026-12-01/rejection-v2/confirmation/confirmation-paired.jsonl) · [确认门槛](../../../practice/intent-routing/results/2026-12-01/rejection-v2/confirmation/confirmation-summary.json)
+
+第 85 步权重发布到 Hugging Face 私有仓库的 `rejection-v2` 分支。按发布提交下载权重、配置、模型卡和验收摘要，四个文件的 SHA-256 全部吻合。新进程用离线基座加载下载的权重，完整复放第 57–64 行和第 217–224 行的开发集输出，16 条原始文本和判分全部一致。[v2 私有版本](https://huggingface.co/YueranCao2001/qwen3-4b-clinc-intent-qlora/tree/86119ee629bcddd4b324961185a239e02cbdc8cd) · [v2 发布回读](../../../practice/intent-routing/results/2026-12-01/rejection-v2/release.json)
+
 ## 遇到的问题
 
 PEFT 为低比特训练准备基座时，会将非量化半精度参数转换为 FP32。重载对照需要相同的前向精度，因此在保存前探针里恢复冻结参数的推理 dtype，子进程再按周一同一 NF4 协议加载。[PEFT 0.17.1 的量化训练准备函数](https://github.com/huggingface/peft/blob/v0.17.1/src/peft/utils/other.py)
@@ -207,8 +233,8 @@ PEFT 为低比特训练准备基座时，会将非量化半精度参数转换为
 
 ## 今日总结
 
-一步训练与重载、固定预算训练、验证配对、固定测试及私有发布回读均已完成。固定测试的范围内分类收益达到目标，官方 OOS 召回退化超限，同域拒识也下降。发布记录将候选定位为可回读的实验版本。
+首版发布与回读完成，固定测试记录了拒识退化。v2 用训练拆分中的 OOS 难负例补训，第 85 步在新确认集通过四项门槛。同域拒识增加 5 条，官方 OOS 仍比基座多误接 2 条。
 
 ## 下一步
 
-后续拒识优化从开发样本开始，重点诊断 `freeze_account` 类似请求和官方 OOS 的错误接收。优化后先冻结新方案，再用独立确认集验收。本次发布提交和固定测试继续提供可追溯对照。[固定测试的选择规则](../../../practice/intent-routing/README.md#五天的验收)
+后续优化可以从开发集复查仍被误接的范围外请求，方案冻结后用新的确认集验证。[固定测试的选择规则](../../../practice/intent-routing/README.md#五天的验收)
