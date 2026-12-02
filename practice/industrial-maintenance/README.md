@@ -17,7 +17,7 @@
 
 首轮 48 条主开发工单的 JSON 与来源检查均为 48/48，整条正确 2/48，非空实体微 F1 为 2.06%。另外 8 条真实历史动作诊断中，5 个动作正例答对 2 个。部件字段是当前主要缺口，主集与诊断集一共 48 个正例，基座均输出空值。[基线摘要](results/2026-12-02/baseline_summary.json) · [开发集逐条判分](results/2026-12-02/development_scores.jsonl)
 
-首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`。**独立验收候选**在该抽取基线上增加 V2 路由和角色证据复核，报告中记为 `role_verified`。七组开发记录覆盖设备 D 的 248 条工单。设备 E 的 833 条去重记录尚未评分。[当前候选的开发对照](results/2026-12-02/component-role-verifier/role-summary.json)
+首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`，保留为抽取基线。加 V2 路由与角色证据复核的方案记为 `role_verified`。七组开发记录覆盖设备 D 的 248 条工单。设备 E 的 64 条主样本和 16 条诊断已完成独立验收。角色版通过 8/10 项门槛，未达到误报改善条件，暂缓发布权重。[独立验收报告](results/2026-12-02/phase1-acceptance/acceptance-summary.json)
 
 后续独立的手册问答阶段会另建样本，覆盖型号匹配、版本冲突及资料不足，再比较基座、基座加检索、微调、微调加检索。缺少依据时输出待补信息或转人工。抽取与引用各自保存逐题记录及分母。
 
@@ -134,4 +134,14 @@ V2 将新组误报触发覆盖从 1/6 提高到 2/6，两条复核均保留原�
 & $python -B "$project/evaluate_component_role_verifier.py" --source $source --cache-dir $cache --pilot $pilotReference --output "$work\component-role-verifier-repro"
 ```
 
-项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。
+## 第一阶段独立验收
+
+从设备 E 的 833 条去重工单中哈希抽取 64 条作为主样本，另设 16 条告警码与已完成动作边界诊断。三组共享原试训抽取和固定的 V2 路由候选。冻结协议分别给出流程验收门槛和四字段权重发布门槛。复现使用新的输出目录。[独立验收协议](work_order_acceptance_protocol.json) · [冻结标注](results/2026-12-02/phase1-acceptance/frozen_labels.json)
+
+主样本部件误报按原试训版、V2 路由＋旧复核、V2 路由＋角色复核的顺序分别是 3/9、2/9、3/9，整条正确分别是 38/64、39/64、38/64。三组部件和现象命中均为 38/55 和 21/34。发布检查中，唯一告警码被抽出，但诊断另有 5 条告警码误报，主样本有 2 条。已完成动作命中 1/4。独立验收保留逐条配对及失败原因。[验收报告](results/2026-12-02/phase1-acceptance/acceptance-summary.json) · [逐条判分](results/2026-12-02/phase1-acceptance/paired-scores.jsonl)
+
+```powershell
+& $python -B "$project/evaluate_work_order_acceptance.py" --source $source --cache-dir $cache --pilot $pilotReference --output "$work\phase1-acceptance-repro"
+```
+
+项目复现代码、日志指标和笔记在公开 GitHub 归档。适配权重保留在本地。独立发布门槛通过后，再准备模型卡并同步到 Hugging Face 私有模型仓库。

@@ -8,7 +8,7 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 ## 工业设备维修工单与手册助手
 
-12 月 2 日完成跨设备基座对照与首轮 QLoRA。原试训版加 V2 路由及角色证据复核通过开发门槛，下一阶段用设备 E 独立验收工单抽取。独立手册数据留给检索引用阶段。[工业适配项目](../practice/industrial-maintenance/README.md)
+12 月 2 日完成工单抽取的跨设备对照、首轮 QLoRA 和设备 E 独立验收。角色证据复核通过 8/10 项验收门槛，未改善部件误报，保留原试训基线并暂缓权重发布。下一阶段建立手册检索与引用基线。[工业适配项目](../practice/industrial-maintenance/README.md)
 
 ## 日期笔记
 
