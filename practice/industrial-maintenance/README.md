@@ -17,7 +17,7 @@
 
 首轮 48 条主开发工单的 JSON 与来源检查均为 48/48，整条正确 2/48，非空实体微 F1 为 2.06%。另外 8 条真实历史动作诊断中，5 个动作正例答对 2 个。部件字段是当前主要缺口，主集与诊断集一共 48 个正例，基座均输出空值。[基线摘要](results/2026-12-02/baseline_summary.json) · [开发集逐条判分](results/2026-12-02/development_scores.jsonl)
 
-**当前开发候选是原试训版**，即首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`。四组开发记录共涉及设备 D 的 152 条不同工单。设备 E 留作独立验收。[最后一轮对照](results/2026-12-02/component-paired-context/paired-context-summary.json)
+**当前开发候选是原试训版**，即首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`。五组开发记录共涉及设备 D 的 184 条不同工单。设备 E 留作独立验收。[最近一轮对照](results/2026-12-02/component-verifier/verifier-summary.json)
 
 后续独立的手册问答阶段会另建样本，覆盖型号匹配、版本冲突及资料不足，再比较基座、基座加检索、微调、微调加检索。缺少依据时输出待补信息或转人工。抽取与引用各自保存逐题记录及分母。
 
@@ -102,6 +102,16 @@ $paired = "$work\component-paired-train-repro"
 & $python -B "$project/train_component_pilot.py" --source $source --manifest "$record/data_manifest.json" --labels "$record/component-paired-context/paired_training_labels.json" --cache-dir $cache --output $paired
 if ($LASTEXITCODE -ne 0) { throw '配对版训练失败' }
 & $python -B "$project/evaluate_component_paired_context.py" --source $source --cache-dir $cache --pilot $pilotReference --hard $hardReference --paired $paired --output "$work\component-paired-eval-repro"
+```
+
+## 部件字段的选择性复核
+
+固定原试训版，只把含编号或液体名等歧义形态的部件输出交给裸基座复核。复核通过且否定证据逐字匹配原候选时清空该字段。其余响应保留原值。对照包括直接按形态清空，用于判断额外调用是否减少误伤。运行时使用新输出目录。[复核协议](component_verifier_protocol.json)
+
+184 条生成触发 8 次，复核修复 6 个旧误报。新开发组有 5 个误报，触发 0 次，说明当前规则的主要缺口是覆盖。复核通过 3/5 项开发门槛，原试训版继续作为开发候选。[逐条判分与触发记录](results/2026-12-02/component-verifier/paired-scores.jsonl) · [模型结果](results/2026-12-02/component-verifier/verifier-summary.json) · [漏触发分类](results/2026-12-02/component-verifier/coverage-audit.json)
+
+```powershell
+& $python -B "$project/evaluate_component_verifier.py" --source $source --cache-dir $cache --pilot $pilotReference --output "$work\component-verifier-repro"
 ```
 
 项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。
