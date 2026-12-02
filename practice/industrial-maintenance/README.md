@@ -17,7 +17,7 @@
 
 首轮 48 条主开发工单的 JSON 与来源检查均为 48/48，整条正确 2/48，非空实体微 F1 为 2.06%。另外 8 条真实历史动作诊断中，5 个动作正例答对 2 个。部件字段是当前主要缺口，主集与诊断集一共 48 个正例，基座均输出空值。[基线摘要](results/2026-12-02/baseline_summary.json) · [开发集逐条判分](results/2026-12-02/development_scores.jsonl)
 
-**当前开发候选是原试训版**，即首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`。六组开发记录共涉及设备 D 的 216 条不同工单。设备 E 留作独立验收。[最近一轮对照](results/2026-12-02/component-context-router/router-summary.json)
+首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`。**独立验收候选**在该抽取基线上增加 V2 路由和角色证据复核，报告中记为 `role_verified`。七组开发记录覆盖设备 D 的 248 条工单。设备 E 的 833 条去重记录尚未评分。[当前候选的开发对照](results/2026-12-02/component-role-verifier/role-summary.json)
 
 后续独立的手册问答阶段会另建样本，覆盖型号匹配、版本冲突及资料不足，再比较基座、基座加检索、微调、微调加检索。缺少依据时输出待补信息或转人工。抽取与引用各自保存逐题记录及分母。
 
@@ -122,6 +122,16 @@ V2 将新组误报触发覆盖从 1/6 提高到 2/6，两条复核均保留原�
 
 ```powershell
 & $python -B "$project/evaluate_component_context_router.py" --source $source --cache-dir $cache --pilot $pilotReference --output "$work\component-context-router-repro"
+```
+
+## 部件角色证据复核
+
+固定 V2 路由，比较旧复核和角色证据复核。实际流程只比较同一批触发样本。直接诊断在 32 个预先标注的原文候选上比较清空、保留及回退行为，单独计分。[冻结协议](component_role_protocol.json)
+
+新组共有 16 个部件正例和 16 个空值参考。相对旧复核，实际流程误报从 5/16 降至 3/16，部件命中均为 14/16，整条正确均为 22/32。旧 216 条回放的部件误报增加一条，已命中部件全数保留。直接诊断正确清空由 11/16 增至 12/16，角色版保留全部 16 个真实部件，其中 10 个有有效证据、6 个因证据校验失败而保留。候选通过 7/7 项预定开发门槛，设备 E 用于独立验收。[结果摘要](results/2026-12-02/component-role-verifier/role-summary.json) · [实际配对](results/2026-12-02/component-role-verifier/paired-scores.jsonl) · [直接诊断](results/2026-12-02/component-role-verifier/verifier-probes.jsonl)
+
+```powershell
+& $python -B "$project/evaluate_component_role_verifier.py" --source $source --cache-dir $cache --pilot $pilotReference --output "$work\component-role-verifier-repro"
 ```
 
 项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。
