@@ -36,4 +36,25 @@ $manifest = "${out}-manifest.json"
 
 [本地运行入口](run_extraction_baseline.py) · [12 月 2 日笔记](../../daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
 
+## 部件抽取小规模对照
+
+同一批 56 条开发数据分别用于基座和训练后 adapter，每份权重都比较原提示和仅附加三个合成示例的提示。测试设备 E 留到独立验收。训练样本来自 A/B/C，使用原提示和助手答案到 EOS 的监督。重新训练和比较时为每次运行使用新的输出目录。
+
+64 条真实工单、1,961 个监督 token 及 8 步 QLoRA 已实跑。主集在原提示下的整条正确由 2/48 提高到 22/48，部件命中由 0/40 提高到 23/40，无部件误报由 0/8 增至 4/8。三示例叠加 adapter 时，部件命中为 28/40，误报增至 6/8，整条正确为 17/48。优先复核误报和字面来源退化，再决定用于独立测试的候选。[训练报告](results/2026-12-02/component-pilot/train_summary.json) · [基座对照](results/2026-12-02/component-pilot/base-comparison.json) · [Adapter 对照](results/2026-12-02/component-pilot/adapter-comparison.json) · [逐条复核汇总](results/2026-12-02/component-pilot/paired-readback.json)
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+$project = 'practice/industrial-maintenance'
+$record = "$project/results/2026-12-02"
+$work = '..\tmp\industrial-maintenance-20261202'
+$source = "$work\nestor-raw.csv"
+$cache = '..\.hf-cache\intent-routing'
+$trained = "$work\component-train-repro"
+$python = '..\.venv-intent\Scripts\python.exe'
+& $python -B "$project/run_component_comparison.py" --source $source --cache-dir $cache --output "$work\component-base-repro"
+& $python -B "$project/train_component_pilot.py" --source $source --manifest "$record/data_manifest.json" --labels "$record/component-pilot/training_labels.json" --cache-dir $cache --output $trained
+& $python -B "$project/run_component_comparison.py" --source $source --cache-dir $cache --adapter "$trained\adapter" --training-summary "$trained\train_summary.json" --output "$work\component-adapter-repro"
+```
+
 项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。

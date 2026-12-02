@@ -1,0 +1,222 @@
+{
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "source_sha256": "9f788e2ef393e9f98595b4dfa40c3b75e5f4b4ec8e91d44fcfb6c4302a34890e",
+  "data_manifest_sha256": "44b5e2b32ca428c0d88a1a1f4d416fd0823873c25e83b78cb2cac289db4063d9",
+  "labels_sha256": "11d6bb25acf19d6e69fa07a38be662952c4546fa19a9c4d71bdda4872b600d4d",
+  "contract_sha256": "28b822747b665b9773e7b09d4fc8ec053806c17b80dc308b3da8238817345c84",
+  "base_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "model_variant": "pilot_adapter",
+  "adapter_sha256": {
+    "adapter_config.json": "db253953463347ed3664c0cfb40ee62493900bf2d0336acea45c4d64fd1e0d77",
+    "adapter_model.safetensors": "0b80a5be84a1af5e99471bb082b481d841a718c4f7c0549137660cdcac882530"
+  },
+  "training_summary_sha256": "095ab896d90a6e5ff0206ab5db37da5efbc74d5ed8cb737fe61dd81ce6e68164",
+  "baseline_report_sha256": "4166df65033ca96dc6217d927298e28b4810327123a5d33df93fb914e7da90f5",
+  "baseline_original_rows_reproduced": null,
+  "demonstrations_sha256": "67606193ddfab209a67338ad909c8b785ae4331955066808df169e09a1dec30d",
+  "runner_sha256": "00eee838fad9e72f873456ce2ec089d729d4945d72a227985f7f9dad5c28af6c",
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "generation_seconds": {
+    "original": 22.445,
+    "few_shot": 28.579
+  },
+  "peak_allocated_mib": 3836.1,
+  "max_prompt_tokens": {
+    "original": 207,
+    "few_shot": 405
+  },
+  "panels": {
+    "samples": {
+      "original": {
+        "samples": 48,
+        "schema_valid": 48,
+        "source_grounded": 46,
+        "whole_record_match": 22,
+        "asset_match": 48,
+        "fields": {
+          "component": {
+            "gold_present": 40,
+            "predicted_present": 36,
+            "true_positive": 23,
+            "gold_absent_correct": 4,
+            "f1_present": 0.6052631578947368
+          },
+          "symptom": {
+            "gold_present": 34,
+            "predicted_present": 28,
+            "true_positive": 17,
+            "gold_absent_correct": 13,
+            "f1_present": 0.5483870967741935
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 1,
+            "true_positive": 0,
+            "gold_absent_correct": 47,
+            "f1_present": 0.0
+          },
+          "historical_action": {
+            "gold_present": 0,
+            "predicted_present": 0,
+            "true_positive": 0,
+            "gold_absent_correct": 48,
+            "f1_present": null
+          }
+        },
+        "micro_f1_present": 0.5755395683453237,
+        "reply_length_stop": 0
+      },
+      "few_shot": {
+        "samples": 48,
+        "schema_valid": 47,
+        "source_grounded": 38,
+        "whole_record_match": 17,
+        "asset_match": 47,
+        "fields": {
+          "component": {
+            "gold_present": 40,
+            "predicted_present": 43,
+            "true_positive": 28,
+            "gold_absent_correct": 2,
+            "f1_present": 0.6746987951807228
+          },
+          "symptom": {
+            "gold_present": 34,
+            "predicted_present": 31,
+            "true_positive": 25,
+            "gold_absent_correct": 13,
+            "f1_present": 0.7692307692307693
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 1,
+            "true_positive": 0,
+            "gold_absent_correct": 46,
+            "f1_present": 0.0
+          },
+          "historical_action": {
+            "gold_present": 0,
+            "predicted_present": 13,
+            "true_positive": 0,
+            "gold_absent_correct": 34,
+            "f1_present": 0.0
+          }
+        },
+        "micro_f1_present": 0.654320987654321,
+        "reply_length_stop": 0
+      },
+      "component_pairing": {
+        "positive_rows": 40,
+        "negative_rows": 8,
+        "positive_repairs": 6,
+        "positive_regressions": 1,
+        "original_false_component": 4,
+        "few_shot_false_component": 6
+      }
+    },
+    "diagnostics": {
+      "original": {
+        "samples": 8,
+        "schema_valid": 8,
+        "source_grounded": 7,
+        "whole_record_match": 1,
+        "asset_match": 8,
+        "fields": {
+          "component": {
+            "gold_present": 8,
+            "predicted_present": 6,
+            "true_positive": 3,
+            "gold_absent_correct": 0,
+            "f1_present": 0.42857142857142855
+          },
+          "symptom": {
+            "gold_present": 4,
+            "predicted_present": 0,
+            "true_positive": 0,
+            "gold_absent_correct": 4,
+            "f1_present": 0.0
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 0,
+            "true_positive": 0,
+            "gold_absent_correct": 8,
+            "f1_present": null
+          },
+          "historical_action": {
+            "gold_present": 5,
+            "predicted_present": 4,
+            "true_positive": 2,
+            "gold_absent_correct": 2,
+            "f1_present": 0.4444444444444444
+          }
+        },
+        "micro_f1_present": 0.37037037037037035,
+        "reply_length_stop": 0
+      },
+      "few_shot": {
+        "samples": 8,
+        "schema_valid": 8,
+        "source_grounded": 8,
+        "whole_record_match": 3,
+        "asset_match": 8,
+        "fields": {
+          "component": {
+            "gold_present": 8,
+            "predicted_present": 6,
+            "true_positive": 3,
+            "gold_absent_correct": 0,
+            "f1_present": 0.42857142857142855
+          },
+          "symptom": {
+            "gold_present": 4,
+            "predicted_present": 2,
+            "true_positive": 2,
+            "gold_absent_correct": 4,
+            "f1_present": 0.6666666666666666
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 0,
+            "true_positive": 0,
+            "gold_absent_correct": 8,
+            "f1_present": null
+          },
+          "historical_action": {
+            "gold_present": 5,
+            "predicted_present": 6,
+            "true_positive": 5,
+            "gold_absent_correct": 2,
+            "f1_present": 0.9090909090909091
+          }
+        },
+        "micro_f1_present": 0.6451612903225806,
+        "reply_length_stop": 0
+      },
+      "component_pairing": {
+        "positive_rows": 8,
+        "negative_rows": 0,
+        "positive_repairs": 0,
+        "positive_regressions": 0,
+        "original_false_component": 0,
+        "few_shot_false_component": 0
+      }
+    }
+  },
+  "original_scores_sha256": "49b22646fbaa2189386e25cb08de2caf73add6eedc4ba4a1d8bc0142e3e4747b",
+  "few_shot_scores_sha256": "7c2c4ed9e465e55b7b66bb1149fd921b0de2efe6b4665cfc8f451a4f9a949837"
+}

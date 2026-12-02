@@ -1,0 +1,36 @@
+{
+  "version": "component-examples-v1",
+  "source": "Project-authored synthetic examples. Independent of the Nestor CSV.",
+  "examples": [
+    {
+      "input": {"asset": "DEMO-1", "text": "COOLANT RETURN ELBOW CRACKED. REPLACEMENT PLANNED."},
+      "output": {
+        "asset": "DEMO-1",
+        "component": "COOLANT RETURN ELBOW",
+        "symptom": "CRACKED",
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "input": {"asset": "DEMO-2", "text": "REPLACED INSPECTION COVER AFTER ALARM CODE E17"},
+      "output": {
+        "asset": "DEMO-2",
+        "component": "INSPECTION COVER",
+        "symptom": null,
+        "alarm_code": "E17",
+        "historical_action": "REPLACED INSPECTION COVER"
+      }
+    },
+    {
+      "input": {"asset": "DEMO-3", "text": "ALARM CODE F72 RECORDED."},
+      "output": {
+        "asset": "DEMO-3",
+        "component": null,
+        "symptom": null,
+        "alarm_code": "F72",
+        "historical_action": null
+      }
+    }
+  ]
+}

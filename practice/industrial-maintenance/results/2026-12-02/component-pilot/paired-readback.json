@@ -1,0 +1,183 @@
+{
+  "pairs_scope": "Same 56 pre-existing development rows. Device E not scored.",
+  "archived_baseline_raw_exact_replay": 56,
+  "raw_greedy_output_changes_after_training": {
+    "original": 56,
+    "few_shot": 56
+  },
+  "adapter_vs_base_on_identical_prompt": {
+    "original": {
+      "samples": {
+        "component": {
+          "repairs_on_positive": 23,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 4
+        },
+        "symptom": {
+          "repairs_on_positive": 16,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 1,
+          "adapter_false_positives_on_null": 1
+        },
+        "alarm_code": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 1,
+          "adapter_false_positives_on_null": 1
+        },
+        "historical_action": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 0
+        }
+      },
+      "diagnostics": {
+        "component": {
+          "repairs_on_positive": 3,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 0
+        },
+        "symptom": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 0
+        },
+        "alarm_code": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 0
+        },
+        "historical_action": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 1,
+          "adapter_false_positives_on_null": 1
+        }
+      }
+    },
+    "few_shot": {
+      "samples": {
+        "component": {
+          "repairs_on_positive": 9,
+          "regressions_on_positive": 2,
+          "base_false_positives_on_null": 2,
+          "adapter_false_positives_on_null": 6
+        },
+        "symptom": {
+          "repairs_on_positive": 9,
+          "regressions_on_positive": 1,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 1
+        },
+        "alarm_code": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 1,
+          "adapter_false_positives_on_null": 1
+        },
+        "historical_action": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 7,
+          "adapter_false_positives_on_null": 13
+        }
+      },
+      "diagnostics": {
+        "component": {
+          "repairs_on_positive": 1,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 0
+        },
+        "symptom": {
+          "repairs_on_positive": 1,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 0
+        },
+        "alarm_code": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 0,
+          "adapter_false_positives_on_null": 0
+        },
+        "historical_action": {
+          "repairs_on_positive": 0,
+          "regressions_on_positive": 0,
+          "base_false_positives_on_null": 2,
+          "adapter_false_positives_on_null": 1
+        }
+      }
+    }
+  },
+  "case_diagnostic": {
+    "method": "Offline diagnostic only. Replace a nonliteral field with an exact original span when there is exactly one case-insensitive match with equal casefold. No model score is overwritten.",
+    "conditions": {
+      "base": {
+        "original": {
+          "fields_restored": {},
+          "source_grounded_repairs": [],
+          "strict_whole_record_repairs": []
+        },
+        "few_shot": {
+          "fields_restored": {
+            "symptom": 6,
+            "component": 1
+          },
+          "source_grounded_repairs": [
+            "nestor:1064",
+            "nestor:5212",
+            "nestor:2320",
+            "nestor:3053",
+            "nestor:2220",
+            "nestor:5115",
+            "nestor:3095"
+          ],
+          "strict_whole_record_repairs": [
+            "nestor:2220",
+            "nestor:3095"
+          ]
+        }
+      },
+      "adapter": {
+        "original": {
+          "fields_restored": {
+            "symptom": 1
+          },
+          "source_grounded_repairs": [
+            "nestor:3053"
+          ],
+          "strict_whole_record_repairs": []
+        },
+        "few_shot": {
+          "fields_restored": {
+            "symptom": 4,
+            "component": 4,
+            "historical_action": 1
+          },
+          "source_grounded_repairs": [
+            "nestor:1064",
+            "nestor:5212",
+            "nestor:2320",
+            "nestor:4427",
+            "nestor:3053",
+            "nestor:2127",
+            "nestor:2595",
+            "nestor:5403"
+          ],
+          "strict_whole_record_repairs": [
+            "nestor:5403"
+          ]
+        }
+      }
+    }
+  },
+  "train_summary_sha256": "095ab896d90a6e5ff0206ab5db37da5efbc74d5ed8cb737fe61dd81ce6e68164",
+  "base_comparison_sha256": "9b6b3edef2258d7f879bc7b02521f1295382ca45b22f0122cdc8e08e8a4dfb0b",
+  "adapter_comparison_sha256": "6ec2916406dd8f0bbb7a8b4878371a2bebd210d282483dd6eb5cc44274422aa2"
+}
