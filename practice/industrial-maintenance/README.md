@@ -57,4 +57,16 @@ $python = '..\.venv-intent\Scripts\python.exe'
 & $python -B "$project/run_component_comparison.py" --source $source --cache-dir $cache --adapter "$trained\adapter" --training-summary "$trained\train_summary.json" --output "$work\component-adapter-repro"
 ```
 
+## 无部件负例替换
+
+从原 64 条训练工单换出 16 条部件正例，补进 16 条真实无部件工单。固定训练步数并用原提示对照裸基座、原 pilot 和替换版。判断主要依据是另行冻结的设备 D 平衡面板，原 56 条开发工单用于回放复核。`$trained` 指向上一轮本地训练产物，评估会检查原 pilot 权重指纹。[对照协议](null_ablation_protocol.json)
+
+新面板上两版均为 0/20 部件误报，部件正例命中由原版的 15/20 降到替换版的 4/20。替换版通过 1/4 项开发门槛，保留原 pilot。原开发集中的误报改善另行归档。[冻结新面板](results/2026-12-02/component-null-ablation/fresh_dev_labels.json) · [替换训练报告](results/2026-12-02/component-null-ablation/replacement-train-summary.json) · [配对与门槛](results/2026-12-02/component-null-ablation/ablation-summary.json)
+
+```powershell
+$repair = "$work\component-null-train-repro"
+& $python -B "$project/train_component_pilot.py" --source $source --manifest "$record/data_manifest.json" --labels "$record/component-null-ablation/replacement_training_labels.json" --cache-dir $cache --output $repair
+& $python -B "$project/evaluate_component_null.py" --source $source --cache-dir $cache --pilot $trained --replacement $repair --output "$work\component-null-eval-repro"
+```
+
 项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。

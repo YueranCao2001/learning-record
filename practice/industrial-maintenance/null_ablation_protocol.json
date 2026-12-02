@@ -1,0 +1,22 @@
+{
+  "version": "component-null-ablation-v1",
+  "comparison": "Original prompt for a bare Qwen3-4B base, the original eight-step pilot, and a separately trained eight-step null-replacement adapter.",
+  "training": {
+    "examples": 64,
+    "shared_unchanged": 48,
+    "component_present_removed": 16,
+    "component_null_added": 16,
+    "optimizer_steps": 8
+  },
+  "cohorts": {
+    "replay": "The archived 48 main and 8 historical-action development rows from asset D.",
+    "fresh": "A separate balanced component-present/absent probe set from retained D. Prior development IDs and matching normalized or near-duplicate texts are excluded."
+  },
+  "development_criteria": {
+    "improve_component_null_false_positives": {"comparison": "<", "relative_to": "pilot"},
+    "increase_schema_valid_component_nulls": {"comparison": ">", "relative_to": "pilot"},
+    "preserve_component_positive_matches": {"comparison": ">=", "relative_to": "pilot"},
+    "preserve_source_grounded_rows": {"comparison": ">=", "relative_to": "pilot"}
+  },
+  "selection_scope": "Apply the criteria on the fresh D panel only. Report the replay separately. Asset E is reserved for subsequent independent evaluation."
+}

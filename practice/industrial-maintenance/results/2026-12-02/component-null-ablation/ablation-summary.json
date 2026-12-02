@@ -1,0 +1,324 @@
+{
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "source_sha256": "9f788e2ef393e9f98595b4dfa40c3b75e5f4b4ec8e91d44fcfb6c4302a34890e",
+  "data_manifest_sha256": "44b5e2b32ca428c0d88a1a1f4d416fd0823873c25e83b78cb2cac289db4063d9",
+  "contract_sha256": "28b822747b665b9773e7b09d4fc8ec053806c17b80dc308b3da8238817345c84",
+  "base_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "experiment_sha256": "e839e7066bb52067918fb94dc4307a24ca1beaaa253e7355f4416826405e08f2",
+  "runner_sha256": "393cbfdc3d0d630b876f7422528fe651c8789c68edc79d3231f483025325cad2",
+  "quantization": {
+    "type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "bfloat16"
+  },
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "replay_labels_sha256": "11d6bb25acf19d6e69fa07a38be662952c4546fa19a9c4d71bdda4872b600d4d",
+  "fresh_labels_sha256": "75bbf0057baf8a5baf18a3ea6f940797cbf3ed2101b7a2b95699660b497fa480",
+  "pilot_report_sha256": "095ab896d90a6e5ff0206ab5db37da5efbc74d5ed8cb737fe61dd81ce6e68164",
+  "replacement_report_sha256": "18fda02ec046b2b6a2151a88993bc62b04766fa49a8435a980f90f7975c03661",
+  "pilot_adapter_sha256": {
+    "adapter_config.json": "db253953463347ed3664c0cfb40ee62493900bf2d0336acea45c4d64fd1e0d77",
+    "adapter_model.safetensors": "0b80a5be84a1af5e99471bb082b481d841a718c4f7c0549137660cdcac882530"
+  },
+  "replacement_adapter_sha256": {
+    "adapter_config.json": "d00490517779a0f2e5725752344d7f930e26805c3bfb0beb60fd1eb0dec08d19",
+    "adapter_model.safetensors": "9e945fb399f9d634bebe1d4350975e4925913dda94ea3509567a1eb106e3aef6"
+  },
+  "replay_controls_exact_scores": {
+    "base": 56,
+    "pilot": 56
+  },
+  "paired_scores_sha256": "d3aa63884e06b40e66ef265e3609681bc5eec0e8cf6e69ae16c9a58225d14a44",
+  "generation_seconds": {
+    "base": 28.81,
+    "pilot": 35.84,
+    "replacement": 36.907
+  },
+  "peak_allocated_mib": 3836.1,
+  "cohorts": {
+    "replay": {
+      "base": {
+        "samples": 56,
+        "schema_valid": 56,
+        "source_grounded": 56,
+        "whole_record_match": 2,
+        "asset_match": 56,
+        "fields": {
+          "component": {
+            "gold_present": 48,
+            "predicted_present": 0,
+            "true_positive": 0,
+            "gold_absent_correct": 8,
+            "f1_present": 0.0
+          },
+          "symptom": {
+            "gold_present": 38,
+            "predicted_present": 22,
+            "true_positive": 1,
+            "gold_absent_correct": 17,
+            "f1_present": 0.03333333333333333
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 1,
+            "true_positive": 0,
+            "gold_absent_correct": 55,
+            "f1_present": 0.0
+          },
+          "historical_action": {
+            "gold_present": 5,
+            "predicted_present": 4,
+            "true_positive": 2,
+            "gold_absent_correct": 50,
+            "f1_present": 0.4444444444444444
+          }
+        },
+        "micro_f1_present": 0.05084745762711865,
+        "reply_length_stop": 0
+      },
+      "pilot": {
+        "samples": 56,
+        "schema_valid": 56,
+        "source_grounded": 53,
+        "whole_record_match": 23,
+        "asset_match": 56,
+        "fields": {
+          "component": {
+            "gold_present": 48,
+            "predicted_present": 42,
+            "true_positive": 26,
+            "gold_absent_correct": 4,
+            "f1_present": 0.5777777777777777
+          },
+          "symptom": {
+            "gold_present": 38,
+            "predicted_present": 28,
+            "true_positive": 17,
+            "gold_absent_correct": 17,
+            "f1_present": 0.5151515151515151
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 1,
+            "true_positive": 0,
+            "gold_absent_correct": 55,
+            "f1_present": 0.0
+          },
+          "historical_action": {
+            "gold_present": 5,
+            "predicted_present": 4,
+            "true_positive": 2,
+            "gold_absent_correct": 50,
+            "f1_present": 0.4444444444444444
+          }
+        },
+        "micro_f1_present": 0.5421686746987951,
+        "reply_length_stop": 0
+      },
+      "replacement": {
+        "samples": 56,
+        "schema_valid": 56,
+        "source_grounded": 54,
+        "whole_record_match": 12,
+        "asset_match": 56,
+        "fields": {
+          "component": {
+            "gold_present": 48,
+            "predicted_present": 22,
+            "true_positive": 15,
+            "gold_absent_correct": 7,
+            "f1_present": 0.42857142857142855
+          },
+          "symptom": {
+            "gold_present": 38,
+            "predicted_present": 25,
+            "true_positive": 7,
+            "gold_absent_correct": 17,
+            "f1_present": 0.2222222222222222
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 1,
+            "true_positive": 0,
+            "gold_absent_correct": 55,
+            "f1_present": 0.0
+          },
+          "historical_action": {
+            "gold_present": 5,
+            "predicted_present": 3,
+            "true_positive": 2,
+            "gold_absent_correct": 50,
+            "f1_present": 0.5
+          }
+        },
+        "micro_f1_present": 0.3380281690140845,
+        "reply_length_stop": 0
+      },
+      "pairs": {
+        "positive_rows": 48,
+        "null_rows": 8,
+        "positive_repairs": 0,
+        "positive_regressions": 11,
+        "false_positive_repairs": 3,
+        "new_false_positives": 0,
+        "pilot_false_positives": 4,
+        "replacement_false_positives": 1,
+        "pilot_valid_nulls": 4,
+        "replacement_valid_nulls": 7
+      }
+    },
+    "fresh": {
+      "base": {
+        "samples": 40,
+        "schema_valid": 40,
+        "source_grounded": 38,
+        "whole_record_match": 15,
+        "asset_match": 40,
+        "fields": {
+          "component": {
+            "gold_present": 20,
+            "predicted_present": 0,
+            "true_positive": 0,
+            "gold_absent_correct": 20,
+            "f1_present": 0.0
+          },
+          "symptom": {
+            "gold_present": 26,
+            "predicted_present": 21,
+            "true_positive": 10,
+            "gold_absent_correct": 13,
+            "f1_present": 0.425531914893617
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 1,
+            "true_positive": 0,
+            "gold_absent_correct": 39,
+            "f1_present": 0.0
+          },
+          "historical_action": {
+            "gold_present": 6,
+            "predicted_present": 6,
+            "true_positive": 6,
+            "gold_absent_correct": 34,
+            "f1_present": 1.0
+          }
+        },
+        "micro_f1_present": 0.4,
+        "reply_length_stop": 0
+      },
+      "pilot": {
+        "samples": 40,
+        "schema_valid": 40,
+        "source_grounded": 37,
+        "whole_record_match": 28,
+        "asset_match": 40,
+        "fields": {
+          "component": {
+            "gold_present": 20,
+            "predicted_present": 19,
+            "true_positive": 15,
+            "gold_absent_correct": 20,
+            "f1_present": 0.7692307692307693
+          },
+          "symptom": {
+            "gold_present": 26,
+            "predicted_present": 23,
+            "true_positive": 19,
+            "gold_absent_correct": 13,
+            "f1_present": 0.7755102040816326
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 1,
+            "true_positive": 0,
+            "gold_absent_correct": 39,
+            "f1_present": 0.0
+          },
+          "historical_action": {
+            "gold_present": 6,
+            "predicted_present": 5,
+            "true_positive": 5,
+            "gold_absent_correct": 34,
+            "f1_present": 0.9090909090909091
+          }
+        },
+        "micro_f1_present": 0.78,
+        "reply_length_stop": 0
+      },
+      "replacement": {
+        "samples": 40,
+        "schema_valid": 40,
+        "source_grounded": 39,
+        "whole_record_match": 19,
+        "asset_match": 40,
+        "fields": {
+          "component": {
+            "gold_present": 20,
+            "predicted_present": 5,
+            "true_positive": 4,
+            "gold_absent_correct": 20,
+            "f1_present": 0.32
+          },
+          "symptom": {
+            "gold_present": 26,
+            "predicted_present": 22,
+            "true_positive": 12,
+            "gold_absent_correct": 13,
+            "f1_present": 0.5
+          },
+          "alarm_code": {
+            "gold_present": 0,
+            "predicted_present": 1,
+            "true_positive": 0,
+            "gold_absent_correct": 39,
+            "f1_present": 0.0
+          },
+          "historical_action": {
+            "gold_present": 6,
+            "predicted_present": 3,
+            "true_positive": 3,
+            "gold_absent_correct": 34,
+            "f1_present": 0.6666666666666666
+          }
+        },
+        "micro_f1_present": 0.4578313253012048,
+        "reply_length_stop": 0
+      },
+      "pairs": {
+        "positive_rows": 20,
+        "null_rows": 20,
+        "positive_repairs": 0,
+        "positive_regressions": 11,
+        "false_positive_repairs": 0,
+        "new_false_positives": 0,
+        "pilot_false_positives": 0,
+        "replacement_false_positives": 0,
+        "pilot_valid_nulls": 20,
+        "replacement_valid_nulls": 20
+      }
+    }
+  },
+  "fresh_development_checks": {
+    "improve_component_null_false_positives": false,
+    "increase_schema_valid_component_nulls": false,
+    "preserve_component_positive_matches": false,
+    "preserve_source_grounded_rows": true
+  },
+  "advance_replacement": false
+}

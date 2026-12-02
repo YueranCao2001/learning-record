@@ -1,0 +1,156 @@
+{
+  "started_utc": "2026-12-02T01:42:51.262460+00:00",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "source_sha256": "9f788e2ef393e9f98595b4dfa40c3b75e5f4b4ec8e91d44fcfb6c4302a34890e",
+  "data_manifest_sha256": "44b5e2b32ca428c0d88a1a1f4d416fd0823873c25e83b78cb2cac289db4063d9",
+  "training_labels_sha256": "9e129fa84be3aabb83c86c9cbb415261685a778e852409c1acb63ba92bdb7a34",
+  "contract_sha256": "28b822747b665b9773e7b09d4fc8ec053806c17b80dc308b3da8238817345c84",
+  "base_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "config": {
+    "epochs": 1,
+    "microbatch": 1,
+    "accumulation": 8,
+    "rank": 8,
+    "alpha": 16,
+    "lora_dropout": 0.0,
+    "init_seed": 20261201,
+    "order_seed": 20261202,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "bias": "none",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "gradient_clip": null,
+    "learning_rate_schedule": "constant",
+    "gradient_checkpointing": "nonreentrant",
+    "quantization": {
+      "type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16"
+    },
+    "sequence_budget": 384
+  },
+  "budget": {
+    "samples": 64,
+    "samples_by_asset": {
+      "A": 7,
+      "B": 35,
+      "C": 22
+    },
+    "supervised_tokens": 1932,
+    "prompt_tokens_min": 197,
+    "prompt_tokens_max": 211,
+    "sequence_tokens_max": 248,
+    "supervised_eos_token_id": 151645,
+    "verified_prompt_prefixes": 64,
+    "planned_optimizer_steps": 8,
+    "sample_order_sha256": "af33297c9cfa3164ee5909b93a48b1377774d02b9857e89cadef01df6a68dfea"
+  },
+  "training": {
+    "optimizer_steps": 8,
+    "trained_samples": 64,
+    "supervised_tokens": 1932,
+    "epoch_token_weighted_loss": 0.4334385125090028,
+    "gradient_l2_min": 1.402457594871521,
+    "gradient_l2_max": 7.515157222747803,
+    "lora_trainable_parameters": 16515072,
+    "nonzero_lora_b_tensors": 252,
+    "train_seconds": 24.28,
+    "peak_allocated_MiB": 4076.1,
+    "peak_reserved_MiB": 5696.0,
+    "step_history": [
+      {
+        "step": 1,
+        "samples": 8,
+        "supervised_tokens": 230,
+        "token_weighted_loss": 0.9397264322508936,
+        "gradient_l2": 6.052796363830566
+      },
+      {
+        "step": 2,
+        "samples": 8,
+        "supervised_tokens": 237,
+        "token_weighted_loss": 0.8353051485391609,
+        "gradient_l2": 4.5033183097839355
+      },
+      {
+        "step": 3,
+        "samples": 8,
+        "supervised_tokens": 245,
+        "token_weighted_loss": 0.6103474049543848,
+        "gradient_l2": 5.934845924377441
+      },
+      {
+        "step": 4,
+        "samples": 8,
+        "supervised_tokens": 254,
+        "token_weighted_loss": 0.3955812218973017,
+        "gradient_l2": 7.515157222747803
+      },
+      {
+        "step": 5,
+        "samples": 8,
+        "supervised_tokens": 257,
+        "token_weighted_loss": 0.2618402101585084,
+        "gradient_l2": 2.3258938789367676
+      },
+      {
+        "step": 6,
+        "samples": 8,
+        "supervised_tokens": 250,
+        "token_weighted_loss": 0.2389093304998241,
+        "gradient_l2": 1.495100498199463
+      },
+      {
+        "step": 7,
+        "samples": 8,
+        "supervised_tokens": 228,
+        "token_weighted_loss": 0.08331975593280636,
+        "gradient_l2": 1.825798511505127
+      },
+      {
+        "step": 8,
+        "samples": 8,
+        "supervised_tokens": 231,
+        "token_weighted_loss": 0.11804714710733882,
+        "gradient_l2": 1.402457594871521
+      }
+    ]
+  },
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "peft": "0.17.1",
+      "bitsandbytes": "0.48.2"
+    }
+  },
+  "training_code_sha256": {
+    "train_component_pilot.py": "6b7468461e72be35159d6fcc2df39516ac9fb75211b17485eb93d21b39d5c972",
+    "prepare_data.py": "842b06c48c505645810507fbc9b2445be9671742f15b901c3d34710ad177bcf3",
+    "work_order_judge.py": "2868ed2bdba18413faaaa1774286354af2f1ad5f50b04b4926d09eb55ec24d07",
+    "train_candidate.py": "f45c96661498b6d119417cba024d32a7df229d63c2ec71da765a6eb35605bb1e",
+    "training_data.py": "567f42c98ffa2de4b9f5cc06fe15153bc6294eaf99a274f865f159d4c146574d",
+    "run_qlora_smoke.py": "791386863651789f5ce859acdbc89284fbc7e31a19f4185e22ca7587bed76ab1"
+  },
+  "adapter_sha256": {
+    "adapter_config.json": "d00490517779a0f2e5725752344d7f930e26805c3bfb0beb60fd1eb0dec08d19",
+    "adapter_model.safetensors": "9e945fb399f9d634bebe1d4350975e4925913dda94ea3509567a1eb106e3aef6"
+  },
+  "adapter_bytes": {
+    "adapter_config.json": 1016,
+    "adapter_model.safetensors": 66126768
+  }
+}
