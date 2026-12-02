@@ -1,0 +1,28 @@
+{
+  "version": "component-hard-boundary-v1",
+  "comparison": "Original pilot versus hard-null replacement adapter. Same original prompt, Qwen3-4B NF4/BF16 base and decoder.",
+  "previous_false_component_categories": {
+    "compact_identifier": ["nestor:2179", "nestor:3053", "nestor:3488"],
+    "fluid_name_without_a_named_part": ["nestor:2140"]
+  },
+  "training": {
+    "examples": 64,
+    "component_present_unchanged": 52,
+    "component_null_count": 12,
+    "optimizer_steps": 8,
+    "allowed_swap": "Component-null to component-null only. Use retained training assets A, B and C."
+  },
+  "evaluation": {
+    "replay": "56 previously scored development work orders from asset D.",
+    "prior_fresh": "40 previously frozen D development work orders used to detect the prior replacement's false rejections.",
+    "hard": "New balanced asset-D panel. Null rows contain ambiguous identifiers or other non-component mentions. Positive rows contain a named affected or serviced component in a comparable context. ID, normalized text and near duplicate disjointness from both previous panels."
+  },
+  "advancement_checks": {
+    "hard_component_false_positives_decrease": "< pilot",
+    "hard_schema_valid_nulls_increase": "> pilot",
+    "hard_positive_component_hits_preserved": ">= pilot",
+    "hard_source_grounded_rows_preserved": ">= pilot",
+    "prior_fresh_positive_component_hits_preserved": ">= pilot"
+  },
+  "scope": "Selection on development data only. Do not score device E."
+}

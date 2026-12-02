@@ -69,4 +69,16 @@ $repair = "$work\component-null-train-repro"
 & $python -B "$project/evaluate_component_null.py" --source $source --cache-dir $cache --pilot $trained --replacement $repair --output "$work\component-null-eval-repro"
 ```
 
+## 保留部件正例的难负例对照
+
+52 条部件正例原样保留，只替换无部件训练工单。难负例覆盖含义不明确的编号、位置词和液体名称，开发正例提供相近上下文中的明确部件。原 pilot 与难负例版使用同一原提示，逐条回放前两组开发记录后再比较新增难例。[难例协议](hard_boundary_protocol.json)
+
+实跑 11 条空值替换和 8 步训练。在另行冻结的 32 条难例上，误报由 5/16 降至 0/16，部件正例命中由 14/16 降至 10/16。候选通过 3/5 项开发门槛，保留原 pilot。[难例标注](results/2026-12-02/component-hard-boundary/hard_dev_labels.json) · [训练报告](results/2026-12-02/component-hard-boundary/hard-train-summary.json) · [配对判定](results/2026-12-02/component-hard-boundary/hard-summary.json)
+
+```powershell
+$hard = "$work\component-hard-train-repro"
+& $python -B "$project/train_component_pilot.py" --source $source --manifest "$record/data_manifest.json" --labels "$record/component-hard-boundary/hard_training_labels.json" --cache-dir $cache --output $hard
+& $python -B "$project/evaluate_component_hard_boundary.py" --source $source --cache-dir $cache --pilot $trained --candidate $hard --output "$work\component-hard-eval-repro"
+```
+
 项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。
