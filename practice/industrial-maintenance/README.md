@@ -81,4 +81,16 @@ $hard = "$work\component-hard-train-repro"
 & $python -B "$project/evaluate_component_hard_boundary.py" --source $source --cache-dir $cache --pilot $trained --candidate $hard --output "$work\component-hard-eval-repro"
 ```
 
+## 相似上下文的部件有无配对
+
+在难负例版的训练样本中保留全部空值，再用有明确部件的近邻上下文替换部分正例。输入与判分沿用原协议。两份历史模型复现固定审计批次并核对历史判分哈希，新增 D 组配对由三份权重现场评分。`$trained` 和 `$hard` 指向此前两轮本地 adapter。设备 E 保留独立验收。[配对协议](paired_context_protocol.json)
+
+实跑 10 条正例替换、8 步训练和 216 次生成。在另行留出的 12 对中，配对版的部件命中 6/12、误报 2/12、整对命中 5/12。原版分别为 8/12、5/12、4/12。配对版通过 3/6 项门槛，保留原 pilot。[冻结配对](results/2026-12-02/component-paired-context/holdback_dev_labels.json) · [训练报告](results/2026-12-02/component-paired-context/paired-train-summary.json) · [比较结果](results/2026-12-02/component-paired-context/paired-context-summary.json)
+
+```powershell
+$paired = "$work\component-paired-train-repro"
+& $python -B "$project/train_component_pilot.py" --source $source --manifest "$record/data_manifest.json" --labels "$record/component-paired-context/paired_training_labels.json" --cache-dir $cache --output $paired
+& $python -B "$project/evaluate_component_paired_context.py" --source $source --cache-dir $cache --pilot $trained --hard $hard --paired $paired --output "$work\component-paired-eval-repro"
+```
+
 项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。

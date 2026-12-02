@@ -1,0 +1,1335 @@
+{
+  "schema_version": 1,
+  "data_manifest_sha256": "44b5e2b32ca428c0d88a1a1f4d416fd0823873c25e83b78cb2cac289db4063d9",
+  "source_sha256": "9f788e2ef393e9f98595b4dfa40c3b75e5f4b4ec8e91d44fcfb6c4302a34890e",
+  "parent_training_labels_sha256": "a1c03f325c77b04ccc4eb8af3bfab66b73a5552f151c18235a9233995ac9e22d",
+  "span_offsets": "Zero-based Unicode code point intervals [start, end) in raw OriginalShorttext as loaded by prepare_data.py. The first offset is the SFT target.",
+  "review": "Codex reviewed retained training source text before running this treatment. Every component-positive context match is independently labeled from the source.",
+  "selection": {
+    "split": "train",
+    "method": "Curated retained A/B/C component-positive rows with contexts matching specific hard component-null rows. Each donor and replacement match device and all non-component field presence.",
+    "archive_order": "Replacements occupy their donors' archive positions. The trainer recomputes the order from sample IDs.",
+    "excluded_new_positive_cohorts": {
+      "component-hard-boundary": "a1c03f325c77b04ccc4eb8af3bfab66b73a5552f151c18235a9233995ac9e22d",
+      "component-null-ablation": "9e129fa84be3aabb83c86c9cbb415261685a778e852409c1acb63ba92bdb7a34",
+      "component-pilot": "8702e193e3e306575ae2c18dc04bd978cb9dd54ed88ecbf219a1d31a05c94a94"
+    },
+    "replaced_rows": 10,
+    "preserved_labels": 54,
+    "preserved_component_null_labels": 12,
+    "asset_counts": {
+      "A": 7,
+      "B": 35,
+      "C": 22
+    },
+    "component_present": 52,
+    "component_absent": 12,
+    "field_support": {
+      "component": 52,
+      "symptom": 31,
+      "alarm_code": 0,
+      "historical_action": 9
+    }
+  },
+  "synthetic_count": 0,
+  "replacements": [
+    {
+      "removed_sample_id": "nestor:5247",
+      "added_sample_id": "nestor:632",
+      "matched_component_null_id": "nestor:5233",
+      "asset": "A",
+      "symptom_present": true,
+      "context_kind": "low_pressure_with_named_assembly"
+    },
+    {
+      "removed_sample_id": "nestor:922",
+      "added_sample_id": "nestor:641",
+      "matched_component_null_id": "nestor:4853",
+      "asset": "A",
+      "symptom_present": false,
+      "context_kind": "shutdown_with_named_service_part"
+    },
+    {
+      "removed_sample_id": "nestor:1798",
+      "added_sample_id": "nestor:643",
+      "matched_component_null_id": "nestor:939",
+      "asset": "A",
+      "symptom_present": true,
+      "context_kind": "failure_to_run_with_named_assembly"
+    },
+    {
+      "removed_sample_id": "nestor:1698",
+      "added_sample_id": "nestor:655",
+      "matched_component_null_id": "nestor:4601",
+      "asset": "B",
+      "symptom_present": true,
+      "context_kind": "water_leak_with_named_source"
+    },
+    {
+      "removed_sample_id": "nestor:1702",
+      "added_sample_id": "nestor:3937",
+      "matched_component_null_id": "nestor:3946",
+      "asset": "B",
+      "symptom_present": true,
+      "context_kind": "oil_leak_with_named_boom_part"
+    },
+    {
+      "removed_sample_id": "nestor:26",
+      "added_sample_id": "nestor:1259",
+      "matched_component_null_id": "nestor:1122",
+      "asset": "B",
+      "symptom_present": false,
+      "context_kind": "material_identifier_alongside_named_part"
+    },
+    {
+      "removed_sample_id": "nestor:1715",
+      "added_sample_id": "nestor:2905",
+      "matched_component_null_id": "nestor:2962",
+      "asset": "C",
+      "symptom_present": true,
+      "context_kind": "grease_leak_with_named_source"
+    },
+    {
+      "removed_sample_id": "nestor:2909",
+      "added_sample_id": "nestor:2034",
+      "matched_component_null_id": "nestor:2000",
+      "asset": "C",
+      "symptom_present": true,
+      "context_kind": "hydraulic_leak_with_named_hose"
+    },
+    {
+      "removed_sample_id": "nestor:142",
+      "added_sample_id": "nestor:1345",
+      "matched_component_null_id": "nestor:2950",
+      "asset": "C",
+      "symptom_present": true,
+      "context_kind": "lubrication_fault_with_named_pump"
+    },
+    {
+      "removed_sample_id": "nestor:4383",
+      "added_sample_id": "nestor:171",
+      "matched_component_null_id": "nestor:191",
+      "asset": "C",
+      "symptom_present": false,
+      "context_kind": "equipment_identifier_alongside_named_part"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "nestor:964",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            11,
+            23
+          ],
+          [
+            16,
+            23
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1259",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            29,
+            39
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:4649",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            0,
+            11
+          ],
+          [
+            6,
+            11
+          ]
+        ],
+        "symptom": [
+          [
+            12,
+            23
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:5268",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            8,
+            24
+          ],
+          [
+            17,
+            24
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:4351",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            7,
+            20
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:171",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            21,
+            27
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1980",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            8,
+            35
+          ],
+          [
+            8,
+            18
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3444",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            7,
+            26
+          ],
+          [
+            7,
+            13
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1303",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            12,
+            33
+          ],
+          [
+            23,
+            33
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2905",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            20,
+            37
+          ],
+          [
+            27,
+            37
+          ]
+        ],
+        "symptom": [
+          [
+            0,
+            14
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:8",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            16,
+            24
+          ]
+        ],
+        "symptom": [
+          [
+            8,
+            15
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3999",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            12,
+            36
+          ],
+          [
+            23,
+            36
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:190",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            8,
+            27
+          ],
+          [
+            8,
+            17
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3725",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            8,
+            13
+          ]
+        ],
+        "symptom": [
+          [
+            0,
+            7
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:655",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            19,
+            34
+          ],
+          [
+            26,
+            34
+          ]
+        ],
+        "symptom": [
+          [
+            0,
+            13
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:4262",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            0,
+            16
+          ]
+        ],
+        "symptom": [
+          [
+            17,
+            31
+          ],
+          [
+            21,
+            31
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:4865",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            7,
+            20
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1518",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            11,
+            21
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:5233",
+      "asset": "A",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            0,
+            16
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1950",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            0,
+            11
+          ],
+          [
+            3,
+            11
+          ]
+        ],
+        "symptom": [
+          [
+            12,
+            19
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:41",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            0,
+            19
+          ],
+          [
+            3,
+            19
+          ]
+        ],
+        "symptom": [
+          [
+            20,
+            24
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1532",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            7,
+            20
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1541",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            8,
+            26
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            37
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:4994",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            12,
+            26
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2851",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            15,
+            26
+          ]
+        ],
+        "symptom": [
+          [
+            7,
+            14
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1562",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            8,
+            34
+          ],
+          [
+            8,
+            19
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3604",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            8,
+            32
+          ],
+          [
+            12,
+            32
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1913",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            8,
+            36
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2034",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            18,
+            29
+          ]
+        ],
+        "symptom": [
+          [
+            0,
+            14
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3941",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            17,
+            21
+          ]
+        ],
+        "symptom": [
+          [
+            7,
+            13
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:4332",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            8,
+            26
+          ],
+          [
+            12,
+            26
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:643",
+      "asset": "A",
+      "fields": {
+        "component": [
+          [
+            0,
+            7
+          ]
+        ],
+        "symptom": [
+          [
+            8,
+            26
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3937",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            9,
+            30
+          ],
+          [
+            12,
+            30
+          ]
+        ],
+        "symptom": [
+          [
+            0,
+            8
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2825",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            8,
+            21
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2968",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            8,
+            22
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1345",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            0,
+            16
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "symptom": [
+          [
+            17,
+            36
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:191",
+      "asset": "C",
+      "fields": {
+        "component": null,
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1340",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            12,
+            27
+          ],
+          [
+            17,
+            27
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3563",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            8,
+            20
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:91",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            14,
+            38
+          ],
+          [
+            14,
+            28
+          ]
+        ],
+        "symptom": [
+          [
+            7,
+            13
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1134",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            8,
+            16
+          ]
+        ],
+        "symptom": [
+          [
+            0,
+            7
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:203",
+      "asset": "C",
+      "fields": {
+        "component": [
+          [
+            8,
+            27
+          ],
+          [
+            11,
+            27
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3982",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            0,
+            4
+          ]
+        ],
+        "symptom": [
+          [
+            5,
+            9
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:4853",
+      "asset": "A",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            0,
+            25
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:641",
+      "asset": "A",
+      "fields": {
+        "component": [
+          [
+            7,
+            36
+          ],
+          [
+            14,
+            36
+          ],
+          [
+            28,
+            36
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1249",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            27,
+            36
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:4263",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            9,
+            27
+          ],
+          [
+            13,
+            27
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:5171",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            7,
+            12
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1929",
+      "asset": "B",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            9,
+            17
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:4145",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            15,
+            22
+          ]
+        ],
+        "symptom": [
+          [
+            9,
+            14
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:1697",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            9,
+            21
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:4601",
+      "asset": "B",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            0,
+            13
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2962",
+      "asset": "C",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            0,
+            17
+          ],
+          [
+            6,
+            17
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2000",
+      "asset": "C",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            7,
+            22
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:4603",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            17,
+            23
+          ]
+        ],
+        "symptom": [
+          [
+            9,
+            16
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            23
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:3980",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            15,
+            36
+          ],
+          [
+            15,
+            19
+          ]
+        ],
+        "symptom": [
+          [
+            9,
+            14
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:3391",
+      "asset": "B",
+      "fields": {
+        "component": [
+          [
+            10,
+            18
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": [
+          [
+            0,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "sample_id": "nestor:632",
+      "asset": "A",
+      "fields": {
+        "component": [
+          [
+            4,
+            13
+          ],
+          [
+            7,
+            13
+          ]
+        ],
+        "symptom": [
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:3946",
+      "asset": "B",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            7,
+            15
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2950",
+      "asset": "C",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            0,
+            10
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:1122",
+      "asset": "B",
+      "fields": {
+        "component": null,
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2808",
+      "asset": "A",
+      "fields": {
+        "component": [
+          [
+            0,
+            11
+          ]
+        ],
+        "symptom": null,
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:939",
+      "asset": "A",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            11,
+            23
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    },
+    {
+      "sample_id": "nestor:2974",
+      "asset": "C",
+      "fields": {
+        "component": null,
+        "symptom": [
+          [
+            0,
+            12
+          ]
+        ],
+        "alarm_code": null,
+        "historical_action": null
+      }
+    }
+  ]
+}

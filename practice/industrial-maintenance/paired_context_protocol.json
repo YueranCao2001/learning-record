@@ -1,0 +1,24 @@
+{
+  "version": "component-paired-context-v1",
+  "comparison": "Original pilot, hard-null treatment, and paired-context treatment. Original system prompt, Qwen3-4B NF4/BF16 and frozen greedy decoder.",
+  "training": {
+    "examples": 64,
+    "optimizer_steps": 8,
+    "component_null_rows_preserved_from_hard": 12,
+    "component_present_rows": 52,
+    "allowed_swap": "Replace a component-positive hard-training record with another positive record that matches a retained hard-null context. Do not use D or E."
+  },
+  "development": {
+    "archived": "The 56, 40 and 32 asset-D cohorts scored in the previous experiment. Replay one same-order eight-row batch per archived adapter and verify the full archived file fingerprint.",
+    "holdback": "Twenty-four new real asset-D records. Twelve context pairs, each with a component-null and an explicit-component work order. Exclude IDs and near-duplicate text against all three archived D cohorts."
+  },
+  "advancement_checks": {
+    "prior_hard_component_false_positives_decrease": "< pilot",
+    "prior_hard_positive_component_hits_preserved": ">= pilot",
+    "prior_fresh_positive_component_hits_preserved": ">= pilot",
+    "holdback_component_nulls_preserved": "False component fills <= pilot and schema-valid component nulls >= pilot.",
+    "holdback_positive_component_hits_preserved": ">= pilot",
+    "holdback_source_grounded_rows_preserved": ">= pilot"
+  },
+  "selection_scope": "All checks are development criteria. Keep device E separate."
+}
