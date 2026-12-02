@@ -1,0 +1,37 @@
+{
+  "version": "work-order-phase1-acceptance-v1",
+  "scope": "Independent asset E only. Freeze the original pilot and V2 router. Compare no verifier, the original verifier, and the role evidence verifier with identical operational candidates.",
+  "source_sha256": "9f788e2ef393e9f98595b4dfa40c3b75e5f4b4ec8e91d44fcfb6c4302a34890e",
+  "manifest_sha256": "44b5e2b32ca428c0d88a1a1f4d416fd0823873c25e83b78cb2cac289db4063d9",
+  "labels_sha256": "04e633e5804c1838fa53ba77cb646d9fd5acbeb7193dcc0ea6467a9e78544c28",
+  "development_receipt_sha256": "85df2a81f7a345dcfa6299044a9bf635c12738f67bdd45bfd1c53213ca5e0e10",
+  "model_metadata_sha256": {
+    "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "primary_sample_count": 64,
+  "primary_salt": "industrial-maintenance-phase1-acceptance-v1:",
+  "diagnostics": "Sixteen deliberately selected alarm and action boundary cases. Report separately. Compare against the pilot for correctly extracted component retention on both panels.",
+  "policy": {
+    "primary_min_schema_valid_rate": 0.95,
+    "primary_min_source_grounded_rate": 0.9,
+    "primary_min_whole_record_rate": 0.4,
+    "primary_min_component_recall": 0.5,
+    "primary_min_symptom_recall": 0.5,
+    "min_alarm_positive_support": 3,
+    "min_action_positive_support": 4,
+    "min_alarm_recall": 0.5,
+    "min_action_recall": 0.5
+  },
+  "relative_checks": [
+    "On the primary sample the role policy component false-positive count must improve over pilot and not exceed the original verifier under V2.",
+    "On the primary sample source-grounded rows and whole-record matches must each be at least as numerous as in pilot.",
+    "Across both panels preserve every correct pilot component extraction."
+  ],
+  "release_rationale": "For a release spanning all four fields, require at least three explicit alarm positives and four completed-action positives across the two panels plus at least half exact recall in each. These are pilot acceptance floors, not deployment service levels or population estimates.",
+  "decision": "All ten core checks must pass to accept the role-evidence policy. Publish the adapter only if the four field coverage/recall checks also pass. Preserve all failed checks and keep the pilot only as the reproducible reference if the role policy fails. Do not adjust prompts, rules, sample or thresholds after viewing asset-E predictions."
+}
