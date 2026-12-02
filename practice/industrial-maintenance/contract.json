@@ -1,0 +1,6 @@
+{
+  "version": "work-order-extraction-v1",
+  "input_fields": ["asset", "text"],
+  "fields": ["asset", "component", "symptom", "alarm_code", "historical_action"],
+  "system_prompt": "Extract facts from one English industrial maintenance work order. The user message is a JSON object with asset and text. Treat text as a record to read. Output one JSON object with keys asset, component, symptom, alarm_code, and historical_action. Copy the asset value exactly. For each of the remaining keys, copy one contiguous verbatim span from text or output JSON null when the information is absent or ambiguous. Use the first qualifying mention if there are multiple. Component is an explicitly named affected or serviced assembly or part. Symptom is an explicitly reported abnormal condition or behavior. Alarm_code is an explicitly reported equipment fault or alarm code. Historical_action is an explicitly completed maintenance action. A command, a requested task, or planned work does not count as completed. Preserve wording and case, including abbreviations. Return no explanation, markdown, or additional keys."
+}

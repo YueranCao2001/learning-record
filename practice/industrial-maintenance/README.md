@@ -1,0 +1,39 @@
+# 工业设备维修工单与手册助手
+
+项目第一阶段使用挖掘机的英文维修工单，验证小模型能否提取可回查的部件、现象、告警码和历史维修动作。第二阶段加入型号和版本明确的手册检索，验证答案与证据是否相符。工单里的 A–E 是匿名设备编号，型号、告警码释义和手册对应关系需要来自独立资料。[NIST 数据字段](https://pages.nist.gov/nestor/nestor/datasets/)
+
+## 工单抽取
+
+- 输入 JSON 包含外部提供的 `asset` 和工单文本 `text`。输出的 `asset` 原样复制。其余四个字段使用工单原文的连续片段，缺失填 `null`。
+- `historical_action` 记录原文中已完成的动作。计划更换、建议检查和约定未来工作都保留为待办语义。
+- `PMType`、成本和日期不进入模型。标注只根据模型可见的数据，避免把后台维修分类隐式当成已执行的动作。
+- 数据清单按设备切分，并剔除跨集合的重复或近重复描述。开发标注保存原文字符偏移。原始工单和完整模型输出留在本地，仓库归档来源指纹、参考偏移和逐条判分。
+
+[抽取协议](contract.json) · [数据清单](results/2026-12-02/data_manifest.json) · [开发集标注](results/2026-12-02/development_labels.json)
+
+## 模型对照
+
+抽取基线复用 4-bit NF4、BF16 计算的 Qwen3-4B-Instruct-2507 固定权重。用原始回复判严格 JSON，再判断字段是否有原文依据，最后按冻结标注核对语义。复制设备代号和识别空值的表现单独统计。实体微平均 F1 汇总四个抽取字段的非空预测与非空参考，防止缺失字段占比高时掩盖漏抽。
+
+首轮 48 条主开发工单的 JSON 与来源检查均为 48/48，整条正确 2/48，非空实体微 F1 为 2.06%。另外 8 条真实历史动作诊断中，5 个动作正例答对 2 个。部件字段是当前主要缺口，主集与诊断集一共 48 个正例，基座均输出空值。[基线摘要](results/2026-12-02/baseline_summary.json) · [开发集逐条判分](results/2026-12-02/development_scores.jsonl)
+
+后续对照采用相同输入和判分，比较基座、基座加检索、微调、微调加检索。手册问答另建样本，覆盖型号匹配、手册版本冲突与资料不足。缺少依据时输出待补信息或转人工。判断实体抽取和证据引用时分别保存失败分母和逐题记录。
+
+## 复现
+
+在仓库根目录执行。原始 CSV 使用 NIST 仓库的固定发布提交，SHA-256 为 `9f788e2ef393e9f98595b4dfa40c3b75e5f4b4ec8e91d44fcfb6c4302a34890e`。保存源文件时保留下载字节。输出参数使用新目录。基座从本地缓存加载，前一项目的模型协议锁定了权重修订和三个分片的 SHA-256。[固定版本原始 CSV](https://raw.githubusercontent.com/usnistgov/nestor/d5928c312e072760e39d1b1b2d24f37c32166756/nestor/datasets/excavators.csv)
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$source = '..\tmp\industrial-maintenance-20261202\nestor-raw.csv'
+$cache = '..\.hf-cache\intent-routing'
+$record = 'practice/industrial-maintenance/results/2026-12-02'
+$out = '..\tmp\industrial-maintenance-20261202\baseline-repro'
+$manifest = "${out}-manifest.json"
+& '..\.venv-intent\Scripts\python.exe' -B practice/industrial-maintenance/prepare_data.py --source $source --manifest $manifest
+& '..\.venv-intent\Scripts\python.exe' -B practice/industrial-maintenance/run_extraction_baseline.py --source $source --manifest $manifest --labels "$record/development_labels.json" --cache-dir $cache --output $out
+```
+
+[本地运行入口](run_extraction_baseline.py) · [12 月 2 日笔记](../../daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
+
+项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。

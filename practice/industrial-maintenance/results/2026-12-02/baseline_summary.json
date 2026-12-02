@@ -1,0 +1,136 @@
+{
+  "split": "development",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "quantization": {
+    "type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "bfloat16"
+  },
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "adapter": null,
+  "source_sha256": "9f788e2ef393e9f98595b4dfa40c3b75e5f4b4ec8e91d44fcfb6c4302a34890e",
+  "data_manifest_sha256": "44b5e2b32ca428c0d88a1a1f4d416fd0823873c25e83b78cb2cac289db4063d9",
+  "labels_sha256": "11d6bb25acf19d6e69fa07a38be662952c4546fa19a9c4d71bdda4872b600d4d",
+  "contract_sha256": "28b822747b665b9773e7b09d4fc8ec053806c17b80dc308b3da8238817345c84",
+  "base_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "code_sha256": {
+    "run_extraction_baseline.py": "ec3ece1286fbdea2d0371be7d92bd9990c990150db22cfb372a74314f87a8e4b",
+    "work_order_judge.py": "2868ed2bdba18413faaaa1774286354af2f1ad5f50b04b4926d09eb55ec24d07",
+    "prepare_data.py": "842b06c48c505645810507fbc9b2445be9671742f15b901c3d34710ad177bcf3",
+    "run_baseline.py": "f5c9341739f03668950cb7a6971be0f548d7f973da8f82bf7f4bd16c0402dbf9",
+    "run_qlora_smoke.py": "791386863651789f5ce859acdbc89284fbc7e31a19f4185e22ca7587bed76ab1"
+  },
+  "development_scores_sha256": "3799ff6a9601ff435d660f12f2698be96607251c1c536227fe68c9373d386054",
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "bitsandbytes": "0.48.2"
+    },
+    "generation_seconds": 16.7,
+    "peak_allocated_mib": 3836.1,
+    "peak_reserved_mib": 3900.0,
+    "prompt_tokens": {
+      "min": 198,
+      "p95": 206,
+      "max": 207
+    }
+  },
+  "metrics": {
+    "samples": {
+      "samples": 48,
+      "schema_valid": 48,
+      "source_grounded": 48,
+      "whole_record_match": 2,
+      "asset_match": 48,
+      "fields": {
+        "component": {
+          "gold_present": 40,
+          "predicted_present": 0,
+          "true_positive": 0,
+          "gold_absent_correct": 8,
+          "f1_present": 0.0
+        },
+        "symptom": {
+          "gold_present": 34,
+          "predicted_present": 22,
+          "true_positive": 1,
+          "gold_absent_correct": 13,
+          "f1_present": 0.03571428571428571
+        },
+        "alarm_code": {
+          "gold_present": 0,
+          "predicted_present": 1,
+          "true_positive": 0,
+          "gold_absent_correct": 47,
+          "f1_present": 0.0
+        },
+        "historical_action": {
+          "gold_present": 0,
+          "predicted_present": 0,
+          "true_positive": 0,
+          "gold_absent_correct": 48,
+          "f1_present": null
+        }
+      },
+      "micro_f1_present": 0.020618556701030927,
+      "reply_length_stop": 0
+    },
+    "diagnostics": {
+      "samples": 8,
+      "schema_valid": 8,
+      "source_grounded": 8,
+      "whole_record_match": 0,
+      "asset_match": 8,
+      "fields": {
+        "component": {
+          "gold_present": 8,
+          "predicted_present": 0,
+          "true_positive": 0,
+          "gold_absent_correct": 0,
+          "f1_present": 0.0
+        },
+        "symptom": {
+          "gold_present": 4,
+          "predicted_present": 0,
+          "true_positive": 0,
+          "gold_absent_correct": 4,
+          "f1_present": 0.0
+        },
+        "alarm_code": {
+          "gold_present": 0,
+          "predicted_present": 0,
+          "true_positive": 0,
+          "gold_absent_correct": 8,
+          "f1_present": null
+        },
+        "historical_action": {
+          "gold_present": 5,
+          "predicted_present": 4,
+          "true_positive": 2,
+          "gold_absent_correct": 2,
+          "f1_present": 0.4444444444444444
+        }
+      },
+      "micro_f1_present": 0.19047619047619047,
+      "reply_length_stop": 0
+    }
+  }
+}
