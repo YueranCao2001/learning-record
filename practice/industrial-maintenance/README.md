@@ -17,7 +17,7 @@
 
 首轮 48 条主开发工单的 JSON 与来源检查均为 48/48，整条正确 2/48，非空实体微 F1 为 2.06%。另外 8 条真实历史动作诊断中，5 个动作正例答对 2 个。部件字段是当前主要缺口，主集与诊断集一共 48 个正例，基座均输出空值。[基线摘要](results/2026-12-02/baseline_summary.json) · [开发集逐条判分](results/2026-12-02/development_scores.jsonl)
 
-**当前开发候选是原试训版**，即首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`。五组开发记录共涉及设备 D 的 184 条不同工单。设备 E 留作独立验收。[最近一轮对照](results/2026-12-02/component-verifier/verifier-summary.json)
+**当前开发候选是原试训版**，即首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`。六组开发记录共涉及设备 D 的 216 条不同工单。设备 E 留作独立验收。[最近一轮对照](results/2026-12-02/component-context-router/router-summary.json)
 
 后续独立的手册问答阶段会另建样本，覆盖型号匹配、版本冲突及资料不足，再比较基座、基座加检索、微调、微调加检索。缺少依据时输出待补信息或转人工。抽取与引用各自保存逐题记录及分母。
 
@@ -112,6 +112,16 @@ if ($LASTEXITCODE -ne 0) { throw '配对版训练失败' }
 
 ```powershell
 & $python -B "$project/evaluate_component_verifier.py" --source $source --cache-dir $cache --pilot $pilotReference --output "$work\component-verifier-repro"
+```
+
+## 上下文复核路由
+
+V2 在原形态条件之外加入编号、告警、测量、位置和运动语境。两种路由共用同一份裸基座复核输出，分别比较覆盖、误报修复和正确部件保留。逐条核对已归档的 184 条原试训版判分，再独立评分新冻结的设备 D 开发组。[上下文协议](component_context_protocol.json)
+
+V2 将新组误报触发覆盖从 1/6 提高到 2/6，两条复核均保留原值，最终误报仍为 6/16。旧 24 条配对组有一条正确部件被 V2 触发，并由复核保留。V2 通过 4/6 项开发门槛，原试训版继续作为候选。[冻结新组](results/2026-12-02/component-context-router/fresh_labels.json) · [对照报告](results/2026-12-02/component-context-router/router-summary.json) · [逐条路由与判分](results/2026-12-02/component-context-router/paired-scores.jsonl)
+
+```powershell
+& $python -B "$project/evaluate_component_context_router.py" --source $source --cache-dir $cache --pilot $pilotReference --output "$work\component-context-router-repro"
 ```
 
 项目复现代码、日志指标和笔记在公开 GitHub 归档。完成微调验收后，再把适配权重与模型卡发布到独立的 Hugging Face 私有模型仓库。

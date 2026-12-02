@@ -1,0 +1,25 @@
+{
+  "version": "component-context-routing-v2",
+  "base_policy": "Use the unchanged pilot and verifier prompt from component_verifier_protocol.json. V2 includes every V1 route before testing extra context patterns.",
+  "context_rules": {
+    "spaced_identifier_regex": "(?ai)[A-Z]{2,6}\\s+[0-9]{1,5}[A-Z]?",
+    "short_abbreviation_regex": "(?a)[A-Za-z]{2,4}(?:\\s+[A-Za-z]{2,4}){1,2}",
+    "alarm_prefix_regex": "(?ai)\\b(?:alarm|fault|error)(?:\\s+code)?\\s*[:#=-]?\\s*$",
+    "measurement_phrase_regex": "(?ai)(?:[A-Z]{2,12}\\s+){0,3}(?:temp|temperature|pressure|reading|rpm|flow|level|speed)\\s+(?:ch(?:annel)?\\s+)?[0-9]{1,4}[A-Z]?",
+    "location_preposition_regex": "(?ai)\\b(?:under|below|above|near|behind|beside|at|around)\\s+(?:(?:the|a|an)\\s+)?$",
+    "location_event_regex": "(?ai)\\b(?:leak(?:s|ing|age)?|drip(?:s|ping)?|fault|alarm|failure)\\b",
+    "motion_terms": ["crowd", "hoist", "lift", "rotate", "slew", "swing", "travel"],
+    "motion_followup_regex": "(?ai)^\\s+(?:over[ -]?temp(?:erature)?|overheat(?:ing)?|temp(?:erature)?|fault|fail(?:s|ed|ure)?|function|lost|slow|intermittent)\\b",
+    "context_characters": 96
+  },
+  "comparison": "Reuse the same bare-model verifier response wherever both routes trigger. Compare unchanged pilot, V1 verified, V2 shape-only and V2 verified. Only the component field may be cleared.",
+  "development": "Replay all 184 archived D records, then score 32 new balanced D records, with no old IDs or near-duplicate text. Keep E for independent evaluation.",
+  "advancement_checks": {
+    "fresh_false_positive_trigger_coverage_increases": true,
+    "fresh_component_false_positives_decrease": true,
+    "fresh_component_positive_regressions_zero": true,
+    "archived_component_positive_regressions_zero": true,
+    "fresh_source_grounded_rows_preserved": true,
+    "fresh_verifier_affirmatively_preserves_triggered_correct_positive": true
+  }
+}
