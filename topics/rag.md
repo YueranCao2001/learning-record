@@ -29,6 +29,7 @@
 - 2026-10-19 [引用充分性提示的单因素对照](../daily/2026/10/2026-10-19-citation-prompt-single-factor-comparison.md)
 - 2026-10-20 [引用候选提示的日期题退化](../daily/2026/10/2026-10-20-citation-prompt-date-regression.md)
 - 2026-10-21 [日期回归重复检查与微调阶段衔接](../daily/2026/10/2026-10-21-repeatability-review-and-sft-handoff.md)
+- 2026-12-03 [工业设备手册问答：BM25 检索、引用与拒答基线](../daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
 
 ## 当前项目阶段
 

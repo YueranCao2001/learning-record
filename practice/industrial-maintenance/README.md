@@ -19,7 +19,7 @@
 
 首轮 QLoRA 权重搭配原系统提示，报告中记为 `pilot`，保留为抽取基线。加 V2 路由与角色证据复核的方案记为 `role_verified`。七组开发记录覆盖设备 D 的 248 条工单。设备 E 的 64 条主样本和 16 条诊断已完成独立验收。角色版通过 8/10 项门槛，未达到误报改善条件，暂缓发布权重。[独立验收报告](results/2026-12-02/phase1-acceptance/acceptance-summary.json)
 
-后续独立的手册问答阶段会另建样本，覆盖型号匹配、版本冲突及资料不足，再比较基座、基座加检索、微调、微调加检索。缺少依据时输出待补信息或转人工。抽取与引用各自保存逐题记录及分母。
+第二阶段的手册问答从同一裸基座的有无检索对照开始。题目单独标注型号、版次、充分证据和拒答条件。抽取与引用各自保存逐题结果和分母。[手册问答基线](#第二阶段手册问答基线)
 
 ## 复现
 
@@ -145,3 +145,24 @@ V2 将新组误报触发覆盖从 1/6 提高到 2/6，两条复核均保留原�
 ```
 
 项目复现代码、日志指标和笔记在公开 GitHub 归档。适配权重保留在本地。独立发布门槛通过后，再准备模型卡并同步到 Hugging Face 私有模型仓库。
+
+## 第二阶段手册问答基线
+
+12 月 3 日用官方 MOVITRAC® LTE‑B+ 英文手册 `31965865/EN` 的 03/2024 版建立首个对照。14 个片段、18 道题冻结后完成 36 次本地生成。检索组 10/10 道可答题答对且引用充分，8 道证据不足题中有 3 道合法拒答，通过 3/6 项预定门槛。PDF、片段正文和模型完整回复留在本地。仓库归档题目、来源坐标、指纹与枚举判分。[厂商手册](https://download.sew-eurodrive.com/download/pdf/31965865.pdf) · [冻结题集](results/2026-12-03/manual-qa/cases.json) · [结果](results/2026-12-03/manual-qa/summary.json) · [12 月 3 日笔记](../../daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
+
+沿用上文的 `$project`、`$cache`、`$python` 和离线环境变量。将 `$pdfPython` 指向可导入 pdfplumber 0.11.9 的 Python，例如 Codex 内置工作区 Python。把厂商 PDF 下载到本地实验目录，保留原始字节。复跑使用新的输出文件和目录。
+
+```powershell
+$pdfPython = (Get-Command python).Source
+$manual = "$project/results/2026-12-03/manual-qa"
+$manualWork = '..\tmp\industrial-manual-20261203'
+$manualText = "$manualWork\passages-repro.json"
+$manualRun = "$manualWork\trial-repro"
+& $pdfPython -B "$project/prepare_manual_passages.py" --pdf "$manualWork\31965865.pdf" --protocol "$manual/protocol.json" --output $manualText
+if ($LASTEXITCODE -ne 0) { throw '手册片段重建失败' }
+& $python -B "$project/run_manual_qa_baseline.py" --protocol "$manual/protocol.json" --cases "$manual/cases.json" --passages $manualText --cache-dir $cache --output $manualRun
+if ($LASTEXITCODE -ne 0) { throw '手册问答基线生成失败' }
+$archivedRaw = (Get-Content -Encoding utf8 -Raw "$manual/run-receipt.json" | ConvertFrom-Json).raw_outputs_sha256
+if ((Get-FileHash -Algorithm SHA256 "$manualRun/outputs-local.jsonl").Hash -ne $archivedRaw) { throw '完整输出有变化，需重新核对作答与引用' }
+& $python -B "$project/review_manual_qa_baseline.py" --protocol "$manual/protocol.json" --cases "$manual/cases.json" --passages $manualText --run $manualRun --review "$manual/review.json" --output "$manualWork\scored-repro"
+```

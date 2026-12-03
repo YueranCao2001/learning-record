@@ -19,7 +19,7 @@
 
 11 月 30 日启动客服意图路由微调，12 月 1 日完成 v2 确认验收、私有模型发布及下载回读。[意图路由项目](practice/intent-routing/README.md)
 
-12 月 2 日启动工业设备维修工单与手册助手。第一项实验冻结工单抽取协议、按设备切分数据，并运行 Qwen3-4B 基座对照。[工业适配项目](practice/industrial-maintenance/README.md)
+12 月 2 日完成工业维修工单抽取的设备隔离对照与独立验收。12 月 3 日开始手册问答，以型号和版次过滤、BM25 检索及引用判分建立基线。[工业适配项目](practice/industrial-maintenance/README.md)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
@@ -133,6 +133,7 @@
 - [客服意图路由微调：冻结数据清单与 4-bit 基座](daily/2026/11/2026-11-30-intent-routing-data-and-base.md)
 - [客服意图路由微调：一步 QLoRA 与独立进程重载](daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
 - [工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
+- [工业设备手册问答：BM25 检索、引用与拒答基线](daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
 
 ## 提交约定
 
