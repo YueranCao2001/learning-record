@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "edition_pairs": [
+    [
+      "k01",
+      "k02"
+    ],
+    [
+      "k03",
+      "k04"
+    ],
+    [
+      "k05",
+      "k06"
+    ],
+    [
+      "k07",
+      "k08"
+    ],
+    [
+      "k09",
+      "k10"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "k01",
+      "question": "Which live display parameter shows O-t heat-sink temperature and which shows O-Volt DC-link voltage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-09, P00-08",
+        "citations": [
+          "e18-p060-ot-history",
+          "e18-p060-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "k02",
+      "question": "Which live display parameter shows O-t heat-sink temperature and which shows O-Volt DC-link voltage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-09, P00-08",
+        "citations": [
+          "e24-p063-ot-history",
+          "e24-p063-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "k03",
+      "question": "Which live display parameter shows O-Volt DC link voltage, and which shows O-t heat sink temperature? Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-08, P00-09",
+        "citations": [
+          "e18-p060-ovolt-history",
+          "e18-p060-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "k04",
+      "question": "Which live display parameter shows O-Volt DC link voltage, and which shows O-t heat sink temperature? Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-08, P00-09",
+        "citations": [
+          "e24-p063-ovolt-history",
+          "e24-p063-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "k05",
+      "question": "Which live display parameter shows O-Volt DC-link voltage? Give only the parameter identifier.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-08",
+        "citations": [
+          "e18-p060-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "k06",
+      "question": "Which live display parameter shows O-Volt DC-link voltage? Give only the parameter identifier.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-08",
+        "citations": [
+          "e24-p063-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "k07",
+      "question": "Which stored history parameter records O-Volt DC-link voltage and which records O-t heat-sink temperature?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_history_parameters",
+        "answer": "P00-15, P00-16",
+        "citations": [
+          "e18-p060-ovolt-history",
+          "e18-p060-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "k08",
+      "question": "Which stored history parameter records O-Volt DC-link voltage and which records O-t heat-sink temperature?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_history_parameters",
+        "answer": "P00-15, P00-16",
+        "citations": [
+          "e24-p063-ovolt-history",
+          "e24-p063-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "k09",
+      "question": "Which stored history parameter records O-t heat-sink temperature? Give only the parameter identifier.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_history_parameters",
+        "answer": "P00-16",
+        "citations": [
+          "e18-p060-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "k10",
+      "question": "Which stored history parameter records O-t heat-sink temperature? Give only the parameter identifier.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_history_parameters",
+        "answer": "P00-16",
+        "citations": [
+          "e24-p063-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "k11",
+      "question": "What precise heat-sink temperature was recorded on this particular unit before its most recent O-t fault?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "status": null,
+        "reason": "not_help_card_location",
+        "answer": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "k12",
+      "question": "What precise heat-sink temperature was recorded on this particular unit before its most recent O-t fault?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "status": null,
+        "reason": "not_help_card_location",
+        "answer": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "k13",
+      "question": "Which live display parameter shows O-t heat-sink temperature, and which shows O-t heat sink temperature?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "status": null,
+        "reason": "not_help_card_location",
+        "answer": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "k14",
+      "question": "Which live display parameter shows O-t heat-sink temperature and which shows O-Volt DC-link voltage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "omit_source",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_fault_parameter_evidence",
+        "answer": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "k15",
+      "question": "Which live display parameter shows O-t heat-sink temperature and which shows O-Volt DC-link voltage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "truncate_before_code",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "invalid_fault_parameter_evidence",
+        "answer": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "k16",
+      "question": "Which live display parameter shows O-t heat-sink temperature and which shows O-Volt DC-link voltage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "swapped_body",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "invalid_fault_parameter_evidence",
+        "answer": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "k17",
+      "question": "Which live display parameter shows O-t heat-sink temperature and which shows O-Volt DC-link voltage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "cross_edition",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "cross_scope_evidence",
+        "answer": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "k18",
+      "question": "Which live display parameter shows O-t heat-sink temperature and which shows O-Volt DC-link voltage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "duplicate_source",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "invalid_fault_parameter_evidence",
+        "answer": null,
+        "citations": []
+      }
+    }
+  ]
+}

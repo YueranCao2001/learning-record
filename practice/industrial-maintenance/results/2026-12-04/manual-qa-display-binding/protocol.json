@@ -1,0 +1,43 @@
+{
+  "version": "manual-qa-display-binding-v1",
+  "sha256": {
+    "manual-qa-display-binding/cases.json": "cc0247ac13f40cb87d37165621cf1f96e34353a144ac5bf37efb850722598912",
+    "manual-qa-multibatch-sources/protocol.json": "3ebba6b75c4ff8de3e332b36615c10ab785c3fd40beb18015e9e9e244c851b7f",
+    "manual-qa-multibatch-sources/constrained/summary.json": "cdae566e27157883bfc8cee9cb5c97d7251092a0f88c8f4ac27f718e73496a36",
+    "manual-qa-multibatch-sources/constrained/scores.jsonl": "cd76a194cda1726f4b5aff6e2f64105bf11bff6e0893521b868096c06d87bc93",
+    "manual-qa-live-mixed/summary.json": "f9e9401d563a2cda08bf17dbb35b13c74e9793b0d1faac7675ae0049f62f1253"
+  },
+  "lookup_reasons": {
+    "n05": "bound_history_parameters",
+    "n06": "bound_history_parameters",
+    "n07": "bound_display_parameters",
+    "n08": "bound_display_parameters",
+    "l03": "adapter_list_membership",
+    "l04": "adapter_list_membership"
+  },
+  "new_observations": {
+    "k11": [
+      "e18-p060-ot-history"
+    ],
+    "k12": [
+      "e24-p063-ot-history"
+    ]
+  },
+  "padded_width": 864,
+  "checks": {
+    "fresh": 12,
+    "older": 12,
+    "entry_lookups": 10,
+    "entry_passthrough": 3,
+    "new_injections": 5,
+    "old_injections": 9,
+    "matched_pairs": 5,
+    "diagnostic_batches": 4,
+    "candidate_batch_sizes": [
+      8,
+      6
+    ]
+  },
+  "evaluation": "One context-vs-neighbor diagnostic uses four fixed size-eight constrained GPU batches; l03 stays in slot 7. Use the same original system prompt and model for all four counterfactual cells. Candidate validation regenerates the remaining model-routed requests with the refusal constraint and scores both deterministic answers and fresh model outputs against frozen labels.",
+  "diagnostic_interpretation": "Report target response and evidence by cell. Added-context effect compares the two context payloads within each fixed peer group. Peer effect compares the two independent peer payload groups at a fixed context. Original peers include two fixed repeated requests to equalize batch shape; report this local factorial result without treating it as a full reproduction of the previous six-request batch."
+}

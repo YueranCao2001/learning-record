@@ -1,4 +1,4 @@
-"""Resolve explicit LT Shell adapter uniqueness from a reviewed complete list."""
+"""Resolve explicit LT Shell adapter questions from a reviewed complete list."""
 
 import re
 
@@ -14,6 +14,12 @@ QUESTION = re.compile(
     r"\?(?: Answer Yes or No only\.)?",
     re.IGNORECASE | re.ASCII,
 )
+MEMBERSHIP = re.compile(
+    rf"Does the LT Shell cable set C connection paragraph of this edition include "
+    rf"(?P<target>{TARGET_ADAPTER}) among its named interface adapters"
+    r"\?(?: Answer only Yes or No\.)?",
+    re.IGNORECASE | re.ASCII,
+)
 LIST_CLAUSE = re.compile(
     rf"\(cable set C\)\s+and\s+the\s+(?P<items>{ADAPTER}(?:\s+or\s+{ADAPTER})*)\s+interface\s+adapter"
     r"(?:\.|,\s+the inverter can be connected to the software\.)(?=\s|$)"
@@ -25,8 +31,9 @@ COORDINATES = ("page", "printed_page", "section")
 
 
 class LtShellUniquenessLookup:
-    def __init__(self, spec):
+    def __init__(self, spec, *, include_membership=False):
         self.model = spec["model"]
+        self.include_membership = include_membership
         editions = spec["editions"]
         if (
             type(spec["schema_version"]) is not int or spec["schema_version"] != 1
@@ -73,7 +80,13 @@ class LtShellUniquenessLookup:
     def resolve(self, case, passages):
         """Return a decision for an applicable question, otherwise return None."""
         question = case.get("question")
-        match = QUESTION.fullmatch(" ".join(question.split())) if isinstance(question, str) else None
+        if not isinstance(question, str):
+            return None
+        prompt = " ".join(question.split())
+        match = QUESTION.fullmatch(prompt)
+        membership = match is None and self.include_membership
+        if membership:
+            match = MEMBERSHIP.fullmatch(prompt)
         if match is None:
             return None
         edition = case.get("edition")
@@ -115,7 +128,9 @@ class LtShellUniquenessLookup:
         names = tuple(re.split(r"\s+or\s+", clause["items"]))
         if names != source["adapter_names"]:
             return refusal("invalid_adapter_evidence")
-        answer = "Yes" if names == (match["target"].upper(),) else "No"
-        return decision("lookup", "complete_adapter_list", {
-            "status": "answer", "answer": answer, "citations": [source["passage_id"]],
+        target = match["target"].upper()
+        matches = target in names if membership else names == (target,)
+        reason = "adapter_list_membership" if membership else "complete_adapter_list"
+        return decision("lookup", reason, {
+            "status": "answer", "answer": "Yes" if matches else "No", "citations": [source["passage_id"]],
         })
