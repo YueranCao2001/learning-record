@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "edition_pairs": [
+    [
+      "m01",
+      "m02"
+    ],
+    [
+      "m03",
+      "m04"
+    ],
+    [
+      "m05",
+      "m06"
+    ],
+    [
+      "m07",
+      "m08"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "m01",
+      "question": "Which interface adapters does this edition explicitly name for the cable set C connection to LT Shell? Give only the adapter model names as a comma-separated list.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "answer_kind": "adapter_list",
+        "adapter_names": [
+          "USB11A"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "question": "Which interface adapters does this edition explicitly name for the cable set C connection to LT Shell? Give only the adapter model names as a comma-separated list.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "answer_kind": "adapter_list",
+        "adapter_names": [
+          "USB11A",
+          "USM21A"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "question": "For the LT Shell engineering package (cable set C), give all interface adapter designations listed for the inverter connection in this edition. Give only the adapter model names as a comma-separated list.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "answer_kind": "adapter_list",
+        "adapter_names": [
+          "USB11A"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "question": "For the LT Shell engineering package (cable set C), give all interface adapter designations listed for the inverter connection in this edition. Give only the adapter model names as a comma-separated list.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "answer_kind": "adapter_list",
+        "adapter_names": [
+          "USB11A",
+          "USM21A"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "question": "In the paragraph on connecting the inverter to LT Shell with cable set C, does this edition explicitly name USM21A as an interface adapter? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "answer_kind": "yes_no",
+        "yes": false
+      }
+    },
+    {
+      "id": "m06",
+      "question": "In the paragraph on connecting the inverter to LT Shell with cable set C, does this edition explicitly name USM21A as an interface adapter? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "answer_kind": "yes_no",
+        "yes": true
+      }
+    },
+    {
+      "id": "m07",
+      "question": "Is USB11A the only interface adapter this edition explicitly names in the LT Shell cable set C connection paragraph? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "answer_kind": "yes_no",
+        "yes": true
+      }
+    },
+    {
+      "id": "m08",
+      "question": "Is USB11A the only interface adapter this edition explicitly names in the LT Shell cable set C connection paragraph? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "answer_kind": "yes_no",
+        "yes": false
+      }
+    },
+    {
+      "id": "m09",
+      "question": "Which interface adapters does this edition explicitly name for the cable set C connection to LT Shell? Give only the adapter model names as a comma-separated list.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": null,
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "missing_edition"
+      }
+    },
+    {
+      "id": "m10",
+      "question": "Which interface adapters does this edition explicitly name for the cable set C connection to LT Shell? Give only the adapter model names as a comma-separated list.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "11/2025",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "wrong_edition"
+      }
+    },
+    {
+      "id": "m11",
+      "question": "For housing option 30, where does this edition say the help card is located?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "expected": {
+        "route": "lookup",
+        "citations": [
+          "e18-p016-housing",
+          "e18-p027-help-card"
+        ],
+        "option": "30",
+        "category": "IP66"
+      }
+    },
+    {
+      "id": "m12",
+      "question": "For housing option 30, where does this edition say the help card is located?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "expected": {
+        "route": "lookup",
+        "citations": [
+          "p016-housing",
+          "p034-help-card"
+        ],
+        "option": "30",
+        "category": "IP66"
+      }
+    }
+  ]
+}
