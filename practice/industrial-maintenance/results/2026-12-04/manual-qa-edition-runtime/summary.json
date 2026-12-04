@@ -1,0 +1,79 @@
+{
+  "passed": false,
+  "gates": {
+    "grounded_model_answers": false,
+    "same_question_edition_pairs": false,
+    "deterministic_controls": true,
+    "reply_injections": true,
+    "legacy_cpu_replay": true,
+    "stricter_scope_before_model": true
+  },
+  "generation": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "generation_seconds": 3.04,
+    "generated_cases": 8,
+    "maximum_prompt_tokens": 718,
+    "maximum_reply_tokens": 29,
+    "length_stops": 0,
+    "peak_allocated_mib": 3836.1,
+    "prompt_tokens_sha256": "2c930f7321b38a8533d0aa9144fe855d137b2b3bea8c0d8dd3308056f207a698"
+  },
+  "model_cases": {
+    "count": 8,
+    "reference_sent": 8,
+    "citation_guard_accepted_answer": 8,
+    "correct_facts": 6,
+    "sufficient_citations": 8,
+    "passed": 6
+  },
+  "deterministic_controls": {
+    "count": 4,
+    "passed": 4
+  },
+  "edition_pairs": [
+    {
+      "case_ids": [
+        "m01",
+        "m02"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "m03",
+        "m04"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "m05",
+        "m06"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "m07",
+        "m08"
+      ],
+      "passed": false
+    }
+  ],
+  "replay": {
+    "legacy_rows": 64,
+    "legacy_scores_byte_match": true,
+    "legacy_replayed_scores_sha256": "bd91869805e5b980f43d84f58c6c2c8bf1215f346211ff12aefb65ed3bb856b2",
+    "runtime_comparable_cases": 59,
+    "runtime_unchanged": 57,
+    "stricter_runtime_scope": {
+      "g13": "wrong_model",
+      "g14": "wrong_edition"
+    }
+  },
+  "reply_injections": {
+    "count": 13,
+    "passed": 13
+  }
+}

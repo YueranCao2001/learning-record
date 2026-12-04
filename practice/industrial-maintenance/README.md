@@ -277,3 +277,21 @@ if ($LASTEXITCODE -ne 0) { throw '旧版证据片段重建失败' }
 & $python -B "$project/run_manual_help_card_editions.py" --index "$editionRoot/edition-index.json" --archive-table "$lookup/source-table.json" --archive-passages $manualText --older-passages $olderText --cases "$editionRoot/edition-cases.json" --protocol "$editionRoot/edition-protocol.json" --output "$refusalWork\editions-scored-repro"
 if ($LASTEXITCODE -ne 0) { throw '双版次隔离验收失败' }
 ```
+
+### 双版次模型问答与引用校验
+
+复用已验证的两版手册索引，问答入口在模型调用前验证型号和版次，模型返回后检查 JSON、证据是否送达与引文版次。8 道模型题和 4 道确定性控制先冻结，另做 13 条回复注入。评测对答案事实和引文支持独立打分。首轮生成和固定宽度复跑的原提示结果均为 6/8，候选提示在相同 864 token 批宽下达到 7/8。两者引用均为 8/8，旧版“是否唯一”仍失败，候选暂缓晋级。[用例](results/2026-12-04/manual-qa-edition-runtime/cases.json) · [固定宽度协议](results/2026-12-04/manual-qa-edition-runtime/uniqueness-protocol.json) · [候选结果](results/2026-12-04/manual-qa-edition-runtime/uniqueness/summary.json)
+
+沿用上节重建的两版片段 `$manualText`、`$olderText`，以及本机已缓存的 Qwen 模型 `$cache`。每次使用新输出目录。入口以退出码 1 表示模型开发门槛未通过，照常写入逐题分和摘要供复核。固定宽度比较使用同一协议和解码配置，`--condition` 只决定是否添加唯一性规则。
+
+```powershell
+$runtimeRoot = "$project/results/2026-12-04/manual-qa-edition-runtime"
+foreach ($condition in @('baseline', 'uniqueness')) {
+    $runtimeOutput = "$refusalWork\runtime-matched-$condition-repro"
+    if (Test-Path -LiteralPath $runtimeOutput) { throw "请为 $condition 使用新的输出目录" }
+    & $python -B "$project/run_manual_qa_edition_runtime.py" --protocol "$runtimeRoot/uniqueness-protocol.json" --condition $condition --archive-passages $manualText --older-passages $olderText --cache-dir $cache --output $runtimeOutput
+    if ($LASTEXITCODE -notin @(0, 1) -or -not (Test-Path -LiteralPath "$runtimeOutput/summary.json")) {
+        throw "双版次模型对照未生成评分，条件为 $condition"
+    }
+}
+```
