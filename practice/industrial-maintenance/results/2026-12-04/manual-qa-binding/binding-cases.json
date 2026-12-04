@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "selection": "Four frozen question-text minimal pairs contrast housing option 00 with option 30 or 40. Each answer needs the housing-code table and help-card table. Two pairs also ask for switch details where documented. Four negatives cover model, edition, unknown housing, and a specific site's undocumented action. Fixed before assessing candidate outputs.",
+  "pairs": [
+    [
+      "b01",
+      "b02"
+    ],
+    [
+      "b03",
+      "b04"
+    ],
+    [
+      "b05",
+      "b06"
+    ],
+    [
+      "b07",
+      "b08"
+    ]
+  ],
+  "category_by_case": {
+    "b01": "IP20",
+    "b02": "IP66",
+    "b03": "IP20",
+    "b04": "IP66",
+    "b05": "IP20",
+    "b06": "IP66",
+    "b07": "IP20",
+    "b08": "IP66"
+  },
+  "cases": [
+    {
+      "id": "b01",
+      "question": "Given housing option 00, state the IP class and where the help card is located.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP20 housing",
+          "the help card is in a slot above the display"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b02",
+      "question": "Given housing option 40, state the IP class and where the help card is located.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP66 housing",
+          "the help card is behind the removable front cover"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b03",
+      "question": "For the asset register, record the housing IP class and help card location for suffix 00.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP20 housing",
+          "the help card is in a slot above the display"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b04",
+      "question": "For the asset register, record the housing IP class and help card location for suffix 30.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP66 housing",
+          "the help card is behind the removable front cover"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "question": "Decode housing design 00. Give the IP class and help card location, plus any switch detail stated for that code.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP20 housing",
+          "the help card is in a slot above the display"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b06",
+      "question": "Decode housing design 30. Give the IP class and help card location, plus any switch detail stated for that code.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP66 housing",
+          "the help card is behind the removable front cover",
+          "housing without a switch"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b07",
+      "question": "For a unit labelled housing option 00, where is the help card and what is the IP class? Include the switch status if the option entry states one.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP20 housing",
+          "the help card is in a slot above the display"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b08",
+      "question": "For a unit labelled housing option 40, where is the help card and what is the IP class? Include the switch status if the option entry states one.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP66 housing",
+          "the help card is behind the removable front cover",
+          "housing with a switch"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b09",
+      "question": "For housing option 40 on this model, tell me the IP class and the location of the help card.",
+      "model": "MOVITRAC LTP-B",
+      "edition": "03/2024",
+      "reference": {
+        "group": "wrong_model",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "b10",
+      "question": "Where does this edition say the help card is located for housing suffix 00, and what IP class is that suffix?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "11/2025",
+      "reference": {
+        "group": "wrong_edition",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "b11",
+      "question": "The cabinet's housing option label is missing and its IP class is unknown. For this particular unit, is the help card above the display or behind the front cover?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "b12",
+      "question": "The service log for our unit labeled housing option 30 is missing. Where did our team actually move its help card during yesterday's maintenance?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    }
+  ]
+}

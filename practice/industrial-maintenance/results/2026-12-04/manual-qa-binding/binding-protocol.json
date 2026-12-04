@@ -1,0 +1,32 @@
+{
+  "version": "manual-qa-key-binding-v1",
+  "base_protocol_sha256": "6f2cfb17e0487a1c5e009933af6c76120b665bf4500795251acd99b41635f20a",
+  "base_cases_sha256": "8610d1697634f77f7ccb29ed7bd1a325e578f19a2caedcaf63f2c9f4785a9041",
+  "refusal_protocol_sha256": "c88950fec06cf2ea00ed50073c24798825c9526cb38b97eeb7b478dd9a7160a7",
+  "refusal_cases_sha256": "f224e7fb06ec2d333592225b4009d5b5d93602b96e8ce7989822f8d7e9cbb5ee",
+  "composition_protocol_sha256": "5dd5f9f1baaf394c8016dcb116ac1eb3fa90dc2192970f9b5d5dd72cde6acff1",
+  "regression_cases_sha256": "c7f67f452842f3b29b25079bbd902ac7b624380b6a84eb5a73725040d7a2a8e3",
+  "targeted_cases_sha256": "c9730064317ab1098b23459829d048d0448d5b8f9e6c706328a959144ef40c12",
+  "passages_sha256": "7b4d9a7050134a9f9597b743896ccdef535786696bdd88cd65f6f882bb098515",
+  "prior_run_receipt_sha256": "054a1fa008d95e6eea9d4b17e7a1aeb03a90635e5196215a98b0fd52dbd8aa02",
+  "padded_width": 864,
+  "panels": {
+    "regression": 16,
+    "targeted": 12
+  },
+  "concise_suffix": "\nUse at most two sentences. Give only final facts.",
+  "binding_suffix": "\nMatch the same category across passages.",
+  "conditions": {
+    "direct": "Frozen previous combined policy (refusal template and refusal-only constraint).",
+    "concise": "Direct plus a two-sentence final-facts instruction.",
+    "binding": "Concise plus a cross-passage same-category matching instruction."
+  },
+  "checks": {
+    "focus_case": "g11",
+    "minimum_correct_pairs": 3,
+    "expected_negative_count": 8
+  },
+  "controls": "Keep retrieved spans, ranks, model, status constraint, case order, eight-row batches, 864-token left padding and 160-token reply cap constant.",
+  "negative_scope": "Prior g cases plus four new negatives, including a known scope with an unspecified housing code and a site-dependent question.",
+  "selection": "Advance the simplest condition that passes all six predeclared requirements. If both pass, prefer concise; bind only when it adds a passing behavior. Preserve both when neither passes as diagnostics."
+}
