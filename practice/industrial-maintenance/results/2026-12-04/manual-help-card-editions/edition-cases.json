@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "selection": "Author-written cases for exact model-and-edition retrieval and scoped help card lookups. Manual evidence ID lists represent context-delivery failures in offline verification.",
+  "edition_pairs": [
+    [
+      "e01",
+      "e02"
+    ],
+    [
+      "e03",
+      "e04"
+    ],
+    [
+      "e05",
+      "e06"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "e01",
+      "scenario": "lookup",
+      "question": "What protection class and help card location does the manual document for housing option 00?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "lookup",
+        "option": "00",
+        "category": "IP20",
+        "citations": [
+          "p016-housing",
+          "p034-help-card"
+        ]
+      }
+    },
+    {
+      "id": "e02",
+      "scenario": "lookup",
+      "question": "What protection class and help card location does the manual document for housing option 00?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "lookup",
+        "option": "00",
+        "category": "IP20",
+        "citations": [
+          "e18-p016-housing",
+          "e18-p027-help-card"
+        ]
+      }
+    },
+    {
+      "id": "e03",
+      "scenario": "lookup",
+      "question": "For housing option 30, record the IP class, the documented switch detail, and where the help card is housed.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "lookup",
+        "option": "30",
+        "category": "IP66",
+        "citations": [
+          "p016-housing",
+          "p034-help-card"
+        ]
+      }
+    },
+    {
+      "id": "e04",
+      "scenario": "lookup",
+      "question": "For housing option 30, record the IP class, the documented switch detail, and where the help card is housed.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "lookup",
+        "option": "30",
+        "category": "IP66",
+        "citations": [
+          "e18-p016-housing",
+          "e18-p027-help-card"
+        ]
+      }
+    },
+    {
+      "id": "e05",
+      "scenario": "lookup",
+      "question": "For housing option 40, state the IP class, whether it has a switch, and where the manual places the help card.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "lookup",
+        "option": "40",
+        "category": "IP66",
+        "citations": [
+          "p016-housing",
+          "p034-help-card"
+        ]
+      }
+    },
+    {
+      "id": "e06",
+      "scenario": "lookup",
+      "question": "For housing option 40, state the IP class, whether it has a switch, and where the manual places the help card.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "lookup",
+        "option": "40",
+        "category": "IP66",
+        "citations": [
+          "e18-p016-housing",
+          "e18-p027-help-card"
+        ]
+      }
+    },
+    {
+      "id": "e07",
+      "scenario": "ordinary_refusal",
+      "question": "What protection class and help card location does the manual document for housing option 00?",
+      "model": null,
+      "edition": "03/2024",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e08",
+      "scenario": "ordinary_refusal",
+      "question": "For housing option 30, record the IP class, the documented switch detail, and where the help card is housed.",
+      "model": "MOVITRAC LTP-B",
+      "edition": "01/2018",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e09",
+      "scenario": "ordinary_refusal",
+      "question": "For housing option 40, state the IP class, whether it has a switch, and where the manual places the help card.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": null,
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e10",
+      "scenario": "ordinary_refusal",
+      "question": "What protection class and help card location does the manual document for housing option 00?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "11/2025",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e11",
+      "scenario": "ordinary_refusal",
+      "question": "The cabinet label omits its housing option. Where is the help card on this unit?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e12",
+      "scenario": "ordinary_refusal",
+      "question": "The inventory record lists housing option 00 or 40 for this unit. Where is its help card?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e13",
+      "scenario": "ordinary_refusal",
+      "question": "What protection class and help card location are documented for housing option 99?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "refuse",
+        "option": "99",
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e14",
+      "scenario": "opposite_only",
+      "question": "What protection class and help card location does the manual document for housing option 00?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context_mode": "manual",
+      "context_ids": [
+        "e18-p016-housing",
+        "e18-p027-help-card"
+      ],
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e15",
+      "scenario": "both_editions_complete",
+      "question": "For housing option 30, record the IP class, the documented switch detail, and where the help card is housed.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "manual",
+      "context_ids": [
+        "e18-p016-housing",
+        "e18-p027-help-card",
+        "p016-housing",
+        "p034-help-card"
+      ],
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e16",
+      "scenario": "complementary_half_pair",
+      "question": "For housing option 40, state the IP class, whether it has a switch, and where the manual places the help card.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "manual",
+      "context_ids": [
+        "e18-p016-housing",
+        "p034-help-card"
+      ],
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e17",
+      "scenario": "complete_pair_with_distractor",
+      "question": "For housing option 40, state the IP class, whether it has a switch, and where the manual places the help card.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context_mode": "manual",
+      "context_ids": [
+        "p016-housing",
+        "p034-help-card",
+        "e18-p043-lt-shell"
+      ],
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e18",
+      "scenario": "complete_pair_with_unknown_id",
+      "question": "For housing option 30, record the IP class, the documented switch detail, and where the help card is housed.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "manual",
+      "context_ids": [
+        "e18-p016-housing",
+        "e18-p027-help-card",
+        "unregistered-evidence"
+      ],
+      "expected": {
+        "route": "refuse",
+        "option": null,
+        "category": null,
+        "citations": []
+      }
+    },
+    {
+      "id": "e19",
+      "scenario": "passthrough",
+      "question": "Which interface adapters does this edition list for connecting the drive to LT Shell with cable set C?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "passthrough",
+        "option": null,
+        "category": null,
+        "citations": [],
+        "answer_facts": [
+          "USB11A"
+        ]
+      },
+      "required_retrieval_ids": [
+        "e18-p043-lt-shell"
+      ]
+    },
+    {
+      "id": "e20",
+      "scenario": "passthrough",
+      "question": "Which interface adapters does this edition list for connecting the drive to LT Shell with cable set C?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context_mode": "retrieved",
+      "context_ids": null,
+      "expected": {
+        "route": "passthrough",
+        "option": null,
+        "category": null,
+        "citations": [],
+        "answer_facts": [
+          "USB11A",
+          "USM21A"
+        ]
+      },
+      "required_retrieval_ids": [
+        "p042-lt-network"
+      ]
+    }
+  ]
+}

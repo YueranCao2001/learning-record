@@ -1,0 +1,18 @@
+{
+  "version": "manual-help-card-editions-v1",
+  "index_sha256": "ffba13a4cb701e9a54b29b529ed04ac401002ae085fe8679184f906f486e7496",
+  "archive_table_sha256": "e90f0101a39c89da2b6a16924faac87aa9a637076c1ecf4fa677e7c60843b760",
+  "archive_passages_sha256": "7b4d9a7050134a9f9597b743896ccdef535786696bdd88cd65f6f882bb098515",
+  "older_passages_sha256": "4c5b4f69dc0ebcba97a089555815fa24543bb5465c4f31c037e2b40430d19f9e",
+  "cases_sha256": "fc4d60433d027ec34640a861c9d262ff08222ec1e2190a79c5c160d1933fa12a",
+  "archive_sha256": {
+    "results/2026-12-04/manual-refusal-composition/targeted-cases.json": "c7f67f452842f3b29b25079bbd902ac7b624380b6a84eb5a73725040d7a2a8e3",
+    "results/2026-12-04/manual-qa-binding/binding-cases.json": "c9730064317ab1098b23459829d048d0448d5b8f9e6c706328a959144ef40c12",
+    "results/2026-12-04/manual-help-card/lookup-cases.json": "35d168e4efa604d745a17b5281ec433b9bbb7ee4ee90e708130c5761f5bad76b",
+    "results/2026-12-04/manual-help-card/scores.jsonl": "ddf3f7f0836dac01c49d7484beace79e686ee5254e1b9b7416986d17f3aa385f"
+  },
+  "top_k": 3,
+  "evaluation": "CPU evaluation of exact model and edition scope, direct lookup, controlled evidence injection and replay of retrieval/lookup for the frozen 44 cases.",
+  "control": "Rank the same 17 passages with the edition label collapsed only for the eight clean lookup or retrieval-probe questions. Count exposure to foreign evidence; no answer generation.",
+  "acceptance": "20 edition cases, 44 unchanged archive cases, all five injected refusals, zero cross-edition citations, three distinct-citation question pairs, and both edition-specific adapter fact checks."
+}
