@@ -175,10 +175,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("protocol", "archive-passages", "older-passages", "extension-passages", "cache-dir", "output"):
         parser.add_argument(f"--{arg}", type=Path, required=True)
+    parser.add_argument("--refusal-comparison", type=Path)
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError("Use a fresh output directory")
     protocol = read_json(args.protocol)
+    constraint = PROJECT / "run_manual_qa_refusal.py"
+    comparison = None if args.refusal_comparison is None else read_json(args.refusal_comparison)
+    if comparison is not None and (
+        comparison["base_protocol_sha256"] != sha256(args.protocol)
+        or comparison["refusal_constraint_sha256"] != sha256(constraint)
+    ):
+        raise ValueError("The refusal comparison requires the original protocol and constraint code")
     (
         prompt, base, model_protocol, digests, index, lookup, top_k, fixture, old_cases, original_requests,
         lookup_spec, original_passages, fault_fixture,
@@ -189,7 +197,10 @@ def main():
     routed = time.perf_counter()
     outputs, measurements = generate(
         requests, prompt, base, model_protocol, args.cache_dir, protocol["padded_width"], time_batches=True,
+        constrain_refusal=comparison is not None,
     )
+    if comparison is not None and measurements["prompt_tokens_sha256"] != comparison["prompt_tokens_sha256"]:
+        raise ValueError("The refusal comparison must preserve the original generation inputs")
     fresh = [score_fresh(index, case, requests[case["id"]], outputs.get(case["id"])) for case in fresh_cases]
     prior = score_live(index, old_cases, requests, outputs)
     for row in prior:
@@ -207,6 +218,8 @@ def main():
         end_to_end_seconds=round(finished - started, 3),
     )
     summary = summarize(fixture, fresh, prior, faults, outputs, measurements, requests, protocol["checks"], protocol["padded_width"])
+    if comparison is not None:
+        summary["condition"] = "refusal_constrained"
     args.output.mkdir(parents=True, exist_ok=False)
     raw_path = args.output / "outputs-local.jsonl"
     result_path = args.output / "scores.jsonl"
@@ -223,7 +236,9 @@ def main():
             PROJECT / "run_manual_qa_edition_runtime.py", PROJECT / "run_manual_qa_live_mixed.py",
             PROJECT / "run_manual_qa_lt_shell_uniqueness.py", MODEL_PROJECT / "run_baseline.py",
             MODEL_PROJECT / "run_qlora_smoke.py", RAG_PROJECT / "retrieval.py",
+            *((constraint,) if comparison is not None else ()),
         )},
+        **({"comparison_sha256": sha256(args.refusal_comparison)} if comparison is not None else {}),
         "model_id": model_protocol["model_id"], "model_revision": model_protocol["model_revision"],
         "weights_sha256": model_protocol["weights_sha256"], "quantization": model_protocol["quantization"],
         "adapter": None, "decoding": base["decoding"], "top_k": top_k,

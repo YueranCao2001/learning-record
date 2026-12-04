@@ -107,6 +107,9 @@ class _MeasuredGenerator:
         self.synchronize = synchronize
         self.batches = []
 
+    def get_output_embeddings(self):
+        return self.model.get_output_embeddings()
+
     def generate(self, **kwargs):
         if self.synchronize is not None:
             self.synchronize(self.device)
@@ -124,7 +127,8 @@ class _MeasuredGenerator:
         return output
 
 
-def generate(requests, system_prompt, base, model_protocol, cache, fixed_width, *, time_batches=False):
+def generate(requests, system_prompt, base, model_protocol, cache, fixed_width, *,
+             time_batches=False, constrain_refusal=False):
     """Generate model-routed cases, optionally timing each synchronized model.generate call."""
     import torch
     from huggingface_hub import snapshot_download
@@ -177,9 +181,17 @@ def generate(requests, system_prompt, base, model_protocol, cache, fixed_width, 
     torch.cuda.synchronize()
     model_load_seconds = round(time.perf_counter() - loading_started, 3)
     measured = _MeasuredGenerator(model, torch.cuda.synchronize if time_batches else None)
+    prefix = None
+    if constrain_refusal:
+        from run_manual_qa_refusal import RefusalPrefix, generate_constrained
+
+        prefix = RefusalPrefix(tokenizer, config.eos_token_id, decoding["max_new_tokens"])
     started = time.perf_counter()
     with torch.inference_mode():
-        outputs = list(generate_replies(measured, padder, batch, config, decoding))
+        if prefix is None:
+            outputs = list(generate_replies(measured, padder, batch, config, decoding))
+        else:
+            outputs = list(generate_constrained(measured, padder, batch, config, decoding, prefix))
     torch.cuda.synchronize()
     seconds = round(time.perf_counter() - started, 3)
     if [row["sample_id"] for row in outputs] != [row[0] for row in batch]:
@@ -206,6 +218,7 @@ def generate(requests, system_prompt, base, model_protocol, cache, fixed_width, 
         "length_stops": sum(row["stop_reason"] != "eos" for row in outputs),
         "peak_allocated_mib": round(torch.cuda.max_memory_allocated() / (2 ** 20), 1),
         "prompt_tokens_sha256": hashlib.sha256(token_bytes).hexdigest(),
+        **({"refusal_prefix": prefix.metadata()} if prefix is not None else {}),
     }
 
 
