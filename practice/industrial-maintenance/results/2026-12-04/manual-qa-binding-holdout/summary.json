@@ -1,0 +1,199 @@
+{
+  "passed": true,
+  "gates": {
+    "holdout_lookups": true,
+    "partial_evidence_refusals": true,
+    "lookup_distractor_controls": true,
+    "clean_model_targets": true,
+    "augmented_model_targets": true,
+    "field_observation_slots": true,
+    "edition_pairs": true,
+    "real_previous_regression": true
+  },
+  "lookup": {
+    "cases": 10,
+    "passed": 10
+  },
+  "early_refusal": {
+    "cases": 2,
+    "passed": 2
+  },
+  "entry_context_pairs": [
+    {
+      "case_ids": [
+        "h01",
+        "h11"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "h02",
+        "h12"
+      ],
+      "passed": true
+    }
+  ],
+  "model_context_pairs": [
+    {
+      "case_ids": [
+        "h13",
+        "h17"
+      ],
+      "reference_only_passed": true,
+      "same_edition_distractor_passed": true,
+      "reference_only_status": "answer",
+      "same_edition_distractor_status": "answer"
+    },
+    {
+      "case_ids": [
+        "h14",
+        "h18"
+      ],
+      "reference_only_passed": true,
+      "same_edition_distractor_passed": true,
+      "reference_only_status": "answer",
+      "same_edition_distractor_status": "answer"
+    }
+  ],
+  "field_observation_slots": {
+    "cases": 12,
+    "passed": 12
+  },
+  "edition_pairs": [
+    {
+      "case_ids": [
+        "h01",
+        "h02"
+      ],
+      "panel": "entry",
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "h03",
+        "h04"
+      ],
+      "panel": "entry",
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "h07",
+        "h08"
+      ],
+      "panel": "entry",
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "h09",
+        "h10"
+      ],
+      "panel": "entry",
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "h11",
+        "h12"
+      ],
+      "panel": "entry",
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "h13",
+        "h14"
+      ],
+      "panel": "model_fallback",
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "h15",
+        "h16"
+      ],
+      "panel": "model_fallback",
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "h17",
+        "h18"
+      ],
+      "panel": "model_fallback",
+      "passed": true
+    }
+  ],
+  "previous_regression": {
+    "passed": true,
+    "previous_fresh": 12,
+    "previous_old": 12,
+    "previous_entry_cases": 18,
+    "previous_evidence_injections": 9,
+    "previous_field_observations": 2,
+    "score_bytes_match": true,
+    "candidate_output_bytes_match": true,
+    "diagnostic_output_bytes_match": true
+  },
+  "model_measurements": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "generation_seconds": 6.151,
+    "generated_cases": 16,
+    "model_generate_calls": 2,
+    "generation_batches": [
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 1,
+        "model_generate_seconds": 3.301156,
+        "case_ids": [
+          "holdout-1-1",
+          "holdout-1-2",
+          "holdout-1-3",
+          "holdout-1-4",
+          "holdout-1-5",
+          "holdout-1-6",
+          "holdout-1-7",
+          "holdout-1-8"
+        ]
+      },
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 2,
+        "model_generate_seconds": 2.84449,
+        "case_ids": [
+          "holdout-2-1",
+          "holdout-2-2",
+          "holdout-2-3",
+          "holdout-2-4",
+          "holdout-2-5",
+          "holdout-2-6",
+          "holdout-2-7",
+          "holdout-2-8"
+        ]
+      }
+    ],
+    "model_load_seconds": 9.26,
+    "padded_batch_widths": [
+      864,
+      864
+    ],
+    "maximum_prompt_tokens": 632,
+    "maximum_reply_tokens": 23,
+    "length_stops": 0,
+    "peak_allocated_mib": 4054.7,
+    "prompt_tokens_sha256": "f2e6721908a2148c2860e3d3f3639dcb33406338cf5261dbe7a29b879da878cb",
+    "refusal_prefix": {
+      "shared_status_prefix_tokens": 3,
+      "unrestricted_answer_after_tokens": 5,
+      "forced_abstention_tokens_before_eos": 15,
+      "forced_abstention_finish_token_id": 151645
+    },
+    "generation_and_scoring_wall_seconds": 22.419
+  },
+  "fixture_cases": 18
+}

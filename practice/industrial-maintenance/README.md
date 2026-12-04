@@ -354,3 +354,15 @@ $bindingRoot = "$project/results/2026-12-04/manual-qa-display-binding"
 & $python -B "$project/run_manual_qa_display_binding.py" --protocol "$bindingRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --extension-passages $extensionText --cache-dir $cache --output "$refusalWork\display-binding-repro"
 if ($LASTEXITCODE -ne 0) { throw '显示参数绑定或回归验收未通过，检查摘要和逐题评分' }
 ```
+
+### 独立留出验收与同版无关证据配对
+
+留出 18 个新用例，共覆盖 8 项验收门槛。10 条查表、2 条缺证据调用前拒答均通过。固定 8 × 864 的两个 GPU 批次中，两道适配器问法在只提供已检索参考片段与额外追加同版无关片段时均回答正确。两道现场读数题使用固定重复槽位，12 次模型回复均为合法拒答。完整旧套件重新生成后，原始输出和逐题评分与归档字节一致。[冻结题集](results/2026-12-04/manual-qa-binding-holdout/cases.json) · [协议](results/2026-12-04/manual-qa-binding-holdout/protocol.json) · [结果](results/2026-12-04/manual-qa-binding-holdout/summary.json)
+
+使用上一节在本机重新运行的 `display-binding-repro` 目录作为历史回归凭据。脚本核对真实生成文件的指纹，再运行两种留出上下文，使用新的输出目录。提交结果时公开评分、摘要与运行指纹。
+
+```powershell
+$holdoutRoot = "$project/results/2026-12-04/manual-qa-binding-holdout"
+& $python -B "$project/run_manual_qa_binding_holdout.py" --protocol "$holdoutRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --extension-passages $extensionText --cache-dir $cache --regression-run "$refusalWork\display-binding-repro" --output "$refusalWork\binding-holdout-repro"
+if ($LASTEXITCODE -ne 0) { throw '留出验收未通过，检查对照摘要和逐题评分' }
+```
