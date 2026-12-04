@@ -1,0 +1,50 @@
+{
+  "version": "manual-qa-new-chapter-v1",
+  "sha256": {
+    "manual-qa-new-chapter/cases.json": "f1e812d1a9297357f55d3932708f16117adb764d396d4c086fd3e4b2f6483800",
+    "manual-qa-new-chapter/sources.json": "704c7fd6b74bf04a12a309c8b0826dc29ca585aa981547c134aeddfc0e61c076",
+    "manual-qa-binding-holdout/protocol.json": "d81d116ba4f8fc0f80926711b87dec8841675c6134d88caf14ee5ceea0c43f68",
+    "manual-qa-binding-holdout/cases.json": "f27d2d9c7f0b96cf5974b1aca6d3daedcb8565cf5e16dbfa1fa917b3d3b56957",
+    "manual-qa-binding-holdout/summary.json": "4f978d34440158393eea881a37cd3b8300daedded9397c88b8268ce82a666291",
+    "manual-qa-binding-holdout/scores.jsonl": "d6335e5bf590958d450d924a9fb98cba891e69ff2118729cc34292ca979e81ce",
+    "manual-qa-display-binding/protocol.json": "c4d5c53158722ea872fd58f0dcfd1e3943478096ffcca469ded065df27addeff",
+    "manual-qa-display-binding/cases.json": "cc0247ac13f40cb87d37165621cf1f96e34353a144ac5bf37efb850722598912",
+    "manual-qa-display-binding/summary.json": "aa1019630522087b061a966f294ecc32d4e4c960e95ff1fbc9cc82463b6469e0",
+    "manual-qa-display-binding/scores.jsonl": "842490339967157d067a0e66184a1d3d222aa04d8f85506aa691679ddf163b14",
+    "manual-qa-multibatch-sources/protocol.json": "3ebba6b75c4ff8de3e332b36615c10ab785c3fd40beb18015e9e9e244c851b7f"
+  },
+  "checks": {
+    "corpus_before": 21,
+    "added_passages": 4,
+    "padded_width": 864,
+    "fresh_panels": {
+      "point": 4,
+      "cross_passage": 4,
+      "insufficient": 4,
+      "scope": 2
+    },
+    "new_edition_pairs": 6,
+    "model_shapes": {
+      "chapter": [
+        8,
+        4
+      ],
+      "historical_natural": [
+        8,
+        6
+      ],
+      "historical_holdout": [
+        8,
+        8
+      ]
+    },
+    "previous_fault_history": 12,
+    "previous_natural": 12,
+    "previous_new_observations": 2,
+    "previous_entry": 18,
+    "previous_injections": 9,
+    "previous_holdout_score_rows": 28
+  },
+  "design": "Compare the same questions, exact edition scope and top-k on 21 passages and on the expanded 25-passage collection. The earlier collection does not contain the new reference passages. Regenerate new model answers only on the expanded collection. Regenerate old natural routes and controlled holdout through the expanded index, each in a separate model load to preserve its recorded batch shape. Use the originally frozen system prompt, fixed padding, and validated refusal grammar in all model runs.",
+  "scoring": "Single-fragment and cross-fragment answers require the specified literal facts and exact same-edition citations. Unavailable site certificate and incident records require model abstention even with relevant manual evidence present. Unknown model and edition require a pre-model refusal. Old holdout interventions preserve their existing explicit reference and distractor controls; report natural retrieval separately."
+}

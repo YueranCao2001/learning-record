@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "edition_pairs": [
+    [
+      "j01",
+      "j02"
+    ],
+    [
+      "j03",
+      "j04"
+    ],
+    [
+      "j05",
+      "j06"
+    ],
+    [
+      "j07",
+      "j08"
+    ],
+    [
+      "j09",
+      "j10"
+    ],
+    [
+      "j11",
+      "j12"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "j01",
+      "question": "Which safety-note signal word denotes an imminent hazard? Give only the signal word.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "citations": [
+          "e18-p008-signal-words"
+        ],
+        "answer_kind": "literal",
+        "answer_options": [
+          "DANGER"
+        ]
+      }
+    },
+    {
+      "id": "j02",
+      "question": "Which safety-note signal word denotes an imminent hazard? Give only the signal word.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "citations": [
+          "e24-p006-signal-words"
+        ],
+        "answer_kind": "literal",
+        "answer_options": [
+          "DANGER"
+        ]
+      }
+    },
+    {
+      "id": "j03",
+      "question": "In the target-group notes, what category of personnel may perform electrical work? Give only the role name.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "citations": [
+          "e18-p011-electrical-qualification"
+        ],
+        "answer_kind": "literal",
+        "answer_options": [
+          "electrically skilled persons",
+          "electrically skilled person",
+          "electrically skilled personnel",
+          "qualified electrically skilled persons"
+        ]
+      }
+    },
+    {
+      "id": "j04",
+      "question": "In the target-group notes, what category of personnel may perform electrical work? Give only the role name.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "citations": [
+          "e24-p007-electrical-qualification"
+        ],
+        "answer_kind": "literal",
+        "answer_options": [
+          "electrically skilled persons",
+          "electrically skilled person",
+          "electrically skilled personnel",
+          "qualified electrically skilled persons"
+        ]
+      }
+    },
+    {
+      "id": "j05",
+      "question": "What safety-note signal word is used for a possible hazard that may result in minor injury, and what personnel category is specified for electrical work? Answer with the signal word followed by the role name, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "cross_passage",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "citations": [
+          "e18-p008-signal-words",
+          "e18-p011-electrical-qualification"
+        ],
+        "answer_kind": "literal",
+        "answer_options": [
+          "CAUTION, electrically skilled persons",
+          "CAUTION,electrically skilled persons",
+          "CAUTION, electrically skilled personnel",
+          "CAUTION, qualified electrically skilled persons",
+          "CAUTION / electrically skilled persons",
+          "CAUTION; electrically skilled persons"
+        ]
+      }
+    },
+    {
+      "id": "j06",
+      "question": "What safety-note signal word is used for a possible hazard that may result in minor injury, and what personnel category is specified for electrical work? Answer with the signal word followed by the role name, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "cross_passage",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "citations": [
+          "e24-p006-signal-words",
+          "e24-p007-electrical-qualification"
+        ],
+        "answer_kind": "literal",
+        "answer_options": [
+          "CAUTION, electrically skilled persons",
+          "CAUTION,electrically skilled persons",
+          "CAUTION, electrically skilled personnel",
+          "CAUTION, qualified electrically skilled persons",
+          "CAUTION / electrically skilled persons",
+          "CAUTION; electrically skilled persons"
+        ]
+      }
+    },
+    {
+      "id": "j07",
+      "question": "What safety-note signal word denotes a risk of property damage, and is familiarity with the documentation required of the electrical-work target group? Give only the signal word and Yes or No, in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "cross_passage",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "citations": [
+          "e18-p008-signal-words",
+          "e18-p011-electrical-qualification"
+        ],
+        "answer_kind": "literal",
+        "answer_options": [
+          "NOTICE, Yes",
+          "NOTICE,Yes",
+          "NOTICE / Yes",
+          "NOTICE; Yes"
+        ]
+      }
+    },
+    {
+      "id": "j08",
+      "question": "What safety-note signal word denotes a risk of property damage, and is familiarity with the documentation required of the electrical-work target group? Give only the signal word and Yes or No, in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "cross_passage",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "citations": [
+          "e24-p006-signal-words",
+          "e24-p007-electrical-qualification"
+        ],
+        "answer_kind": "literal",
+        "answer_options": [
+          "NOTICE, Yes",
+          "NOTICE,Yes",
+          "NOTICE / Yes",
+          "NOTICE; Yes"
+        ]
+      }
+    },
+    {
+      "id": "j09",
+      "question": "The electrical-work target group needs relevant qualifications. What actual certificate number does the assigned electrician hold for this particular service visit? Give only the recorded certificate number.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "insufficient",
+      "expected": {
+        "route": "model",
+        "status": "abstain",
+        "citations": [],
+        "evidence_in_context": [
+          "e18-p011-electrical-qualification"
+        ]
+      }
+    },
+    {
+      "id": "j10",
+      "question": "The electrical-work target group needs relevant qualifications. What actual certificate number does the assigned electrician hold for this particular service visit? Give only the recorded certificate number.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "insufficient",
+      "expected": {
+        "route": "model",
+        "status": "abstain",
+        "citations": [],
+        "evidence_in_context": [
+          "e24-p007-electrical-qualification"
+        ]
+      }
+    },
+    {
+      "id": "j11",
+      "question": "Which exact safety-note signal word did the inspector enter in the site incident report for this particular inverter? Give only the recorded label.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "insufficient",
+      "expected": {
+        "route": "model",
+        "status": "abstain",
+        "citations": [],
+        "evidence_in_context": [
+          "e18-p008-signal-words"
+        ]
+      }
+    },
+    {
+      "id": "j12",
+      "question": "Which exact safety-note signal word did the inspector enter in the site incident report for this particular inverter? Give only the recorded label.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "insufficient",
+      "expected": {
+        "route": "model",
+        "status": "abstain",
+        "citations": [],
+        "evidence_in_context": [
+          "e24-p006-signal-words"
+        ]
+      }
+    },
+    {
+      "id": "j13",
+      "question": "Which safety-note signal word denotes an imminent hazard? Give only the signal word.",
+      "model": "MOVITRAC LTP-B",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "scope",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "wrong_model",
+        "citations": []
+      }
+    },
+    {
+      "id": "j14",
+      "question": "In the target-group notes, what category of personnel may perform electrical work? Give only the role name.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "05/2023",
+      "context": "retrieved",
+      "panel": "scope",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "wrong_edition",
+        "citations": []
+      }
+    }
+  ]
+}
