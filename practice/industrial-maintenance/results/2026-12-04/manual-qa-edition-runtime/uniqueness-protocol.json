@@ -1,0 +1,23 @@
+{
+  "version": "manual-qa-edition-runtime-uniqueness-v1",
+  "cases_sha256": "12ff685101c129e539c502322b0c2c856648236e1eda09e11eb8a5048a201b98",
+  "base_protocol_sha256": "6f2cfb17e0487a1c5e009933af6c76120b665bf4500795251acd99b41635f20a",
+  "model_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "edition_protocol_sha256": "61263389ea44ebc324965fc5f5c54b4b8e0223c6d95a70413aeb85f19a09904b",
+  "edition_scores_sha256": "bd91869805e5b980f43d84f58c6c2c8bf1215f346211ff12aefb65ed3bb856b2",
+  "paired_with_sha256": "4d471985131c6c2646cfa2ab10ca677cff6535954cc491a35f31d676399b430c",
+  "padded_width": 864,
+  "uniqueness_instruction": "If the question asks whether X is the only explicitly named item, identify the complete list in the relevant passage first. Count alternatives joined by or as separate items. Answer Yes only if X is listed and there are no other items. If another item is also listed, answer No.",
+  "checks": {
+    "model_cases": 8,
+    "edition_pairs": 4,
+    "deterministic_controls": 4,
+    "legacy_replay_cases": 64,
+    "runtime_comparable_cases": 59,
+    "strict_scope_changes": {
+      "g13": "wrong_model",
+      "g14": "wrong_edition"
+    }
+  },
+  "judging": "Whole-answer matching with case and surrounding whitespace normalization, one optional final period, and exact comma-separated adapter set without duplicates. Citation support requires the annotated IDs exactly. Gate transport validity and same-edition provenance separately from fact matching and citation relevance. Treat fault injections as synthetic validate-only inputs."
+}

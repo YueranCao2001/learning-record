@@ -9,6 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from check_manual_qa_edition_runtime import score_reply_injections
+from diagnose_manual_qa_batch import left_padded_to, verify_padding
 from manual_help_card_editions import EditionHelpCardLookup
 from manual_help_card_lookup import HelpCardLookup
 from manual_qa_editions import prepare_request, review_model_reply
@@ -82,7 +83,24 @@ def verify_previous(index, original, fixture, archive, top_k, expected_digest):
     }
 
 
-def generate(requests, system_prompt, base, model_protocol, cache):
+def prompt_condition(path, protocol, condition):
+    if "paired_with_sha256" not in protocol:
+        if condition != "baseline":
+            raise ValueError("The original protocol defines only the baseline prompt")
+        return protocol["system_prompt"], None
+    baseline_path = path.with_name("protocol.json")
+    if sha256(baseline_path) != protocol["paired_with_sha256"]:
+        raise ValueError("The original prompt protocol changed before the paired comparison")
+    original = read_json(baseline_path)
+    if any(original[key] != protocol[key] for key in original if key.endswith("_sha256") or key == "checks"):
+        raise ValueError("The paired conditions must share the frozen inputs and acceptance checks")
+    prompt = original["system_prompt"]
+    if condition == "uniqueness":
+        prompt = f"{prompt} {protocol['uniqueness_instruction']}"
+    return prompt, protocol["padded_width"]
+
+
+def generate(requests, system_prompt, base, model_protocol, cache, fixed_width):
     import torch
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer, GenerationConfig
@@ -115,12 +133,24 @@ def generate(requests, system_prompt, base, model_protocol, cache):
             raise ValueError(f"Untruncated model request exceeds the token budget: {case_id}")
         batch.append((case_id, None, tokens))
 
+    batch_size = decoding["batch_size"]
+    widths = []
+    padder = tokenizer if fixed_width is None else left_padded_to(tokenizer, fixed_width)
+    for offset in range(0, len(batch), batch_size):
+        group = batch[offset:offset + batch_size]
+        natural_width = max(len(row[2]) for row in group)
+        width = natural_width if fixed_width is None else fixed_width
+        if not natural_width <= width <= base["retrieval"]["sequence_budget"] - decoding["max_new_tokens"]:
+            raise ValueError("Padded input is outside the frozen token budget")
+        verify_padding(padder, group, decoding["pad_token_id"], width)
+        widths.append(width)
+
     torch.cuda.reset_peak_memory_stats()
     model = load_nf4_base(snapshot, model_protocol).eval()
     torch.cuda.synchronize()
     started = time.perf_counter()
     with torch.inference_mode():
-        outputs = list(generate_replies(model, tokenizer, batch, config, decoding))
+        outputs = list(generate_replies(model, padder, batch, config, decoding))
     torch.cuda.synchronize()
     seconds = round(time.perf_counter() - started, 3)
     if [row["sample_id"] for row in outputs] != [row[0] for row in batch]:
@@ -129,6 +159,7 @@ def generate(requests, system_prompt, base, model_protocol, cache):
     return {row["sample_id"]: row for row in outputs}, {
         "gpu": torch.cuda.get_device_name(0), "cuda": torch.version.cuda,
         "generation_seconds": seconds, "generated_cases": len(outputs),
+        "padded_batch_widths": widths,
         "maximum_prompt_tokens": max(row["prompt_tokens"] for row in outputs),
         "maximum_reply_tokens": max(row["reply_tokens"] for row in outputs),
         "length_stops": sum(row["stop_reason"] != "eos" for row in outputs),
@@ -229,16 +260,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("protocol", "archive-passages", "older-passages", "cache-dir", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--condition", choices=("baseline", "uniqueness"), default="baseline")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError("Use a fresh local output directory")
 
     protocol, fixture, base, model_protocol, digests, setup = frozen_setup(args)
+    system_prompt, fixed_width = prompt_condition(args.protocol, protocol, args.condition)
     index, original, old_fixture, archive, top_k = setup
     replay = verify_previous(index, original, old_fixture, archive, top_k, digests["edition_scores_sha256"])
     injections = score_reply_injections(index, old_fixture["cases"], top_k)
     requests = {case["id"]: prepare_request(index, case, top_k) for case in fixture["cases"]}
-    outputs, measurements = generate(requests, protocol["system_prompt"], base, model_protocol, args.cache_dir)
+    outputs, measurements = generate(requests, system_prompt, base, model_protocol, args.cache_dir, fixed_width)
     rows = [score_case(index, case, requests[case["id"]], outputs.get(case["id"])) for case in fixture["cases"]]
     summary = summarize(fixture, rows, injections, replay, measurements, protocol["checks"])
 
@@ -249,11 +282,13 @@ def main():
     write_json(args.output / "summary.json", summary)
     write_json(args.output / "run-receipt.json", {
         **digests, "protocol_sha256": sha256(args.protocol), "raw_outputs_sha256": sha256(raw_path),
+        "condition": args.condition, "system_prompt_sha256": hashlib.sha256(system_prompt.encode("utf-8")).hexdigest(),
         "code_sha256": {path.name: sha256(path) for path in (
             Path(__file__), PROJECT / "manual_qa_editions.py", PROJECT / "check_manual_qa_edition_runtime.py",
             PROJECT / "manual_help_card_editions.py", PROJECT / "run_manual_help_card_editions.py",
             PROJECT / "manual_help_card_lookup.py", PROJECT / "run_extraction_baseline.py",
             PROJECT / "review_manual_qa_baseline.py", PROJECT / "run_manual_qa_baseline.py",
+            PROJECT / "diagnose_manual_qa_batch.py",
             RAG_PROJECT / "retrieval.py",
             MODEL_PROJECT / "run_baseline.py", MODEL_PROJECT / "run_qlora_smoke.py",
         )},
