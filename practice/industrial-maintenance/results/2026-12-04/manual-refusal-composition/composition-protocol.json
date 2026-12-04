@@ -1,0 +1,31 @@
+{
+  "version": "manual-qa-refusal-composition-v1",
+  "base_protocol_sha256": "6f2cfb17e0487a1c5e009933af6c76120b665bf4500795251acd99b41635f20a",
+  "base_cases_sha256": "8610d1697634f77f7ccb29ed7bd1a325e578f19a2caedcaf63f2c9f4785a9041",
+  "refusal_protocol_sha256": "c88950fec06cf2ea00ed50073c24798825c9526cb38b97eeb7b478dd9a7160a7",
+  "regression_cases_sha256": "f224e7fb06ec2d333592225b4009d5b5d93602b96e8ce7989822f8d7e9cbb5ee",
+  "targeted_cases_sha256": "c7f67f452842f3b29b25079bbd902ac7b624380b6a84eb5a73725040d7a2a8e3",
+  "passages_sha256": "7b4d9a7050134a9f9597b743896ccdef535786696bdd88cd65f6f882bb098515",
+  "prior_run_receipt_sha256": "8b9524677c745030567bea4111aa6202c0069d61a2023c909c69ce760e2dc7b4",
+  "panels": {
+    "regression": 16,
+    "targeted": 16
+  },
+  "padded_width": 864,
+  "checks": {
+    "require_reference_repairs": [
+      "f04",
+      "f08"
+    ],
+    "targeted_grounded_min": 9,
+    "expected_negative_count": 12
+  },
+  "conditions": {
+    "template": "Dec 4 refusal suffix, free greedy continuation",
+    "constrained": "Original prompt, Dec 4 status-prefix and abstention-tail constraint",
+    "combined": "Exact same prompt as template, same constraint as constrained"
+  },
+  "controls": "Batch order and members fixed across arms. Force 864-token left padding with attention masks. Model, retrieval, generation cap, and rubric unchanged. Earlier natural-padding metrics are a separate run.",
+  "review_scope": "Report full-evidence misses, erroneous refusals with full evidence, valid-but-insufficient citations, and valid wrong-scope or missing-evidence refusals independently.",
+  "selection": "Combined advances as a scoped candidate only if every check passes. The established constraint and template remain comparators. These are same-document regression and targeted wording checks."
+}
