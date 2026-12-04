@@ -307,3 +307,15 @@ $onlyRoot = "$project/results/2026-12-04/manual-qa-lt-shell-uniqueness"
 & $python -B "$project/run_manual_qa_lt_shell_uniqueness.py" --protocol "$onlyRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --matched-baseline-run "$refusalWork\runtime-matched-baseline-repro" --uniqueness-run "$refusalWork\runtime-matched-uniqueness-repro" --output "$refusalWork\complete-list-repro"
 if ($LASTEXITCODE -ne 0) { throw '完整列表唯一性验收失败' }
 ```
+
+### 混合问答真实 GPU 验收
+
+复用双版次检索、帮助卡查表和完整列表判断，用 12 条新请求实跑本地混合入口。6 条进入模型且都通过答案与引用检查，实际进行一次 6 × 864 的批量生成。另有 3 条直接查表、3 条在调用前拒答。独立接入同一入口的 9 条证据注入均正确拒答。两次运行原始模型回复和逐题评分的 SHA-256 一致。[题集](results/2026-12-04/manual-qa-live-mixed/cases.json) · [协议](results/2026-12-04/manual-qa-live-mixed/protocol.json) · [首轮摘要](results/2026-12-04/manual-qa-live-mixed/summary.json)
+
+沿用已验证的 `$manualText`、`$olderText` 和本机模型缓存 `$cache`。实跑直接生成新回复，使用新的输出目录。原始模型回复留在本地目录。公开运行记录包含指纹，逐题分记录实际路由、引用与判分。
+
+```powershell
+$liveRoot = "$project/results/2026-12-04/manual-qa-live-mixed"
+& $python -B "$project/run_manual_qa_live_mixed.py" --protocol "$liveRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --cache-dir $cache --output "$refusalWork\live-mixed-repro"
+if ($LASTEXITCODE -ne 0) { throw '混合问答实跑未通过，检查运行目录的摘要与逐题评分' }
+```

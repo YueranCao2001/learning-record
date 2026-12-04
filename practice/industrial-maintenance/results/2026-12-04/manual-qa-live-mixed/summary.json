@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "gates": {
+    "live_routes": true,
+    "actual_model_calls": true,
+    "model_answers_and_citations": true,
+    "direct_lookup": true,
+    "pre_model_refusals": true,
+    "edition_pairs": true,
+    "evidence_faults": true
+  },
+  "live_case_count": 12,
+  "live_passed": 12,
+  "prepared_routes": {
+    "model": 6,
+    "lookup": 3,
+    "refuse": 3
+  },
+  "edition_pairs": [
+    {
+      "case_ids": [
+        "l01",
+        "l02"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "l03",
+        "l04"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "l05",
+        "l06"
+      ],
+      "passed": true
+    }
+  ],
+  "model_answers": {
+    "cases": 6,
+    "reference_sent": 6,
+    "citation_guard_accepted_answer": 6,
+    "correct_facts": 6,
+    "sufficient_citations": 6,
+    "passed": 6
+  },
+  "evidence_faults": {
+    "cases": 9,
+    "passed": 9
+  },
+  "model_request_ids": [
+    "l01",
+    "l02",
+    "l03",
+    "l04",
+    "l05",
+    "l06"
+  ],
+  "measurements": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "generation_seconds": 2.882,
+    "generated_cases": 6,
+    "model_generate_calls": 1,
+    "generation_batches": [
+      {
+        "size": 6,
+        "padded_width": 864
+      }
+    ],
+    "model_load_seconds": 8.85,
+    "padded_batch_widths": [
+      864
+    ],
+    "maximum_prompt_tokens": 719,
+    "maximum_reply_tokens": 29,
+    "length_stops": 0,
+    "peak_allocated_mib": 3836.1,
+    "prompt_tokens_sha256": "2853f52d047a8f75a8612f064874dcb3ff69a09018f6da65637a4dbe644fed8f",
+    "end_to_end_seconds": 18.677,
+    "retrieval_and_routing_seconds": 0.001922,
+    "model_stage_seconds": 18.675,
+    "reply_checks_seconds": 0.000279
+  }
+}
