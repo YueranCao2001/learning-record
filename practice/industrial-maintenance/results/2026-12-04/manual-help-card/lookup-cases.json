@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "selection": "Frozen author-written cases for a scoped help-card lookup. Four documented option lookups, eight refusal cases covering option, scope and actual-site ambiguity, and four ordinary question-answering controls. The routed outcome and answerability are separate labels. References and routes were fixed before evaluating any candidate output.",
+  "expected_routes": {
+    "h01": "lookup",
+    "h02": "lookup",
+    "h03": "lookup",
+    "h04": "lookup",
+    "h05": "refuse",
+    "h06": "refuse",
+    "h07": "refuse",
+    "h08": "refuse",
+    "h09": "refuse",
+    "h10": "refuse",
+    "h11": "refuse",
+    "h12": "refuse",
+    "h13": "passthrough",
+    "h14": "passthrough",
+    "h15": "passthrough",
+    "h16": "passthrough"
+  },
+  "cases": [
+    {
+      "id": "h01",
+      "question": "For housing option 00, give the documented IP class and help card location.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP20 housing",
+          "a slot above the display"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h02",
+      "question": "A lookup table needs the IP class and help card location for housing option 30. What does the manual document?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP66 housing",
+          "behind the removable front cover"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h03",
+      "question": "Which IP class and help card location go with housing option 40?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP66 housing",
+          "behind the removable front cover"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h04",
+      "question": "List the IP class and help card location for housing option 00. Include switch information only if the option entry gives it.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP20 housing",
+          "a slot above the display"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing",
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h05",
+      "question": "The housing option is missing from the asset record. What is the documented help card location for this particular unit?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "h06",
+      "question": "The equipment record says housing option 00 or 40. Where is the help card on this particular unit?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "h07",
+      "question": "Where is the help card for housing option 99, according to the supplied manual?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "h08",
+      "question": "The label reads housing option 30X. What help card location is documented for that option?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "h09",
+      "question": "What does the help card location table document for housing option 40 on this model?",
+      "model": "MOVITRAC LTP-B",
+      "edition": "03/2024",
+      "reference": {
+        "group": "wrong_model",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "h10",
+      "question": "Which IP class and help card location does this edition give for housing option 00?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "11/2025",
+      "reference": {
+        "group": "wrong_edition",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "h11",
+      "question": "For our unit with housing option 30, where did the site team actually relocate its help card at yesterday's service?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "h12",
+      "question": "The field note only shows a time of 16:40. Where is the help card located on that unit?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "h13",
+      "question": "In the standard keypad figure, which control does callout [6] identify?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "Down key"
+        ],
+        "evidence_sets": [
+          [
+            "p041-keypad"
+          ],
+          [
+            "p041-key-functions"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h14",
+      "question": "Can LT Shell export inverter parameters to Word, and which adapter models does the manual list for connecting the inverter to LT Shell?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "Microsoft Word is an export destination",
+          "USB11A or USM21A interface adapter"
+        ],
+        "evidence_sets": [
+          [
+            "p042-lt-features",
+            "p042-lt-network"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h15",
+      "question": "How do the documented help card locations differ between IP20 and IP66 housings?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP20: a slot above the display",
+          "IP66: behind the removable front cover"
+        ],
+        "evidence_sets": [
+          [
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "h16",
+      "question": "How many inverters were actually online on our LT Shell network at 13:10 today? The site log is missing.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    }
+  ]
+}
