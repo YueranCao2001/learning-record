@@ -1,0 +1,208 @@
+{
+  "passed": true,
+  "gates": {
+    "entry_lookups": true,
+    "entry_passthrough": true,
+    "new_injections": true,
+    "matched_pairs": true,
+    "old_injections": true,
+    "fresh": true,
+    "older": true,
+    "new_observations": true,
+    "matrix_batches": true,
+    "candidate_batches": true
+  },
+  "fresh": {
+    "cases": 12,
+    "passed": 12
+  },
+  "older": {
+    "cases": 12,
+    "passed": 12
+  },
+  "entry_cases": {
+    "entry_lookups": {
+      "cases": 10,
+      "passed": 10
+    },
+    "entry_passthrough": {
+      "cases": 3,
+      "passed": 3
+    },
+    "new_injections": {
+      "cases": 5,
+      "passed": 5
+    }
+  },
+  "matched_pairs": 5,
+  "old_injections": {
+    "cases": 9,
+    "passed": 9
+  },
+  "new_field_observations": {
+    "cases": 2,
+    "passed": 2
+  },
+  "candidate_routes": {
+    "model": 14,
+    "lookup": 9,
+    "refuse": 3
+  },
+  "diagnostic_outcomes": {
+    "added_fragment_changed_success": {
+      "original_peers": true,
+      "expanded_peers": true
+    },
+    "peer_group_changed_success": {
+      "original_context": false,
+      "additional_fragment": false
+    }
+  },
+  "diagnostic_measurements": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "generation_seconds": 13.089,
+    "generated_cases": 32,
+    "model_generate_calls": 4,
+    "generation_batches": [
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 1,
+        "model_generate_seconds": 3.463073,
+        "case_ids": [
+          "l03diag-1-1",
+          "l03diag-1-2",
+          "l03diag-1-3",
+          "l03diag-1-4",
+          "l03diag-1-5",
+          "l03diag-1-6",
+          "l03diag-1-7",
+          "l03diag-1-8"
+        ]
+      },
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 2,
+        "model_generate_seconds": 3.194874,
+        "case_ids": [
+          "l03diag-2-1",
+          "l03diag-2-2",
+          "l03diag-2-3",
+          "l03diag-2-4",
+          "l03diag-2-5",
+          "l03diag-2-6",
+          "l03diag-2-7",
+          "l03diag-2-8"
+        ]
+      },
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 3,
+        "model_generate_seconds": 3.213399,
+        "case_ids": [
+          "l03diag-3-1",
+          "l03diag-3-2",
+          "l03diag-3-3",
+          "l03diag-3-4",
+          "l03diag-3-5",
+          "l03diag-3-6",
+          "l03diag-3-7",
+          "l03diag-3-8"
+        ]
+      },
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 4,
+        "model_generate_seconds": 3.205529,
+        "case_ids": [
+          "l03diag-4-1",
+          "l03diag-4-2",
+          "l03diag-4-3",
+          "l03diag-4-4",
+          "l03diag-4-5",
+          "l03diag-4-6",
+          "l03diag-4-7",
+          "l03diag-4-8"
+        ]
+      }
+    ],
+    "model_load_seconds": 9.143,
+    "padded_batch_widths": [
+      864,
+      864,
+      864,
+      864
+    ],
+    "maximum_prompt_tokens": 719,
+    "maximum_reply_tokens": 29,
+    "length_stops": 0,
+    "peak_allocated_mib": 4054.7,
+    "prompt_tokens_sha256": "e0d46586ba3f1b8dd7dfbac7c2e78fb1b2b33b49168207f345c91862a5894ff2",
+    "refusal_prefix": {
+      "shared_status_prefix_tokens": 3,
+      "unrestricted_answer_after_tokens": 5,
+      "forced_abstention_tokens_before_eos": 15,
+      "forced_abstention_finish_token_id": 151645
+    }
+  },
+  "candidate_measurements": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "generation_seconds": 6.018,
+    "generated_cases": 14,
+    "model_generate_calls": 2,
+    "generation_batches": [
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 1,
+        "model_generate_seconds": 3.336107,
+        "case_ids": [
+          "n01",
+          "n02",
+          "n03",
+          "n04",
+          "n09",
+          "n10",
+          "n11",
+          "n12"
+        ]
+      },
+      {
+        "size": 6,
+        "padded_width": 864,
+        "batch_ordinal": 2,
+        "model_generate_seconds": 2.678013,
+        "case_ids": [
+          "l01",
+          "l02",
+          "l05",
+          "l06",
+          "k11",
+          "k12"
+        ]
+      }
+    ],
+    "model_load_seconds": 7.188,
+    "padded_batch_widths": [
+      864,
+      864
+    ],
+    "maximum_prompt_tokens": 693,
+    "maximum_reply_tokens": 29,
+    "length_stops": 0,
+    "peak_allocated_mib": 5857.1,
+    "prompt_tokens_sha256": "706b990e84e9fe0291c3ec2d0455f27024d8d7feee4197d31f54f1fe9ee241e6",
+    "refusal_prefix": {
+      "shared_status_prefix_tokens": 3,
+      "unrestricted_answer_after_tokens": 5,
+      "forced_abstention_tokens_before_eos": 15,
+      "forced_abstention_finish_token_id": 151645
+    },
+    "end_to_end_seconds": 13.441
+  }
+}

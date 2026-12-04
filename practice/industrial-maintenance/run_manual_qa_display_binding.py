@@ -154,7 +154,7 @@ def main():
     matrix = score_l03_matrix(index, l03, matrix_requests, matrix_plan, diagnostic_outputs, diagnostic_timing)
 
     observation_cases = [
-        {**by_id[case_id], "expected": {
+        {**by_id[case_id], "panel": "new_field_observation", "expected": {
             "route": "model", "status": "abstain", "citations": [], "evidence_in_context": ids,
         }}
         for case_id, ids in protocol["new_observations"].items()
@@ -179,9 +179,7 @@ def main():
         for case in older_cases if case["id"] in direct
     )
     previous = [{**row, "panel": "previous_live"} for row in sorted(previous, key=lambda row: row["case_id"])]
-    observations = [{
-        **score_fresh(index, case, requests[case["id"]], outputs.get(case["id"])), "panel": "new_field_observation",
-    } for case in observation_cases]
+    observations = [score_fresh(index, case, requests[case["id"]], outputs.get(case["id"])) for case in observation_cases]
     candidate_timing["end_to_end_seconds"] = round(time.perf_counter() - started, 3)
 
     entry_counts = {

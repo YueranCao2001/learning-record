@@ -342,3 +342,15 @@ foreach ($condition in @('original', 'constrained')) {
     }
 }
 ```
+
+### 显示与历史参数绑定及旧题诊断
+
+复用已校验的故障诊断片段，根据明确问法分别解析实时显示与历史参数。配对问法要求每个故障都有同版、未变更的证据。适配器列举题复用完整列表做成员查询。故障诊断和上轮混合题各 12/12，2 道现场读数题仍由模型正确拒答。旧题 `l03` 的四批固定形状对照显示，两种同批样本下加入同一无关片段均从正确回答变成拒答。[配置](results/2026-12-04/manual-qa-display-binding/protocol.json) · [对照](results/2026-12-04/manual-qa-display-binding/l03-diagnostic.json) · [验收结果](results/2026-12-04/manual-qa-display-binding/summary.json)
+
+沿用上节提取的 `$extensionText`、两版片段及本地模型缓存。先运行四个固定形状的诊断批次，再运行启用证据绑定的候选。实际模型回复保存在本地输出目录，公开结果包含判分与回复字节指纹。
+
+```powershell
+$bindingRoot = "$project/results/2026-12-04/manual-qa-display-binding"
+& $python -B "$project/run_manual_qa_display_binding.py" --protocol "$bindingRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --extension-passages $extensionText --cache-dir $cache --output "$refusalWork\display-binding-repro"
+if ($LASTEXITCODE -ne 0) { throw '显示参数绑定或回归验收未通过，检查摘要和逐题评分' }
+```
