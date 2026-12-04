@@ -100,6 +100,19 @@ def prompt_condition(path, protocol, condition):
     return prompt, protocol["padded_width"]
 
 
+class _MeasuredGenerator:
+    def __init__(self, model):
+        self.model = model
+        self.device = model.device
+        self.batches = []
+
+    def generate(self, **kwargs):
+        output = self.model.generate(**kwargs)
+        size, padded_width = kwargs["input_ids"].shape
+        self.batches.append({"size": size, "padded_width": padded_width})
+        return output
+
+
 def generate(requests, system_prompt, base, model_protocol, cache, fixed_width):
     import torch
     from huggingface_hub import snapshot_download
@@ -145,20 +158,32 @@ def generate(requests, system_prompt, base, model_protocol, cache, fixed_width):
         verify_padding(padder, group, decoding["pad_token_id"], width)
         widths.append(width)
 
+    torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
+    loading_started = time.perf_counter()
     model = load_nf4_base(snapshot, model_protocol).eval()
     torch.cuda.synchronize()
+    model_load_seconds = round(time.perf_counter() - loading_started, 3)
+    measured = _MeasuredGenerator(model)
     started = time.perf_counter()
     with torch.inference_mode():
-        outputs = list(generate_replies(model, padder, batch, config, decoding))
+        outputs = list(generate_replies(measured, padder, batch, config, decoding))
     torch.cuda.synchronize()
     seconds = round(time.perf_counter() - started, 3)
     if [row["sample_id"] for row in outputs] != [row[0] for row in batch]:
         raise RuntimeError("Actual generation calls do not match the prepared model routes")
+    batch_shapes = [
+        {"size": min(batch_size, len(batch) - offset), "padded_width": width}
+        for offset, width in zip(range(0, len(batch), batch_size), widths, strict=True)
+    ]
+    if measured.batches != batch_shapes:
+        raise RuntimeError("Actual generation batch dimensions differ from the prepared inputs")
     token_bytes = json.dumps([row[2] for row in batch], separators=(",", ":")).encode("utf-8")
     return {row["sample_id"]: row for row in outputs}, {
         "gpu": torch.cuda.get_device_name(0), "cuda": torch.version.cuda,
         "generation_seconds": seconds, "generated_cases": len(outputs),
+        "model_generate_calls": len(measured.batches), "generation_batches": measured.batches,
+        "model_load_seconds": model_load_seconds,
         "padded_batch_widths": widths,
         "maximum_prompt_tokens": max(row["prompt_tokens"] for row in outputs),
         "maximum_reply_tokens": max(row["reply_tokens"] for row in outputs),

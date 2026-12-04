@@ -1,0 +1,30 @@
+{
+  "version": "manual-qa-live-mixed-v1",
+  "sha256": {
+    "manual-qa-live-mixed/cases.json": "fc47b3bdce1ba522f84d03cc47c6955d0e7fb457ba702572a375dd881cf07ff9",
+    "manual-qa-edition-runtime/protocol.json": "4d471985131c6c2646cfa2ab10ca677cff6535954cc491a35f31d676399b430c",
+    "manual-qa-lt-shell-uniqueness/protocol.json": "782661cea1bfeba72a959355306527fb6732ff4139f784062258d18783d825eb",
+    "manual-qa-lt-shell-uniqueness/cases.json": "200d3e26b2173f90607084726ce30a71248c2f958d4465aa9362260ad9a4791b",
+    "manual-qa-lt-shell-uniqueness/sources.json": "18b6c13f329fbb7c8e8cf73e48d87c788e5cdbea4ad95351ad327cd115a7e599"
+  },
+  "prompt": "The original edition-runtime baseline prompt",
+  "padded_width": 864,
+  "checks": {
+    "live_requests": 12,
+    "live_lookup": 3,
+    "live_refuse": 3,
+    "fresh_model_ids": [
+      "l01",
+      "l02",
+      "l03",
+      "l04",
+      "l05",
+      "l06"
+    ],
+    "model_generate_calls": 1,
+    "edition_pairs": 3,
+    "evidence_faults": 9
+  },
+  "timing": "Use a single cold-process local GPU run. End-to-end begins immediately before preparing the twelve requests and ends after judging actual replies and citation scope. It excludes source/protocol initialization, evidence-injection replay and file writes. The synchronized inner generation interval includes batching, tensors, generation and decode after model loading. Do not infer per-request latency or speedup from a single run.",
+  "scoring": "Judge all fresh model replies for output contract, exact requested facts and support from the declared requested-edition source IDs. Judge actual lookup answer text and exact cited IDs. Refusals must produce the canonical empty response before generation. Repeat the nine frozen evidence faults separately through the same entry point without sending them for generation."
+}

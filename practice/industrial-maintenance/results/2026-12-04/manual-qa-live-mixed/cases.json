@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "edition_pairs": [
+    [
+      "l01",
+      "l02"
+    ],
+    [
+      "l03",
+      "l04"
+    ],
+    [
+      "l05",
+      "l06"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "l01",
+      "question": "Identify the interface adapter model names printed in this edition for connecting the inverter to LT Shell via cable set C. Answer with a comma-separated list of model names only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "answer_kind": "adapter_list",
+        "adapter_names": [
+          "USB11A"
+        ]
+      }
+    },
+    {
+      "id": "l02",
+      "question": "Identify the interface adapter model names printed in this edition for connecting the inverter to LT Shell via cable set C. Answer with a comma-separated list of model names only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "answer_kind": "adapter_list",
+        "adapter_names": [
+          "USB11A",
+          "USM21A"
+        ]
+      }
+    },
+    {
+      "id": "l03",
+      "question": "Does the LT Shell cable set C connection paragraph of this edition include USM21A among its named interface adapters? Answer only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "answer_kind": "yes_no",
+        "yes": false
+      }
+    },
+    {
+      "id": "l04",
+      "question": "Does the LT Shell cable set C connection paragraph of this edition include USM21A among its named interface adapters? Answer only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "answer_kind": "yes_no",
+        "yes": true
+      }
+    },
+    {
+      "id": "l05",
+      "question": "Does the help card give an overview of both terminal assignments and the basic parameters in parameter group 1? Answer only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "e18-p027-help-card"
+        ],
+        "answer_kind": "yes_no",
+        "yes": true
+      }
+    },
+    {
+      "id": "l06",
+      "question": "Does the help card give an overview of both terminal assignments and the basic parameters in parameter group 1? Answer only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "citations": [
+          "p034-help-card"
+        ],
+        "answer_kind": "yes_no",
+        "yes": true
+      }
+    },
+    {
+      "id": "l07",
+      "question": "Is USB11A the only interface adapter listed in the LT Shell cable set C paragraph in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "reason": "complete_adapter_list",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "answer": "Yes",
+        "option": null,
+        "category": null
+      }
+    },
+    {
+      "id": "l08",
+      "question": "Is USB11A the only interface adapter listed in the LT Shell cable set C paragraph in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "reason": "complete_adapter_list",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "answer": "No",
+        "option": null,
+        "category": null
+      }
+    },
+    {
+      "id": "l09",
+      "question": "Where is the help card mounted according to this edition when the enclosure suffix is 40?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "reason": "documented_two_hop",
+        "citations": [
+          "p016-housing",
+          "p034-help-card"
+        ],
+        "answer": "Housing option 40 uses an IP66/NEMA 4X enclosure. The help card is behind the removable front cover.",
+        "option": "40",
+        "category": "IP66"
+      }
+    },
+    {
+      "id": "l10",
+      "question": "Which model names are given for LT Shell interface adapters used with cable set C? Answer with model names only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": null,
+      "context": "retrieved",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "missing_edition"
+      }
+    },
+    {
+      "id": "l11",
+      "question": "Which model names are given for LT Shell interface adapters used with cable set C? Answer with model names only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "11/2025",
+      "context": "retrieved",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "wrong_edition"
+      }
+    },
+    {
+      "id": "l12",
+      "question": "What regenerative braking resistor overload duration is permitted?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "missing_retrieved_evidence"
+      }
+    }
+  ]
+}
