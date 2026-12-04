@@ -1,0 +1,39 @@
+{
+  "version": "manual-qa-binding-holdout-v1",
+  "sha256": {
+    "manual-qa-binding-holdout/cases.json": "f27d2d9c7f0b96cf5974b1aca6d3daedcb8565cf5e16dbfa1fa917b3d3b56957",
+    "manual-qa-display-binding/protocol.json": "c4d5c53158722ea872fd58f0dcfd1e3943478096ffcca469ded065df27addeff",
+    "manual-qa-display-binding/summary.json": "aa1019630522087b061a966f294ecc32d4e4c960e95ff1fbc9cc82463b6469e0",
+    "manual-qa-display-binding/scores.jsonl": "842490339967157d067a0e66184a1d3d222aa04d8f85506aa691679ddf163b14",
+    "manual-qa-display-binding/run-receipt.json": "a2d8939056e6f0dc54f97b905131aeff6eff625a24b30cb43371025fda31e474",
+    "manual-qa-multibatch-sources/protocol.json": "3ebba6b75c4ff8de3e332b36615c10ab785c3fd40beb18015e9e9e244c851b7f",
+    "manual-qa-lt-shell-uniqueness/sources.json": "18b6c13f329fbb7c8e8cf73e48d87c788e5cdbea4ad95351ad327cd115a7e599"
+  },
+  "padded_width": 864,
+  "fixed_slots": [
+    "h13",
+    "h14",
+    "h15",
+    "h16",
+    "h15",
+    "h16",
+    "h15",
+    "h16"
+  ],
+  "checks": {
+    "entry_lookups": 10,
+    "entry_refusals": 2,
+    "lookup_context_pairs": 2,
+    "model_context_pairs": 2,
+    "model_edition_pairs": 3,
+    "observation_slots": 12,
+    "previous_fresh": 12,
+    "previous_old": 12,
+    "previous_entry_cases": 18,
+    "previous_evidence_injections": 9,
+    "previous_field_observations": 2
+  },
+  "design": "Keep the configured display and adapter lookup rules, model weights, prompts, greedy decoding and refusal constraint fixed. Prepare paired model requests from an actual retrieved reference passage. Append one explicitly selected same-edition unrelated snippet only to the two model target slots in the second batch; keep six peer payloads identical. Score facts, actual citations, and canonical model abstentions independently.",
+  "timing": "The two calls belong to one cold-process load; per-batch timings bracket model.generate with device synchronization. Batch peer outputs can differ because generation continues until all sequences finish. No timing claim is attributed solely to distractors or compared to service p95.",
+  "regression": "Run the prior display-binding suite anew on the same local artifacts. Validate its protocol and private-output hashes, fresh and prior case outcome counts, entry tests and evidence injections. Also report byte-match of prior public scores and both raw output fixtures."
+}

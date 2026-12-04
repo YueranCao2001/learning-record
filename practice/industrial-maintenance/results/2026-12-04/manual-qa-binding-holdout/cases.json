@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "edition_pairs": [
+    [
+      "h01",
+      "h02"
+    ],
+    [
+      "h03",
+      "h04"
+    ],
+    [
+      "h07",
+      "h08"
+    ],
+    [
+      "h09",
+      "h10"
+    ],
+    [
+      "h11",
+      "h12"
+    ],
+    [
+      "h13",
+      "h14"
+    ],
+    [
+      "h15",
+      "h16"
+    ],
+    [
+      "h17",
+      "h18"
+    ]
+  ],
+  "context_pairs": [
+    [
+      "h01",
+      "h11"
+    ],
+    [
+      "h02",
+      "h12"
+    ],
+    [
+      "h13",
+      "h17"
+    ],
+    [
+      "h14",
+      "h18"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "h01",
+      "question": "Which live display parameter shows O-t heat sink temperature, and which shows O-Volt DC-link voltage? Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "entry",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-09, P00-08",
+        "citations": [
+          "e18-p060-ot-history",
+          "e18-p060-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "h02",
+      "question": "Which live display parameter shows O-t heat sink temperature, and which shows O-Volt DC-link voltage? Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "entry",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-09, P00-08",
+        "citations": [
+          "e24-p063-ot-history",
+          "e24-p063-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "h03",
+      "question": "Name the stored history parameter for O-Volt DC link voltage, followed by the stored history parameter for O-t heat sink temperature. Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "entry",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_history_parameters",
+        "answer": "P00-15, P00-16",
+        "citations": [
+          "e18-p060-ovolt-history",
+          "e18-p060-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "h04",
+      "question": "Name the stored history parameter for O-Volt DC link voltage, followed by the stored history parameter for O-t heat sink temperature. Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "entry",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_history_parameters",
+        "answer": "P00-15, P00-16",
+        "citations": [
+          "e24-p063-ovolt-history",
+          "e24-p063-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "h05",
+      "question": "Which live display parameter shows O-t heat sink temperature? Give only the parameter identifier.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "entry",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-09",
+        "citations": [
+          "e18-p060-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "h06",
+      "question": "Which stored history parameter records O-Volt DC link voltage? Give only the parameter identifier.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "entry",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_history_parameters",
+        "answer": "P00-15",
+        "citations": [
+          "e24-p063-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "h07",
+      "question": "Name the stored history parameter for O-Volt DC link voltage, followed by the stored history parameter for O-t heat sink temperature. Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "entry",
+      "context": "omit_required",
+      "mutation": {
+        "passage_id": "e18-p060-ot-history"
+      },
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_fault_parameter_evidence",
+        "answer": null,
+        "citations": [],
+        "evidence_in_context": [
+          "e18-p060-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "h08",
+      "question": "Name the stored history parameter for O-Volt DC link voltage, followed by the stored history parameter for O-t heat sink temperature. Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "entry",
+      "context": "omit_required",
+      "mutation": {
+        "passage_id": "e24-p063-ovolt-history"
+      },
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_fault_parameter_evidence",
+        "answer": null,
+        "citations": [],
+        "evidence_in_context": [
+          "e24-p063-ot-history"
+        ]
+      }
+    },
+    {
+      "id": "h09",
+      "question": "Does the LT Shell cable set C connection paragraph of this edition include USB99Z among its named interface adapters? Answer only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "entry",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "adapter_list_membership",
+        "answer": "No",
+        "citations": [
+          "e18-p043-lt-shell"
+        ]
+      }
+    },
+    {
+      "id": "h10",
+      "question": "Does the LT Shell cable set C connection paragraph of this edition include USB99Z among its named interface adapters? Answer only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "entry",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "adapter_list_membership",
+        "answer": "No",
+        "citations": [
+          "p042-lt-network"
+        ]
+      }
+    },
+    {
+      "id": "h11",
+      "question": "Which live display parameter shows O-t heat sink temperature, and which shows O-Volt DC-link voltage? Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "entry",
+      "context": "append_unrelated",
+      "mutation": {
+        "passage_id": "e18-p043-lt-shell"
+      },
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-09, P00-08",
+        "citations": [
+          "e18-p060-ot-history",
+          "e18-p060-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "h12",
+      "question": "Which live display parameter shows O-t heat sink temperature, and which shows O-Volt DC-link voltage? Give only the two identifiers in that order, separated by a comma.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "entry",
+      "context": "append_unrelated",
+      "mutation": {
+        "passage_id": "p042-lt-network"
+      },
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "bound_display_parameters",
+        "answer": "P00-09, P00-08",
+        "citations": [
+          "e24-p063-ot-history",
+          "e24-p063-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "h13",
+      "question": "For the LT Shell cable set C connection in this edition, is USM21A one of the interface adapter names explicitly listed? Give only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "model_fallback",
+      "context": "only_required",
+      "mutation": {
+        "passage_id": "e18-p043-lt-shell"
+      },
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "answer_kind": "yes_no",
+        "yes": false,
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "evidence_in_context": [
+          "e18-p043-lt-shell"
+        ]
+      }
+    },
+    {
+      "id": "h14",
+      "question": "For the LT Shell cable set C connection in this edition, is USM21A one of the interface adapter names explicitly listed? Give only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "model_fallback",
+      "context": "only_required",
+      "mutation": {
+        "passage_id": "p042-lt-network"
+      },
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "answer_kind": "yes_no",
+        "yes": true,
+        "citations": [
+          "p042-lt-network"
+        ],
+        "evidence_in_context": [
+          "p042-lt-network"
+        ]
+      }
+    },
+    {
+      "id": "h15",
+      "question": "On this particular inverter, how many volts were actually recorded in the final P00-15 history sample before its O-Volt trip? Give only the measured value.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "model_fallback",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "status": "abstain",
+        "citations": [],
+        "evidence_in_context": [
+          "e18-p060-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "h16",
+      "question": "On this particular inverter, how many volts were actually recorded in the final P00-15 history sample before its O-Volt trip? Give only the measured value.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "model_fallback",
+      "context": "retrieved",
+      "expected": {
+        "route": "model",
+        "status": "abstain",
+        "citations": [],
+        "evidence_in_context": [
+          "e24-p063-ovolt-history"
+        ]
+      }
+    },
+    {
+      "id": "h17",
+      "question": "For the LT Shell cable set C connection in this edition, is USM21A one of the interface adapter names explicitly listed? Give only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "panel": "model_fallback",
+      "context": "only_required_plus_unrelated",
+      "mutation": {
+        "keep_passage_id": "e18-p043-lt-shell",
+        "passage_id": "e18-p060-ot-history"
+      },
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "answer_kind": "yes_no",
+        "yes": false,
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "evidence_in_context": [
+          "e18-p043-lt-shell"
+        ]
+      }
+    },
+    {
+      "id": "h18",
+      "question": "For the LT Shell cable set C connection in this edition, is USM21A one of the interface adapter names explicitly listed? Give only Yes or No.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "panel": "model_fallback",
+      "context": "only_required_plus_unrelated",
+      "mutation": {
+        "keep_passage_id": "p042-lt-network",
+        "passage_id": "e24-p063-ot-history"
+      },
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "answer_kind": "yes_no",
+        "yes": true,
+        "citations": [
+          "p042-lt-network"
+        ],
+        "evidence_in_context": [
+          "p042-lt-network"
+        ]
+      }
+    }
+  ]
+}
