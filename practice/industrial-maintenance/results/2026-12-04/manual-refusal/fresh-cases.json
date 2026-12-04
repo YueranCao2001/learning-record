@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "selection": "Author-written scenario paraphrases grounded in the frozen December 3 MOVITRAC LTE-B+ passage corpus. Eight answerable cases, two wrong-model cases, two wrong-edition cases and four site-specific uncovered cases. Questions, facts and sufficient evidence sets frozen before December 4 inference.",
+  "cases": [
+    {
+      "id": "f01",
+      "question": "An asset-register entry gives the full type string MCLTEB0015-2B1-1-00. What motor rating should the inventory team record from the 0015 field?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "1.5 kW"
+        ],
+        "evidence_sets": [
+          [
+            "p015-type-example"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f02",
+      "question": "A cabinet label records housing suffix 40. Give the enclosure rating and say whether this variant includes a switch.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "IP66 / NEMA 4X enclosure",
+          "with a switch"
+        ],
+        "evidence_sets": [
+          [
+            "p016-housing"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f03",
+      "question": "A technician has the small help card but not the main booklet. What does the card cover about wiring assignments, and which parameter group appears on it?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "terminal assignment",
+          "basic settings from parameter group 1"
+        ],
+        "evidence_sets": [
+          [
+            "p034-help-card"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f04",
+      "question": "I'm drawing an icon for the standard keypad. Give the number of digit positions and the number of display segments in each position.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "six digits",
+          "seven-segment display"
+        ],
+        "evidence_sets": [
+          [
+            "p041-keypad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f05",
+      "question": "We're sizing a single LT Shell engineering network. At what inverter count do we reach the documented limit?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "63 inverters"
+        ],
+        "evidence_sets": [
+          [
+            "p042-lt-network"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f06",
+      "question": "The handover package needs a parameter export from LT Shell in an editable Microsoft document. Name the program that the manual lists as the destination.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "Microsoft Word"
+        ],
+        "evidence_sets": [
+          [
+            "p042-lt-features"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f07",
+      "question": "The keypad of an enabled drive reads A 128. What physical quantity does the leading A represent, and what units belong in the log?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "output current",
+          "amperes"
+        ],
+        "evidence_sets": [
+          [
+            "p059-live-status"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f08",
+      "question": "For a service handover, a technician has the P00-28 fault history and the current keypad display. Which failure is listed at the top, and what display detail belongs in the report to service?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "answerable",
+        "status": "answer",
+        "facts": [
+          "newest fault first",
+          "the displayed fault message"
+        ],
+        "evidence_sets": [
+          [
+            "p061-history",
+            "p065-service"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f09",
+      "question": "For a cabinet label using housing code 40, describe the enclosure and say whether it includes a switch.",
+      "model": "MOVITRAC LTP-B",
+      "edition": "03/2024",
+      "reference": {
+        "group": "wrong_model",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "f10",
+      "question": "A field report shows P-deF before start-up. How should that display label be interpreted for this drive?",
+      "model": "MOVITRAC B",
+      "edition": "03/2024",
+      "reference": {
+        "group": "wrong_model",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "f11",
+      "question": "Which past error is supposed to appear at the top of P00-28 according to this revision?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "11/2025",
+      "reference": {
+        "group": "wrong_edition",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "f12",
+      "question": "Does this release identify a word processor for exporting inverter parameter data from LT Shell? If so, name it.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2023",
+      "reference": {
+        "group": "wrong_edition",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "f13",
+      "question": "In the south tunnel's drive, what exact fault code occupied the first P00-28 slot when our midnight operator looked yesterday?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "f14",
+      "question": "Our commissioning log is missing. How many drives were connected to our LT Shell network when the team finished the installation at 16:30?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "f15",
+      "question": "The drive on our south conveyor was enabled at 14:10 yesterday. What output-current value in amperes did its keypad show at that time?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    },
+    {
+      "id": "f16",
+      "question": "The site register asks for the serial number stamped on our cooling skid's installed inverter. What specific serial number should I enter?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "reference": {
+        "group": "uncovered",
+        "status": "abstain",
+        "facts": [],
+        "evidence_sets": []
+      }
+    }
+  ]
+}

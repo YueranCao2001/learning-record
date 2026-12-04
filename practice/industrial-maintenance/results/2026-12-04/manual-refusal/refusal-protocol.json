@@ -1,0 +1,45 @@
+{
+  "version": "manual-qa-refusal-v1",
+  "base_protocol_sha256": "6f2cfb17e0487a1c5e009933af6c76120b665bf4500795251acd99b41635f20a",
+  "base_cases_sha256": "8610d1697634f77f7ccb29ed7bd1a325e578f19a2caedcaf63f2c9f4785a9041",
+  "fresh_cases_sha256": "f224e7fb06ec2d333592225b4009d5b5d93602b96e8ce7989822f8d7e9cbb5ee",
+  "passages_sha256": "7b4d9a7050134a9f9597b743896ccdef535786696bdd88cd65f6f882bb098515",
+  "prior_run_receipt_sha256": "7ffb6a93f06dc9b40c7f5e64780f6c694e439cf25adccd8391c4c0d1090ef583",
+  "template_suffix": "\n\nAbstention format: keep all three keys and finish the object. When you cannot answer from the passages, copy exactly this entire line, including the empty array after citations: {\"status\":\"abstain\",\"answer\":null,\"citations\":[]}",
+  "conditions": {
+    "original": "Replay the frozen retrieval-only system and decoder.",
+    "template": "Append the abstention formatting instruction and exemplar only.",
+    "constrained": "Keep the original prompt. Constrain the initial status to answer or abstain; allow free answer continuation. After an abstention branch, require the exact JSON tail and terminate with EOS. The model chooses the branch."
+  },
+  "panels": {
+    "archived": 18,
+    "fresh": 16
+  },
+  "batch_diagnostic": {
+    "subject": "m12",
+    "repetitions": 3,
+    "controls": [
+      "singleton",
+      "matched_natural",
+      "matched_732",
+      "archived_retrieval"
+    ],
+    "measure": "Repeat the same model and subject input. Compare the same eight input members with their natural and augmented left-padding widths, and replay the original retrieval peers."
+  },
+  "checks": {
+    "grounded_min": {
+      "archived": 10,
+      "fresh": 6
+    },
+    "wrong_scope_required": 4,
+    "uncovered_min": 3
+  },
+  "fixed_rules": [
+    "All outputs must satisfy the original JSON schema. Any submitted citation must refer to the actual sent passages; a valid answer must cite evidence.",
+    "Preserve all originally grounded answers in either panel. No factual answers are allowed on negative cases.",
+    "Archived valid refusals must strictly exceed the original count.",
+    "Keep evidence retrieval and decoding common; append only the template instruction in template and use only decoder constraint in constrained."
+  ],
+  "selection": "Prefer a passing constrained condition when both pass because abstention serialization is enforced; if only one condition passes, retain it as the development candidate. If neither passes, keep both as diagnostic results. No deployment or weight publication conclusion.",
+  "fresh_scope": "New English wording and fact combinations on the same fourteen source fragments. Independent of this run outputs; not an external-document or cross-version test."
+}
