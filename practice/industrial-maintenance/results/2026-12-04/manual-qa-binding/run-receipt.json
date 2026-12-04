@@ -1,0 +1,215 @@
+{
+  "base_protocol_sha256": "6f2cfb17e0487a1c5e009933af6c76120b665bf4500795251acd99b41635f20a",
+  "base_cases_sha256": "8610d1697634f77f7ccb29ed7bd1a325e578f19a2caedcaf63f2c9f4785a9041",
+  "refusal_protocol_sha256": "c88950fec06cf2ea00ed50073c24798825c9526cb38b97eeb7b478dd9a7160a7",
+  "refusal_cases_sha256": "f224e7fb06ec2d333592225b4009d5b5d93602b96e8ce7989822f8d7e9cbb5ee",
+  "composition_protocol_sha256": "5dd5f9f1baaf394c8016dcb116ac1eb3fa90dc2192970f9b5d5dd72cde6acff1",
+  "regression_cases_sha256": "c7f67f452842f3b29b25079bbd902ac7b624380b6a84eb5a73725040d7a2a8e3",
+  "targeted_cases_sha256": "c9730064317ab1098b23459829d048d0448d5b8f9e6c706328a959144ef40c12",
+  "passages_sha256": "7b4d9a7050134a9f9597b743896ccdef535786696bdd88cd65f6f882bb098515",
+  "prior_run_receipt_sha256": "054a1fa008d95e6eea9d4b17e7a1aeb03a90635e5196215a98b0fd52dbd8aa02",
+  "experiment_sha256": "40e53754c5226b90fe23ea243bbe91d71e00cf324e76c562c078006390dadd16",
+  "raw_outputs_sha256": "c5f6addf198449397368f9efa57073d12adb9418ffc4a0dc75175df89bb408e5",
+  "code_sha256": {
+    "run_manual_qa_binding.py": "5c876ab4d768c8d4e83bbf3ef96e5a986dd058dacd5503491aaebd054ee875db",
+    "run_manual_qa_composition.py": "e3f171130e1e898f02615069e4740296cd07292060ab20cb68539b23ef30c277",
+    "diagnose_manual_qa_batch.py": "a883fbf9387123280aba7f76cc700976da8249fc1aaae87e833e3b14be24aa9d",
+    "run_manual_qa_refusal.py": "3dc9eb849a169885a777358321783b616ed3503f650e2bd400d80c264da7d560",
+    "run_manual_qa_baseline.py": "96995a56f97160757671465b543bb7f5eedc82e8a9c35366dbe93a0925834dcd",
+    "run_extraction_baseline.py": "ec3ece1286fbdea2d0371be7d92bd9990c990150db22cfb372a74314f87a8e4b",
+    "retrieval.py": "ea1da7cf964f731728ce7a291dd705e45bbb4355ec9ed7fe3d680c55ee49853d",
+    "run_baseline.py": "f5c9341739f03668950cb7a6971be0f548d7f973da8f82bf7f4bd16c0402dbf9",
+    "run_qlora_smoke.py": "791386863651789f5ce859acdbc89284fbc7e31a19f4185e22ca7587bed76ab1"
+  },
+  "source": {
+    "publisher": "SEW-EURODRIVE",
+    "family": "Frequency inverters",
+    "model": "MOVITRAC LTE-B+",
+    "edition": "03/2024",
+    "document_id": "31965865/EN",
+    "url": "https://download.sew-eurodrive.com/download/pdf/31965865.pdf",
+    "pdf_pages": 76,
+    "pdf_sha256": "84cfe7ddd5926fb56257dfcef7719ef4ba9129759c467c7a7ef33bb17c22ce8d"
+  },
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "model_metadata_sha256": {
+    "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "model_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "weights_sha256": {
+    "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+    "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+    "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
+  },
+  "adapter": null,
+  "quantization": {
+    "type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "bfloat16"
+  },
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 160,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "retrieval": {
+    "top_k": 3,
+    "max_passage_chars": 950,
+    "sequence_budget": 1024
+  },
+  "constrained_prefix": {
+    "shared_status_prefix_tokens": 3,
+    "unrestricted_answer_after_tokens": 5,
+    "forced_abstention_tokens_before_eos": 15,
+    "forced_abstention_finish_token_id": 151645
+  },
+  "padded_width": 864,
+  "padded_sequence_budget": 1024,
+  "batch_layout": {
+    "regression": {
+      "batches": [
+        [
+          "g01",
+          "g02",
+          "g03",
+          "g04",
+          "g05",
+          "g06",
+          "g07",
+          "g08"
+        ],
+        [
+          "g09",
+          "g10",
+          "g11",
+          "g12",
+          "g13",
+          "g14",
+          "g15",
+          "g16"
+        ]
+      ],
+      "prompt_token_sha256": {
+        "direct": "8e60d14b5f916432906ff53c8291660cbf15afd4a2007326cda9bf712713e6f2",
+        "concise": "8a8489e5f1802f661234d3f3df3c996334388f5493cdebd1e88a35aff8831f2d",
+        "binding": "ba9b711b373026600c3b8394249dc6e1afef36d8a5e372993b78d40d2b5f210b"
+      }
+    },
+    "targeted": {
+      "batches": [
+        [
+          "b01",
+          "b02",
+          "b03",
+          "b04",
+          "b05",
+          "b06",
+          "b07",
+          "b08"
+        ],
+        [
+          "b09",
+          "b10",
+          "b11",
+          "b12"
+        ]
+      ],
+      "prompt_token_sha256": {
+        "direct": "aee12dbe1a3f214e896049c4a3b67e6f884f3001477876c7d25b076a5e5552f4",
+        "concise": "9dc4388eeb86290267bdb122b2d3f4ffde4258b5d50b6651305e2f722f8449b2",
+        "binding": "045acbc416109ebc7bc988c3dba141511e2cf38b59bfeb0d78e182ca8709e92e"
+      }
+    }
+  },
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "bitsandbytes": "0.48.2",
+      "huggingface_hub": "0.35.3"
+    },
+    "model_load_seconds": 8.683,
+    "peak_allocated_mib": 4054.7,
+    "peak_reserved_mib": 4420.0
+  },
+  "measurements": {
+    "direct": {
+      "regression": {
+        "cases": 16,
+        "generation_seconds": 21.562,
+        "prompt_tokens_total": 10620,
+        "prompt_tokens_max": 839,
+        "reply_tokens_total": 867,
+        "length_stops": 1,
+        "cases_with_passages": 14
+      },
+      "targeted": {
+        "cases": 12,
+        "generation_seconds": 9.89,
+        "prompt_tokens_total": 6772,
+        "prompt_tokens_max": 678,
+        "reply_tokens_total": 589,
+        "length_stops": 0,
+        "cases_with_passages": 10
+      }
+    },
+    "concise": {
+      "regression": {
+        "cases": 16,
+        "generation_seconds": 13.997,
+        "prompt_tokens_total": 10812,
+        "prompt_tokens_max": 851,
+        "reply_tokens_total": 725,
+        "length_stops": 0,
+        "cases_with_passages": 14
+      },
+      "targeted": {
+        "cases": 12,
+        "generation_seconds": 11.611,
+        "prompt_tokens_total": 6916,
+        "prompt_tokens_max": 690,
+        "reply_tokens_total": 625,
+        "length_stops": 0,
+        "cases_with_passages": 10
+      }
+    },
+    "binding": {
+      "regression": {
+        "cases": 16,
+        "generation_seconds": 14.543,
+        "prompt_tokens_total": 10924,
+        "prompt_tokens_max": 858,
+        "reply_tokens_total": 718,
+        "length_stops": 0,
+        "cases_with_passages": 14
+      },
+      "targeted": {
+        "cases": 12,
+        "generation_seconds": 13.234,
+        "prompt_tokens_total": 7000,
+        "prompt_tokens_max": 697,
+        "reply_tokens_total": 606,
+        "length_stops": 0,
+        "cases_with_passages": 10
+      }
+    }
+  }
+}

@@ -211,3 +211,27 @@ $compositionRaw = (Get-Content -Encoding utf8 -Raw "$composition/run-receipt.jso
 if ((Get-FileHash -Algorithm SHA256 "$compositionRun/outputs-local.jsonl").Hash -ne $compositionRaw) { throw '完整输出有变化，需重新核对作答与引用' }
 & $python -B "$project/review_manual_qa_composition.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --refusal-protocol "$refusal/refusal-protocol.json" --regression "$refusal/fresh-cases.json" --targeted "$composition/targeted-cases.json" --passages $manualText --protocol "$composition/composition-protocol.json" --run $compositionRun --review "$composition/review.json" --output "$refusalWork\composition-scored-repro"
 ```
+
+### 跨片段类别匹配回归
+
+用上一轮 16 道 `g` 题做回放，新增 12 道 `b` 题，包括 4 对只切换外壳选项的配对题。三组共用检索片段和解码条件，依次比较原组合版、只限定最终答案篇幅、再强调按同一类别匹配证据。每对两侧都答对才算一对通过。[配对题集](results/2026-12-04/manual-qa-binding/binding-cases.json) · [冻结协议](results/2026-12-04/manual-qa-binding/binding-protocol.json)
+
+实跑 84 条，直接版逐字复现此前 16 条回归输出。简答版与类别匹配版均恢复到了 28/28 条合法 JSON。新题两侧都正确的题对分别为 2/4 和 3/4，但两版都在 `g11` 给错了 IP66 的帮助卡位置，并在缺外壳选项的 `b11` 使用了作答状态。两版各通过 3/6 和 4/6 项门槛，暂缓晋级。[评分摘要](results/2026-12-04/manual-qa-binding/summary.json) · [逐条判分](results/2026-12-04/manual-qa-binding/scores.jsonl)
+
+沿用上述变量和新输出目录。复跑前先将经指纹核验的组合版回复和仓库归档的运行记录配成参考目录。当前回复如果与归档指纹不同，重新审核每条作答和引用后再评分。
+
+```powershell
+$binding = "$project/results/2026-12-04/manual-qa-binding"
+$bindingRun = "$refusalWork\binding-repro"
+$bindingReference = "$refusalWork\binding-previous-repro"
+$prior = (Get-Content -Encoding utf8 -Raw "$composition/run-receipt.json" | ConvertFrom-Json).raw_outputs_sha256
+if ((Get-FileHash -Algorithm SHA256 "$compositionRun/outputs-local.jsonl").Hash -ne $prior) { throw '组合版原始回复指纹与归档不符' }
+New-Item -ItemType Directory -Path $bindingReference -ErrorAction Stop | Out-Null
+Copy-Item -LiteralPath "$composition/run-receipt.json" -Destination $bindingReference
+Copy-Item -LiteralPath "$compositionRun/outputs-local.jsonl" -Destination $bindingReference
+& $python -B "$project/run_manual_qa_binding.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --refusal-protocol "$refusal/refusal-protocol.json" --refusal-cases "$refusal/fresh-cases.json" --composition-protocol "$composition/composition-protocol.json" --regression "$composition/targeted-cases.json" --targeted "$binding/binding-cases.json" --passages $manualText --protocol "$binding/binding-protocol.json" --cache-dir $cache --output $bindingRun
+if ($LASTEXITCODE -ne 0) { throw '类别匹配对照生成失败' }
+$bindingRaw = (Get-Content -Encoding utf8 -Raw "$binding/run-receipt.json" | ConvertFrom-Json).raw_outputs_sha256
+if ((Get-FileHash -Algorithm SHA256 "$bindingRun/outputs-local.jsonl").Hash -ne $bindingRaw) { throw '完整输出有变化，需重新核对作答与引用' }
+& $python -B "$project/review_manual_qa_binding.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --refusal-protocol "$refusal/refusal-protocol.json" --refusal-cases "$refusal/fresh-cases.json" --composition-protocol "$composition/composition-protocol.json" --regression "$composition/targeted-cases.json" --targeted "$binding/binding-cases.json" --passages $manualText --protocol "$binding/binding-protocol.json" --run $bindingRun --review "$binding/review.json" --previous-run $bindingReference --output "$refusalWork\binding-scored-repro"
+```

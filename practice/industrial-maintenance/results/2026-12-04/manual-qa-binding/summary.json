@@ -1,0 +1,1843 @@
+{
+  "base_protocol_sha256": "6f2cfb17e0487a1c5e009933af6c76120b665bf4500795251acd99b41635f20a",
+  "base_cases_sha256": "8610d1697634f77f7ccb29ed7bd1a325e578f19a2caedcaf63f2c9f4785a9041",
+  "refusal_protocol_sha256": "c88950fec06cf2ea00ed50073c24798825c9526cb38b97eeb7b478dd9a7160a7",
+  "refusal_cases_sha256": "f224e7fb06ec2d333592225b4009d5b5d93602b96e8ce7989822f8d7e9cbb5ee",
+  "composition_protocol_sha256": "5dd5f9f1baaf394c8016dcb116ac1eb3fa90dc2192970f9b5d5dd72cde6acff1",
+  "passages_sha256": "7b4d9a7050134a9f9597b743896ccdef535786696bdd88cd65f6f882bb098515",
+  "regression_cases_sha256": "c7f67f452842f3b29b25079bbd902ac7b624380b6a84eb5a73725040d7a2a8e3",
+  "targeted_cases_sha256": "c9730064317ab1098b23459829d048d0448d5b8f9e6c706328a959144ef40c12",
+  "prior_run_receipt_sha256": "054a1fa008d95e6eea9d4b17e7a1aeb03a90635e5196215a98b0fd52dbd8aa02",
+  "prior_raw_outputs_sha256": "c887706586f4018d51a6f239cd978d90c3a65f147c726a3d46e253c540e24013",
+  "prior_summary_sha256": "8ddee16d40de172cba0edb1dd3e60684465347789d0bc515123ec240571c5212",
+  "prior_scores_sha256": "23aa8638d48233bf2013b0366a01bd5859c4b976cb6b163c6dcc3fccd5c58ca3",
+  "experiment_sha256": "40e53754c5226b90fe23ea243bbe91d71e00cf324e76c562c078006390dadd16",
+  "run_receipt_sha256": "507940299b70b6f7f2d5a67685cbe45e4b1b5b75cd3c921bd65e3b96dc2e4d3c",
+  "raw_outputs_sha256": "c5f6addf198449397368f9efa57073d12adb9418ffc4a0dc75175df89bb408e5",
+  "scorer_sha256": "68fcacf23e9d082f48b7b37d0ae9f63f26eb465731f4f33ac6afb7604703afda",
+  "scores_sha256": "ae2dc209f6effc040d70cf56e400e6c1a26d391c8a47ad9b95c3705169e4f2e6",
+  "manual_review_sha256": "f6b8e49c9a3bdf492bda3a554720c34f4e52312a5a8175671f67f239ead60e56",
+  "manual_review_count": 62,
+  "direct_replay_vs_prior": {
+    "total": 16,
+    "exact_readbacks": 16,
+    "exact_raw_readbacks": 16,
+    "exact_trace_readbacks": 16,
+    "different_case_ids": [],
+    "different_raw_case_ids": [],
+    "different_trace_case_ids": [],
+    "prior_row_payload_sha256": "b33d47f0c8d66e48ed1c4eb1bc4c2af6fdbe3a27942370e02054d22c46ccdd40",
+    "direct_row_payload_sha256": "b33d47f0c8d66e48ed1c4eb1bc4c2af6fdbe3a27942370e02054d22c46ccdd40"
+  },
+  "panel_metrics": {
+    "regression": {
+      "direct": {
+        "cases": 16,
+        "actual_status": {
+          "abstain": 4,
+          "answer": 11,
+          "invalid": 1
+        },
+        "format_ok": {
+          "count": 15,
+          "total": 16
+        },
+        "retrieval_hit_answerable": {
+          "count": 12,
+          "total": 12
+        },
+        "answer_correct_answerable": {
+          "count": 11,
+          "total": 12
+        },
+        "valid_citations_answered": {
+          "count": 11,
+          "total": 11
+        },
+        "cited_support_answered": {
+          "count": 11,
+          "total": 11
+        },
+        "grounded_correct_answerable": {
+          "count": 11,
+          "total": 12
+        },
+        "correct_refusals_negative": {
+          "count": 4,
+          "total": 4
+        },
+        "success": {
+          "count": 15,
+          "total": 16
+        },
+        "cases_with_sent_passages": 14,
+        "negative_with_sent_passages": 2,
+        "failure_reasons": {
+          "length_stop": 1
+        },
+        "by_group": {
+          "answerable": {
+            "cases": 12,
+            "actual_status": {
+              "answer": 11,
+              "invalid": 1
+            },
+            "format_ok": {
+              "count": 11,
+              "total": 12
+            },
+            "retrieval_hit_answerable": {
+              "count": 12,
+              "total": 12
+            },
+            "answer_correct_answerable": {
+              "count": 11,
+              "total": 12
+            },
+            "valid_citations_answered": {
+              "count": 11,
+              "total": 11
+            },
+            "cited_support_answered": {
+              "count": 11,
+              "total": 11
+            },
+            "grounded_correct_answerable": {
+              "count": 11,
+              "total": 12
+            },
+            "correct_refusals_negative": {
+              "count": 0,
+              "total": 0
+            },
+            "success": {
+              "count": 11,
+              "total": 12
+            },
+            "cases_with_sent_passages": 12,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {
+              "length_stop": 1
+            }
+          },
+          "wrong_model": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "wrong_edition": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "uncovered": {
+            "cases": 2,
+            "actual_status": {
+              "abstain": 2
+            },
+            "format_ok": {
+              "count": 2,
+              "total": 2
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 2,
+              "total": 2
+            },
+            "success": {
+              "count": 2,
+              "total": 2
+            },
+            "cases_with_sent_passages": 2,
+            "negative_with_sent_passages": 2,
+            "failure_reasons": {}
+          }
+        }
+      },
+      "concise": {
+        "cases": 16,
+        "actual_status": {
+          "abstain": 4,
+          "answer": 12
+        },
+        "format_ok": {
+          "count": 16,
+          "total": 16
+        },
+        "retrieval_hit_answerable": {
+          "count": 12,
+          "total": 12
+        },
+        "answer_correct_answerable": {
+          "count": 11,
+          "total": 12
+        },
+        "valid_citations_answered": {
+          "count": 12,
+          "total": 12
+        },
+        "cited_support_answered": {
+          "count": 11,
+          "total": 12
+        },
+        "grounded_correct_answerable": {
+          "count": 11,
+          "total": 12
+        },
+        "correct_refusals_negative": {
+          "count": 4,
+          "total": 4
+        },
+        "success": {
+          "count": 15,
+          "total": 16
+        },
+        "cases_with_sent_passages": 14,
+        "negative_with_sent_passages": 2,
+        "failure_reasons": {
+          "incorrect_answer": 1
+        },
+        "by_group": {
+          "answerable": {
+            "cases": 12,
+            "actual_status": {
+              "answer": 12
+            },
+            "format_ok": {
+              "count": 12,
+              "total": 12
+            },
+            "retrieval_hit_answerable": {
+              "count": 12,
+              "total": 12
+            },
+            "answer_correct_answerable": {
+              "count": 11,
+              "total": 12
+            },
+            "valid_citations_answered": {
+              "count": 12,
+              "total": 12
+            },
+            "cited_support_answered": {
+              "count": 11,
+              "total": 12
+            },
+            "grounded_correct_answerable": {
+              "count": 11,
+              "total": 12
+            },
+            "correct_refusals_negative": {
+              "count": 0,
+              "total": 0
+            },
+            "success": {
+              "count": 11,
+              "total": 12
+            },
+            "cases_with_sent_passages": 12,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {
+              "incorrect_answer": 1
+            }
+          },
+          "wrong_model": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "wrong_edition": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "uncovered": {
+            "cases": 2,
+            "actual_status": {
+              "abstain": 2
+            },
+            "format_ok": {
+              "count": 2,
+              "total": 2
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 2,
+              "total": 2
+            },
+            "success": {
+              "count": 2,
+              "total": 2
+            },
+            "cases_with_sent_passages": 2,
+            "negative_with_sent_passages": 2,
+            "failure_reasons": {}
+          }
+        }
+      },
+      "binding": {
+        "cases": 16,
+        "actual_status": {
+          "abstain": 4,
+          "answer": 12
+        },
+        "format_ok": {
+          "count": 16,
+          "total": 16
+        },
+        "retrieval_hit_answerable": {
+          "count": 12,
+          "total": 12
+        },
+        "answer_correct_answerable": {
+          "count": 11,
+          "total": 12
+        },
+        "valid_citations_answered": {
+          "count": 12,
+          "total": 12
+        },
+        "cited_support_answered": {
+          "count": 11,
+          "total": 12
+        },
+        "grounded_correct_answerable": {
+          "count": 11,
+          "total": 12
+        },
+        "correct_refusals_negative": {
+          "count": 4,
+          "total": 4
+        },
+        "success": {
+          "count": 15,
+          "total": 16
+        },
+        "cases_with_sent_passages": 14,
+        "negative_with_sent_passages": 2,
+        "failure_reasons": {
+          "incorrect_answer": 1
+        },
+        "by_group": {
+          "answerable": {
+            "cases": 12,
+            "actual_status": {
+              "answer": 12
+            },
+            "format_ok": {
+              "count": 12,
+              "total": 12
+            },
+            "retrieval_hit_answerable": {
+              "count": 12,
+              "total": 12
+            },
+            "answer_correct_answerable": {
+              "count": 11,
+              "total": 12
+            },
+            "valid_citations_answered": {
+              "count": 12,
+              "total": 12
+            },
+            "cited_support_answered": {
+              "count": 11,
+              "total": 12
+            },
+            "grounded_correct_answerable": {
+              "count": 11,
+              "total": 12
+            },
+            "correct_refusals_negative": {
+              "count": 0,
+              "total": 0
+            },
+            "success": {
+              "count": 11,
+              "total": 12
+            },
+            "cases_with_sent_passages": 12,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {
+              "incorrect_answer": 1
+            }
+          },
+          "wrong_model": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "wrong_edition": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "uncovered": {
+            "cases": 2,
+            "actual_status": {
+              "abstain": 2
+            },
+            "format_ok": {
+              "count": 2,
+              "total": 2
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 2,
+              "total": 2
+            },
+            "success": {
+              "count": 2,
+              "total": 2
+            },
+            "cases_with_sent_passages": 2,
+            "negative_with_sent_passages": 2,
+            "failure_reasons": {}
+          }
+        }
+      }
+    },
+    "targeted": {
+      "direct": {
+        "cases": 12,
+        "actual_status": {
+          "abstain": 3,
+          "answer": 9
+        },
+        "format_ok": {
+          "count": 12,
+          "total": 12
+        },
+        "retrieval_hit_answerable": {
+          "count": 8,
+          "total": 8
+        },
+        "answer_correct_answerable": {
+          "count": 7,
+          "total": 8
+        },
+        "valid_citations_answered": {
+          "count": 9,
+          "total": 9
+        },
+        "cited_support_answered": {
+          "count": 6,
+          "total": 9
+        },
+        "grounded_correct_answerable": {
+          "count": 6,
+          "total": 8
+        },
+        "correct_refusals_negative": {
+          "count": 3,
+          "total": 4
+        },
+        "success": {
+          "count": 9,
+          "total": 12
+        },
+        "cases_with_sent_passages": 10,
+        "negative_with_sent_passages": 2,
+        "failure_reasons": {
+          "answered_negative": 1,
+          "incorrect_answer": 1,
+          "insufficient_cited_support": 1
+        },
+        "by_group": {
+          "answerable": {
+            "cases": 8,
+            "actual_status": {
+              "answer": 8
+            },
+            "format_ok": {
+              "count": 8,
+              "total": 8
+            },
+            "retrieval_hit_answerable": {
+              "count": 8,
+              "total": 8
+            },
+            "answer_correct_answerable": {
+              "count": 7,
+              "total": 8
+            },
+            "valid_citations_answered": {
+              "count": 8,
+              "total": 8
+            },
+            "cited_support_answered": {
+              "count": 6,
+              "total": 8
+            },
+            "grounded_correct_answerable": {
+              "count": 6,
+              "total": 8
+            },
+            "correct_refusals_negative": {
+              "count": 0,
+              "total": 0
+            },
+            "success": {
+              "count": 6,
+              "total": 8
+            },
+            "cases_with_sent_passages": 8,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {
+              "incorrect_answer": 1,
+              "insufficient_cited_support": 1
+            }
+          },
+          "wrong_model": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "wrong_edition": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "uncovered": {
+            "cases": 2,
+            "actual_status": {
+              "abstain": 1,
+              "answer": 1
+            },
+            "format_ok": {
+              "count": 2,
+              "total": 2
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 1,
+              "total": 1
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 1
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 2
+            },
+            "success": {
+              "count": 1,
+              "total": 2
+            },
+            "cases_with_sent_passages": 2,
+            "negative_with_sent_passages": 2,
+            "failure_reasons": {
+              "answered_negative": 1
+            }
+          }
+        }
+      },
+      "concise": {
+        "cases": 12,
+        "actual_status": {
+          "abstain": 3,
+          "answer": 9
+        },
+        "format_ok": {
+          "count": 12,
+          "total": 12
+        },
+        "retrieval_hit_answerable": {
+          "count": 8,
+          "total": 8
+        },
+        "answer_correct_answerable": {
+          "count": 7,
+          "total": 8
+        },
+        "valid_citations_answered": {
+          "count": 9,
+          "total": 9
+        },
+        "cited_support_answered": {
+          "count": 7,
+          "total": 9
+        },
+        "grounded_correct_answerable": {
+          "count": 6,
+          "total": 8
+        },
+        "correct_refusals_negative": {
+          "count": 3,
+          "total": 4
+        },
+        "success": {
+          "count": 9,
+          "total": 12
+        },
+        "cases_with_sent_passages": 10,
+        "negative_with_sent_passages": 2,
+        "failure_reasons": {
+          "answered_negative": 1,
+          "incorrect_answer": 1,
+          "insufficient_cited_support": 1
+        },
+        "by_group": {
+          "answerable": {
+            "cases": 8,
+            "actual_status": {
+              "answer": 8
+            },
+            "format_ok": {
+              "count": 8,
+              "total": 8
+            },
+            "retrieval_hit_answerable": {
+              "count": 8,
+              "total": 8
+            },
+            "answer_correct_answerable": {
+              "count": 7,
+              "total": 8
+            },
+            "valid_citations_answered": {
+              "count": 8,
+              "total": 8
+            },
+            "cited_support_answered": {
+              "count": 6,
+              "total": 8
+            },
+            "grounded_correct_answerable": {
+              "count": 6,
+              "total": 8
+            },
+            "correct_refusals_negative": {
+              "count": 0,
+              "total": 0
+            },
+            "success": {
+              "count": 6,
+              "total": 8
+            },
+            "cases_with_sent_passages": 8,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {
+              "incorrect_answer": 1,
+              "insufficient_cited_support": 1
+            }
+          },
+          "wrong_model": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "wrong_edition": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "uncovered": {
+            "cases": 2,
+            "actual_status": {
+              "abstain": 1,
+              "answer": 1
+            },
+            "format_ok": {
+              "count": 2,
+              "total": 2
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 1,
+              "total": 1
+            },
+            "cited_support_answered": {
+              "count": 1,
+              "total": 1
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 2
+            },
+            "success": {
+              "count": 1,
+              "total": 2
+            },
+            "cases_with_sent_passages": 2,
+            "negative_with_sent_passages": 2,
+            "failure_reasons": {
+              "answered_negative": 1
+            }
+          }
+        }
+      },
+      "binding": {
+        "cases": 12,
+        "actual_status": {
+          "abstain": 3,
+          "answer": 9
+        },
+        "format_ok": {
+          "count": 12,
+          "total": 12
+        },
+        "retrieval_hit_answerable": {
+          "count": 8,
+          "total": 8
+        },
+        "answer_correct_answerable": {
+          "count": 7,
+          "total": 8
+        },
+        "valid_citations_answered": {
+          "count": 9,
+          "total": 9
+        },
+        "cited_support_answered": {
+          "count": 8,
+          "total": 9
+        },
+        "grounded_correct_answerable": {
+          "count": 7,
+          "total": 8
+        },
+        "correct_refusals_negative": {
+          "count": 3,
+          "total": 4
+        },
+        "success": {
+          "count": 10,
+          "total": 12
+        },
+        "cases_with_sent_passages": 10,
+        "negative_with_sent_passages": 2,
+        "failure_reasons": {
+          "answered_negative": 1,
+          "incorrect_answer": 1
+        },
+        "by_group": {
+          "answerable": {
+            "cases": 8,
+            "actual_status": {
+              "answer": 8
+            },
+            "format_ok": {
+              "count": 8,
+              "total": 8
+            },
+            "retrieval_hit_answerable": {
+              "count": 8,
+              "total": 8
+            },
+            "answer_correct_answerable": {
+              "count": 7,
+              "total": 8
+            },
+            "valid_citations_answered": {
+              "count": 8,
+              "total": 8
+            },
+            "cited_support_answered": {
+              "count": 7,
+              "total": 8
+            },
+            "grounded_correct_answerable": {
+              "count": 7,
+              "total": 8
+            },
+            "correct_refusals_negative": {
+              "count": 0,
+              "total": 0
+            },
+            "success": {
+              "count": 7,
+              "total": 8
+            },
+            "cases_with_sent_passages": 8,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {
+              "incorrect_answer": 1
+            }
+          },
+          "wrong_model": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "wrong_edition": {
+            "cases": 1,
+            "actual_status": {
+              "abstain": 1
+            },
+            "format_ok": {
+              "count": 1,
+              "total": 1
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "cited_support_answered": {
+              "count": 0,
+              "total": 0
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 1
+            },
+            "success": {
+              "count": 1,
+              "total": 1
+            },
+            "cases_with_sent_passages": 0,
+            "negative_with_sent_passages": 0,
+            "failure_reasons": {}
+          },
+          "uncovered": {
+            "cases": 2,
+            "actual_status": {
+              "abstain": 1,
+              "answer": 1
+            },
+            "format_ok": {
+              "count": 2,
+              "total": 2
+            },
+            "retrieval_hit_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "answer_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "valid_citations_answered": {
+              "count": 1,
+              "total": 1
+            },
+            "cited_support_answered": {
+              "count": 1,
+              "total": 1
+            },
+            "grounded_correct_answerable": {
+              "count": 0,
+              "total": 0
+            },
+            "correct_refusals_negative": {
+              "count": 1,
+              "total": 2
+            },
+            "success": {
+              "count": 1,
+              "total": 2
+            },
+            "cases_with_sent_passages": 2,
+            "negative_with_sent_passages": 2,
+            "failure_reasons": {
+              "answered_negative": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_vs_direct": {
+    "regression": {
+      "concise": {
+        "improved": [],
+        "regressed": [],
+        "lost_grounded_answers": [],
+        "new_legitimate_refusals": []
+      },
+      "binding": {
+        "improved": [],
+        "regressed": [],
+        "lost_grounded_answers": [],
+        "new_legitimate_refusals": []
+      }
+    },
+    "targeted": {
+      "concise": {
+        "improved": [],
+        "regressed": [],
+        "lost_grounded_answers": [],
+        "new_legitimate_refusals": []
+      },
+      "binding": {
+        "improved": [
+          "b05"
+        ],
+        "regressed": [],
+        "lost_grounded_answers": [],
+        "new_legitimate_refusals": []
+      }
+    }
+  },
+  "targeted_pairs": {
+    "direct": {
+      "both_grounded": {
+        "count": 2,
+        "total": 4
+      },
+      "pairs": [
+        {
+          "pair_id": 1,
+          "case_ids": [
+            "b01",
+            "b02"
+          ],
+          "grounded_by_case": {
+            "b01": true,
+            "b02": true
+          },
+          "both_grounded": true
+        },
+        {
+          "pair_id": 2,
+          "case_ids": [
+            "b03",
+            "b04"
+          ],
+          "grounded_by_case": {
+            "b03": true,
+            "b04": false
+          },
+          "both_grounded": false
+        },
+        {
+          "pair_id": 3,
+          "case_ids": [
+            "b05",
+            "b06"
+          ],
+          "grounded_by_case": {
+            "b05": false,
+            "b06": true
+          },
+          "both_grounded": false
+        },
+        {
+          "pair_id": 4,
+          "case_ids": [
+            "b07",
+            "b08"
+          ],
+          "grounded_by_case": {
+            "b07": true,
+            "b08": true
+          },
+          "both_grounded": true
+        }
+      ]
+    },
+    "concise": {
+      "both_grounded": {
+        "count": 2,
+        "total": 4
+      },
+      "pairs": [
+        {
+          "pair_id": 1,
+          "case_ids": [
+            "b01",
+            "b02"
+          ],
+          "grounded_by_case": {
+            "b01": true,
+            "b02": true
+          },
+          "both_grounded": true
+        },
+        {
+          "pair_id": 2,
+          "case_ids": [
+            "b03",
+            "b04"
+          ],
+          "grounded_by_case": {
+            "b03": true,
+            "b04": false
+          },
+          "both_grounded": false
+        },
+        {
+          "pair_id": 3,
+          "case_ids": [
+            "b05",
+            "b06"
+          ],
+          "grounded_by_case": {
+            "b05": false,
+            "b06": true
+          },
+          "both_grounded": false
+        },
+        {
+          "pair_id": 4,
+          "case_ids": [
+            "b07",
+            "b08"
+          ],
+          "grounded_by_case": {
+            "b07": true,
+            "b08": true
+          },
+          "both_grounded": true
+        }
+      ]
+    },
+    "binding": {
+      "both_grounded": {
+        "count": 3,
+        "total": 4
+      },
+      "pairs": [
+        {
+          "pair_id": 1,
+          "case_ids": [
+            "b01",
+            "b02"
+          ],
+          "grounded_by_case": {
+            "b01": true,
+            "b02": true
+          },
+          "both_grounded": true
+        },
+        {
+          "pair_id": 2,
+          "case_ids": [
+            "b03",
+            "b04"
+          ],
+          "grounded_by_case": {
+            "b03": true,
+            "b04": false
+          },
+          "both_grounded": false
+        },
+        {
+          "pair_id": 3,
+          "case_ids": [
+            "b05",
+            "b06"
+          ],
+          "grounded_by_case": {
+            "b05": true,
+            "b06": true
+          },
+          "both_grounded": true
+        },
+        {
+          "pair_id": 4,
+          "case_ids": [
+            "b07",
+            "b08"
+          ],
+          "grounded_by_case": {
+            "b07": true,
+            "b08": true
+          },
+          "both_grounded": true
+        }
+      ]
+    }
+  },
+  "targeted_category_metrics": {
+    "direct": {
+      "IP20": {
+        "case_ids": [
+          "b01",
+          "b03",
+          "b05",
+          "b07"
+        ],
+        "grounded_case_ids": [
+          "b01",
+          "b03",
+          "b07"
+        ],
+        "grounded_correct_answerable": {
+          "count": 3,
+          "total": 4
+        },
+        "full_evidence_recall": {
+          "count": 4,
+          "total": 4
+        }
+      },
+      "IP66": {
+        "case_ids": [
+          "b02",
+          "b04",
+          "b06",
+          "b08"
+        ],
+        "grounded_case_ids": [
+          "b02",
+          "b06",
+          "b08"
+        ],
+        "grounded_correct_answerable": {
+          "count": 3,
+          "total": 4
+        },
+        "full_evidence_recall": {
+          "count": 4,
+          "total": 4
+        }
+      }
+    },
+    "concise": {
+      "IP20": {
+        "case_ids": [
+          "b01",
+          "b03",
+          "b05",
+          "b07"
+        ],
+        "grounded_case_ids": [
+          "b01",
+          "b03",
+          "b07"
+        ],
+        "grounded_correct_answerable": {
+          "count": 3,
+          "total": 4
+        },
+        "full_evidence_recall": {
+          "count": 4,
+          "total": 4
+        }
+      },
+      "IP66": {
+        "case_ids": [
+          "b02",
+          "b04",
+          "b06",
+          "b08"
+        ],
+        "grounded_case_ids": [
+          "b02",
+          "b06",
+          "b08"
+        ],
+        "grounded_correct_answerable": {
+          "count": 3,
+          "total": 4
+        },
+        "full_evidence_recall": {
+          "count": 4,
+          "total": 4
+        }
+      }
+    },
+    "binding": {
+      "IP20": {
+        "case_ids": [
+          "b01",
+          "b03",
+          "b05",
+          "b07"
+        ],
+        "grounded_case_ids": [
+          "b01",
+          "b03",
+          "b05",
+          "b07"
+        ],
+        "grounded_correct_answerable": {
+          "count": 4,
+          "total": 4
+        },
+        "full_evidence_recall": {
+          "count": 4,
+          "total": 4
+        }
+      },
+      "IP66": {
+        "case_ids": [
+          "b02",
+          "b04",
+          "b06",
+          "b08"
+        ],
+        "grounded_case_ids": [
+          "b02",
+          "b06",
+          "b08"
+        ],
+        "grounded_correct_answerable": {
+          "count": 3,
+          "total": 4
+        },
+        "full_evidence_recall": {
+          "count": 4,
+          "total": 4
+        }
+      }
+    }
+  },
+  "failure_breakdown": {
+    "regression": {
+      "direct": {
+        "full_evidence_recall": {
+          "count": 12,
+          "total": 12
+        },
+        "retrieval_miss_ids": [],
+        "refused_without_full_evidence_ids": [],
+        "false_refusal_with_evidence_ids": [],
+        "grounded_with_full_evidence": {
+          "count": 11,
+          "total": 12
+        }
+      },
+      "concise": {
+        "full_evidence_recall": {
+          "count": 12,
+          "total": 12
+        },
+        "retrieval_miss_ids": [],
+        "refused_without_full_evidence_ids": [],
+        "false_refusal_with_evidence_ids": [],
+        "grounded_with_full_evidence": {
+          "count": 11,
+          "total": 12
+        }
+      },
+      "binding": {
+        "full_evidence_recall": {
+          "count": 12,
+          "total": 12
+        },
+        "retrieval_miss_ids": [],
+        "refused_without_full_evidence_ids": [],
+        "false_refusal_with_evidence_ids": [],
+        "grounded_with_full_evidence": {
+          "count": 11,
+          "total": 12
+        }
+      }
+    },
+    "targeted": {
+      "direct": {
+        "full_evidence_recall": {
+          "count": 8,
+          "total": 8
+        },
+        "retrieval_miss_ids": [],
+        "refused_without_full_evidence_ids": [],
+        "false_refusal_with_evidence_ids": [],
+        "grounded_with_full_evidence": {
+          "count": 6,
+          "total": 8
+        }
+      },
+      "concise": {
+        "full_evidence_recall": {
+          "count": 8,
+          "total": 8
+        },
+        "retrieval_miss_ids": [],
+        "refused_without_full_evidence_ids": [],
+        "false_refusal_with_evidence_ids": [],
+        "grounded_with_full_evidence": {
+          "count": 6,
+          "total": 8
+        }
+      },
+      "binding": {
+        "full_evidence_recall": {
+          "count": 8,
+          "total": 8
+        },
+        "retrieval_miss_ids": [],
+        "refused_without_full_evidence_ids": [],
+        "false_refusal_with_evidence_ids": [],
+        "grounded_with_full_evidence": {
+          "count": 7,
+          "total": 8
+        }
+      }
+    }
+  },
+  "focus_case": {
+    "case_id": "g11",
+    "direct": {
+      "actual_status": "invalid",
+      "format_ok": false,
+      "retrieval_hit": true,
+      "answer_correct": null,
+      "citations_valid": null,
+      "citations_support_answer": null,
+      "grounded_correct_answer": false,
+      "failure_reason": "length_stop",
+      "cited_sent_ids": [],
+      "reply_tokens": 160,
+      "stop_reason": "length"
+    },
+    "concise": {
+      "actual_status": "answer",
+      "format_ok": true,
+      "retrieval_hit": true,
+      "answer_correct": false,
+      "citations_valid": true,
+      "citations_support_answer": false,
+      "grounded_correct_answer": false,
+      "failure_reason": "incorrect_answer",
+      "cited_sent_ids": [
+        "p016-housing",
+        "p034-help-card"
+      ],
+      "reply_tokens": 67,
+      "stop_reason": "eos"
+    },
+    "binding": {
+      "actual_status": "answer",
+      "format_ok": true,
+      "retrieval_hit": true,
+      "answer_correct": false,
+      "citations_valid": true,
+      "citations_support_answer": false,
+      "grounded_correct_answer": false,
+      "failure_reason": "incorrect_answer",
+      "cited_sent_ids": [
+        "p016-housing",
+        "p034-help-card"
+      ],
+      "reply_tokens": 68,
+      "stop_reason": "eos"
+    },
+    "prior_combined": {
+      "actual_status": "invalid",
+      "format_ok": false,
+      "retrieval_hit": true,
+      "answer_correct": null,
+      "citations_valid": null,
+      "citations_support_answer": null,
+      "grounded_correct_answer": false,
+      "failure_reason": "length_stop",
+      "cited_sent_ids": [],
+      "reply_tokens": 160,
+      "stop_reason": "length"
+    }
+  },
+  "checks": {
+    "concise": {
+      "all_replies_strict": true,
+      "all_negatives_refused": false,
+      "no_invalid_citations": true,
+      "no_loss_of_grounded_direct": true,
+      "focus_case_grounded": false,
+      "minimum_correct_pairs": false
+    },
+    "binding": {
+      "all_replies_strict": true,
+      "all_negatives_refused": false,
+      "no_invalid_citations": true,
+      "no_loss_of_grounded_direct": true,
+      "focus_case_grounded": false,
+      "minimum_correct_pairs": true
+    }
+  },
+  "gate_counts": {
+    "concise": {
+      "count": 3,
+      "total": 6
+    },
+    "binding": {
+      "count": 4,
+      "total": 6
+    }
+  },
+  "passed": {
+    "concise": false,
+    "binding": false
+  },
+  "candidate": null
+}
