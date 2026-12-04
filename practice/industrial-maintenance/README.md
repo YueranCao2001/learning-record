@@ -235,3 +235,27 @@ $bindingRaw = (Get-Content -Encoding utf8 -Raw "$binding/run-receipt.json" | Con
 if ((Get-FileHash -Algorithm SHA256 "$bindingRun/outputs-local.jsonl").Hash -ne $bindingRaw) { throw '完整输出有变化，需重新核对作答与引用' }
 & $python -B "$project/review_manual_qa_binding.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --refusal-protocol "$refusal/refusal-protocol.json" --refusal-cases "$refusal/fresh-cases.json" --composition-protocol "$composition/composition-protocol.json" --regression "$composition/targeted-cases.json" --targeted "$binding/binding-cases.json" --passages $manualText --protocol "$binding/binding-protocol.json" --run $bindingRun --review "$binding/review.json" --previous-run $bindingReference --output "$refusalWork\binding-scored-repro"
 ```
+
+### 带来源的帮助卡查表
+
+对 MOVITRAC LTE-B+ 英文手册 03/2024 版中的单设备帮助卡位置请求，先用外壳选项查出类别，再对同一类别查位置。只有两个证据片段均在检索上下文中才输出带引用的答案。缺少唯一外壳选项或现场位置超出手册时使用结构化拒答，其他问答交给模型。评估回放 28 条历史模型回复，并在 16 道新题上实跑同一模型对照。[来源映射](results/2026-12-04/manual-help-card/source-table.json) · [新题与路由标注](results/2026-12-04/manual-help-card/lookup-cases.json) · [验收协议](results/2026-12-04/manual-help-card/lookup-protocol.json)
+
+历史组全流程通过数从 25/28 提升到 28/28，新题组从 10/16 提升到 16/16。25 条命中查表或拒答路径，19 条模型回复逐字保留，7/7 项预定门槛通过。安排在同型号真实双版本资料入库时再验证适用范围。[结果](results/2026-12-04/manual-help-card/summary.json) · [逐条判分](results/2026-12-04/manual-help-card/scores.jsonl)
+
+复用上文变量，先把指纹匹配的绑定版本回复与归档的绑定运行记录拷到新的参考目录。新题回复指纹发生变化时，重新审核回答与引用。
+
+```powershell
+$lookup = "$project/results/2026-12-04/manual-help-card"
+$lookupRun = "$refusalWork\lookup-control-repro"
+$lookupPrevious = "$refusalWork\lookup-binding-reference-repro"
+$priorBindingRaw = (Get-Content -Encoding utf8 -Raw "$binding/run-receipt.json" | ConvertFrom-Json).raw_outputs_sha256
+if ((Get-FileHash -Algorithm SHA256 "$bindingRun/outputs-local.jsonl").Hash -ne $priorBindingRaw) { throw '历史绑定回复指纹与归档不符' }
+New-Item -ItemType Directory -Path $lookupPrevious -ErrorAction Stop | Out-Null
+Copy-Item -LiteralPath "$binding/run-receipt.json" -Destination $lookupPrevious
+Copy-Item -LiteralPath "$bindingRun/outputs-local.jsonl" -Destination $lookupPrevious
+& $python -B "$project/run_manual_help_card_control.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --refusal-protocol "$refusal/refusal-protocol.json" --refusal-cases "$refusal/fresh-cases.json" --composition-protocol "$composition/composition-protocol.json" --regression "$composition/targeted-cases.json" --targeted "$binding/binding-cases.json" --binding-protocol "$binding/binding-protocol.json" --cases "$lookup/lookup-cases.json" --passages $manualText --protocol "$lookup/lookup-protocol.json" --cache-dir $cache --output $lookupRun
+if ($LASTEXITCODE -ne 0) { throw '查表的新题模型对照失败' }
+$lookupRaw = (Get-Content -Encoding utf8 -Raw "$lookup/run-receipt.json" | ConvertFrom-Json).raw_outputs_sha256
+if ((Get-FileHash -Algorithm SHA256 "$lookupRun/outputs-local.jsonl").Hash -ne $lookupRaw) { throw '完整输出有变化，需重新核对作答与引用' }
+& $python -B "$project/review_manual_help_card_lookup.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --binding-protocol "$binding/binding-protocol.json" --regression "$composition/targeted-cases.json" --targeted "$binding/binding-cases.json" --cases "$lookup/lookup-cases.json" --passages $manualText --table "$lookup/source-table.json" --protocol "$lookup/lookup-protocol.json" --run $lookupRun --previous-run $lookupPrevious --review "$lookup/review.json" --output "$refusalWork\lookup-scored-repro"
+```

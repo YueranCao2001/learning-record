@@ -1,0 +1,138 @@
+{
+  "binding_protocol_sha256": "40e53754c5226b90fe23ea243bbe91d71e00cf324e76c562c078006390dadd16",
+  "binding_run_receipt_sha256": "507940299b70b6f7f2d5a67685cbe45e4b1b5b75cd3c921bd65e3b96dc2e4d3c",
+  "fresh_cases_sha256": "35d168e4efa604d745a17b5281ec433b9bbb7ee4ee90e708130c5761f5bad76b",
+  "passages_sha256": "7b4d9a7050134a9f9597b743896ccdef535786696bdd88cd65f6f882bb098515",
+  "lookup_table_sha256": "e90f0101a39c89da2b6a16924faac87aa9a637076c1ecf4fa677e7c60843b760",
+  "experiment_sha256": "507b510858628560f66482fa7c421ba5925170f2f337e9118fad35e2dc15eaef",
+  "raw_outputs_sha256": "25921e4f04bb9659a712a5e9558a77420abd66657f11846d5e09c41b5952ca3a",
+  "code_sha256": {
+    "run_manual_help_card_control.py": "c5cfdd6f68bffb21ce52fa60c36977fc2241a3e8246b625b2e1dcc85880574e9",
+    "run_manual_qa_binding.py": "5c876ab4d768c8d4e83bbf3ef96e5a986dd058dacd5503491aaebd054ee875db",
+    "run_manual_qa_composition.py": "e3f171130e1e898f02615069e4740296cd07292060ab20cb68539b23ef30c277",
+    "diagnose_manual_qa_batch.py": "a883fbf9387123280aba7f76cc700976da8249fc1aaae87e833e3b14be24aa9d",
+    "run_manual_qa_refusal.py": "3dc9eb849a169885a777358321783b616ed3503f650e2bd400d80c264da7d560",
+    "run_manual_qa_baseline.py": "96995a56f97160757671465b543bb7f5eedc82e8a9c35366dbe93a0925834dcd",
+    "run_extraction_baseline.py": "ec3ece1286fbdea2d0371be7d92bd9990c990150db22cfb372a74314f87a8e4b",
+    "retrieval.py": "ea1da7cf964f731728ce7a291dd705e45bbb4355ec9ed7fe3d680c55ee49853d",
+    "run_baseline.py": "f5c9341739f03668950cb7a6971be0f548d7f973da8f82bf7f4bd16c0402dbf9",
+    "run_qlora_smoke.py": "791386863651789f5ce859acdbc89284fbc7e31a19f4185e22ca7587bed76ab1"
+  },
+  "source": {
+    "publisher": "SEW-EURODRIVE",
+    "family": "Frequency inverters",
+    "model": "MOVITRAC LTE-B+",
+    "edition": "03/2024",
+    "document_id": "31965865/EN",
+    "url": "https://download.sew-eurodrive.com/download/pdf/31965865.pdf",
+    "pdf_pages": 76,
+    "pdf_sha256": "84cfe7ddd5926fb56257dfcef7719ef4ba9129759c467c7a7ef33bb17c22ce8d"
+  },
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "model_metadata_sha256": {
+    "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "model_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "weights_sha256": {
+    "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+    "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+    "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
+  },
+  "adapter": null,
+  "quantization": {
+    "type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "bfloat16"
+  },
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 160,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "retrieval": {
+    "top_k": 3,
+    "max_passage_chars": 950,
+    "sequence_budget": 1024
+  },
+  "constrained_prefix": {
+    "shared_status_prefix_tokens": 3,
+    "unrestricted_answer_after_tokens": 5,
+    "forced_abstention_tokens_before_eos": 15,
+    "forced_abstention_finish_token_id": 151645
+  },
+  "padded_width": 864,
+  "padded_sequence_budget": 1024,
+  "binding_system_prompt_sha256": "1b3da31605416da5563a01489cbbd62a37e196902616808ed09d7f33d176201e",
+  "binding_prompt_layout_replayed": true,
+  "batch_layout": {
+    "fresh": {
+      "batches": [
+        [
+          "h01",
+          "h02",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08"
+        ],
+        [
+          "h09",
+          "h10",
+          "h11",
+          "h12",
+          "h13",
+          "h14",
+          "h15",
+          "h16"
+        ]
+      ],
+      "prompt_token_sha256": {
+        "control": "0c8bb2b7b9559a6edee60e1803ef0831541bce1aca6187f03d618254174731f6"
+      }
+    }
+  },
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "bitsandbytes": "0.48.2",
+      "huggingface_hub": "0.35.3"
+    },
+    "model_load_seconds": 8.387,
+    "peak_allocated_mib": 4054.7,
+    "peak_reserved_mib": 4418.0
+  },
+  "measurements": {
+    "control": {
+      "fresh": {
+        "cases": 16,
+        "generation_seconds": 13.531,
+        "prompt_tokens_total": 9642,
+        "prompt_tokens_max": 770,
+        "reply_tokens_total": 660,
+        "length_stops": 0,
+        "cases_with_passages": 14
+      }
+    }
+  }
+}
