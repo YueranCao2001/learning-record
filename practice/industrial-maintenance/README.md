@@ -166,3 +166,30 @@ $archivedRaw = (Get-Content -Encoding utf8 -Raw "$manual/run-receipt.json" | Con
 if ((Get-FileHash -Algorithm SHA256 "$manualRun/outputs-local.jsonl").Hash -ne $archivedRaw) { throw '完整输出有变化，需重新核对作答与引用' }
 & $python -B "$project/review_manual_qa_baseline.py" --protocol "$manual/protocol.json" --cases "$manual/cases.json" --passages $manualText --run $manualRun --review "$manual/review.json" --output "$manualWork\scored-repro"
 ```
+
+## 手册问答拒答格式
+
+12 月 4 日固定基座、原检索与输入片段，比较原版、补写拒答模板与约束拒答解码。沿用 18 道历史题，另有 16 道新措辞题。批次诊断复现了同一条输入在宽度 238 和 732 下的拒答格式差异。[实验协议](results/2026-12-04/manual-refusal/refusal-protocol.json) · [批次诊断](results/2026-12-04/manual-refusal/batch-diagnostic.json) · [12 月 4 日笔记](../../daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
+
+两种修复都使 16 道负例合法拒答，并保留历史题 10/10 的有据正确。新题有据正确为原版 5/8、模板版 8/8、受约束版 6/8。受约束版在一题中多拒答，在另一题中加入未获引用支持的细节。两版均通过开发门槛，受约束版按预设规则成为拒答序列化候选。[结果摘要](results/2026-12-04/manual-refusal/summary.json) · [逐题判分](results/2026-12-04/manual-refusal/scores.jsonl)
+
+复用上节重建的 `$manualText` 与基线输出 `$manualRun`。评分入口要求历史归档的运行记录和相同的原始回复，因此先把通过指纹校验的基线回复和仓库中归档的运行记录配成参考目录。当天复跑回复如有字节差异，需重新核对每条作答的事实及实际引用。
+
+```powershell
+$refusal = "$project/results/2026-12-04/manual-refusal"
+$refusalWork = '..\tmp\industrial-manual-20261204'
+$refusalRun = "$refusalWork\trial-repro"
+$historicalReference = "$refusalWork\historical-reference-repro"
+$priorRaw = (Get-Content -Encoding utf8 -Raw "$manual/run-receipt.json" | ConvertFrom-Json).raw_outputs_sha256
+if ((Get-FileHash -Algorithm SHA256 "$manualRun/outputs-local.jsonl").Hash -ne $priorRaw) { throw '历史原始回复指纹与归档不符' }
+New-Item -ItemType Directory -Path $historicalReference -ErrorAction Stop | Out-Null
+Copy-Item -LiteralPath "$manual/run-receipt.json" -Destination $historicalReference
+Copy-Item -LiteralPath "$manualRun/outputs-local.jsonl" -Destination $historicalReference
+& $python -B "$project/diagnose_manual_qa_batch.py" --protocol "$manual/protocol.json" --cases "$manual/cases.json" --passages $manualText --cache-dir $cache --output "$refusalWork\batch-repro"
+if ($LASTEXITCODE -ne 0) { throw '同题批次复现失败' }
+& $python -B "$project/run_manual_qa_refusal.py" --base-protocol "$manual/protocol.json" --cases "$manual/cases.json" --fresh "$refusal/fresh-cases.json" --passages $manualText --protocol "$refusal/refusal-protocol.json" --cache-dir $cache --output $refusalRun
+if ($LASTEXITCODE -ne 0) { throw '拒答格式生成失败' }
+$archivedRaw = (Get-Content -Encoding utf8 -Raw "$refusal/run-receipt.json" | ConvertFrom-Json).raw_outputs_sha256
+if ((Get-FileHash -Algorithm SHA256 "$refusalRun/outputs-local.jsonl").Hash -ne $archivedRaw) { throw '完整输出有变化，需重新核对作答与引用' }
+& $python -B "$project/review_manual_qa_refusal.py" --base-protocol "$manual/protocol.json" --cases "$manual/cases.json" --fresh "$refusal/fresh-cases.json" --passages $manualText --protocol "$refusal/refusal-protocol.json" --run $refusalRun --review "$refusal/review.json" --previous-run $historicalReference --output "$refusalWork\scored-repro"
+```
