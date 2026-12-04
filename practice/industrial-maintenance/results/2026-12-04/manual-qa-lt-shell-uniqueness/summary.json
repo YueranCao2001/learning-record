@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "gates": {
+    "direct_cases": true,
+    "model_routes": true,
+    "scope_refusals": true,
+    "evidence_refusals": true,
+    "edition_pairs": true,
+    "legacy_cpu_replay": true,
+    "existing_entry_routes": true,
+    "matched-baseline": true,
+    "uniqueness": true
+  },
+  "fixture": {
+    "direct_cases": {
+      "count": 6,
+      "passed": 6
+    },
+    "model_routes": {
+      "count": 3,
+      "passed": 3
+    },
+    "scope_refusals": {
+      "count": 4,
+      "passed": 4
+    },
+    "evidence_refusals": {
+      "count": 9,
+      "passed": 9
+    }
+  },
+  "edition_pairs_passed": 3,
+  "legacy": {
+    "legacy_rows": 64,
+    "legacy_scores_byte_match": true,
+    "legacy_replayed_scores_sha256": "bd91869805e5b980f43d84f58c6c2c8bf1215f346211ff12aefb65ed3bb856b2",
+    "runtime_comparable_cases": 59,
+    "runtime_unchanged": 57,
+    "stricter_runtime_scope": {
+      "g13": "wrong_model",
+      "g14": "wrong_edition"
+    }
+  },
+  "existing_entry_unchanged": 59,
+  "replayed_model_conditions": {
+    "matched-baseline": {
+      "cases": 8,
+      "passed_before": 6,
+      "passed_after": 8,
+      "model_replies_reused": 6
+    },
+    "uniqueness": {
+      "cases": 8,
+      "passed_before": 7,
+      "passed_after": 8,
+      "model_replies_reused": 6
+    }
+  },
+  "protocol_sha256": "782661cea1bfeba72a959355306527fb6732ff4139f784062258d18783d825eb",
+  "code_sha256": {
+    "run_manual_qa_lt_shell_uniqueness.py": "3f3a8b25c3229949bb62232cf7eb16c43fe5070f1501a78cd8c4236f715dfd45",
+    "manual_qa_editions.py": "f5b877a14612408ba25a0dca822f0385ac28938f12289170817f373172f202c1",
+    "manual_lt_shell_uniqueness.py": "04529cc5153ef40b480eca998abd6f24ee87a1d88efd488250093e21e120b19e"
+  }
+}

@@ -295,3 +295,15 @@ foreach ($condition in @('baseline', 'uniqueness')) {
     }
 }
 ```
+
+### 用完整列表判断 LT Shell 适配器是否唯一
+
+通过 `prepare_request(..., lt_shell_lookup=...)` 启用确定性路径。将同版实际检索到的段落与审核清单核对，校验文号、片段、页节、整段指纹和列表字符区间。目标恰好是已验证列表的唯一项时返回 Yes。22/22 道新题通过，其中包含 9 个证据异常拒答，两轮模型归档回放的混合路径均为 8/8。每轮复用六道模型输出，另外两道由同版证据直接计算。[来源](results/2026-12-04/manual-qa-lt-shell-uniqueness/sources.json) · [协议](results/2026-12-04/manual-qa-lt-shell-uniqueness/protocol.json) · [结果](results/2026-12-04/manual-qa-lt-shell-uniqueness/summary.json)
+
+复用两版已验证的片段文件和上一节两次固定宽度对照的本地 `outputs-local.jsonl`。回放会先核对原始回复的 SHA-256。环境差异导致字节变化时先复核输出，再生成新的对照记录。
+
+```powershell
+$onlyRoot = "$project/results/2026-12-04/manual-qa-lt-shell-uniqueness"
+& $python -B "$project/run_manual_qa_lt_shell_uniqueness.py" --protocol "$onlyRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --matched-baseline-run "$refusalWork\runtime-matched-baseline-repro" --uniqueness-run "$refusalWork\runtime-matched-uniqueness-repro" --output "$refusalWork\complete-list-repro"
+if ($LASTEXITCODE -ne 0) { throw '完整列表唯一性验收失败' }
+```
