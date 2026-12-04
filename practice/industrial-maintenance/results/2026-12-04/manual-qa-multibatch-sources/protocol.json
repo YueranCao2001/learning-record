@@ -1,0 +1,32 @@
+{
+  "version": "manual-qa-multibatch-fault-history-v1",
+  "sha256": {
+    "manual-qa-multibatch-sources/cases.json": "d73021a75cc398ca837f9d4c37854ca053716b8891335a4c98853c95ed14851d",
+    "manual-qa-multibatch-sources/sources.json": "d69698643a4eb0e862cfbaf5fb381522a87698addacde1754a5da5bd6c650862",
+    "manual-qa-edition-runtime/protocol.json": "4d471985131c6c2646cfa2ab10ca677cff6535954cc491a35f31d676399b430c",
+    "manual-qa-lt-shell-uniqueness/cases.json": "200d3e26b2173f90607084726ce30a71248c2f958d4465aa9362260ad9a4791b",
+    "manual-qa-lt-shell-uniqueness/sources.json": "18b6c13f329fbb7c8e8cf73e48d87c788e5cdbea4ad95351ad327cd115a7e599",
+    "manual-qa-live-mixed/cases.json": "fc47b3bdce1ba522f84d03cc47c6955d0e7fb457ba702572a375dd881cf07ff9",
+    "manual-qa-live-mixed/scores.jsonl": "4e0e1169bbe9fbf4be4195ac4a487f6e72121b837b3b77b72b6a36d59b63c550"
+  },
+  "padded_width": 864,
+  "checks": {
+    "panels": {
+      "point": 4,
+      "cross_passage": 4,
+      "insufficient": 4
+    },
+    "edition_pairs": 6,
+    "prior_requests": 12,
+    "prior_model_requests": 6,
+    "fault_requests": 9,
+    "expansion_passages": 4,
+    "batch_sizes": [
+      8,
+      8,
+      2
+    ]
+  },
+  "scoring": "Keep the original system prompt, frozen greedy decoding and edition filtering. Single and cross-fragment cases require the declared exact fact and evidence IDs. Insufficient cases require the related in-edition fragment sent and an actual model abstention with a null answer and empty citation list. Re-run the prior 12-case panel through the expanded index, then independently replay nine injected evidence faults. The extra model requests in the final two batches are from the prior regression panel.",
+  "timing": "One model load. In opt-in timing mode each model.generate duration is wall time bracketed by device synchronization. Measured call durations depend on actual batch shape and generated token counts. Pipeline wall time from preparing natural requests through grading excludes loading the sources, testing evidence injection and writing result files."
+}

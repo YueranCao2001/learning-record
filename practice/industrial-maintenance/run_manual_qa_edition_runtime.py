@@ -101,19 +101,31 @@ def prompt_condition(path, protocol, condition):
 
 
 class _MeasuredGenerator:
-    def __init__(self, model):
+    def __init__(self, model, synchronize=None):
         self.model = model
         self.device = model.device
+        self.synchronize = synchronize
         self.batches = []
 
     def generate(self, **kwargs):
+        if self.synchronize is not None:
+            self.synchronize(self.device)
+            started = time.perf_counter()
         output = self.model.generate(**kwargs)
+        if self.synchronize is not None:
+            self.synchronize(self.device)
+            duration = time.perf_counter() - started
         size, padded_width = kwargs["input_ids"].shape
-        self.batches.append({"size": size, "padded_width": padded_width})
+        batch = {"size": size, "padded_width": padded_width}
+        if self.synchronize is not None:
+            batch["batch_ordinal"] = len(self.batches) + 1
+            batch["model_generate_seconds"] = round(duration, 6)
+        self.batches.append(batch)
         return output
 
 
-def generate(requests, system_prompt, base, model_protocol, cache, fixed_width):
+def generate(requests, system_prompt, base, model_protocol, cache, fixed_width, *, time_batches=False):
+    """Generate model-routed cases, optionally timing each synchronized model.generate call."""
     import torch
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer, GenerationConfig
@@ -164,7 +176,7 @@ def generate(requests, system_prompt, base, model_protocol, cache, fixed_width):
     model = load_nf4_base(snapshot, model_protocol).eval()
     torch.cuda.synchronize()
     model_load_seconds = round(time.perf_counter() - loading_started, 3)
-    measured = _MeasuredGenerator(model)
+    measured = _MeasuredGenerator(model, torch.cuda.synchronize if time_batches else None)
     started = time.perf_counter()
     with torch.inference_mode():
         outputs = list(generate_replies(measured, padder, batch, config, decoding))
@@ -176,8 +188,12 @@ def generate(requests, system_prompt, base, model_protocol, cache, fixed_width):
         {"size": min(batch_size, len(batch) - offset), "padded_width": width}
         for offset, width in zip(range(0, len(batch), batch_size), widths, strict=True)
     ]
-    if measured.batches != batch_shapes:
+    observed_shapes = [{key: row[key] for key in ("size", "padded_width")} for row in measured.batches]
+    if observed_shapes != batch_shapes:
         raise RuntimeError("Actual generation batch dimensions differ from the prepared inputs")
+    if time_batches:
+        for offset, recorded in zip(range(0, len(batch), batch_size), measured.batches, strict=True):
+            recorded["case_ids"] = [item[0] for item in batch[offset:offset + batch_size]]
     token_bytes = json.dumps([row[2] for row in batch], separators=(",", ":")).encode("utf-8")
     return {row["sample_id"]: row for row in outputs}, {
         "gpu": torch.cuda.get_device_name(0), "cuda": torch.version.cuda,

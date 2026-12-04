@@ -164,6 +164,22 @@ class EditionHelpCardLookup:
             current: current_resolver,
             older: _EarlierHelpCardLookup(older_table, older_rows),
         }
+        self.document_ids = {current: SCOPE["document_id"], older: older_document_id}
+
+    def add_verified_passages(self, rows):
+        """Index verified supplemental rows for the same supported manuals."""
+        rows = tuple(rows)
+        if any(
+            row["model"] != SCOPE["model"] or row["edition"] not in self.document_ids
+            or row["document_id"] != self.document_ids[row["edition"]]
+            for row in rows
+        ):
+            raise ValueError("Supplemental passage provenance disagrees with the indexed editions")
+        new_scopes = {row["id"]: (row["model"], row["edition"]) for row in rows}
+        if len(new_scopes) != len(rows) or self.scopes_by_id.keys() & new_scopes.keys():
+            raise ValueError("Supplemental passage IDs must be unique and new")
+        self.passages.extend(rows)
+        self.scopes_by_id.update(new_scopes)
 
     def retrieve(self, case, top_k):
         request = {**case, "model": case.get("model"), "edition": case.get("edition")}
