@@ -366,3 +366,22 @@ $holdoutRoot = "$project/results/2026-12-04/manual-qa-binding-holdout"
 & $python -B "$project/run_manual_qa_binding_holdout.py" --protocol "$holdoutRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --extension-passages $extensionText --cache-dir $cache --regression-run "$refusalWork\display-binding-repro" --output "$refusalWork\binding-holdout-repro"
 if ($LASTEXITCODE -ne 0) { throw '留出验收未通过，检查对照摘要和逐题评分' }
 ```
+
+### 安全提示与人员资格的章节扩展
+
+新增两版手册的安全提示词和电气作业人员资格片段各 2 个。原 21 个片段与扩展后 25 个片段以相同的 top-3 检索对照，12 条模型题的相关同版证据由 0/12 到 12/12。扩展索引实跑 14 条新题，通过 8 条。扩展后重跑旧故障诊断题、旧自然问答、入口异常和旧留出组均通过。[来源](results/2026-12-04/manual-qa-new-chapter/sources.json) · [检索](results/2026-12-04/manual-qa-new-chapter/retrieval.json) · [结果](results/2026-12-04/manual-qa-new-chapter/summary.json)
+
+继续使用先前两个官方 PDF、两个基础片段文件和已生成的故障历史扩展 `$extensionText`。验收先生成新章节回复，再重新生成旧自然组和留出组。退出码 1 表示预定门槛未全部通过，运行目录仍保留逐题分与摘要。
+
+```powershell
+$chapterRoot = "$project/results/2026-12-04/manual-qa-new-chapter"
+$chapterText = "$refusalWork\safety-chapter-repro.json"
+& $pdfPython -B "$project/prepare_manual_service_extension.py" --older-pdf "$refusalWork\24802948.pdf" --current-pdf "$manualWork\31965865.pdf" --manifest "$chapterRoot/sources.json" --output $chapterText
+if ($LASTEXITCODE -ne 0) { throw '安全说明片段重建失败' }
+$chapterRun = "$refusalWork\new-chapter-repro"
+if (Test-Path -LiteralPath $chapterRun) { throw '多批次评测需要新的输出目录' }
+& $python -B "$project/run_manual_qa_new_chapter.py" --protocol "$chapterRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --extension-passages $extensionText --chapter-passages $chapterText --cache-dir $cache --output $chapterRun
+if ($LASTEXITCODE -notin @(0, 1) -or -not (Test-Path -LiteralPath "$chapterRun/summary.json")) {
+    throw '章节扩展评测未生成摘要'
+}
+```

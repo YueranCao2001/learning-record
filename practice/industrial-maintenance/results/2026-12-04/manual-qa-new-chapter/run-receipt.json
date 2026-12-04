@@ -1,0 +1,56 @@
+{
+  "protocol_sha256": "b9f2174c5165ac69a6641f2b1f1546fa829b9b03824a2f4021f67f9af43e261a",
+  "scores_sha256": "a01aeac1572b88f13a6c639a1f5d630e06dac506cd0a249a5ea6846e1dc09bc9",
+  "retrieval_sha256": "8b827fa10ecf1392856b620af5cc642c12774a06119d0ab88141b74c14f50fdb",
+  "raw_outputs_sha256": {
+    "chapter": "dad00e93fa1999d56418bb4ecbaadec96450c7a66d0f4ccb3773db687290a00f",
+    "historical_natural": "65af8746f3ec2dd614ffa5adcc4aee8af91253a823353785d287d8c7e0ace2e3",
+    "historical_holdout": "69a09e2d96e9bcd3d17e931d5713c736781f0dc04fa4affb38272a423df4a593"
+  },
+  "chapter_passages_sha256": "33b536ea93aa31f813a9b5df0faac03b94fdf891b7db3882bd6118e94e1190e5",
+  "extension_passages_sha256": "3cc2f6d26d7751bdf7f16af54d356dbd5682e234a54f6d953e372cf9f71b2284",
+  "system_prompt_sha256": "b3382436c6a437c0a6c34f9e6e6a50f0ccedd464d69247366c5458657874b50a",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "weights_sha256": {
+    "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+    "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+    "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
+  },
+  "quantization": {
+    "type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "bfloat16"
+  },
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 160,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "top_k": 3,
+  "code_sha256": {
+    "run_manual_qa_new_chapter.py": "8f1e8c5e1ea7d12ab0a7309dd698962e36b83738c4ce54931fd748d28c959401",
+    "evaluate_new_chapter_holdout.py": "a27259d02462188eb6815b63b4fa017997d0f88fe6d01d3deb8c211552901535",
+    "prepare_manual_service_extension.py": "e0451d789124ad4753c604fd89ca617f647e3ccd2a158fcadfcccf8fcffca091",
+    "run_manual_qa_binding_holdout.py": "52cbd42b23142db9e0f67d4e1143302daff34b2d1c0f254d3560989e1bb85b51",
+    "run_manual_qa_display_binding.py": "e191e56c042b7c94ab34f531e8bb4cc7699848c82c3f52c1e87e5bad52670198",
+    "run_manual_qa_multibatch_sources.py": "25ff8a2f3cd47c416f4adc6dadba725d891769f42178cffc00eba140c014a702",
+    "run_manual_qa_edition_runtime.py": "31bf35d3036378665e9b31a97381a8c46e7ea771f5d20f65b525f2fa8325d342",
+    "manual_qa_editions.py": "3b14e2af6f64e115480d6707cb509043b61a55a76ec0bd92aef4d3ce0cf4b4ef",
+    "manual_help_card_editions.py": "8b36c1ee798d68b5004e553d7b9b54283286af9e6b79f746eaaf9fb408ddbd46",
+    "manual_fault_parameter_lookup.py": "3617f184ec949d07b84370438a98e2ab7f23f95b3c85d99aff70fd3bfa485854",
+    "manual_lt_shell_uniqueness.py": "2359e70da15e08e26a274f20bb9124cbfe5f3d4c1b09621974842a2d94e076e0",
+    "run_manual_qa_refusal.py": "3dc9eb849a169885a777358321783b616ed3503f650e2bd400d80c264da7d560",
+    "run_baseline.py": "f5c9341739f03668950cb7a6971be0f548d7f973da8f82bf7f4bd16c0402dbf9",
+    "run_qlora_smoke.py": "791386863651789f5ce859acdbc89284fbc7e31a19f4185e22ca7587bed76ab1"
+  }
+}
