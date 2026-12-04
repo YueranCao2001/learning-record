@@ -319,3 +319,26 @@ $liveRoot = "$project/results/2026-12-04/manual-qa-live-mixed"
 & $python -B "$project/run_manual_qa_live_mixed.py" --protocol "$liveRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --cache-dir $cache --output "$refusalWork\live-mixed-repro"
 if ($LASTEXITCODE -ne 0) { throw '混合问答实跑未通过，检查运行目录的摘要与逐题评分' }
 ```
+
+### 两版故障诊断证据与多批次验收
+
+从 2018 和 2024 两版手册各增加两个已核对的故障诊断片段，区分实时显示、故障前历史和现场读数。两轮各向模型送入 18 条自然请求，实际生成三批，大小为 8、8、2。只启用已有的拒答格式约束后，新题从 6/12 提至 10/12，跨片段实时显示仍有两条误拒答，旧题回归为 11/12。独立重放的 9 条证据异常均通过。[来源清单](results/2026-12-04/manual-qa-multibatch-sources/sources.json) · [基础结果](results/2026-12-04/manual-qa-multibatch-sources/summary.json) · [约束结果](results/2026-12-04/manual-qa-multibatch-sources/constrained/summary.json)
+
+沿用 `$pdfPython`、`$python`、`$manualText`、`$olderText` 和 `$cache`。本地保存前面两节已经核验的原始 PDF，解析器会按来源清单重新提取 4 个片段并核对字节。实跑退出码 1 时检查输出目录的评分，原始模型回复仅用于本地复核。
+
+```powershell
+$multiRoot = "$project/results/2026-12-04/manual-qa-multibatch-sources"
+$extensionText = "$refusalWork\fault-history-repro.json"
+& $pdfPython -B "$project/prepare_manual_service_extension.py" --older-pdf "$refusalWork\24802948.pdf" --current-pdf "$manualWork\31965865.pdf" --manifest "$multiRoot/sources.json" --output $extensionText
+if ($LASTEXITCODE -ne 0) { throw '故障诊断片段重建失败' }
+foreach ($condition in @('original', 'constrained')) {
+    $output = "$refusalWork\fault-history-$condition-repro"
+    if (Test-Path -LiteralPath $output) { throw "请为 $condition 使用新的输出目录" }
+    $extra = @()
+    if ($condition -eq 'constrained') { $extra = @('--refusal-comparison', "$multiRoot/refusal-comparison.json") }
+    & $python -B "$project/run_manual_qa_multibatch_sources.py" --protocol "$multiRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --extension-passages $extensionText --cache-dir $cache --output $output @extra
+    if ($LASTEXITCODE -notin @(0, 1) -or -not (Test-Path -LiteralPath "$output/summary.json")) {
+        throw "多批次验收未生成评分，条件为 $condition"
+    }
+}
+```

@@ -1,0 +1,55 @@
+{
+  "cases_sha256": "12ff685101c129e539c502322b0c2c856648236e1eda09e11eb8a5048a201b98",
+  "base_protocol_sha256": "6f2cfb17e0487a1c5e009933af6c76120b665bf4500795251acd99b41635f20a",
+  "model_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "edition_protocol_sha256": "61263389ea44ebc324965fc5f5c54b4b8e0223c6d95a70413aeb85f19a09904b",
+  "edition_scores_sha256": "bd91869805e5b980f43d84f58c6c2c8bf1215f346211ff12aefb65ed3bb856b2",
+  "experiment_sha256": "3ebba6b75c4ff8de3e332b36615c10ab785c3fd40beb18015e9e9e244c851b7f",
+  "raw_outputs_sha256": "c02f413d1dc553f6c3954268d96e83aa9c96fb229fdc21d6253c2f4d13d0ec02",
+  "scores_sha256": "cd76a194cda1726f4b5aff6e2f64105bf11bff6e0893521b868096c06d87bc93",
+  "expanded_passages_sha256": "3cc2f6d26d7751bdf7f16af54d356dbd5682e234a54f6d953e372cf9f71b2284",
+  "system_prompt_sha256": "b3382436c6a437c0a6c34f9e6e6a50f0ccedd464d69247366c5458657874b50a",
+  "code_sha256": {
+    "run_manual_qa_multibatch_sources.py": "25ff8a2f3cd47c416f4adc6dadba725d891769f42178cffc00eba140c014a702",
+    "prepare_manual_service_extension.py": "b609d051b39dacad90d54efed05f98db0fc39db132bab34582612ec570239605",
+    "prepare_manual_passages.py": "ecc2ec3ba95de704eb5a45145a13ab62d14e1738bc1e4cd69dbc87f0d0c33303",
+    "manual_qa_editions.py": "f5b877a14612408ba25a0dca822f0385ac28938f12289170817f373172f202c1",
+    "manual_help_card_editions.py": "8b36c1ee798d68b5004e553d7b9b54283286af9e6b79f746eaaf9fb408ddbd46",
+    "run_manual_qa_edition_runtime.py": "31bf35d3036378665e9b31a97381a8c46e7ea771f5d20f65b525f2fa8325d342",
+    "run_manual_qa_live_mixed.py": "d5fe7617cdffaa29fcf1a995f6f9a2cb5ed58a611e4775620a00873bdb663d73",
+    "run_manual_qa_lt_shell_uniqueness.py": "3f3a8b25c3229949bb62232cf7eb16c43fe5070f1501a78cd8c4236f715dfd45",
+    "run_baseline.py": "f5c9341739f03668950cb7a6971be0f548d7f973da8f82bf7f4bd16c0402dbf9",
+    "run_qlora_smoke.py": "791386863651789f5ce859acdbc89284fbc7e31a19f4185e22ca7587bed76ab1",
+    "retrieval.py": "ea1da7cf964f731728ce7a291dd705e45bbb4355ec9ed7fe3d680c55ee49853d",
+    "run_manual_qa_refusal.py": "3dc9eb849a169885a777358321783b616ed3503f650e2bd400d80c264da7d560"
+  },
+  "comparison_sha256": "0780aa8cc44e5135fd9f4c90e76d56484985229766920ecc6bd5f39c9251b065",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "weights_sha256": {
+    "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+    "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+    "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
+  },
+  "quantization": {
+    "type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "bfloat16"
+  },
+  "adapter": null,
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 160,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "top_k": 3
+}

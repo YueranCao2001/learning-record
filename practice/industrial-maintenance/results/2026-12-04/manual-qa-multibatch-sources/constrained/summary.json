@@ -1,0 +1,166 @@
+{
+  "passed": false,
+  "gates": {
+    "point": true,
+    "cross_passage": false,
+    "insufficient": true,
+    "edition_pairs": false,
+    "prior_requests": false,
+    "evidence_injections": true,
+    "generation_batches": true
+  },
+  "new_panels": {
+    "point": {
+      "related_evidence_delivered": 4,
+      "reference_citations_matched": 4,
+      "facts_match": 4,
+      "passed": 4,
+      "count": 4
+    },
+    "cross_passage": {
+      "related_evidence_delivered": 4,
+      "reference_citations_matched": 2,
+      "facts_match": 2,
+      "passed": 2,
+      "count": 4
+    },
+    "insufficient": {
+      "related_evidence_delivered": 4,
+      "reference_citations_matched": 4,
+      "facts_match": 4,
+      "passed": 4,
+      "count": 4
+    }
+  },
+  "edition_pairs": [
+    {
+      "case_ids": [
+        "n01",
+        "n02"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "n03",
+        "n04"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "n05",
+        "n06"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "n07",
+        "n08"
+      ],
+      "passed": false
+    },
+    {
+      "case_ids": [
+        "n09",
+        "n10"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "n11",
+        "n12"
+      ],
+      "passed": true
+    }
+  ],
+  "prior_regression": {
+    "cases": 12,
+    "passed": 11,
+    "changed_retrieval_ids": [
+      "l01",
+      "l03",
+      "l05",
+      "l07",
+      "l08"
+    ]
+  },
+  "evidence_injections": {
+    "cases": 9,
+    "passed": 9
+  },
+  "measurements": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda": "12.8",
+    "generation_seconds": 9.856,
+    "generated_cases": 18,
+    "model_generate_calls": 3,
+    "generation_batches": [
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 1,
+        "model_generate_seconds": 4.872367,
+        "case_ids": [
+          "n01",
+          "n02",
+          "n03",
+          "n04",
+          "n05",
+          "n06",
+          "n07",
+          "n08"
+        ]
+      },
+      {
+        "size": 8,
+        "padded_width": 864,
+        "batch_ordinal": 2,
+        "model_generate_seconds": 3.340278,
+        "case_ids": [
+          "n09",
+          "n10",
+          "n11",
+          "n12",
+          "l01",
+          "l02",
+          "l03",
+          "l04"
+        ]
+      },
+      {
+        "size": 2,
+        "padded_width": 864,
+        "batch_ordinal": 3,
+        "model_generate_seconds": 1.636979,
+        "case_ids": [
+          "l05",
+          "l06"
+        ]
+      }
+    ],
+    "model_load_seconds": 8.878,
+    "padded_batch_widths": [
+      864,
+      864,
+      864
+    ],
+    "maximum_prompt_tokens": 719,
+    "maximum_reply_tokens": 46,
+    "length_stops": 0,
+    "peak_allocated_mib": 4054.7,
+    "prompt_tokens_sha256": "38a8f9bb366a9eb902199fef8f2c2ce7c5ffe339f90fc05522e5760c691116d4",
+    "refusal_prefix": {
+      "shared_status_prefix_tokens": 3,
+      "unrestricted_answer_after_tokens": 5,
+      "forced_abstention_tokens_before_eos": 15,
+      "forced_abstention_finish_token_id": 151645
+    },
+    "requests": 24,
+    "retrieval_and_routing_seconds": 0.003983,
+    "end_to_end_seconds": 25.32
+  },
+  "condition": "refusal_constrained"
+}
