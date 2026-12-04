@@ -1,0 +1,30 @@
+{
+  "version": "manual-qa-lt-shell-uniqueness-v1",
+  "sha256": {
+    "manual-qa-lt-shell-uniqueness/cases.json": "200d3e26b2173f90607084726ce30a71248c2f958d4465aa9362260ad9a4791b",
+    "manual-qa-lt-shell-uniqueness/sources.json": "18b6c13f329fbb7c8e8cf73e48d87c788e5cdbea4ad95351ad327cd115a7e599",
+    "manual-qa-edition-runtime/protocol.json": "4d471985131c6c2646cfa2ab10ca677cff6535954cc491a35f31d676399b430c",
+    "manual-qa-edition-runtime/matched-baseline/run-receipt.json": "1525c2376c3e3201d5e11b0631225058f29081c387a0ce8fad40989705a2bc43",
+    "manual-qa-edition-runtime/matched-baseline/scores.jsonl": "7cd862abdf31fde81ef8d328202d62e9c27313ff0b467a1e47a89c0c528b81c4",
+    "manual-qa-edition-runtime/uniqueness/run-receipt.json": "a63f10ddd844e7e9e83762d25a9f2453db9de5a3025d3fb973da6447b34e0832",
+    "manual-qa-edition-runtime/uniqueness/scores.jsonl": "f6c743fbbcf885b13819a2157e478f04df1e2d68580c31e5b3fdba9f74688a07"
+  },
+  "checks": {
+    "direct_cases": 6,
+    "edition_pairs": 3,
+    "model_routes": 3,
+    "scope_refusals": 4,
+    "evidence_refusals": 9,
+    "legacy_cases": 64,
+    "model_replay_cases": 8,
+    "model_replay_lookup_ids": [
+      "m07",
+      "m08"
+    ],
+    "previous_passed": {
+      "matched-baseline": 6,
+      "uniqueness": 7
+    }
+  },
+  "scope": "Directly resolve only explicit English questions about the sole named adapter in the specified LT Shell cable set C paragraph. Test known-scope complete sources, incomplete or tampered sources, and model passthrough. Replay both frozen model conditions with original prompts, retrieval, reply bytes and citations for unaffected requests. Test the previous 64 CPU scores and normal pre-model routes."
+}

@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "edition_pairs": [
+    [
+      "u01",
+      "u02"
+    ],
+    [
+      "u03",
+      "u04"
+    ],
+    [
+      "u05",
+      "u06"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "u01",
+      "question": "Is USB11A the only interface adapter explicitly named in the LT Shell cable set C connection paragraph in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "answer": "Yes",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "reason": "complete_adapter_list"
+      }
+    },
+    {
+      "id": "u02",
+      "question": "Is USB11A the only interface adapter explicitly named in the LT Shell cable set C connection paragraph in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "answer": "No",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "reason": "complete_adapter_list"
+      }
+    },
+    {
+      "id": "u03",
+      "question": "Is USM21A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "answer": "No",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "reason": "complete_adapter_list"
+      }
+    },
+    {
+      "id": "u04",
+      "question": "Is USM21A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "answer": "No",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "reason": "complete_adapter_list"
+      }
+    },
+    {
+      "id": "u05",
+      "question": "Is USM99A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "answer": "No",
+        "citations": [
+          "e18-p043-lt-shell"
+        ],
+        "reason": "complete_adapter_list"
+      }
+    },
+    {
+      "id": "u06",
+      "question": "Is USM99A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "lookup",
+        "answer": "No",
+        "citations": [
+          "p042-lt-network"
+        ],
+        "reason": "complete_adapter_list"
+      }
+    },
+    {
+      "id": "u07",
+      "question": "Can the USB11A interface adapter connect the inverter to LT Shell with cable set C?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "model"
+      }
+    },
+    {
+      "id": "u08",
+      "question": "Does this edition explicitly list USM21A for the LT Shell cable set C connection? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "model"
+      }
+    },
+    {
+      "id": "u09",
+      "question": "Is USB11A or USM21A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "model"
+      }
+    },
+    {
+      "id": "u10",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": null,
+      "context": "retrieved",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "missing_edition"
+      }
+    },
+    {
+      "id": "u11",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "11/2025",
+      "context": "retrieved",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "wrong_edition"
+      }
+    },
+    {
+      "id": "u12",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018 and 03/2024",
+      "context": "retrieved",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "wrong_edition"
+      }
+    },
+    {
+      "id": "u13",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTP-B",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "wrong_model"
+      }
+    },
+    {
+      "id": "u14",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "omit_source",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "missing_adapter_evidence"
+      }
+    },
+    {
+      "id": "u15",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "truncate_before_alternative",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "invalid_adapter_evidence"
+      }
+    },
+    {
+      "id": "u16",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "foreign_only",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "cross_scope_evidence"
+      }
+    },
+    {
+      "id": "u17",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "mixed",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "cross_scope_evidence"
+      }
+    },
+    {
+      "id": "u18",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "swapped_body",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "invalid_adapter_evidence"
+      }
+    },
+    {
+      "id": "u19",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "duplicate_source",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "invalid_adapter_evidence"
+      }
+    },
+    {
+      "id": "u20",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "truncate_older_tail",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "invalid_adapter_evidence"
+      }
+    },
+    {
+      "id": "u21",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "delete_alternative",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "invalid_adapter_evidence"
+      }
+    },
+    {
+      "id": "u22",
+      "question": "Is USB11A the only interface adapter explicitly listed for LT Shell cable set C in this edition? Answer Yes or No only.",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "wrong_page",
+      "expected": {
+        "route": "refuse",
+        "citations": [],
+        "reason": "invalid_adapter_evidence"
+      }
+    }
+  ]
+}
