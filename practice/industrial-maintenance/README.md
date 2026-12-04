@@ -193,3 +193,21 @@ $archivedRaw = (Get-Content -Encoding utf8 -Raw "$refusal/run-receipt.json" | Co
 if ((Get-FileHash -Algorithm SHA256 "$refusalRun/outputs-local.jsonl").Hash -ne $archivedRaw) { throw '完整输出有变化，需重新核对作答与引用' }
 & $python -B "$project/review_manual_qa_refusal.py" --base-protocol "$manual/protocol.json" --cases "$manual/cases.json" --fresh "$refusal/fresh-cases.json" --passages $manualText --protocol "$refusal/refusal-protocol.json" --run $refusalRun --review "$refusal/review.json" --previous-run $historicalReference --output "$refusalWork\scored-repro"
 ```
+
+### 同宽批次的模板与约束组合
+
+复用 16 道 `f` 题，再加入 16 道 `g` 题。模板版、受约束版和组合版同题共享检索结果及批次成员，均左填充至 864 token。组合版与模板版输入逐 token 一致，只切换拒答约束。负例、重点失败与新题正确性均按冻结协议逐条判分。[补测协议](results/2026-12-04/manual-refusal-composition/composition-protocol.json) · [新题集](results/2026-12-04/manual-refusal-composition/targeted-cases.json)
+
+三组各生成 32 条，20 道可答题都收到完整证据。组合版修复 `f04` 与 `f08`，新题有据正确 11/12，12/12 道负例合法拒答。它在 `g11` 的外壳类别与帮助卡位置关联题上达到 160 token 上限，严格 JSON 为 31/32，未通过 6 项预定门槛中的格式检查。[补测结果](results/2026-12-04/manual-refusal-composition/summary.json) · [逐题判分](results/2026-12-04/manual-refusal-composition/scores.jsonl)
+
+沿用 `$manualText`、`$manual`、`$refusal`、`$refusalWork`、`$python`、`$cache` 和离线环境变量。使用新的运行和评分目录，回复指纹相同才能复用归档的语义判定。
+
+```powershell
+$composition = "$project/results/2026-12-04/manual-refusal-composition"
+$compositionRun = "$refusalWork\composition-repro"
+& $python -B "$project/run_manual_qa_composition.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --refusal-protocol "$refusal/refusal-protocol.json" --regression "$refusal/fresh-cases.json" --targeted "$composition/targeted-cases.json" --passages $manualText --protocol "$composition/composition-protocol.json" --cache-dir $cache --output $compositionRun
+if ($LASTEXITCODE -ne 0) { throw '同宽组合对照生成失败' }
+$compositionRaw = (Get-Content -Encoding utf8 -Raw "$composition/run-receipt.json" | ConvertFrom-Json).raw_outputs_sha256
+if ((Get-FileHash -Algorithm SHA256 "$compositionRun/outputs-local.jsonl").Hash -ne $compositionRaw) { throw '完整输出有变化，需重新核对作答与引用' }
+& $python -B "$project/review_manual_qa_composition.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --refusal-protocol "$refusal/refusal-protocol.json" --regression "$refusal/fresh-cases.json" --targeted "$composition/targeted-cases.json" --passages $manualText --protocol "$composition/composition-protocol.json" --run $compositionRun --review "$composition/review.json" --output "$refusalWork\composition-scored-repro"
+```
