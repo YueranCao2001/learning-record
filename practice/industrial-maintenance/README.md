@@ -259,3 +259,21 @@ $lookupRaw = (Get-Content -Encoding utf8 -Raw "$lookup/run-receipt.json" | Conve
 if ((Get-FileHash -Algorithm SHA256 "$lookupRun/outputs-local.jsonl").Hash -ne $lookupRaw) { throw '完整输出有变化，需重新核对作答与引用' }
 & $python -B "$project/review_manual_help_card_lookup.py" --base-protocol "$manual/protocol.json" --base-cases "$manual/cases.json" --binding-protocol "$binding/binding-protocol.json" --regression "$composition/targeted-cases.json" --targeted "$binding/binding-cases.json" --cases "$lookup/lookup-cases.json" --passages $manualText --table "$lookup/source-table.json" --protocol "$lookup/lookup-protocol.json" --run $lookupRun --previous-run $lookupPrevious --review "$lookup/review.json" --output "$refusalWork\lookup-scored-repro"
 ```
+
+### 同型号双版次隔离
+
+将 MOVITRAC LTE-B+ 01/2018 版的 3 个片段与 03/2024 版的 14 个片段同时入库。BM25 排序前按型号和版次过滤，查表和交回模型前再校验上下文的片段归属。查表要求外壳选项和帮助卡位置两个同版证据均已送达。冻结索引记录厂商来源、PDF 指纹和抽取页节。将 PDF 和正文片段保存在本地实验目录。[版次索引](results/2026-12-04/manual-help-card-editions/edition-index.json) · [冻结题集](results/2026-12-04/manual-help-card-editions/edition-cases.json) · [验收协议](results/2026-12-04/manual-help-card-editions/edition-protocol.json)
+
+CPU 复跑中，20/20 道新题符合预期，44/44 道归档题的检索顺序、路由与查表层回复一致，5/5 次手工上下文注入被拒绝。3 组同问题切换版次后全部引用各自手册，实际回复的跨版引用为 0。对照中，异版片段送达从未过滤时的 8/8 降至过滤后的 0/8。LT Shell 两道题通过检索与指定段落的器件名称核验，模型生成留待接入后验证。[结果](results/2026-12-04/manual-help-card-editions/summary.json) · [逐条判分](results/2026-12-04/manual-help-card-editions/scores.jsonl)
+
+从手册问答基线一节取得 `$manualText`，沿用 `$pdfPython`、`$python`、`$project` 和 `$refusalWork`。将厂商旧版 PDF 下载到 `$refusalWork`，保留原始字节。此次 CPU 评测直接读取仓库中的历史评分，无需先重跑模型。[厂商 01/2018 英文 PDF](https://download.sew-eurodrive.com/download/pdf_u/24802948.pdf)
+
+```powershell
+$lookup = "$project/results/2026-12-04/manual-help-card"
+$editionRoot = "$project/results/2026-12-04/manual-help-card-editions"
+$olderText = "$refusalWork\passages-2018-repro.json"
+& $pdfPython -B "$project/prepare_manual_edition_passages.py" --pdf "$refusalWork\24802948.pdf" --index "$editionRoot/edition-index.json" --output $olderText
+if ($LASTEXITCODE -ne 0) { throw '旧版证据片段重建失败' }
+& $python -B "$project/run_manual_help_card_editions.py" --index "$editionRoot/edition-index.json" --archive-table "$lookup/source-table.json" --archive-passages $manualText --older-passages $olderText --cases "$editionRoot/edition-cases.json" --protocol "$editionRoot/edition-protocol.json" --output "$refusalWork\editions-scored-repro"
+if ($LASTEXITCODE -ne 0) { throw '双版次隔离验收失败' }
+```
