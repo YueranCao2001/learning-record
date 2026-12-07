@@ -385,3 +385,16 @@ if ($LASTEXITCODE -notin @(0, 1) -or -not (Test-Path -LiteralPath "$chapterRun/s
     throw '章节扩展评测未生成摘要'
 }
 ```
+
+### 安全说明逐项引用与现场记录拒答
+
+使用 25 个已核对的双版次手册片段。识别明确的安全提示词和目标人员问法后，逐项检查来源文号、页节及正文指纹，并按问题顺序返回答案与引文。缺一条必要片段或明确询问未提供的现场记录时，在模型调用前拒答。术语复核使用同一条已知引用中的表格标题和正文称谓。[规则](manual_safety_evidence.py) · [12 月 7 日笔记](../../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
+
+本轮 22 道独立题全部通过，旧安全章节 14 道题通过候选规则复验。历史自然题和留出组重新生成并通过。术语校准要求读取上一节生成的 `chapter-outputs-local.jsonl`，字节指纹须与 12 月 4 日的运行记录匹配。其余变量沿用上一节复现配置。[题集](results/2026-12-07/manual-qa-safety-evidence/cases.json) · [协议](results/2026-12-07/manual-qa-safety-evidence/protocol.json) · [结果](results/2026-12-07/manual-qa-safety-evidence/summary.json)
+
+```powershell
+$safetyRoot = "$project/results/2026-12-07/manual-qa-safety-evidence"
+$safetyRun = '..\tmp\industrial-manual-20261207\safety-evidence-repro'
+& $python -B "$project/run_manual_qa_safety_evidence.py" --protocol "$safetyRoot/protocol.json" --archive-passages $manualText --older-passages $olderText --extension-passages $extensionText --chapter-passages $chapterText --archived-chapter-run $chapterRun --cache-dir $cache --output $safetyRun
+if ($LASTEXITCODE -ne 0) { throw '安全说明验收未通过，检查逐题记录和摘要' }
+```

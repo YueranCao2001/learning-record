@@ -1,0 +1,48 @@
+{
+  "protocol_sha256": "e4e5f36aa4cf3ea5ce05e63d1dde16694c88c9ef232c1360778b2b7973a75489",
+  "scores_sha256": "1756dfdcdf914fb13addd345c08426a27dd5bd5b5fc625e90a6dbd86ea3debcd",
+  "raw_outputs_sha256": {
+    "new_fallbacks": "d5507c96fea728647dfac51e376d2ec5ed2dad15b4bd009adeb0c32bd40ce359",
+    "prior_natural": "65af8746f3ec2dd614ffa5adcc4aee8af91253a823353785d287d8c7e0ace2e3",
+    "prior_holdout": "69a09e2d96e9bcd3d17e931d5713c736781f0dc04fa4affb38272a423df4a593"
+  },
+  "chapter_passages_sha256": "33b536ea93aa31f813a9b5df0faac03b94fdf891b7db3882bd6118e94e1190e5",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "weights_sha256": {
+    "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+    "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+    "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
+  },
+  "quantization": {
+    "type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "bfloat16"
+  },
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 160,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "top_k": 3,
+  "code_sha256": {
+    "run_manual_qa_safety_evidence.py": "6642f7b3a1803e88eccca5541e7dcc0cc2ab1780d8b52d582d7f1f33e1aa29bd",
+    "manual_safety_evidence.py": "48ef63886b30bf29f6feb20acafa4e504689195944731bd2f2e76a51339a1583",
+    "score_manual_safety_aliases.py": "b66abfe5f1c267584f6e333e7c648377792122d99854cc74bcb469ac18cc1cfa",
+    "manual_qa_editions.py": "2ffae62184078bb6882183358044505cd05280f8e8205dfc4e845ea2f538e2a5",
+    "run_manual_qa_edition_runtime.py": "31bf35d3036378665e9b31a97381a8c46e7ea771f5d20f65b525f2fa8325d342",
+    "evaluate_new_chapter_holdout.py": "a27259d02462188eb6815b63b4fa017997d0f88fe6d01d3deb8c211552901535",
+    "run_manual_qa_new_chapter.py": "8f1e8c5e1ea7d12ab0a7309dd698962e36b83738c4ce54931fd748d28c959401",
+    "run_manual_qa_refusal.py": "3dc9eb849a169885a777358321783b616ed3503f650e2bd400d80c264da7d560",
+    "run_baseline.py": "f5c9341739f03668950cb7a6971be0f548d7f973da8f82bf7f4bd16c0402dbf9"
+  }
+}

@@ -31,6 +31,7 @@
 - 2026-10-21 [日期回归重复检查与微调阶段衔接](../daily/2026/10/2026-10-21-repeatability-review-and-sft-handoff.md)
 - 2026-12-03 [工业设备手册问答：BM25 检索、引用与拒答基线](../daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
 - 2026-12-04 [工业设备手册问答：拒答格式与批次复现](../daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
+- 2026-12-07 [工业设备手册问答逐项引用与现场记录拒答](../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
 
 ## 当前项目阶段
 

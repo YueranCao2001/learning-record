@@ -1,0 +1,509 @@
+{
+  "passed": true,
+  "gates": {
+    "fresh_point": true,
+    "fresh_cross_passage": true,
+    "fresh_field_record": true,
+    "fresh_mutation": true,
+    "fresh_scope": true,
+    "fresh_fallback": true,
+    "edition_pairs": true,
+    "archived_chapter_replay": true,
+    "role_alias_adjudication": true,
+    "prior_routes_and_context": true,
+    "prior_natural": true,
+    "prior_holdout": true,
+    "prior_entry": true,
+    "prior_injections": true,
+    "fixed_gpu_batches": true
+  },
+  "fresh": {
+    "cases": 22,
+    "passed": 22
+  },
+  "fresh_panels": {
+    "point": {
+      "cases": 6,
+      "passed": 6
+    },
+    "cross_passage": {
+      "cases": 4,
+      "passed": 4
+    },
+    "field_record": {
+      "cases": 4,
+      "passed": 4
+    },
+    "mutation": {
+      "cases": 5,
+      "passed": 5
+    },
+    "scope": {
+      "cases": 1,
+      "passed": 1
+    },
+    "fallback": {
+      "cases": 2,
+      "passed": 2
+    }
+  },
+  "edition_pairs": [
+    {
+      "case_ids": [
+        "s01",
+        "s02"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "s03",
+        "s04"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "s05",
+        "s06"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "s07",
+        "s08"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "s09",
+        "s10"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "s11",
+        "s12"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "s13",
+        "s14"
+      ],
+      "passed": true
+    },
+    {
+      "case_ids": [
+        "s21",
+        "s22"
+      ],
+      "passed": true
+    }
+  ],
+  "dec04_chapter_replay": {
+    "cases": 14,
+    "passed": 14
+  },
+  "archived_role_aliases": {
+    "cases": [
+      {
+        "case_id": "j03",
+        "edition": "01/2018",
+        "source_id": "e18-p011-electrical-qualification",
+        "frozen_literal_passed": false,
+        "citation_valid": true,
+        "matched_role_form": "table_heading",
+        "source_backed_role_passed": true
+      },
+      {
+        "case_id": "j04",
+        "edition": "03/2024",
+        "source_id": "e24-p007-electrical-qualification",
+        "frozen_literal_passed": false,
+        "citation_valid": true,
+        "matched_role_form": "table_heading",
+        "source_backed_role_passed": true
+      }
+    ],
+    "frozen_literal_passes": 0,
+    "source_backed_role_passes": 2
+  },
+  "prior_natural": {
+    "fault_history": {
+      "cases": 12,
+      "passed": 12
+    },
+    "natural": {
+      "cases": 12,
+      "passed": 12
+    },
+    "field_observation": {
+      "cases": 2,
+      "passed": 2
+    },
+    "passed": true
+  },
+  "prior_holdout": {
+    "passed": true,
+    "gates": {
+      "holdout_lookups": true,
+      "partial_evidence_refusals": true,
+      "lookup_distractor_controls": true,
+      "clean_model_targets": true,
+      "augmented_model_targets": true,
+      "field_observation_slots": true,
+      "edition_pairs": true,
+      "real_previous_regression": true
+    },
+    "lookup": {
+      "cases": 10,
+      "passed": 10
+    },
+    "early_refusal": {
+      "cases": 2,
+      "passed": 2
+    },
+    "entry_context_pairs": [
+      {
+        "case_ids": [
+          "h01",
+          "h11"
+        ],
+        "passed": true
+      },
+      {
+        "case_ids": [
+          "h02",
+          "h12"
+        ],
+        "passed": true
+      }
+    ],
+    "model_context_pairs": [
+      {
+        "case_ids": [
+          "h13",
+          "h17"
+        ],
+        "reference_only_passed": true,
+        "same_edition_distractor_passed": true,
+        "reference_only_status": "answer",
+        "same_edition_distractor_status": "answer"
+      },
+      {
+        "case_ids": [
+          "h14",
+          "h18"
+        ],
+        "reference_only_passed": true,
+        "same_edition_distractor_passed": true,
+        "reference_only_status": "answer",
+        "same_edition_distractor_status": "answer"
+      }
+    ],
+    "field_observation_slots": {
+      "cases": 12,
+      "passed": 12
+    },
+    "edition_pairs": [
+      {
+        "case_ids": [
+          "h01",
+          "h02"
+        ],
+        "panel": "entry",
+        "passed": true
+      },
+      {
+        "case_ids": [
+          "h03",
+          "h04"
+        ],
+        "panel": "entry",
+        "passed": true
+      },
+      {
+        "case_ids": [
+          "h07",
+          "h08"
+        ],
+        "panel": "entry",
+        "passed": true
+      },
+      {
+        "case_ids": [
+          "h09",
+          "h10"
+        ],
+        "panel": "entry",
+        "passed": true
+      },
+      {
+        "case_ids": [
+          "h11",
+          "h12"
+        ],
+        "panel": "entry",
+        "passed": true
+      },
+      {
+        "case_ids": [
+          "h13",
+          "h14"
+        ],
+        "panel": "model_fallback",
+        "passed": true
+      },
+      {
+        "case_ids": [
+          "h15",
+          "h16"
+        ],
+        "panel": "model_fallback",
+        "passed": true
+      },
+      {
+        "case_ids": [
+          "h17",
+          "h18"
+        ],
+        "panel": "model_fallback",
+        "passed": true
+      }
+    ],
+    "previous_regression": {
+      "fault_history": {
+        "cases": 12,
+        "passed": 12
+      },
+      "natural": {
+        "cases": 12,
+        "passed": 12
+      },
+      "field_observation": {
+        "cases": 2,
+        "passed": 2
+      },
+      "passed": true
+    },
+    "model_measurements": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "cuda": "12.8",
+      "generation_seconds": 5.792,
+      "generated_cases": 16,
+      "model_generate_calls": 2,
+      "generation_batches": [
+        {
+          "size": 8,
+          "padded_width": 864,
+          "batch_ordinal": 1,
+          "model_generate_seconds": 2.876901,
+          "case_ids": [
+            "holdout-1-1",
+            "holdout-1-2",
+            "holdout-1-3",
+            "holdout-1-4",
+            "holdout-1-5",
+            "holdout-1-6",
+            "holdout-1-7",
+            "holdout-1-8"
+          ]
+        },
+        {
+          "size": 8,
+          "padded_width": 864,
+          "batch_ordinal": 2,
+          "model_generate_seconds": 2.911717,
+          "case_ids": [
+            "holdout-2-1",
+            "holdout-2-2",
+            "holdout-2-3",
+            "holdout-2-4",
+            "holdout-2-5",
+            "holdout-2-6",
+            "holdout-2-7",
+            "holdout-2-8"
+          ]
+        }
+      ],
+      "model_load_seconds": 7.59,
+      "padded_batch_widths": [
+        864,
+        864
+      ],
+      "maximum_prompt_tokens": 632,
+      "maximum_reply_tokens": 23,
+      "length_stops": 0,
+      "peak_allocated_mib": 7662.8,
+      "prompt_tokens_sha256": "f2e6721908a2148c2860e3d3f3639dcb33406338cf5261dbe7a29b879da878cb",
+      "refusal_prefix": {
+        "shared_status_prefix_tokens": 3,
+        "unrestricted_answer_after_tokens": 5,
+        "forced_abstention_tokens_before_eos": 15,
+        "forced_abstention_finish_token_id": 151645
+      }
+    },
+    "fixture_cases": 18
+  },
+  "prior_entry": {
+    "cases": 18,
+    "passed": 18
+  },
+  "prior_injections": {
+    "cases": 9,
+    "passed": 9
+  },
+  "measurements": {
+    "new_fallbacks": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "cuda": "12.8",
+      "generation_seconds": 2.182,
+      "generated_cases": 2,
+      "model_generate_calls": 1,
+      "generation_batches": [
+        {
+          "size": 2,
+          "padded_width": 864,
+          "batch_ordinal": 1,
+          "model_generate_seconds": 2.176843,
+          "case_ids": [
+            "s21",
+            "s22"
+          ]
+        }
+      ],
+      "model_load_seconds": 10.976,
+      "padded_batch_widths": [
+        864
+      ],
+      "maximum_prompt_tokens": 666,
+      "maximum_reply_tokens": 28,
+      "length_stops": 0,
+      "peak_allocated_mib": 3836.1,
+      "prompt_tokens_sha256": "cdefceaaa5958f5374874ff2dd0e3a782c2dc277f49441385d1804f7e6ced2ec",
+      "refusal_prefix": {
+        "shared_status_prefix_tokens": 3,
+        "unrestricted_answer_after_tokens": 5,
+        "forced_abstention_tokens_before_eos": 15,
+        "forced_abstention_finish_token_id": 151645
+      }
+    },
+    "prior_natural": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "cuda": "12.8",
+      "generation_seconds": 6.588,
+      "generated_cases": 14,
+      "model_generate_calls": 2,
+      "generation_batches": [
+        {
+          "size": 8,
+          "padded_width": 864,
+          "batch_ordinal": 1,
+          "model_generate_seconds": 3.270819,
+          "case_ids": [
+            "n01",
+            "n02",
+            "n03",
+            "n04",
+            "n09",
+            "n10",
+            "n11",
+            "n12"
+          ]
+        },
+        {
+          "size": 6,
+          "padded_width": 864,
+          "batch_ordinal": 2,
+          "model_generate_seconds": 3.313778,
+          "case_ids": [
+            "l01",
+            "l02",
+            "l05",
+            "l06",
+            "k11",
+            "k12"
+          ]
+        }
+      ],
+      "model_load_seconds": 7.564,
+      "padded_batch_widths": [
+        864,
+        864
+      ],
+      "maximum_prompt_tokens": 693,
+      "maximum_reply_tokens": 29,
+      "length_stops": 0,
+      "peak_allocated_mib": 5858.0,
+      "prompt_tokens_sha256": "29d14bfd7968396952ef3bb59cb6a304bc846a26bdbd5388ea0eb8c3db4de78f",
+      "refusal_prefix": {
+        "shared_status_prefix_tokens": 3,
+        "unrestricted_answer_after_tokens": 5,
+        "forced_abstention_tokens_before_eos": 15,
+        "forced_abstention_finish_token_id": 151645
+      }
+    },
+    "prior_holdout": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "cuda": "12.8",
+      "generation_seconds": 5.792,
+      "generated_cases": 16,
+      "model_generate_calls": 2,
+      "generation_batches": [
+        {
+          "size": 8,
+          "padded_width": 864,
+          "batch_ordinal": 1,
+          "model_generate_seconds": 2.876901,
+          "case_ids": [
+            "holdout-1-1",
+            "holdout-1-2",
+            "holdout-1-3",
+            "holdout-1-4",
+            "holdout-1-5",
+            "holdout-1-6",
+            "holdout-1-7",
+            "holdout-1-8"
+          ]
+        },
+        {
+          "size": 8,
+          "padded_width": 864,
+          "batch_ordinal": 2,
+          "model_generate_seconds": 2.911717,
+          "case_ids": [
+            "holdout-2-1",
+            "holdout-2-2",
+            "holdout-2-3",
+            "holdout-2-4",
+            "holdout-2-5",
+            "holdout-2-6",
+            "holdout-2-7",
+            "holdout-2-8"
+          ]
+        }
+      ],
+      "model_load_seconds": 7.59,
+      "padded_batch_widths": [
+        864,
+        864
+      ],
+      "maximum_prompt_tokens": 632,
+      "maximum_reply_tokens": 23,
+      "length_stops": 0,
+      "peak_allocated_mib": 7662.8,
+      "prompt_tokens_sha256": "f2e6721908a2148c2860e3d3f3639dcb33406338cf5261dbe7a29b879da878cb",
+      "refusal_prefix": {
+        "shared_status_prefix_tokens": 3,
+        "unrestricted_answer_after_tokens": 5,
+        "forced_abstention_tokens_before_eos": 15,
+        "forced_abstention_finish_token_id": 151645
+      }
+    }
+  }
+}
