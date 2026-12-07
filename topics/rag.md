@@ -33,6 +33,8 @@
 - 2026-12-04 [工业设备手册问答：拒答格式与批次复现](../daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
 - 2026-12-07 [工业设备手册问答逐项引用与现场记录拒答](../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
 
+工业设备手册问答已完成两版手册的本地验收和结项复跑。[工业适配结项报告](../practice/industrial-maintenance/stage-report.md#双版次手册问答验收)
+
 ## 当前项目阶段
 
 以下状态截至 2026 年 10 月 21 日，以仓库已有记录为依据。项目阶段暂存，10月22日起学习主线转向微调，未完成项不视为通过。共享项目入口为 [practice/rag-baseline](../practice/rag-baseline/README.md)。

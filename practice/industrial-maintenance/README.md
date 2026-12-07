@@ -2,6 +2,8 @@
 
 项目第一阶段使用挖掘机的英文维修工单，验证小模型能否提取可回查的部件、现象、告警码和历史维修动作。第二阶段加入型号和版本明确的手册检索，验证答案与证据是否相符。工单里的 A–E 是匿名设备编号，型号、告警码释义和手册对应关系需要来自独立资料。[NIST 数据字段](https://pages.nist.gov/nestor/nestor/datasets/)
 
+2026 年 12 月 7 日完成本地学习项目结项复核。工单独立验收和双版次手册问答验收均已重新运行，复现结果、发布门槛与适用范围汇总在结项报告中。[结项报告](stage-report.md)
+
 ## 工单抽取
 
 - 输入 JSON 包含外部提供的 `asset` 和工单文本 `text`。输出的 `asset` 原样复制。其余四个字段使用工单原文的连续片段，缺失填 `null`。
@@ -150,10 +152,15 @@ V2 将新组误报触发覆盖从 1/6 提高到 2/6，两条复核均保留原�
 
 12 月 3 日用官方 MOVITRAC® LTE‑B+ 英文手册 `31965865/EN` 的 03/2024 版建立首个对照。14 个片段、18 道题冻结后完成 36 次本地生成。检索组 10/10 道可答题答对且引用充分，8 道证据不足题中有 3 道合法拒答，通过 3/6 项预定门槛。PDF、片段正文和模型完整回复留在本地。仓库归档题目、来源坐标、指纹与枚举判分。[厂商手册](https://download.sew-eurodrive.com/download/pdf/31965865.pdf) · [冻结题集](results/2026-12-03/manual-qa/cases.json) · [结果](results/2026-12-03/manual-qa/summary.json) · [12 月 3 日笔记](../../daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
 
-沿用上文的 `$project`、`$cache`、`$python` 和离线环境变量。将 `$pdfPython` 指向可导入 pdfplumber 0.11.9 的 Python，例如 Codex 内置工作区 Python。把厂商 PDF 下载到本地实验目录，保留原始字节。复跑使用新的输出文件和目录。
+沿用上文的 `$project`、`$cache`、`$python` 和离线环境变量。提取脚本使用 pdfplumber 0.11.9。已有对应的解释器时，可以预先把路径赋给 `$pdfPython`。示例也会查找 Codex 工作区 Python，再使用 PATH 上的 Python。把厂商 PDF 下载到本地实验目录，保留原始字节。复跑使用新的输出文件和目录。
 
 ```powershell
-$pdfPython = (Get-Command python).Source
+if (-not $pdfPython) {
+    $bundledPdfPython = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+    $pdfPython = if (Test-Path -LiteralPath $bundledPdfPython) { $bundledPdfPython } else { (Get-Command python -ErrorAction Stop).Source }
+}
+& $pdfPython -B -c 'import pdfplumber, sys; sys.exit(0 if pdfplumber.__version__ == "0.11.9" else 1)'
+if ($LASTEXITCODE -ne 0) { throw '请将 $pdfPython 指向装有 pdfplumber 0.11.9 的 Python' }
 $manual = "$project/results/2026-12-03/manual-qa"
 $manualWork = '..\tmp\industrial-manual-20261203'
 $manualText = "$manualWork\passages-repro.json"
