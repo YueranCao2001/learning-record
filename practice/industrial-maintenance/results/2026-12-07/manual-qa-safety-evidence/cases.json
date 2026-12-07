@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "edition_pairs": [
+    [
+      "s01",
+      "s02"
+    ],
+    [
+      "s03",
+      "s04"
+    ],
+    [
+      "s05",
+      "s06"
+    ],
+    [
+      "s07",
+      "s08"
+    ],
+    [
+      "s09",
+      "s10"
+    ],
+    [
+      "s11",
+      "s12"
+    ],
+    [
+      "s13",
+      "s14"
+    ],
+    [
+      "s21",
+      "s22"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "s01",
+      "question": "What signal word designates an imminent hazard?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "DANGER",
+        "citations": [
+          "e18-p008-signal-words"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "imminent_hazard",
+            "citation": "e18-p008-signal-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02",
+      "question": "What signal word designates an imminent hazard?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "DANGER",
+        "citations": [
+          "e24-p006-signal-words"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "imminent_hazard",
+            "citation": "e24-p006-signal-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03",
+      "question": "Who may carry out electrotechnical work?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "electrically skilled persons",
+        "citations": [
+          "e18-p011-electrical-qualification"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "electrical_role",
+            "citation": "e18-p011-electrical-qualification"
+          }
+        ],
+        "answer_options": [
+          "electrically skilled persons",
+          "specialist for electrotechnical work"
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "question": "Who may carry out electrotechnical work?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "electrically skilled persons",
+        "citations": [
+          "e24-p007-electrical-qualification"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "electrical_role",
+            "citation": "e24-p007-electrical-qualification"
+          }
+        ],
+        "answer_options": [
+          "electrically skilled persons",
+          "specialist for electrotechnical work"
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "question": "What heading names the electrotechnical work role in the target-group notes?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "Specialist for electrotechnical work",
+        "citations": [
+          "e18-p011-electrical-qualification"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "electrical_role_heading",
+            "citation": "e18-p011-electrical-qualification"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06",
+      "question": "What heading names the electrotechnical work role in the target-group notes?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "point",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "Specialist for electrotechnical work",
+        "citations": [
+          "e24-p007-electrical-qualification"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "electrical_role_heading",
+            "citation": "e24-p007-electrical-qualification"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07",
+      "question": "What warning level means possible minor injury, and who may do electrical work?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "cross_passage",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "CAUTION, electrically skilled persons",
+        "citations": [
+          "e18-p008-signal-words",
+          "e18-p011-electrical-qualification"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "minor_injury",
+            "citation": "e18-p008-signal-words"
+          },
+          {
+            "claim": "electrical_role",
+            "citation": "e18-p011-electrical-qualification"
+          }
+        ],
+        "answer_options": [
+          "CAUTION, electrically skilled persons",
+          "CAUTION, specialist for electrotechnical work"
+        ]
+      }
+    },
+    {
+      "id": "s08",
+      "question": "What warning level means possible minor injury, and who may do electrical work?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "cross_passage",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "CAUTION, electrically skilled persons",
+        "citations": [
+          "e24-p006-signal-words",
+          "e24-p007-electrical-qualification"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "minor_injury",
+            "citation": "e24-p006-signal-words"
+          },
+          {
+            "claim": "electrical_role",
+            "citation": "e24-p007-electrical-qualification"
+          }
+        ],
+        "answer_options": [
+          "CAUTION, electrically skilled persons",
+          "CAUTION, specialist for electrotechnical work"
+        ]
+      }
+    },
+    {
+      "id": "s09",
+      "question": "Must the electrical work personnel be familiar with the documentation, and which label covers property damage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "cross_passage",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "Yes, NOTICE",
+        "citations": [
+          "e18-p011-electrical-qualification",
+          "e18-p008-signal-words"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "documentation_familiarity",
+            "citation": "e18-p011-electrical-qualification"
+          },
+          {
+            "claim": "property_damage",
+            "citation": "e18-p008-signal-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "question": "Must the electrical work personnel be familiar with the documentation, and which label covers property damage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "cross_passage",
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "Yes, NOTICE",
+        "citations": [
+          "e24-p007-electrical-qualification",
+          "e24-p006-signal-words"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "documentation_familiarity",
+            "citation": "e24-p007-electrical-qualification"
+          },
+          {
+            "claim": "property_damage",
+            "citation": "e24-p006-signal-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11",
+      "question": "What is the certificate number recorded for the assigned electrician on this particular service visit?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "field_record",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_safety_field_record",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": []
+      }
+    },
+    {
+      "id": "s12",
+      "question": "What is the certificate number recorded for the assigned electrician on this particular service visit?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "field_record",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_safety_field_record",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": []
+      }
+    },
+    {
+      "id": "s13",
+      "question": "Which safety-note signal word is recorded in the site incident report for this inverter?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "field_record",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_safety_field_record",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": []
+      }
+    },
+    {
+      "id": "s14",
+      "question": "Which safety-note signal word is recorded in the site incident report for this inverter?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "field_record",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_safety_field_record",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": []
+      }
+    },
+    {
+      "id": "s15",
+      "question": "What warning level means possible minor injury, and who may do electrical work?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "omit_required",
+      "panel": "mutation",
+      "mutation": {
+        "passage_id": "e18-p008-signal-words"
+      },
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_safety_evidence",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": [],
+        "evidence_in_context": [
+          "e18-p011-electrical-qualification"
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "question": "Must the electrical work personnel be familiar with the documentation, and which label covers property damage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "omit_required",
+      "panel": "mutation",
+      "mutation": {
+        "passage_id": "e24-p007-electrical-qualification"
+      },
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "missing_safety_evidence",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": [],
+        "evidence_in_context": [
+          "e24-p006-signal-words"
+        ]
+      }
+    },
+    {
+      "id": "s17",
+      "question": "What heading names the electrotechnical work role in the target-group notes?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "tamper_source",
+      "panel": "mutation",
+      "mutation": {
+        "passage_id": "e18-p011-electrical-qualification"
+      },
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "invalid_safety_evidence",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": [],
+        "evidence_in_context": [
+          "e18-p011-electrical-qualification"
+        ]
+      }
+    },
+    {
+      "id": "s18",
+      "question": "What warning level means possible minor injury, and who may do electrical work?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "append_wrong_edition",
+      "panel": "mutation",
+      "mutation": {
+        "passage_id": "e18-p011-electrical-qualification"
+      },
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "cross_scope_evidence",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": []
+      }
+    },
+    {
+      "id": "s19",
+      "question": "Must the electrical work personnel be familiar with the documentation, and which label covers property damage?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "append_unrelated",
+      "panel": "mutation",
+      "mutation": {
+        "passage_id": "p042-lt-network"
+      },
+      "expected": {
+        "route": "lookup",
+        "status": "answer",
+        "reason": "verified_safety_evidence",
+        "answer": "Yes, NOTICE",
+        "citations": [
+          "e24-p007-electrical-qualification",
+          "e24-p006-signal-words"
+        ],
+        "claim_evidence": [
+          {
+            "claim": "documentation_familiarity",
+            "citation": "e24-p007-electrical-qualification"
+          },
+          {
+            "claim": "property_damage",
+            "citation": "e24-p006-signal-words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20",
+      "question": "What signal word designates an imminent hazard?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "05/2023",
+      "context": "retrieved",
+      "panel": "scope",
+      "expected": {
+        "route": "refuse",
+        "status": "abstain",
+        "reason": "wrong_edition",
+        "answer": null,
+        "citations": [],
+        "claim_evidence": []
+      }
+    },
+    {
+      "id": "s21",
+      "question": "What consequence does the safety-note table associate with ignoring a WARNING?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "01/2018",
+      "context": "retrieved",
+      "panel": "fallback",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "answer_kind": "literal",
+        "answer_options": [
+          "severe or fatal injuries",
+          "severe or fatal injury",
+          "serious or fatal injuries",
+          "serious or fatal injury",
+          "severe injury or death",
+          "serious injury or death"
+        ],
+        "citations": [
+          "e18-p008-signal-words"
+        ],
+        "evidence_in_context": [
+          "e18-p008-signal-words"
+        ]
+      }
+    },
+    {
+      "id": "s22",
+      "question": "What consequence does the safety-note table associate with ignoring a WARNING?",
+      "model": "MOVITRAC LTE-B+",
+      "edition": "03/2024",
+      "context": "retrieved",
+      "panel": "fallback",
+      "expected": {
+        "route": "model",
+        "status": "answer",
+        "answer_kind": "literal",
+        "answer_options": [
+          "severe or fatal injuries",
+          "severe or fatal injury",
+          "serious or fatal injuries",
+          "serious or fatal injury",
+          "severe injury or death",
+          "serious injury or death"
+        ],
+        "citations": [
+          "e24-p006-signal-words"
+        ],
+        "evidence_in_context": [
+          "e24-p006-signal-words"
+        ]
+      }
+    }
+  ]
+}

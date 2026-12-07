@@ -1,0 +1,76 @@
+{
+  "version": "manual-qa-safety-evidence-v1",
+  "sha256": {
+    "2026-12-07/manual-qa-safety-evidence/cases.json": "b440ab509d6d22d20707c5d42bad2c09354b12657551b9b8a7de537d374778f4",
+    "2026-12-07/manual-qa-safety-evidence/aliases.json": "2894d42c3cd9b1380dcc90054483ca6d1aeda29b0628c817e104c5d384387b76",
+    "2026-12-04/manual-qa-new-chapter/cases.json": "f1e812d1a9297357f55d3932708f16117adb764d396d4c086fd3e4b2f6483800",
+    "2026-12-04/manual-qa-new-chapter/sources.json": "704c7fd6b74bf04a12a309c8b0826dc29ca585aa981547c134aeddfc0e61c076",
+    "2026-12-04/manual-qa-new-chapter/scores.jsonl": "a01aeac1572b88f13a6c639a1f5d630e06dac506cd0a249a5ea6846e1dc09bc9",
+    "2026-12-04/manual-qa-new-chapter/run-receipt.json": "35447b74f5dcca14954ad34bafffe9fc562d03becde0f02ffae621b008a2965a",
+    "2026-12-04/manual-qa-display-binding/protocol.json": "c4d5c53158722ea872fd58f0dcfd1e3943478096ffcca469ded065df27addeff",
+    "2026-12-04/manual-qa-display-binding/cases.json": "cc0247ac13f40cb87d37165621cf1f96e34353a144ac5bf37efb850722598912",
+    "2026-12-04/manual-qa-binding-holdout/cases.json": "f27d2d9c7f0b96cf5974b1aca6d3daedcb8565cf5e16dbfa1fa917b3d3b56957",
+    "2026-12-04/manual-qa-binding-holdout/protocol.json": "d81d116ba4f8fc0f80926711b87dec8841675c6134d88caf14ee5ceea0c43f68",
+    "2026-12-04/manual-qa-multibatch-sources/protocol.json": "3ebba6b75c4ff8de3e332b36615c10ab785c3fd40beb18015e9e9e244c851b7f"
+  },
+  "padded_width": 864,
+  "archived_claims": {
+    "j01": [
+      "imminent_hazard"
+    ],
+    "j02": [
+      "imminent_hazard"
+    ],
+    "j03": [
+      "electrical_role"
+    ],
+    "j04": [
+      "electrical_role"
+    ],
+    "j05": [
+      "minor_injury",
+      "electrical_role"
+    ],
+    "j06": [
+      "minor_injury",
+      "electrical_role"
+    ],
+    "j07": [
+      "property_damage",
+      "documentation_familiarity"
+    ],
+    "j08": [
+      "property_damage",
+      "documentation_familiarity"
+    ]
+  },
+  "checks": {
+    "corpus_passages": 25,
+    "panels": {
+      "point": 6,
+      "cross_passage": 4,
+      "field_record": 4,
+      "mutation": 5,
+      "scope": 1,
+      "fallback": 2
+    },
+    "edition_pairs": 8,
+    "dec04_chapter_cases": 14,
+    "archived_role_aliases": 2,
+    "model_batches": {
+      "new_fallbacks": [
+        2
+      ],
+      "prior_natural": [
+        8,
+        6
+      ],
+      "prior_holdout": [
+        8,
+        8
+      ]
+    }
+  },
+  "design": "Keep the two pinned manuals, retrieval, original model weights, prompt and refusal prefix. Enable the safety-evidence resolver only in this candidate. Bind each supported claim to its own checked passage. Refuse source-external field observations and missing or invalid required evidence. Grade answers, evidence order, refusal and model routing against the frozen December 7 fixture.",
+  "archived_comparison": "Do not change the December 4 frozen score. Adjudicate the two previously scored role-label replies against exact source-backed forms in a separate alias calculation. Then resolve the fourteen previously scored chapter cases through the candidate and regenerate the older natural and controlled holdout model panels."
+}

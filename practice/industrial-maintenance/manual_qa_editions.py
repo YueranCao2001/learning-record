@@ -5,7 +5,7 @@ from review_manual_qa_baseline import parse_response
 from run_manual_qa_baseline import PASSAGE_FIELDS, QUESTION_FIELDS
 
 
-def prepare_request(index, case, top_k, *, lt_shell_lookup=None, fault_lookup=None):
+def prepare_request(index, case, top_k, *, lt_shell_lookup=None, fault_lookup=None, safety_lookup=None):
     """Return a deterministic result or a prompt payload for an indexed edition."""
     model, edition = case.get("model"), case.get("edition")
     request = {"scope": (model, edition), "sent_ids": [], "retrieval_hits": [], "payload": None}
@@ -22,7 +22,7 @@ def prepare_request(index, case, top_k, *, lt_shell_lookup=None, fault_lookup=No
     request.update(sent_ids=sent_ids, retrieval_hits=list(hits))
     if result["route"] != "passthrough":
         return {**request, **result}
-    for resolver in (lt_shell_lookup, fault_lookup):
+    for resolver in (lt_shell_lookup, fault_lookup, safety_lookup):
         if resolver is not None:
             lookup = resolver.resolve(case, selected)
             if lookup is not None:
