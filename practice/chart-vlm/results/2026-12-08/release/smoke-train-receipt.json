@@ -1,0 +1,50 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "manifest_sha256": "46a4d6b8cfde3302da957086c70f68dc61ade8aef34e61a45ddb93bc65349921",
+  "trainer_sha256": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+  "seed": 608,
+  "training_cases": 96,
+  "steps": 1,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 0,
+    "clip_grad_norm": 1.0
+  },
+  "trainable_parameters": 3211264,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0,
+    "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+  },
+  "execution": {
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "batch_size": 1,
+    "gradient_checkpointing": "non-reentrant",
+    "peft": "0.17.1",
+    "gpu": "NVIDIA GeForce RTX 5070"
+  },
+  "supervised_tokens": 11,
+  "parameter_sha256_before": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2",
+  "parameter_sha256_after": "c3319b949a0febc83833476cf39241588cad637041b605eb723abba9c4ce2cf6",
+  "cuda_peak_allocated_bytes": 5025990656,
+  "cuda_peak_reserved_bytes": 5253365760,
+  "load_and_train_seconds": 4.936,
+  "artifact_sha256": {
+    "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+    "adapter_model.safetensors": "6d954b5020640268e44c892e4d7743a7480554c9e2c53d462a2e195511001206"
+  },
+  "step_logs": [
+    {
+      "step": 1,
+      "case_id": "train-28-b",
+      "loss": 1.0493149757385254,
+      "gradient_norm_before_clip": 25.567481994628906,
+      "supervised_tokens": 11
+    }
+  ]
+}

@@ -46,6 +46,7 @@ def main():
     parser.add_argument("--model-snapshot", required=True, type=Path)
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--adapter", type=Path, help="Locally saved LoRA adapter for the same pinned base.")
     args = parser.parse_args()
     snapshot = args.model_snapshot.resolve()
     if not snapshot.is_dir() or snapshot.name != MODEL_REVISION:
@@ -67,6 +68,18 @@ def main():
         snapshot, local_files_only=True, dtype=torch.bfloat16,
         attn_implementation="sdpa", device_map={"": "cuda:0"},
     ).eval()
+    adapter_digests = None
+    if args.adapter is not None:
+        from peft import PeftModel
+
+        config = json.loads((args.adapter / "adapter_config.json").read_text(encoding="utf-8"))
+        if (config.get("base_model_name_or_path"), config.get("revision")) != (MODEL_ID, MODEL_REVISION):
+            parser.error("the adapter declares a different base model or revision")
+        adapter_digests = {
+            name: hashlib.sha256((args.adapter / name).read_bytes()).hexdigest()
+            for name in ("adapter_config.json", "adapter_model.safetensors")
+        }
+        model = PeftModel.from_pretrained(model, args.adapter, local_files_only=True).eval()
     torch.cuda.synchronize()
     model_load_seconds = time.perf_counter() - load_start
     generation = deepcopy(model.generation_config)
@@ -132,6 +145,8 @@ def main():
         "cuda_peak_reserved_bytes": torch.cuda.max_memory_reserved(),
         "memory_interval": "after CPU processor initialization, from before CUDA model load through final generation",
     }
+    if adapter_digests is not None:
+        receipt["adapter_sha256"] = adapter_digests
     (args.output / "run-receipt.json").write_text(
         json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n",
     )

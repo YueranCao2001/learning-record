@@ -1,0 +1,19 @@
+{
+  "trigger": "The first locked adapter passed 8/9 release gates. Its visual answer count fell from 43 to 39 on 48 cases, exceeding the allowed drop of two. Keep that result and use those cases for development only from this point.",
+  "release_gates_source": "release-protocol-v1.json",
+  "candidates_in_tie_break_order": [
+    {"id": "16-lr1e-5", "steps": 16, "learning_rate": 0.00001, "alpha": 16},
+    {"id": "16-lr2e-5", "steps": 16, "learning_rate": 0.00002, "alpha": 16},
+    {"id": "32-alpha8", "steps": 32, "learning_rate": 0.00005, "alpha": 8}
+  ],
+  "development_selection": {
+    "open_cases": 16,
+    "exposed_first_holdout_cases": 48,
+    "minimum_combined_strict_correct": 49,
+    "minimum_combined_visual_correct": 54,
+    "original_open_minimum_strict_correct": 10,
+    "original_open_minimum_visual_correct": 11,
+    "rank": "Highest combined visual correctness, then highest combined strict correctness, then candidate order. Freeze the best eligible adapter before opening fresh confirmation."
+  },
+  "pre_registered_non_weight_alternative": "Apply a deterministic response formatter to unmodified base outputs, accepting only a single duplicate-free JSON object, optionally inside a sole JSON fence, with answer and unit keys. Change decimal strings to integers and serialize. Preserve the answer value and unit; never access expected data. Evaluate the integrated path with the same nine thresholds on the fresh holdout even if an adapter qualifies, and distinguish its results from raw inference."
+}

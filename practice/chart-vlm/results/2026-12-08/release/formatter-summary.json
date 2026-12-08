@@ -1,0 +1,82 @@
+{
+  "pipeline": "pinned base model plus deterministic output formatting",
+  "cases": 48,
+  "holdout_manifest_sha256": "7cc2b267030867d77fe7660f968d78bfefe7dbcfcd619e3448b1f46c0ccc7308",
+  "formatter_sha256": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+  "base_predictions_sha256": "3a3f0c2a0838a4904af58b32c21490698b10820b8f7106481bbff11b9060ac80",
+  "base": {
+    "strict_correct": 0,
+    "visual_correct": 42,
+    "axis_visual_correct": 18
+  },
+  "formatted": {
+    "strict_correct": 42,
+    "visual_correct": 42,
+    "axis_visual_correct": 18,
+    "schema_correct": 48,
+    "pair_metrics": {
+      "value_change": {
+        "total": 12,
+        "valid": 12,
+        "invalid": 0,
+        "both_correct": 10,
+        "expected_relation": 12
+      },
+      "palette_change": {
+        "total": 12,
+        "valid": 12,
+        "invalid": 0,
+        "both_correct": 10,
+        "expected_relation": 12
+      }
+    }
+  },
+  "gates": {
+    "strict_schema": {
+      "observed": 48,
+      "minimum": 46,
+      "passed": true
+    },
+    "strict_correct": {
+      "observed": 42,
+      "minimum": 32,
+      "passed": true
+    },
+    "strict_gain": {
+      "observed": 42,
+      "minimum": 8,
+      "passed": true
+    },
+    "visual_correct": {
+      "observed": 42,
+      "minimum": 34,
+      "passed": true
+    },
+    "visual_total_delta": {
+      "observed": 0,
+      "minimum": -2,
+      "passed": true
+    },
+    "visual_axis_only_delta": {
+      "observed": 0,
+      "minimum": -2,
+      "passed": true
+    },
+    "strict_both_correct_pairs": {
+      "observed": 20,
+      "minimum": 12,
+      "passed": true
+    },
+    "strict_both_correct_value_change_pairs": {
+      "observed": 10,
+      "minimum": 5,
+      "passed": true
+    },
+    "strict_both_correct_palette_change_pairs": {
+      "observed": 10,
+      "minimum": 5,
+      "passed": true
+    }
+  },
+  "eligible_for_release": true
+}

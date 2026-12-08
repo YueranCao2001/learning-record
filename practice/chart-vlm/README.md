@@ -2,6 +2,8 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
+12 月 8 日完成结项。基座加输出格式化在独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测，LoRA 权重留存在本地。[结项报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
+
 ## 12 月 8 日开放开发基线
 
 RTX 5070 上完成两轮 16 题推理，逐题输出一致，严格通过 1/16。原始输出有 15 条 Markdown 围栏，单独做格式诊断后仍有差值和类别错误。[日期笔记](../../daily/2026/12/2026-12-08-chart-vlm-baseline.md) · [评分摘要](results/2026-12-08/open-baseline/summary.json) · [复跑记录](results/2026-12-08/open-baseline/replay-verification.json)
@@ -33,7 +35,48 @@ if ($LASTEXITCODE -ne 0) { throw 'Scoring failed' }
 
 渲染环境的 Pillow 版本和字体文件影响 PNG 指纹。启动推理前检查权重和逐张图像的 SHA-256。运行记录包含软件版本、生成参数、模型加载时间及 CUDA 峰值。单题生成计时从输入在 GPU 上就绪后开始，到生成完成并同步 CUDA 为止。
 
-## 本周计划
+## 提前结项复现
+
+按 12 月 8 日的安排，同日追加微调、独立测试和发布验收。开放开发基线保留在 [原归档提交](https://github.com/YueranCao2001/learning-record/tree/fe3d241c09bde51c0169972e5ddd1e574eac9673/practice/chart-vlm)。生成训练池和留出集时，训练与留出使用不同的图表布局、主题、问题文字和数值种子；图像指纹无交叉。两套留出布局各 24 题，一套带数值标注，一套依赖坐标轴。[数据记录](results/2026-12-08/release/data-receipt.json) · [锁定协议](release-protocol-v1.json)
+
+原定 96 和 192 步在开放题上出现答值退化。基于同一组开放题评估较小学习率的短训和三档 LoRA 缩放，按提前写定的规则选出 `32` 步、学习率 `5e-5` 的版本。其余 48 道题在选定权重后才用于模型推理。[补充选择规则](candidate-repair-v1.json) · [冻结记录](results/2026-12-08/release/freeze.json)
+
+复现时沿用上面的渲染器、模型环境和 `$snapshot`。模型环境另外需要 PEFT 0.17.1。`$releaseRoot` 选择新的本地输出目录，保留 `release-protocol-v1.json` 和 `score_dev.py` 的原始字节用于验收对照。
+
+```powershell
+$project = 'practice/chart-vlm'
+$data = Join-Path $releaseRoot 'data'
+$trainDir = Join-Path $releaseRoot 'train'
+$base = Join-Path $releaseRoot 'base'
+$candidate = Join-Path $releaseRoot 'candidate'
+& $renderPython "$project/build_release_data.py" --output $data --font $font
+if ($LASTEXITCODE -ne 0) { throw 'Release fixtures failed' }
+& $modelPython "$project/train_lora.py" --model-snapshot $snapshot --manifest "$data/train/manifest.jsonl" --output $trainDir --steps 32 --seed 608 --lr 0.00005
+if ($LASTEXITCODE -ne 0) { throw 'Training failed' }
+& $modelPython "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$data/holdout/manifest.jsonl" --output $base
+if ($LASTEXITCODE -ne 0) { throw 'Base inference failed' }
+& $modelPython "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$data/holdout/manifest.jsonl" --output $candidate --adapter $adapter
+if ($LASTEXITCODE -ne 0) { throw 'Adapter inference failed' }
+& $modelPython "$project/compare_release.py" --manifest "$data/holdout/manifest.jsonl" --protocol "$project/release-protocol-v1.json" --freeze "$project/results/2026-12-08/release/freeze.json" --base $base --candidate $candidate --output "$releaseRoot/report"
+if ($LASTEXITCODE -ne 0) { throw 'Release comparison failed' }
+```
+
+`$adapter` 指向首轮锁定的本地 adapter 和配置。训练命令可复跑 32 步训练，实际训练产物的哈希需另做核对。评分入口会拒绝用不同哈希的权重替换首轮候选。该候选的退化和未通过门槛写入[结项报告](stage-report.md)。
+
+二次确认对基座原始输出及加格式化的链路使用同一批预测。格式化器只读取回复字符串，保留数值、类别和单位。格式契约适用于自然语言类别标签与整数读数，纯数字类别标签超出此范围。
+
+```powershell
+$confirm = Join-Path $releaseRoot 'confirmation'
+$raw = Join-Path $releaseRoot 'confirmation-base'
+& $renderPython "$project/build_confirmation_data.py" --output $confirm --font $font
+if ($LASTEXITCODE -ne 0) { throw 'Confirmation fixtures failed' }
+& $modelPython "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$confirm/holdout/manifest.jsonl" --output $raw
+if ($LASTEXITCODE -ne 0) { throw 'Confirmation inference failed' }
+& $modelPython "$project/score_formatter.py" --manifest "$confirm/holdout/manifest.jsonl" --protocol "$project/release-protocol-v1.json" --freeze "$project/results/2026-12-08/release/confirmation-freeze.json" --base $raw --output "$releaseRoot/format-report"
+if ($LASTEXITCODE -ne 0) { throw 'Formatter evaluation failed' }
+```
+
+## 原定本周计划
 
 | 日期 | 验收目标 |
 | --- | --- |

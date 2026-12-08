@@ -1,0 +1,36 @@
+{
+  "protocol": "chart-vlm-private-experimental-v1",
+  "evaluation": {
+    "holdout_cases": 48,
+    "cases_per_chart_type": 24,
+    "cases_per_annotation_mode": 24,
+    "pairs_per_kind": 12,
+    "prediction_order": "shared manifest order",
+    "visual_answer": "Strictly parse duplicate-free answer/unit JSON after unwrapping at most one whole JSON code fence and coercing ASCII decimal integer strings for numeric questions. Compare answer only without inventing a value. Report units and raw output compliance separately."
+  },
+  "candidate_selection": {
+    "smoke_steps": 1,
+    "first_full_steps": 96,
+    "last_full_steps": 192,
+    "training_seed": 608,
+    "learning_rate": 0.0002,
+    "open_dev_strict_minimum": 10,
+    "open_dev_visual_minimum": 11,
+    "rule": "Choose the first full run meeting both open development thresholds; use the longer run only if needed. Freeze the selected adapter and manifest digests before opening holdout predictions."
+  },
+  "release_gates": {
+    "strict_schema_min": 46,
+    "strict_correct_min": 32,
+    "strict_gain_min": 8,
+    "visual_correct_min": 34,
+    "visual_total_max_drop": 2,
+    "visual_axis_only_max_drop": 2,
+    "strict_both_correct_pairs_min": 12,
+    "strict_both_correct_per_pair_kind_min": 5
+  },
+  "release": {
+    "visibility": "private",
+    "claim": "Experimental synthetic Chinese chart QA adapter for the task and prompt specified in the model card.",
+    "require_pinned_download_hashes_and_reload": true
+  }
+}

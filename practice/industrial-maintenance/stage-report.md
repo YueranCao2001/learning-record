@@ -2,6 +2,8 @@
 
 2026 年 12 月 7 日完成本地学习项目结项复核。工单抽取保留首轮 QLoRA 作为可复现的试训参考。手册问答验收通过的范围是 MOVITRAC LTE-B+ 的 01/2018 和 03/2024 两版手册、25 个已核对片段以及已测试问法。工单来自独立的匿名挖掘机设备集合，其资产型号与手册的对应关系仍需单独确认。[阶段复核结果](results/2026-12-07/closeout-verification.json)
 
+2026 年 12 月 8 日将手册问答和工单验收的聚合指标同步到 Hugging Face 私有评估归档，按固定提交下载核对。工单权重继续保存在本地。[Hugging Face 评估归档](https://huggingface.co/datasets/YueranCao2001/llm-learning-evaluation-archive/tree/e7dd255d361f001800a569393e9de95f64a055ca) · [回读记录](../../releases/hf-evaluation-archive/release.json)
+
 ## 工单抽取独立验收
 
 从匿名设备 E 的 833 条去重工单中，按冻结协议评估 64 条主样本和 16 条边界诊断。三种方案共享相同的试训抽取和固定的输入。结项当天重新用归档指纹相符的本地权重和原始数据生成，80 条配对评分与归档逐字节一致。[验收协议](work_order_acceptance_protocol.json) · [独立验收结果](results/2026-12-02/phase1-acceptance/acceptance-summary.json) · [逐条评分](results/2026-12-02/phase1-acceptance/paired-scores.jsonl)

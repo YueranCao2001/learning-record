@@ -21,7 +21,9 @@
 
 12 月 2 日完成工业维修工单抽取的设备隔离对照与独立验收。12 月 3 日建立手册问答检索与引用基线，12 月 4 日复现批次宽度引起的格式差异并完成两种拒答修复的配对对照。12 月 7 日完成工单和双版次手册问答的结项复跑。[工业适配项目](practice/industrial-maintenance/README.md) · [结项报告](practice/industrial-maintenance/stage-report.md)
 
-12 月 8 日启动中文图表理解与视觉语言模型微调项目，先检查柱状图和折线图的本地基线，再冻结独立测试。[图表理解项目](practice/chart-vlm/README.md)
+12 月 8 日完成中文图表理解项目的基线、LoRA 对照和双留出验收。基座加输出格式化通过 9/9，发布代码与评测摘要，LoRA 权重留在本地。[图表结项报告](practice/chart-vlm/stage-report.md)
+
+12 月 8 日将工业维修、本地推理和 RAG 三个阶段的聚合评测整理到 Hugging Face 私有归档，并完成固定提交回读。[评估归档说明](releases/hf-evaluation-archive/README.md) · [发布校验](releases/hf-evaluation-archive/release.json)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。

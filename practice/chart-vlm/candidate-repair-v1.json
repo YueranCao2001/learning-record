@@ -1,0 +1,11 @@
+{
+  "protocol_sha256": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406",
+  "trigger": "Both 96-step and 192-step adapters missed the original visual threshold on the 16 open development cases; no holdout predictions exist.",
+  "candidates_in_tie_break_order": [
+    {"id": "short-lr5e-5", "steps": 32, "learning_rate": 0.00005, "alpha": 16},
+    {"id": "96-alpha4", "steps": 96, "learning_rate": 0.0002, "alpha": 4},
+    {"id": "96-alpha8", "steps": 96, "learning_rate": 0.0002, "alpha": 8},
+    {"id": "96-alpha12", "steps": 96, "learning_rate": 0.0002, "alpha": 12}
+  ],
+  "selection": "Filter using the original open development minima. Rank by visual_correct, then strict_correct, then the order above. Lock one candidate against the original holdout and gates. An alpha-only candidate retains identical LoRA tensor bytes and changes its effective scale through the released PEFT config."
+}

@@ -1,0 +1,267 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "manifest_sha256": "46a4d6b8cfde3302da957086c70f68dc61ade8aef34e61a45ddb93bc65349921",
+  "trainer_sha256": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+  "seed": 608,
+  "training_cases": 96,
+  "steps": 32,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 5e-05,
+    "weight_decay": 0,
+    "clip_grad_norm": 1.0
+  },
+  "trainable_parameters": 3211264,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0,
+    "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+  },
+  "execution": {
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "batch_size": 1,
+    "gradient_checkpointing": "non-reentrant",
+    "peft": "0.17.1",
+    "gpu": "NVIDIA GeForce RTX 5070"
+  },
+  "supervised_tokens": 351,
+  "parameter_sha256_before": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2",
+  "parameter_sha256_after": "5438921076842b58f3cbb4bd8ab9d1fcdcae266f4f3c4ac872663803c207d2e2",
+  "cuda_peak_allocated_bytes": 5108259840,
+  "cuda_peak_reserved_bytes": 5995757568,
+  "load_and_train_seconds": 12.932,
+  "artifact_sha256": {
+    "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+    "adapter_model.safetensors": "3b800d796e4bd28f0a5403c0f78e644c1bbc62bc2cae7430324f2a0cfe3d2e21"
+  },
+  "step_logs": [
+    {
+      "step": 1,
+      "case_id": "train-28-b",
+      "loss": 1.0493149757385254,
+      "gradient_norm_before_clip": 25.567481994628906,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 2,
+      "case_id": "train-19-b",
+      "loss": 2.4376938343048096,
+      "gradient_norm_before_clip": 26.305156707763672,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 3,
+      "case_id": "train-07-b",
+      "loss": 2.1652467250823975,
+      "gradient_norm_before_clip": 18.980810165405273,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 4,
+      "case_id": "train-31-b",
+      "loss": 1.8676482439041138,
+      "gradient_norm_before_clip": 20.668880462646484,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 5,
+      "case_id": "train-02-a",
+      "loss": 0.18838658928871155,
+      "gradient_norm_before_clip": 14.698400497436523,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 6,
+      "case_id": "train-04-b",
+      "loss": 0.08845062553882599,
+      "gradient_norm_before_clip": 4.725371360778809,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 7,
+      "case_id": "train-12-a",
+      "loss": 0.961493730545044,
+      "gradient_norm_before_clip": 14.470356941223145,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 8,
+      "case_id": "train-02-b",
+      "loss": 0.01320506539195776,
+      "gradient_norm_before_clip": 0.7070775628089905,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 9,
+      "case_id": "train-15-a",
+      "loss": 0.0056383563205599785,
+      "gradient_norm_before_clip": 0.583427906036377,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 10,
+      "case_id": "train-42-b",
+      "loss": 0.4749174416065216,
+      "gradient_norm_before_clip": 4.959916114807129,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 11,
+      "case_id": "train-07-a",
+      "loss": 0.06981713324785233,
+      "gradient_norm_before_clip": 2.9727766513824463,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 12,
+      "case_id": "train-37-b",
+      "loss": 0.0005259931203909218,
+      "gradient_norm_before_clip": 0.027368564158678055,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 13,
+      "case_id": "train-40-a",
+      "loss": 0.00032071248278953135,
+      "gradient_norm_before_clip": 0.013972913846373558,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 14,
+      "case_id": "train-16-b",
+      "loss": 0.0003736691433005035,
+      "gradient_norm_before_clip": 0.0163454357534647,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 15,
+      "case_id": "train-45-b",
+      "loss": 0.776947021484375,
+      "gradient_norm_before_clip": 19.4165096282959,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 16,
+      "case_id": "train-06-a",
+      "loss": 0.7956784963607788,
+      "gradient_norm_before_clip": 17.829700469970703,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 17,
+      "case_id": "train-06-b",
+      "loss": 1.0570054054260254,
+      "gradient_norm_before_clip": 17.360034942626953,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 18,
+      "case_id": "train-47-b",
+      "loss": 0.046666957437992096,
+      "gradient_norm_before_clip": 3.6760408878326416,
+      "supervised_tokens": 10
+    },
+    {
+      "step": 19,
+      "case_id": "train-27-b",
+      "loss": 0.00012673191668000072,
+      "gradient_norm_before_clip": 0.005640100687742233,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 20,
+      "case_id": "train-08-a",
+      "loss": 0.4044129550457001,
+      "gradient_norm_before_clip": 12.92423152923584,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 21,
+      "case_id": "train-23-a",
+      "loss": 0.01916540041565895,
+      "gradient_norm_before_clip": 1.484001636505127,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 22,
+      "case_id": "train-15-b",
+      "loss": 0.00022111796715762466,
+      "gradient_norm_before_clip": 0.012591686099767685,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 23,
+      "case_id": "train-31-a",
+      "loss": 0.19146190583705902,
+      "gradient_norm_before_clip": 3.328909158706665,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 24,
+      "case_id": "train-18-a",
+      "loss": 0.2876811623573303,
+      "gradient_norm_before_clip": 6.369442939758301,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 25,
+      "case_id": "train-41-b",
+      "loss": 0.021879028528928757,
+      "gradient_norm_before_clip": 0.7582439184188843,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 26,
+      "case_id": "train-43-a",
+      "loss": 0.18718208372592926,
+      "gradient_norm_before_clip": 3.947838068008423,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 27,
+      "case_id": "train-20-a",
+      "loss": 0.29189470410346985,
+      "gradient_norm_before_clip": 7.882038116455078,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 28,
+      "case_id": "train-33-a",
+      "loss": 0.0030253902077674866,
+      "gradient_norm_before_clip": 0.1825057864189148,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 29,
+      "case_id": "train-39-a",
+      "loss": 0.0004301620938349515,
+      "gradient_norm_before_clip": 0.031346507370471954,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 30,
+      "case_id": "train-30-b",
+      "loss": 0.19844798743724823,
+      "gradient_norm_before_clip": 4.68522834777832,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 31,
+      "case_id": "train-48-b",
+      "loss": 0.0020591644570231438,
+      "gradient_norm_before_clip": 0.10796819627285004,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 32,
+      "case_id": "train-01-b",
+      "loss": 0.0017913241172209382,
+      "gradient_norm_before_clip": 0.14788590371608734,
+      "supervised_tokens": 11
+    }
+  ]
+}
