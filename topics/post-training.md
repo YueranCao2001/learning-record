@@ -14,9 +14,12 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 12 月 2 日完成工单抽取的跨设备对照、首轮 QLoRA 和设备 E 独立验收。角色证据复核通过 8/10 项门槛，保留首轮试训参考，权重发布通过 2/4 项门槛。12 月 7 日完成手册问答验收及两个阶段的结项复跑。[工业适配项目](../practice/industrial-maintenance/README.md) · [结项报告](../practice/industrial-maintenance/stage-report.md)
 
+12 月 8 日重新复核工单权重。真实外部告警记录补齐覆盖，动作边界改进后通过 4/4 发布门槛并发布已训练的 QLoRA。从固定提交下载后复跑 112 条完全一致。[工单权重发布报告](../practice/industrial-maintenance/work-order-release-report.md)
+
 ## 日期笔记
 
 - 2026-12-08 [中文柱状图与折线图问答的本地基线](../daily/2026/12/2026-12-08-chart-vlm-baseline.md)
+- 2026-12-08 [工业维修工单 QLoRA 验收与发布](../daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
 - 2026-12-02 [工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](../daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
 - 2026-12-01 [客服意图路由微调：一步 QLoRA 与独立进程重载](../daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
 - 2026-11-30 [客服意图路由微调：冻结数据清单与 4-bit 基座](../daily/2026/11/2026-11-30-intent-routing-data-and-base.md)

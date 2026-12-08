@@ -4,6 +4,8 @@
 
 2026 年 12 月 8 日将手册问答和工单验收的聚合指标同步到 Hugging Face 私有评估归档，按固定提交下载核对。工单权重继续保存在本地。[Hugging Face 评估归档](https://huggingface.co/datasets/YueranCao2001/llm-learning-evaluation-archive/tree/e7dd255d361f001800a569393e9de95f64a055ca) · [回读记录](../../releases/hf-evaluation-archive/release.json)
 
+同日随后完成工单权重补充验收，发布原 QLoRA adapter 与新增的动作证据边界。保留下文初始 2/4 记录，另用设备 E 回归和真实公开工单补齐四项发布证据。[补充发布报告](work-order-release-report.md)
+
 ## 工单抽取独立验收
 
 从匿名设备 E 的 833 条去重工单中，按冻结协议评估 64 条主样本和 16 条边界诊断。三种方案共享相同的试训抽取和固定的输入。结项当天重新用归档指纹相符的本地权重和原始数据生成，80 条配对评分与归档逐字节一致。[验收协议](work_order_acceptance_protocol.json) · [独立验收结果](results/2026-12-02/phase1-acceptance/acceptance-summary.json) · [逐条评分](results/2026-12-02/phase1-acceptance/paired-scores.jsonl)
@@ -43,4 +45,4 @@
 
 ## 后续适用条件
 
-更多型号的手册问答需要核对新来源、版次和独立测试。真实工单接入需要经过验证的资产到手册映射及对应的现场记录源。工单权重发布仍按原独立发布协议评价。
+更多型号的手册问答需要核对新来源、版次和独立测试。真实工单接入需要经过验证的资产到手册映射及对应的现场记录源。公开来源补充验收的实验版范围、错例及回读单独记在[工单权重发布报告](work-order-release-report.md)。

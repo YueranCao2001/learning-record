@@ -1,0 +1,26 @@
+{
+  "version": "work-order-release-v2",
+  "release_unit": "Experimental private package with the structural pilot and the exact runtime; add the new action adapter only if it contributes on the acceptance evidence. Raw weights are reported separately.",
+  "old_protocol": "work_order_acceptance_protocol.json",
+  "training": {
+    "real": "64 archived training examples and 38 new action-focused examples in Nestor A/B/C; D, E and external reports are excluded.",
+    "synthetic": "32 explicit-alarm and completed-versus-planned contrasts. Synthetic rows are training only and do not count toward real evidence support.",
+    "candidates_in_order": [
+      {"id": "warm-8e-5", "epochs": 1, "learning_rate": 0.00008},
+      {"id": "warm-4e-5", "epochs": 2, "learning_rate": 0.00004}
+    ],
+    "selection": "Evaluate the old 56-case asset-D set only. Rank by completed-action hits minus false positives, then whole-record matches, then candidate order. Freeze the adapter and code before scoring any external confirmation output."
+  },
+  "evaluation": {
+    "legacy": "Original untouched device-E IDs and labels (64 primary, 16 diagnostics). Treat findings as fixed regression because earlier project outputs were archived.",
+    "external": "Distinct real excavator inspection/work-order records; freeze reviewer-approved excerpts, IDs, offsets and evidence before candidate inference. Authentic positive cases and confusable negatives are deliberately selected, not a fleet prevalence sample.",
+    "core": "All 10 original core checks on the original E panels, including old V2 comparison with the same archived scores. Exclude external coverage from the primary rates and the old component retention requirement.",
+    "publication": "Retain all four original field floors. Alarm support and exact recall use E and external authentic cases and additionally require at least three external alarm positives and at least half exact alarm recall on those external positives. Historical action has to meet the support and exact recall thresholds on E itself and on the combined frame.",
+    "errors_guard": "On E, alarm and action false positives must not exceed the original pilot. In the external panel, allow at most one false alarm and at most one false completed action, and require at least two alarm negatives and two action negatives. Report schema and all fields separately for the external panel."
+  },
+  "release": {
+    "visibility": "private",
+    "selection": "Score both the chosen continuation and the original pilot with the same runtime and identical gates. If the pilot with rules passes and the continuation does not improve net exact historical-action hits across the two frames, publish the one-adapter package. If only the continuation qualifies, publish both adapters. If neither qualifies, retain both locally.",
+    "require_pinned_download_hashes_and_fresh_gpu_replay": true
+  }
+}

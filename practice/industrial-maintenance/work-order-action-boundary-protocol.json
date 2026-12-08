@@ -1,0 +1,7 @@
+{
+  "version": "work-order-release-v2-action-boundaries",
+  "trigger": "The frozen first confirmation passed 10/10 E core checks and 3/4 field checks. Combined completed-action exact recall was 4/10. Review identified completed statements separated from a request or heading and overly long spans with later actions or service-meter metadata.",
+  "change": "Only rescope the verbatim completed-action field to a local action clause; retain both original adapter variants, all other fields, original E gates and all four publication thresholds.",
+  "selection": "Keep the original frozen adapter selection. Evaluate raw inference followed by one fixed action-boundary transform, for both the two-adapter and one-adapter configurations. Reuse the original selection rule if both qualify.",
+  "fresh_confirmation": "Before reading new runtime outputs, freeze an independent sample of authentic report rows on previously unseen incidents. Require at least four completed-action positives and four negatives. Exact completed-action recall must be at least one half, and at most one negative row may be assigned a completed action. This is an extra check and does not replace the initial E or external alarm panels."
+}

@@ -25,6 +25,8 @@
 
 12 月 8 日将工业维修、本地推理和 RAG 三个阶段的聚合评测整理到 Hugging Face 私有归档，并完成固定提交回读。[评估归档说明](releases/hf-evaluation-archive/README.md) · [发布校验](releases/hf-evaluation-archive/release.json)
 
+12 月 8 日完成工业维修工单 QLoRA 的补充验收与实际权重发布，发布门槛 4/4，从 Hugging Face 下载后在本机逐条复现 112 条输出。[工单权重发布报告](practice/industrial-maintenance/work-order-release-report.md)
+
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
 - 解释当天新增了什么、哪项理解需要修正，以及修正依据。个人经历和掌握程度只记录已确认的信息，不代替作者编造。
@@ -141,6 +143,7 @@
 - [工业设备手册问答：拒答格式与批次复现](daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
 - [工业设备手册问答逐项引用与现场记录拒答](daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
 - [中文柱状图与折线图问答的本地基线](daily/2026/12/2026-12-08-chart-vlm-baseline.md)
+- [工业维修工单 QLoRA 验收与发布](daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
 
 ## 提交约定
 

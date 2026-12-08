@@ -1,0 +1,59 @@
+{
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "adapter_sha256": {
+    "pilot": {
+      "adapter_config.json": "db253953463347ed3664c0cfb40ee62493900bf2d0336acea45c4d64fd1e0d77",
+      "adapter_model.safetensors": "0b80a5be84a1af5e99471bb082b481d841a718c4f7c0549137660cdcac882530"
+    },
+    "candidate": {
+      "adapter_config.json": "d9d36bb9fd8d86a9c1038c61dc4fa395ff1975fc4a4db7c5cd34fc10d901cae5",
+      "adapter_model.safetensors": "65f022f820a7cd7f72f1ead094fcc392d9d2c926f9421e9ee5ca0ea0e762585a"
+    }
+  },
+  "runner_sha256": "1768cc955bc1457bc6432b1172656014d015cbc60e306643a7d186d8c81fe194",
+  "base_protocol_sha256": "ebaa3252ed317c336c80a7bd9a2ad72d097af7be64014f8a11816be798b15be1",
+  "input_sha256": "c95fd12c518f7b642b265c0bc199d03b53238260092b8c61b174fac72c75a681",
+  "predictions_sha256": "9cb32fc9fba5e36cbafa5a0398de302c5e6c894cd4f5920a5e45e3d9c5a11d7c",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "peak_allocated_mib": 3836.1,
+  "decoding": {
+    "batch_size": 8,
+    "padding_side": "left",
+    "use_model_defaults": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "sequence_budget": 512,
+  "panel_counts": {
+    "primary": 64,
+    "diagnostics": 16,
+    "external": 16
+  },
+  "action_sources": {
+    "abstain": 89,
+    "explicit_past_clause": 1,
+    "trained_adapter": 4,
+    "pilot_fallback": 2
+  },
+  "alarm_sources": {
+    "abstain": 93,
+    "explicit_report": 3
+  },
+  "v2_dispositions": {
+    "not_triggered": 92,
+    "preserve_named_part": 2,
+    "clear": 2
+  },
+  "v2_protocol_sha256": {
+    "component_context_protocol.json": "f9110fd61458710781cec595acb9042f06b15898ef02356c2f2b964a43e9e6a5",
+    "component_verifier_protocol.json": "cbac04809c7d5dc0523cd086b59cea424e171e985eaf85cb7fbf7ec22ca72168"
+  }
+}
