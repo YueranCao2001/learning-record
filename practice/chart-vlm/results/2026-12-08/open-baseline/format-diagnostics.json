@@ -1,0 +1,349 @@
+{
+  "scope": "paired open development errors only",
+  "conditions": [
+    {
+      "case_transform": "none",
+      "cases": {
+        "total": 16,
+        "correct": 1,
+        "by_status": {
+          "correct": 1,
+          "invalid_json": 15
+        },
+        "by_chart_type": {
+          "bar": {
+            "total": 8,
+            "correct": 1
+          },
+          "line": {
+            "total": 8,
+            "correct": 0
+          }
+        },
+        "by_pair_kind": {
+          "value_change": {
+            "total": 8,
+            "correct": 0
+          },
+          "palette_change": {
+            "total": 8,
+            "correct": 1
+          }
+        }
+      },
+      "pairs": {
+        "value_change": {
+          "total": 4,
+          "valid": 0,
+          "invalid": 4,
+          "both_correct": 0,
+          "expected_relation": 0
+        },
+        "palette_change": {
+          "total": 4,
+          "valid": 0,
+          "invalid": 4,
+          "both_correct": 0,
+          "expected_relation": 0
+        }
+      }
+    },
+    {
+      "case_transform": "strip one exact outer json fence only",
+      "cases": {
+        "total": 16,
+        "correct": 8,
+        "by_status": {
+          "correct": 8,
+          "invalid_type": 4,
+          "wrong_label": 1,
+          "wrong_numeric": 2,
+          "wrong_unit": 1
+        },
+        "by_chart_type": {
+          "bar": {
+            "total": 8,
+            "correct": 3
+          },
+          "line": {
+            "total": 8,
+            "correct": 5
+          }
+        },
+        "by_pair_kind": {
+          "value_change": {
+            "total": 8,
+            "correct": 2
+          },
+          "palette_change": {
+            "total": 8,
+            "correct": 6
+          }
+        }
+      },
+      "pairs": {
+        "value_change": {
+          "total": 4,
+          "valid": 2,
+          "invalid": 2,
+          "both_correct": 0,
+          "expected_relation": 1
+        },
+        "palette_change": {
+          "total": 4,
+          "valid": 4,
+          "invalid": 0,
+          "both_correct": 3,
+          "expected_relation": 4
+        }
+      }
+    },
+    {
+      "case_transform": "strip fence; cast decimal integer strings for numeric questions only",
+      "cases": {
+        "total": 16,
+        "correct": 12,
+        "by_status": {
+          "correct": 12,
+          "wrong_label": 1,
+          "wrong_numeric": 2,
+          "wrong_unit": 1
+        },
+        "by_chart_type": {
+          "bar": {
+            "total": 8,
+            "correct": 5
+          },
+          "line": {
+            "total": 8,
+            "correct": 7
+          }
+        },
+        "by_pair_kind": {
+          "value_change": {
+            "total": 8,
+            "correct": 6
+          },
+          "palette_change": {
+            "total": 8,
+            "correct": 6
+          }
+        }
+      },
+      "pairs": {
+        "value_change": {
+          "total": 4,
+          "valid": 4,
+          "invalid": 0,
+          "both_correct": 2,
+          "expected_relation": 3
+        },
+        "palette_change": {
+          "total": 4,
+          "valid": 4,
+          "invalid": 0,
+          "both_correct": 3,
+          "expected_relation": 4
+        }
+      }
+    }
+  ],
+  "answer_only_after_diagnostic_transforms": {
+    "correct": 13,
+    "total": 16
+  },
+  "per_case": [
+    {
+      "case_id": "dev-01-a",
+      "had_outer_fence": true,
+      "had_string_integer": true,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "invalid_type",
+      "normalized_status": "correct",
+      "expected": 35,
+      "expected_unit": "件",
+      "answer": 35,
+      "unit": "件"
+    },
+    {
+      "case_id": "dev-01-b",
+      "had_outer_fence": true,
+      "had_string_integer": true,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "invalid_type",
+      "normalized_status": "correct",
+      "expected": 25,
+      "expected_unit": "件",
+      "answer": 25,
+      "unit": "件"
+    },
+    {
+      "case_id": "dev-02-a",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "wrong_unit",
+      "normalized_status": "wrong_unit",
+      "expected": "北区",
+      "expected_unit": null,
+      "answer": "北区",
+      "unit": "件"
+    },
+    {
+      "case_id": "dev-02-b",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "correct",
+      "normalized_status": "correct",
+      "expected": "南区",
+      "expected_unit": null,
+      "answer": "南区",
+      "unit": null
+    },
+    {
+      "case_id": "dev-03-a",
+      "had_outer_fence": true,
+      "had_string_integer": true,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "invalid_type",
+      "normalized_status": "correct",
+      "expected": 20,
+      "expected_unit": "册",
+      "answer": 20,
+      "unit": "册"
+    },
+    {
+      "case_id": "dev-03-b",
+      "had_outer_fence": true,
+      "had_string_integer": true,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "invalid_type",
+      "normalized_status": "correct",
+      "expected": 35,
+      "expected_unit": "册",
+      "answer": 35,
+      "unit": "册"
+    },
+    {
+      "case_id": "dev-04-a",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "wrong_label",
+      "normalized_status": "wrong_label",
+      "expected": "周二",
+      "expected_unit": null,
+      "answer": "周五",
+      "unit": null
+    },
+    {
+      "case_id": "dev-04-b",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "correct",
+      "normalized_status": "correct",
+      "expected": "周五",
+      "expected_unit": null,
+      "answer": "周五",
+      "unit": null
+    },
+    {
+      "case_id": "dev-05-a",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "wrong_numeric",
+      "normalized_status": "wrong_numeric",
+      "expected": 25,
+      "expected_unit": "辆",
+      "answer": 29,
+      "unit": "辆"
+    },
+    {
+      "case_id": "dev-05-b",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "wrong_numeric",
+      "normalized_status": "wrong_numeric",
+      "expected": 25,
+      "expected_unit": "辆",
+      "answer": 29,
+      "unit": "辆"
+    },
+    {
+      "case_id": "dev-06-a",
+      "had_outer_fence": false,
+      "had_string_integer": false,
+      "strict_status": "correct",
+      "unwrapped_status": "correct",
+      "normalized_status": "correct",
+      "expected": "桃汁",
+      "expected_unit": null,
+      "answer": "桃汁",
+      "unit": null
+    },
+    {
+      "case_id": "dev-06-b",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "correct",
+      "normalized_status": "correct",
+      "expected": "桃汁",
+      "expected_unit": null,
+      "answer": "桃汁",
+      "unit": null
+    },
+    {
+      "case_id": "dev-07-a",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "correct",
+      "normalized_status": "correct",
+      "expected": 25,
+      "expected_unit": "人",
+      "answer": 25,
+      "unit": "人"
+    },
+    {
+      "case_id": "dev-07-b",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "correct",
+      "normalized_status": "correct",
+      "expected": 25,
+      "expected_unit": "人",
+      "answer": 25,
+      "unit": "人"
+    },
+    {
+      "case_id": "dev-08-a",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "correct",
+      "normalized_status": "correct",
+      "expected": "周三",
+      "expected_unit": null,
+      "answer": "周三",
+      "unit": null
+    },
+    {
+      "case_id": "dev-08-b",
+      "had_outer_fence": true,
+      "had_string_integer": false,
+      "strict_status": "invalid_json",
+      "unwrapped_status": "correct",
+      "normalized_status": "correct",
+      "expected": "周三",
+      "expected_unit": null,
+      "answer": "周三",
+      "unit": null
+    }
+  ]
+}

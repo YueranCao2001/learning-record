@@ -21,6 +21,8 @@
 
 12 月 2 日完成工业维修工单抽取的设备隔离对照与独立验收。12 月 3 日建立手册问答检索与引用基线，12 月 4 日复现批次宽度引起的格式差异并完成两种拒答修复的配对对照。12 月 7 日完成工单和双版次手册问答的结项复跑。[工业适配项目](practice/industrial-maintenance/README.md) · [结项报告](practice/industrial-maintenance/stage-report.md)
 
+12 月 8 日启动中文图表理解与视觉语言模型微调项目，先检查柱状图和折线图的本地基线，再冻结独立测试。[图表理解项目](practice/chart-vlm/README.md)
+
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
 - 解释当天新增了什么、哪项理解需要修正，以及修正依据。个人经历和掌握程度只记录已确认的信息，不代替作者编造。
@@ -136,6 +138,7 @@
 - [工业设备手册问答：BM25 检索、引用与拒答基线](daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
 - [工业设备手册问答：拒答格式与批次复现](daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
 - [工业设备手册问答逐项引用与现场记录拒答](daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
+- [中文柱状图与折线图问答的本地基线](daily/2026/12/2026-12-08-chart-vlm-baseline.md)
 
 ## 提交约定
 

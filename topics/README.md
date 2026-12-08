@@ -13,9 +13,11 @@
 
 ## 当前实践主线
 
-2026 年 11 月 23 日启动 [本地大模型推理服务与压测](inference-tools.md)。第一周从本机 HTTP 验证推进到流式读取、固定基线和并发对照。
+2026 年 12 月 8 日开始 [中文图表理解与视觉语言模型微调](../practice/chart-vlm/README.md)，先实测柱状图与折线图的开放基线，再冻结独立测试并完成一轮 LoRA 对照。
 
 ## 已收尾的实践阶段
+
+2026 年 11 月完成 [本地大模型推理服务与压测](../practice/local-inference/stage-report.md)，12 月 7 日完成 [工业设备维修工单与手册助手](../practice/industrial-maintenance/stage-report.md) 的结项复核。
 
 2026年10月21日完成 [RAG 阶段收尾](rag.md)，固定四次重复保留了候选日期退化，原提示继续为默认，未完成项暂存。
 

@@ -2,6 +2,10 @@
 
 SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及合成验证为主，真实模型训练的完成状态需要实际产物支持。
 
+## 中文图表理解与视觉语言模型微调
+
+12 月 8 日完成合成中文柱状图与折线图的 16 题开放基线，严格通过 1/16，独立进程复跑一致。后续用单独的图表模板验收 LoRA 是否改善格式、读数和配对表现。[本周项目](../practice/chart-vlm/README.md)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
@@ -12,6 +16,7 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 ## 日期笔记
 
+- 2026-12-08 [中文柱状图与折线图问答的本地基线](../daily/2026/12/2026-12-08-chart-vlm-baseline.md)
 - 2026-12-02 [工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](../daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
 - 2026-12-01 [客服意图路由微调：一步 QLoRA 与独立进程重载](../daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
 - 2026-11-30 [客服意图路由微调：冻结数据清单与 4-bit 基座](../daily/2026/11/2026-11-30-intent-routing-data-and-base.md)
