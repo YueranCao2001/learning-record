@@ -76,6 +76,26 @@ if ($LASTEXITCODE -ne 0) { throw 'Confirmation inference failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Formatter evaluation failed' }
 ```
 
+## 12 月 9 日数值标注对照
+
+原定 12 月 9 日的数据和门槛冻结在 12 月 8 日随发布完成。今天用 12 组新合成图单独改变数值标注。每组图在两种条件下分别问差值和两个单点，共 72 次独立生成。固定发布时的基座、提示、调用和格式化器。测试样本用于诊断读数，发布记录按原验收保存。[实验协议](results/2026-12-09/annotation-audit/protocol.json) · [日期笔记](../../daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
+
+以下命令沿用前文的 `$renderPython`、`$modelPython`、`$snapshot` 和 `$font`。`$auditRoot` 选择新的本地目录。
+
+```powershell
+$project = 'practice/chart-vlm'
+$inputs = Join-Path $auditRoot 'inputs'
+$run = Join-Path $auditRoot 'run'
+& $renderPython "$project/build_annotation_audit.py" --output $inputs --font $font
+if ($LASTEXITCODE -ne 0) { throw 'Annotation fixtures failed' }
+& $modelPython "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$inputs/manifest.jsonl" --output $run
+if ($LASTEXITCODE -ne 0) { throw 'Annotation inference failed' }
+& $modelPython "$project/score_annotation_audit.py" --manifest "$inputs/manifest.jsonl" --predictions "$run/predictions.jsonl" --output "$auditRoot/score"
+if ($LASTEXITCODE -ne 0) { throw 'Annotation scoring failed' }
+```
+
+比较两次推理时使用同一份 `manifest.jsonl`，为第二次选择新的推理目录。原始回复、生成 token 数、输入 token 数和视觉网格参与一致性检查，生成计时另记。
+
 ## 原定本周计划
 
 | 日期 | 验收目标 |

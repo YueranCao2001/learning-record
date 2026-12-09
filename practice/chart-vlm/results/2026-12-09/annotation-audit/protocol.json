@@ -1,0 +1,32 @@
+{
+  "version": "chart-annotation-audit-2026-12-09-v1",
+  "purpose": "Isolate numeric value labels and distinguish observed point-reading errors from difference errors.",
+  "reference_release": {
+    "repo_id": "YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation",
+    "commit": "c681c9523e067cfb3786833bd4aca327620d4255",
+    "formatter_sha256": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e"
+  },
+  "model": {
+    "id": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "batch_size": 1,
+    "decoder": "greedy"
+  },
+  "design": {
+    "synthetic_chart_scenarios": 12,
+    "chart_types": {"bar": 6, "line": 6},
+    "tick_steps_per_chart_type": {"10": 3, "20": 3},
+    "conditions": ["axis_only", "value_labels"],
+    "independent_questions_per_condition": ["operand_high", "operand_low", "difference"],
+    "model_calls_per_run": 72,
+    "intervention": "Only draw the integer labels near plotted marks. Keep data, plot geometry, y ticks, palette, question, unit and decoding identical in each pair."
+  },
+  "metrics": {
+    "primary": "Paired exact numeric difference, retaining gains, regressions, ties and denominator 12.",
+    "strict": "Compare published formatter outputs against the integer and unit contract. Also retain raw strict-format counts.",
+    "diagnostic": "Compare separately asked operand values against gold and compare their arithmetic difference against the independently generated difference response. Separate missing responses. These are observed response relations."
+  },
+  "completion": "Validate pixel isolation and deterministic fixture rebuild, run the pinned model on all 72 cases twice, verify output identity ignoring timing, and archive matched results."
+}

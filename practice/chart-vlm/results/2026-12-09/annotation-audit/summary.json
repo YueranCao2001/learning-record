@@ -1,0 +1,636 @@
+{
+  "scenarios": 12,
+  "overall": {
+    "total": 72,
+    "raw_schema_valid": 0,
+    "raw_strict_correct": 0,
+    "formatted_schema_valid": 72,
+    "formatted_strict_correct": 64,
+    "numeric_correct": 66,
+    "missing_numeric": 0
+  },
+  "by_condition": {
+    "axis_only": {
+      "total": 36,
+      "raw_schema_valid": 0,
+      "raw_strict_correct": 0,
+      "formatted_schema_valid": 36,
+      "formatted_strict_correct": 30,
+      "numeric_correct": 30,
+      "missing_numeric": 0,
+      "by_task": {
+        "operand_high": {
+          "total": 12,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 12,
+          "formatted_strict_correct": 12,
+          "numeric_correct": 12,
+          "missing_numeric": 0
+        },
+        "operand_low": {
+          "total": 12,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 12,
+          "formatted_strict_correct": 12,
+          "numeric_correct": 12,
+          "missing_numeric": 0
+        },
+        "difference": {
+          "total": 12,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 12,
+          "formatted_strict_correct": 6,
+          "numeric_correct": 6,
+          "missing_numeric": 0
+        }
+      },
+      "by_chart_type": {
+        "bar": {
+          "total": 18,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 18,
+          "formatted_strict_correct": 16,
+          "numeric_correct": 16,
+          "missing_numeric": 0
+        },
+        "line": {
+          "total": 18,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 18,
+          "formatted_strict_correct": 14,
+          "numeric_correct": 14,
+          "missing_numeric": 0
+        }
+      }
+    },
+    "value_labels": {
+      "total": 36,
+      "raw_schema_valid": 0,
+      "raw_strict_correct": 0,
+      "formatted_schema_valid": 36,
+      "formatted_strict_correct": 34,
+      "numeric_correct": 36,
+      "missing_numeric": 0,
+      "by_task": {
+        "operand_high": {
+          "total": 12,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 12,
+          "formatted_strict_correct": 11,
+          "numeric_correct": 12,
+          "missing_numeric": 0
+        },
+        "operand_low": {
+          "total": 12,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 12,
+          "formatted_strict_correct": 11,
+          "numeric_correct": 12,
+          "missing_numeric": 0
+        },
+        "difference": {
+          "total": 12,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 12,
+          "formatted_strict_correct": 12,
+          "numeric_correct": 12,
+          "missing_numeric": 0
+        }
+      },
+      "by_chart_type": {
+        "bar": {
+          "total": 18,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 18,
+          "formatted_strict_correct": 17,
+          "numeric_correct": 18,
+          "missing_numeric": 0
+        },
+        "line": {
+          "total": 18,
+          "raw_schema_valid": 0,
+          "raw_strict_correct": 0,
+          "formatted_schema_valid": 18,
+          "formatted_strict_correct": 17,
+          "numeric_correct": 18,
+          "missing_numeric": 0
+        }
+      }
+    }
+  },
+  "paired_difference": {
+    "numeric": {
+      "total": 12,
+      "both_correct": 6,
+      "axis_only_correct": 0,
+      "value_labels_only_correct": 6,
+      "both_incorrect": 0
+    },
+    "strict_formatted": {
+      "total": 12,
+      "both_correct": 6,
+      "axis_only_correct": 0,
+      "value_labels_only_correct": 6,
+      "both_incorrect": 0
+    },
+    "by_chart_type": {
+      "bar": {
+        "numeric": {
+          "total": 6,
+          "both_correct": 4,
+          "axis_only_correct": 0,
+          "value_labels_only_correct": 2,
+          "both_incorrect": 0
+        },
+        "strict_formatted": {
+          "total": 6,
+          "both_correct": 4,
+          "axis_only_correct": 0,
+          "value_labels_only_correct": 2,
+          "both_incorrect": 0
+        }
+      },
+      "line": {
+        "numeric": {
+          "total": 6,
+          "both_correct": 2,
+          "axis_only_correct": 0,
+          "value_labels_only_correct": 4,
+          "both_incorrect": 0
+        },
+        "strict_formatted": {
+          "total": 6,
+          "both_correct": 2,
+          "axis_only_correct": 0,
+          "value_labels_only_correct": 4,
+          "both_incorrect": 0
+        }
+      }
+    }
+  },
+  "difference_diagnostics": {
+    "axis_only": {
+      "total": 12,
+      "both_operand_reads_correct": 12,
+      "difference_numeric_incorrect_or_missing": 6,
+      "incorrect_with_both_operands_correct": 6,
+      "incorrect_with_wrong_numeric_operands": 0,
+      "incorrect_with_missing_operand": 0,
+      "difference_missing_numeric": 0,
+      "all_three_numeric_comparable": 12,
+      "difference_matches_own_operand_subtraction": 6,
+      "difference_inconsistent_with_own_operand_subtraction": 6,
+      "program_subtraction": {
+        "available": 12,
+        "correct": 12,
+        "both_correct": 6,
+        "only_direct_correct": 0,
+        "only_program_correct": 6,
+        "both_incorrect": 0
+      }
+    },
+    "value_labels": {
+      "total": 12,
+      "both_operand_reads_correct": 12,
+      "difference_numeric_incorrect_or_missing": 0,
+      "incorrect_with_both_operands_correct": 0,
+      "incorrect_with_wrong_numeric_operands": 0,
+      "incorrect_with_missing_operand": 0,
+      "difference_missing_numeric": 0,
+      "all_three_numeric_comparable": 12,
+      "difference_matches_own_operand_subtraction": 12,
+      "difference_inconsistent_with_own_operand_subtraction": 0,
+      "program_subtraction": {
+        "available": 12,
+        "correct": 12,
+        "both_correct": 12,
+        "only_direct_correct": 0,
+        "only_program_correct": 0,
+        "both_incorrect": 0
+      }
+    }
+  },
+  "scenario_details": [
+    {
+      "scenario_id": "annotate-01",
+      "chart_type": "bar",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-01-axis_only-operand_high",
+          "operand_low": "annotate-01-axis_only-operand_low",
+          "difference": "annotate-01-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": false,
+        "difference_numeric_available": true,
+        "operand_subtraction": 20,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": false
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-01-value_labels-operand_high",
+          "operand_low": "annotate-01-value_labels-operand_low",
+          "difference": "annotate-01-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 20,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-02",
+      "chart_type": "bar",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-02-axis_only-operand_high",
+          "operand_low": "annotate-02-axis_only-operand_low",
+          "difference": "annotate-02-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 60,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-02-value_labels-operand_high",
+          "operand_low": "annotate-02-value_labels-operand_low",
+          "difference": "annotate-02-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 60,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-03",
+      "chart_type": "bar",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-03-axis_only-operand_high",
+          "operand_low": "annotate-03-axis_only-operand_low",
+          "difference": "annotate-03-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": false,
+        "difference_numeric_available": true,
+        "operand_subtraction": 10,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": false
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-03-value_labels-operand_high",
+          "operand_low": "annotate-03-value_labels-operand_low",
+          "difference": "annotate-03-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 10,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-04",
+      "chart_type": "bar",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-04-axis_only-operand_high",
+          "operand_low": "annotate-04-axis_only-operand_low",
+          "difference": "annotate-04-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 80,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-04-value_labels-operand_high",
+          "operand_low": "annotate-04-value_labels-operand_low",
+          "difference": "annotate-04-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 80,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-05",
+      "chart_type": "bar",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-05-axis_only-operand_high",
+          "operand_low": "annotate-05-axis_only-operand_low",
+          "difference": "annotate-05-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 50,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-05-value_labels-operand_high",
+          "operand_low": "annotate-05-value_labels-operand_low",
+          "difference": "annotate-05-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 50,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-06",
+      "chart_type": "bar",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-06-axis_only-operand_high",
+          "operand_low": "annotate-06-axis_only-operand_low",
+          "difference": "annotate-06-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 40,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-06-value_labels-operand_high",
+          "operand_low": "annotate-06-value_labels-operand_low",
+          "difference": "annotate-06-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 40,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-07",
+      "chart_type": "line",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-07-axis_only-operand_high",
+          "operand_low": "annotate-07-axis_only-operand_low",
+          "difference": "annotate-07-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": false,
+        "difference_numeric_available": true,
+        "operand_subtraction": 20,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": false
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-07-value_labels-operand_high",
+          "operand_low": "annotate-07-value_labels-operand_low",
+          "difference": "annotate-07-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 20,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-08",
+      "chart_type": "line",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-08-axis_only-operand_high",
+          "operand_low": "annotate-08-axis_only-operand_low",
+          "difference": "annotate-08-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": false,
+        "difference_numeric_available": true,
+        "operand_subtraction": 80,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": false
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-08-value_labels-operand_high",
+          "operand_low": "annotate-08-value_labels-operand_low",
+          "difference": "annotate-08-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 80,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-09",
+      "chart_type": "line",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-09-axis_only-operand_high",
+          "operand_low": "annotate-09-axis_only-operand_low",
+          "difference": "annotate-09-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": false,
+        "difference_numeric_available": true,
+        "operand_subtraction": 10,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": false
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-09-value_labels-operand_high",
+          "operand_low": "annotate-09-value_labels-operand_low",
+          "difference": "annotate-09-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 10,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-10",
+      "chart_type": "line",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-10-axis_only-operand_high",
+          "operand_low": "annotate-10-axis_only-operand_low",
+          "difference": "annotate-10-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 40,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-10-value_labels-operand_high",
+          "operand_low": "annotate-10-value_labels-operand_low",
+          "difference": "annotate-10-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 40,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-11",
+      "chart_type": "line",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-11-axis_only-operand_high",
+          "operand_low": "annotate-11-axis_only-operand_low",
+          "difference": "annotate-11-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": false,
+        "difference_numeric_available": true,
+        "operand_subtraction": 40,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": false
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-11-value_labels-operand_high",
+          "operand_low": "annotate-11-value_labels-operand_low",
+          "difference": "annotate-11-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 40,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    },
+    {
+      "scenario_id": "annotate-12",
+      "chart_type": "line",
+      "axis_only": {
+        "condition": "axis_only",
+        "case_ids": {
+          "operand_high": "annotate-12-axis_only-operand_high",
+          "operand_low": "annotate-12-axis_only-operand_low",
+          "difference": "annotate-12-axis_only-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 40,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      },
+      "value_labels": {
+        "condition": "value_labels",
+        "case_ids": {
+          "operand_high": "annotate-12-value_labels-operand_high",
+          "operand_low": "annotate-12-value_labels-operand_low",
+          "difference": "annotate-12-value_labels-difference"
+        },
+        "both_operands_correct": true,
+        "operands_numeric_available": true,
+        "difference_numeric_correct": true,
+        "difference_numeric_available": true,
+        "operand_subtraction": 40,
+        "operand_subtraction_correct": true,
+        "difference_matches_operand_subtraction": true
+      }
+    }
+  ],
+  "input_sha256": {
+    "manifest": "7fb66de0a6e630c23565fe29813f363458a02abf81a79f2eab6c25bc96feb740",
+    "predictions": "63308fdfeddce1196432637a803e59b2a0cc038ba6f2d5a35296cd4266b8d4c8"
+  }
+}

@@ -27,6 +27,8 @@
 
 12 月 8 日完成工业维修工单 QLoRA 的补充验收与实际权重发布，发布门槛 4/4，从 Hugging Face 下载后在本机逐条复现 112 条输出。[工单权重发布报告](practice/industrial-maintenance/work-order-release-report.md)
 
+12 月 9 日完成图表数值标注配对诊断。同图加入数值标签后，直接差值从 6/12 提升到 12/12。无标注时单点读数仍为 24/24。[当日笔记](daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
+
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
 - 解释当天新增了什么、哪项理解需要修正，以及修正依据。个人经历和掌握程度只记录已确认的信息，不代替作者编造。
@@ -144,6 +146,7 @@
 - [工业设备手册问答逐项引用与现场记录拒答](daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
 - [中文柱状图与折线图问答的本地基线](daily/2026/12/2026-12-08-chart-vlm-baseline.md)
 - [工业维修工单 QLoRA 验收与发布](daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
+- [中文图表数值标注对照与差值诊断](daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
 
 ## 提交约定
 

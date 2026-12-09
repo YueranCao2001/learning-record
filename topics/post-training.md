@@ -6,6 +6,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 12 月 8 日完成开放基线及 LoRA 对照。首轮独立测试的答值由基座 43/48 退化为 39/48，候选权重未发布。基座加输出格式化在全新留出上通过 9/9 并发布代码与评测。[图表结项报告](../practice/chart-vlm/stage-report.md)
 
+12 月 9 日固定图表数据、布局和问题，只改数值标注。直接差值从 6/12 提升到 12/12，无标注单点读数 24/24。将两次单点结果做程序相减得到 12/12 数值正确。[配对诊断](../daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
@@ -18,6 +20,7 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 ## 日期笔记
 
+- 2026-12-09 [中文图表数值标注对照与差值诊断](../daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
 - 2026-12-08 [中文柱状图与折线图问答的本地基线](../daily/2026/12/2026-12-08-chart-vlm-baseline.md)
 - 2026-12-08 [工业维修工单 QLoRA 验收与发布](../daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
 - 2026-12-02 [工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](../daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
