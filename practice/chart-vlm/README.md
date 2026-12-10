@@ -96,6 +96,28 @@ if ($LASTEXITCODE -ne 0) { throw 'Annotation scoring failed' }
 
 比较两次推理时使用同一份 `manifest.jsonl`，为第二次选择新的推理目录。原始回复、生成 token 数、输入 token 数和视觉网格参与一致性检查，生成计时另记。
 
+## 12 月 10 日刻度间差值对照
+
+延续 12 月 9 日的诊断，新建 16 张无数值标注的图，所有数据点都落在纵轴主刻度之间。对每张图共调用模型三次，分别直接问差值、较高值和较低值。直接回答与程序相减共用同一张图和固定格式化器。程序仅在两个单点均返回整数、且单位非空并完全相同的情况下计算。评分同时记录数值、单位、拒算原因和两种路径的模型生成耗时。[实验协议](results/2026-12-10/offgrid-difference/protocol.json) · [日期笔记](../../daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
+
+直接差值严格正确 5/16，程序差值严格正确 10/16。非中点组的两道程序正确题都由两次单点误差抵消。两轮各 48 条回复一致，逐图评分逐字节一致。[评分摘要](results/2026-12-10/offgrid-difference/summary.json) · [复跑记录](results/2026-12-10/offgrid-difference/replay-verification.json)
+
+下面沿用上文的渲染器、CUDA 环境、字体和模型快照。`$offgridRoot` 使用新的运行目录。
+
+```powershell
+$project = 'practice/chart-vlm'
+$inputs = Join-Path $offgridRoot 'inputs'
+$run = Join-Path $offgridRoot 'run'
+& $renderPython "$project/build_offgrid_difference.py" --output $inputs --font $font
+if ($LASTEXITCODE -ne 0) { throw 'Off-grid fixtures failed' }
+& $modelPython "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$inputs/manifest.jsonl" --output $run
+if ($LASTEXITCODE -ne 0) { throw 'Off-grid inference failed' }
+& $modelPython "$project/score_offgrid_difference.py" --manifest "$inputs/manifest.jsonl" --predictions "$run/predictions.jsonl" --output "$offgridRoot/score"
+if ($LASTEXITCODE -ne 0) { throw 'Off-grid scoring failed' }
+```
+
+复跑使用同一份清单和新的推理与评分目录。结果按 16 张图配对，直接差值计一次生成，程序差值计两个单点的生成耗时之和。
+
 ## 原定本周计划
 
 | 日期 | 验收目标 |

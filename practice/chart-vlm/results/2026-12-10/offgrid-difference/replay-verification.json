@@ -1,0 +1,80 @@
+{
+  "protocol_sha256": "410c063709cef7062aba1c9c5b80ab2e9955c939f1729843b5317de50342ec12",
+  "scorer_sha256": "5f3cc6bbb85b9c872ff1c5a964802c84b90165ee0acf20f84a2c676dea25d7ea",
+  "generator_sha256": "227772669423fe5377f923a17a4968e29e7edef73e20d6ff0a4ee1be82ae6a1f",
+  "formatter_sha256": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+  "fixture_files_byte_identical": 18,
+  "prediction_rows_equal_ignoring_generation_seconds": 48,
+  "scored_jsonl_byte_identical": true,
+  "summary_equal_ignoring_timing_and_prediction_digest": true,
+  "primary_model_runs_sha256": {
+    "first": "c1074daabc14189b04d9f0a5c029807ccfab611aab0777940fad3bd49e5b0d31",
+    "second": "7690dd186d787c8e9c29b26b7f200db3da34c58a0fe081aeb1d7b4bb258e9049"
+  },
+  "generation_latency_by_run": {
+    "first": {
+      "scope": "Model generation only. Two-read latency is the per-scenario sum of sequential operand calls.",
+      "scenarios": 16,
+      "direct": {
+        "median": 0.60715,
+        "min": 0.5336,
+        "max": 0.9538
+      },
+      "two_sequential_operands": {
+        "median": 1.34125,
+        "min": 1.1106,
+        "max": 2.6396
+      },
+      "paired_two_minus_direct": {
+        "median": 0.67815,
+        "min": 0.4852,
+        "max": 1.7611
+      }
+    },
+    "second": {
+      "scope": "Model generation only. Two-read latency is the per-scenario sum of sequential operand calls.",
+      "scenarios": 16,
+      "direct": {
+        "median": 0.6215,
+        "min": 0.5318,
+        "max": 0.9694
+      },
+      "two_sequential_operands": {
+        "median": 1.35545,
+        "min": 1.0907,
+        "max": 1.8908
+      },
+      "paired_two_minus_direct": {
+        "median": 0.6336,
+        "min": 0.129,
+        "max": 1.2965
+      }
+    }
+  },
+  "difference_right_with_both_operands_wrong": [
+    {
+      "scenario_id": "offgrid-12",
+      "common_operand_error": 1
+    },
+    {
+      "scenario_id": "offgrid-15",
+      "common_operand_error": 1
+    }
+  ],
+  "wrong_program_scenarios": [
+    "offgrid-03",
+    "offgrid-04",
+    "offgrid-07",
+    "offgrid-08",
+    "offgrid-11",
+    "offgrid-16"
+  ],
+  "archived_files_sha256": {
+    "manifest.jsonl": "85efb2f21a16fa012fa564547224b43ae9ca430bbc3b350962856070eb2b761b",
+    "data-receipt.json": "1453db22be125f17024dbd3425faf93c47806718cf442120857dd115a6ed2fd9",
+    "predictions.jsonl": "c1074daabc14189b04d9f0a5c029807ccfab611aab0777940fad3bd49e5b0d31",
+    "run-receipt.json": "af665964f6ec31d1e317b694f779841ff70d7831d02330b07e4a52050b5e7529",
+    "summary.json": "7f494bbd0ae1d283c755cf8fdac34f16531e7f489a22520fb041f2a0d23c456b",
+    "scored.jsonl": "a8ba9f8a198f25c98abf3d873a15d479711d614e998482eca6c639537af3da75"
+  }
+}

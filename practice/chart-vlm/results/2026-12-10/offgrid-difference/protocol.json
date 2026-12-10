@@ -1,0 +1,29 @@
+{
+  "version": "chart-offgrid-difference-2026-12-10-v1",
+  "question": "Does reading two off-grid chart points independently and subtracting in code improve the direct difference response after accounting for unit and latency?",
+  "reference": {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "formatter_release": "c681c9523e067cfb3786833bd4aca327620d4255",
+    "formatter_sha256": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e"
+  },
+  "data_design": {
+    "charts": 16,
+    "by_type": {"bar": 8, "line": 8},
+    "per_chart_type_tick_and_offset_cell": 2,
+    "ticks": [10, 20],
+    "offset_strata": ["midpoint", "nonmidpoint"],
+    "labels": "no numeric value labels, all data points between displayed major ticks",
+    "cases_per_chart": ["operand_high", "operand_low", "difference"],
+    "generation_order": "fixed manifest order, one image-question pair per generation",
+    "model_calls_per_run": 48
+  },
+  "scoring": {
+    "direct": "Format the direct reply, and report exact integer and exact integer plus unit separately.",
+    "guarded_program": "Format both point replies, require two integers and matching nonempty units, copy the shared unit, then subtract the second value from the first. The runtime does not access a gold result or unit. Count abstentions in the denominator.",
+    "unguarded_diagnostic": "For diagnosis, compare the numeric result of subtracting any two parsed operands without a unit gate.",
+    "paired": "Report direct-only, guarded-only, both correct, and neither correct using the same 16 charts; also report operands by target and error slice.",
+    "latency": "Record one direct generation versus the sum of two sequential operand generations; report per-chart paired differences. Exclude preprocessing, loading, and program time."
+  },
+  "completion": "Verify fixture isolation and byte-rebuild, run the pinned model twice, match 48 output rows ignoring timing, and archive the scores and runtime evidence."
+}

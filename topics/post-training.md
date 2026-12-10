@@ -8,6 +8,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 12 月 9 日固定图表数据、布局和问题，只改数值标注。直接差值从 6/12 提升到 12/12，无标注单点读数 24/24。将两次单点结果做程序相减得到 12/12 数值正确。[配对诊断](../daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
 
+12 月 10 日实测刻度间点值。在 16 张无标签图上，程序差值严格正确 10/16，直接回答 5/16。非中点组程序正确的两题都存在两个读数同向等量偏差。[刻度间对照](../daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
@@ -20,6 +22,7 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 ## 日期笔记
 
+- 2026-12-10 [刻度间读数与程序差值对照](../daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
 - 2026-12-09 [中文图表数值标注对照与差值诊断](../daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
 - 2026-12-08 [中文柱状图与折线图问答的本地基线](../daily/2026/12/2026-12-08-chart-vlm-baseline.md)
 - 2026-12-08 [工业维修工单 QLoRA 验收与发布](../daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
