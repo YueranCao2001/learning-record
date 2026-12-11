@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-12 月 8 日完成结项。基座加输出格式化在独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测，LoRA 权重留存在本地。[结项报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
+12 月 8 日完成训练、独立验收和交付，12 月 11 日完成结项复验。基座加输出格式化在独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测，LoRA 权重留存在本地。[结项报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
 ## 12 月 8 日开放开发基线
 
@@ -117,6 +117,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Off-grid scoring failed' }
 ```
 
 复跑使用同一份清单和新的推理与评分目录。结果按 16 张图配对，直接差值计一次生成，程序差值计两个单点的生成耗时之和。
+
+## 12 月 11 日结项验收
+
+从 Hugging Face 固定提交回读三个发布文件，使用下载的格式化器重放二次确认集的 48 条原始回复，输出、评分和摘要与 GitHub 的归档逐字节一致。在 RTX 5070 上重新生成 4 道归档题，核对二次确认集的 `confirm-01-a/b` 发布输出。首轮留出的 `holdout-10-a/b` 用同一对图重载本地 LoRA，复现了两道差值错误。复现时沿用上述模型环境、数据构建和推理入口，从两份冻结清单抽取这两对题，保留原图、题目和图像哈希。[发布回读](results/2026-12-11/closure/release-readback.json) · [真机复验](results/2026-12-11/closure/smoke-evidence.json) · [日期笔记](../../daily/2026/12/2026-12-11-chart-vlm-closure.md)
 
 ## 原定本周计划
 

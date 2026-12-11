@@ -25,3 +25,11 @@
 基座加格式化的版本在新的 48 题上通过 **9/9** 门槛。严格正确 42/48，全部输出符合结构及基本类型要求。按同一规则核对答值，格式化前后均为 42/48，轴读组均为 18/24。数值变更和配色变更两组各有 10/12 对双题都正确。格式化器保留模型回复中的数值、类别和单位，只恢复约定结构及整数类型。未通过的 6 题属数值错误。[正式验收摘要](results/2026-12-08/release/formatter-summary.json) · [逐题对照](results/2026-12-08/release/formatter-paired.jsonl)
 
 格式化器和聚合评测发布到 Hugging Face 私有数据集。三个发布文件从固定提交下载并核对 SHA-256。基座在新进程重跑 48 题，回复逐题一致，用下载的格式化代码重放后也与归档逐字节一致。训练对照、测试清单和逐题评分归档在 GitHub。当前适用范围是本次单系列合成柱状图、折线图和约定输出任务。[Hugging Face 固定发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255) · [下载核验](results/2026-12-08/release/hf-release.json) · [复跑核验](results/2026-12-08/release/formatter-replay-verification.json) · [复现命令](README.md#提前结项复现)
+
+## 12 月 11 日结项复验
+
+按原计划结项。从 Hugging Face 回读固定提交，发布说明、格式化器和评测摘要与 GitHub 对应归档相符。用新下载的格式化器重放 48 条归档基座回复，格式化输出、逐题评分和汇总逐字节一致，发布门槛仍为 9/9。RTX 5070 上抽查 4 条基座回复与归档一致，正式确认集的两条格式化输出也完全一致。[发布回读](results/2026-12-11/closure/release-readback.json) · [真机复验](results/2026-12-11/closure/smoke-evidence.json)
+
+冻结的 32 步 LoRA 权重与配置通过哈希校验并成功重载。在同数据换配色的 `holdout-10-a/b` 上，两次都复现了 40 棵的错误，参考值和基座加格式化的输出都是 20 棵。该结果验证了已知失败可复现，权重继续留在本地。
+
+12 月 9 日对照表明，在那组配对图上，加入数值标注把直接差值严格正确数从 6/12 提升到 12/12。12 月 10 日的刻度间对照显示，两次单点读数加程序相减在 16 张图上从 5/16 提升到 10/16，但非中点组 2/8 的正确差值均来自两次读数同向等量偏差。非中点的单点读数可靠性保留为后续研究问题。[数值标注对照](../../daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md) · [刻度间对照](../../daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md) · [结项笔记](../../daily/2026/12/2026-12-11-chart-vlm-closure.md)

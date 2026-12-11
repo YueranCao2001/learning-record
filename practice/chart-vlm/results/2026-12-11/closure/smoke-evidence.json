@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-11",
+  "scope": "Known archived cases for smoke and output regression checks; no independent quality claim.",
+  "base_model": {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "software": {
+      "python": "3.12.14",
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "transformers": "4.57.1",
+      "pillow": "11.3.0",
+      "torch_cuda": "12.8"
+    },
+    "model_config": {
+      "dtype": "bfloat16",
+      "attention": "sdpa",
+      "batch_size": 1
+    }
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "runner_sha256": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "strict_scorer_sha256": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+  "formatter": {
+    "repo_id": "YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation",
+    "repo_type": "dataset",
+    "revision": "c681c9523e067cfb3786833bd4aca327620d4255",
+    "sha256": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "source": "Fresh authenticated read-back of the pinned Hugging Face dataset release."
+  },
+  "local_adapter": {
+    "candidate": "short-lr5e-5",
+    "sha256": {
+      "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+      "adapter_model.safetensors": "3b800d796e4bd28f0a5403c0f78e644c1bbc62bc2cae7430324f2a0cfe3d2e21"
+    }
+  },
+  "frozen_source_manifests": {
+    "first_holdout_sha256": "9707bb77b3639813de3c38e2a731cf48bc96b2d9abe6130dc094d6e36b527853",
+    "confirmation_sha256": "7cc2b267030867d77fe7660f968d78bfefe7dbcfcd619e3448b1f46c0ccc7308"
+  },
+  "smoke_manifests": {
+    "base_sha256": "aa2eea366a11221dc80fc8dcd985f305fd52d4e03cc6a4cd92c62c22de0482e1",
+    "local_adapter_sha256": "7fa38208e2f27f52a98a6b8696a8c5fdc43515b7f0acd26dbc189fa5b6455aa8"
+  },
+  "base_raw_cases_matching_archive": 4,
+  "base_formatted_confirmation_cases_matching_archive": 2,
+  "local_adapter_raw_cases_matching_archive": 2,
+  "cases": [
+    {
+      "case_id": "holdout-10-a",
+      "pair_kind": "palette_change",
+      "question": "较高的「鹰嘴桃」与较低的「蓝莓苗」相差多少棵？",
+      "expected": {
+        "answer": 20,
+        "unit": "棵"
+      },
+      "image_sha256": "9b37798784e9033aa7e56631c1c4bb7866ee09ec3935b0b976a6d861820da9d3",
+      "base_raw_output": "```json\n{\n  \"answer\": 20,\n  \"unit\": \"棵\"\n}\n```",
+      "base_raw_status": "invalid_json",
+      "base_formatted_output": "{\"answer\":20,\"unit\":\"棵\"}",
+      "base_formatted_status": "correct",
+      "base_matches_archived_raw_ignoring_timing": true,
+      "local_adapter_output": "{\"answer\":40,\"unit\":\"棵\"}",
+      "local_adapter_status": "wrong_numeric",
+      "local_adapter_matches_archived_raw_ignoring_timing": true
+    },
+    {
+      "case_id": "holdout-10-b",
+      "pair_kind": "palette_change",
+      "question": "较高的「鹰嘴桃」与较低的「蓝莓苗」相差多少棵？",
+      "expected": {
+        "answer": 20,
+        "unit": "棵"
+      },
+      "image_sha256": "582b38505e19d84a730254b79cc33323677b35de5988f4af1f7340d8b2ec6549",
+      "base_raw_output": "```json\n{\n  \"answer\": 20,\n  \"unit\": \"棵\"\n}\n```",
+      "base_raw_status": "invalid_json",
+      "base_formatted_output": "{\"answer\":20,\"unit\":\"棵\"}",
+      "base_formatted_status": "correct",
+      "base_matches_archived_raw_ignoring_timing": true,
+      "local_adapter_output": "{\"answer\":40,\"unit\":\"棵\"}",
+      "local_adapter_status": "wrong_numeric",
+      "local_adapter_matches_archived_raw_ignoring_timing": true
+    },
+    {
+      "case_id": "confirm-01-a",
+      "pair_kind": "value_change",
+      "question": "图中「青芦湾」的读数是多少只？",
+      "expected": {
+        "answer": 30,
+        "unit": "只"
+      },
+      "image_sha256": "ff49c08b1c570c5bf1a382ced03f7a3d39493022f0b59a64a9d9be8069e474d2",
+      "base_raw_output": "```json\n{\n  \"answer\": \"30\",\n  \"unit\": \"只\"\n}\n```",
+      "base_raw_status": "invalid_json",
+      "base_formatted_output": "{\"answer\":30,\"unit\":\"只\"}",
+      "base_formatted_status": "correct",
+      "base_matches_archived_raw_ignoring_timing": true,
+      "base_formatted_matches_archived_confirmation": true
+    },
+    {
+      "case_id": "confirm-01-b",
+      "pair_kind": "value_change",
+      "question": "图中「青芦湾」的读数是多少只？",
+      "expected": {
+        "answer": 70,
+        "unit": "只"
+      },
+      "image_sha256": "8cac158bb3dd5c576cbad62b1f46169aa9c0597989647058b112752abce695e5",
+      "base_raw_output": "```json\n{\n  \"answer\": 70,\n  \"unit\": \"只\"\n}\n```",
+      "base_raw_status": "invalid_json",
+      "base_formatted_output": "{\"answer\":70,\"unit\":\"只\"}",
+      "base_formatted_status": "correct",
+      "base_matches_archived_raw_ignoring_timing": true,
+      "base_formatted_matches_archived_confirmation": true
+    }
+  ]
+}
