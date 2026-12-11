@@ -41,18 +41,23 @@ if ($LASTEXITCODE -ne 0) { throw 'Scoring failed' }
 
 原定 96 和 192 步在开放题上出现答值退化。基于同一组开放题评估较小学习率的短训和三档 LoRA 缩放，按提前写定的规则选出 `32` 步、学习率 `5e-5` 的版本。其余 48 道题在选定权重后才用于模型推理。[补充选择规则](candidate-repair-v1.json) · [冻结记录](results/2026-12-08/release/freeze.json)
 
-复现时沿用上面的渲染器、模型环境和 `$snapshot`。模型环境另外需要 PEFT 0.17.1。`$releaseRoot` 选择新的本地输出目录，保留 `release-protocol-v1.json` 和 `score_dev.py` 的原始字节用于验收对照。
+复跑训练时沿用上面的渲染器、模型环境和 `$snapshot`。模型环境另外需要 PEFT 0.17.1。`$releaseRoot` 选择新的本地输出目录。Git 保留实验脚本、协议和归档的原始字节，判分时据此核对 SHA-256。
 
 ```powershell
 $project = 'practice/chart-vlm'
 $data = Join-Path $releaseRoot 'data'
 $trainDir = Join-Path $releaseRoot 'train'
-$base = Join-Path $releaseRoot 'base'
-$candidate = Join-Path $releaseRoot 'candidate'
 & $renderPython "$project/build_release_data.py" --output $data --font $font
 if ($LASTEXITCODE -ne 0) { throw 'Release fixtures failed' }
 & $modelPython "$project/train_lora.py" --model-snapshot $snapshot --manifest "$data/train/manifest.jsonl" --output $trainDir --steps 32 --seed 608 --lr 0.00005
 if ($LASTEXITCODE -ne 0) { throw 'Training failed' }
+```
+
+上面的训练产物写到 `$trainDir/adapter`。以下首轮冻结对照需要提前设置 `$adapter`，指向原本机保留的权重目录。配置和权重必须匹配 [首轮冻结记录](results/2026-12-08/release/freeze.json) 的 `adapter_sha256`。只持有 GitHub 归档时，可以直接查看[首轮评分](results/2026-12-08/release/first-holdout-summary.json)，并使用下方的[离线重放](#离线重放已发布评测)复核正式发布。
+
+```powershell
+$base = Join-Path $releaseRoot 'base'
+$candidate = Join-Path $releaseRoot 'candidate'
 & $modelPython "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$data/holdout/manifest.jsonl" --output $base
 if ($LASTEXITCODE -ne 0) { throw 'Base inference failed' }
 & $modelPython "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$data/holdout/manifest.jsonl" --output $candidate --adapter $adapter
@@ -61,7 +66,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Adapter inference failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Release comparison failed' }
 ```
 
-`$adapter` 指向首轮锁定的本地 adapter 和配置。训练命令可复跑 32 步训练，实际训练产物的哈希需另做核对。评分入口会拒绝用不同哈希的权重替换首轮候选。该候选的退化和未通过门槛写入[结项报告](stage-report.md)。
+命令成功退出表示完成了计算。发布判定读取报告中 `summary.json` 的 `eligible_for_release` 和各项 `gates`。该候选的退化和未通过门槛写入[结项报告](stage-report.md)。
 
 二次确认对基座原始输出及加格式化的链路使用同一批预测。格式化器只读取回复字符串，保留数值、类别和单位。格式契约适用于自然语言类别标签与整数读数，纯数字类别标签超出此范围。
 
@@ -121,6 +126,38 @@ if ($LASTEXITCODE -ne 0) { throw 'Off-grid scoring failed' }
 ## 12 月 11 日结项验收
 
 从 Hugging Face 固定提交回读三个发布文件，使用下载的格式化器重放二次确认集的 48 条原始回复，输出、评分和摘要与 GitHub 的归档逐字节一致。在 RTX 5070 上重新生成 4 道归档题，核对二次确认集的 `confirm-01-a/b` 发布输出。首轮留出的 `holdout-10-a/b` 用同一对图重载本地 LoRA，复现了两道差值错误。复现时沿用上述模型环境、数据构建和推理入口，从两份冻结清单抽取这两对题，保留原图、题目和图像哈希。[发布回读](results/2026-12-11/closure/release-readback.json) · [真机复验](results/2026-12-11/closure/smoke-evidence.json) · [日期笔记](../../daily/2026/12/2026-12-11-chart-vlm-closure.md)
+
+### 离线重放已发布评测
+
+从仓库根目录用 PowerShell 和 Python 3.12 运行。输入为 GitHub 已归档的 48 条原始回复、对应清单和运行收据，仅使用 Python 标准库。脚本复核冻结哈希，然后重放格式化和判分。
+
+```powershell
+$project = 'practice/chart-vlm'
+$archive = Join-Path $project 'results/2026-12-08/release'
+$replay = Join-Path ([System.IO.Path]::GetTempPath()) ("chart-vlm-" + [guid]::NewGuid())
+$raw = Join-Path $replay 'raw'
+$report = Join-Path $replay 'report'
+New-Item -ItemType Directory -Path $raw -ErrorAction Stop | Out-Null
+Copy-Item "$archive/confirmation-base-predictions.jsonl" "$raw/predictions.jsonl" -ErrorAction Stop
+Copy-Item "$archive/confirmation-base-run-receipt.json" "$raw/run-receipt.json" -ErrorAction Stop
+python "$project/score_formatter.py" --manifest "$archive/confirmation-manifest.jsonl" --protocol "$project/release-protocol-v1.json" --freeze "$archive/confirmation-freeze.json" --base $raw --output $report
+if ($LASTEXITCODE -ne 0) { throw 'Archived formatter replay failed' }
+
+$expected = @{
+    'summary.json'    = 'formatter-summary.json'
+    'formatted.jsonl' = 'formatter-predictions.jsonl'
+    'scored.jsonl'    = 'formatter-paired.jsonl'
+}
+foreach ($name in $expected.Keys) {
+    $actualHash = (Get-FileHash "$report/$name" -ErrorAction Stop).Hash
+    $archiveHash = (Get-FileHash (Join-Path $archive $expected[$name]) -ErrorAction Stop).Hash
+    if ($actualHash -ne $archiveHash) { throw "Archived replay differs for $name" }
+}
+$summary = Get-Content "$report/summary.json" -Raw -ErrorAction Stop | ConvertFrom-Json
+if (-not $summary.eligible_for_release) { throw 'Archived release gates failed' }
+```
+
+预期结果为三份输出逐字节一致，`eligible_for_release` 为 `true`，严格正确 42/48。完整的模型加载和真机生成沿用上面的复现说明。
 
 ## 原定本周计划
 
