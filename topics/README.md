@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-2026 年 12 月 8 日完成 [中文图表理解与视觉语言模型微调](../practice/chart-vlm/stage-report.md) 的基线、LoRA 对照和独立验收。基座加格式化发布到 Hugging Face 私有评测仓库。
+中文图表理解与视觉语言模型微调进行中。12 月 8 日完成基线、LoRA 对照和独立验收，12 月 11 日完成阶段复验。下一轮验证无标注图的差值准确性。[阶段报告](../practice/chart-vlm/stage-report.md) · [五天计划](../practice/chart-vlm/README.md#下一轮-lora-计划)
 
 ## 已收尾的实践阶段
 
