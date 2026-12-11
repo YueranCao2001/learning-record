@@ -184,4 +184,4 @@ if (-not $summary.eligible_for_release) { throw 'Archived release gates failed' 
 | 12 月 17 日 | 在新留出集上用同一格式化器比较基座和候选 LoRA。报告原有 9 项门槛、差值变化、单点退化和读数误差抵消 | 配对评测摘要、逐题输出和失败切片 |
 | 12 月 18 日 | 独立复跑关键结果并更新 GitHub。达到预定标准后发布 adapter 和模型卡，从 Hugging Face 固定版本下载并重载 | 可追溯的发布决定、复跑记录及达标时的下载核验 |
 
-周五的交付是能决定是否发布的验收报告。候选未达标时，按错题类型记录差距和数据补强效果。[现有阶段证据](stage-report.md) · [原有发布协议](release-protocol-v1.json)
+12 月 18 日是本轮阶段验收日。LoRA 须先在新冻结的独立留出集上达到预定标准，再发布 adapter 和模型卡。通过 Hugging Face 固定版本的下载重载验证后，项目才结项。候选未达标时，项目继续进行。验收报告按错题类型记录差距和数据补强效果，后续针对失败项继续迭代，并用新的独立留出集复验。[现有阶段证据](stage-report.md) · [原有发布协议](release-protocol-v1.json)
