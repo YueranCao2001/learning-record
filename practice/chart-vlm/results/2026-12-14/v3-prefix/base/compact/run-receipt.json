@@ -1,0 +1,41 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "manifest_sha256": "6d1fd349ab6221ef652efd894afa8d82f7ae4550a1ff6c2c4107a6b0d18f8d07",
+  "model_config": {
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "batch_size": 1
+  },
+  "cases": 96,
+  "generation": {
+    "do_sample": false,
+    "use_model_defaults": false,
+    "max_new_tokens": 64,
+    "system_prompt": "根据图表回答问题。只输出一个 JSON 对象，包含 answer 和 unit 两个键。数值答案用整数，类别答案用图上的原文字符串。数值的单位使用图中的中文单位；类别答案的 unit 为 null。不要添加 Markdown 围栏或解释。"
+  },
+  "model": "base",
+  "mode": "compact",
+  "prefix": "{\"answer\":",
+  "prefix_ids": [
+    4913,
+    9217,
+    788
+  ],
+  "max_continuation_tokens": 61,
+  "exact_loaded_tensors": 0,
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "transformers": "4.57.1",
+    "pillow": "11.3.0",
+    "torch_cuda": "12.8"
+  },
+  "peft": "0.17.1",
+  "adapter_sha256": null,
+  "protocol_sha256": "634b5b9388e384c170da3859b00fc6ba03a5b8a43b184f9c984be26c84004357",
+  "runner_sha256": "dbb68b0acc86be03a7f7a399bc9e780b0faaac105021a76b13c36006a132e20a",
+  "predictions_sha256": "e877fb2fc32132c65bab5864b30f86e64c66f4d355bb6d70dcbdeab960e90b0c"
+}

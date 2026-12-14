@@ -1,0 +1,225 @@
+{
+  "scope": "Post hoc. Four layouts on high/low probes from the four unlabelled development scenes.",
+  "script_sha256": "ecb6f2d15412d324a2f3958d4e7717ba8f6f5a09270eeb05f922f4a1b925d591",
+  "modes": [
+    "compact",
+    "compact_space",
+    "multiline_tight",
+    "multiline"
+  ],
+  "models": {
+    "base": {
+      "counts": {
+        "compact": {
+          "digit_next": 0,
+          "first_right": 27,
+          "valid": 0,
+          "strict": 4,
+          "no_eos": 0
+        },
+        "compact_space": {
+          "digit_next": 32,
+          "first_right": 28,
+          "valid": 32,
+          "strict": 12,
+          "no_eos": 0
+        },
+        "multiline_tight": {
+          "digit_next": 0,
+          "first_right": 27,
+          "valid": 11,
+          "strict": 8,
+          "no_eos": 0
+        },
+        "multiline": {
+          "digit_next": 32,
+          "first_right": 28,
+          "valid": 32,
+          "strict": 10,
+          "no_eos": 0
+        }
+      },
+      "strict_changes": {
+        "compact_to_compact_space": {
+          "gains": [
+            "point-dev-01-00-low",
+            "point-dev-01-01-low",
+            "point-dev-01-10-low",
+            "point-dev-01-11-low",
+            "point-dev-05-00-low",
+            "point-dev-05-01-low",
+            "point-dev-07-10-low",
+            "point-dev-07-11-low"
+          ],
+          "losses": []
+        },
+        "multiline_tight_to_multiline": {
+          "gains": [
+            "point-dev-05-01-low",
+            "point-dev-07-11-low"
+          ],
+          "losses": []
+        },
+        "compact_to_multiline_tight": {
+          "gains": [
+            "point-dev-01-00-low",
+            "point-dev-01-01-low",
+            "point-dev-01-10-low",
+            "point-dev-01-11-low"
+          ],
+          "losses": []
+        },
+        "compact_space_to_multiline": {
+          "gains": [],
+          "losses": [
+            "point-dev-05-00-low",
+            "point-dev-07-10-low"
+          ]
+        }
+      }
+    },
+    "palette": {
+      "counts": {
+        "compact": {
+          "digit_next": 0,
+          "first_right": 27,
+          "valid": 0,
+          "strict": 5,
+          "no_eos": 0
+        },
+        "compact_space": {
+          "digit_next": 32,
+          "first_right": 28,
+          "valid": 32,
+          "strict": 12,
+          "no_eos": 0
+        },
+        "multiline_tight": {
+          "digit_next": 0,
+          "first_right": 27,
+          "valid": 15,
+          "strict": 8,
+          "no_eos": 0
+        },
+        "multiline": {
+          "digit_next": 32,
+          "first_right": 28,
+          "valid": 32,
+          "strict": 10,
+          "no_eos": 0
+        }
+      },
+      "strict_changes": {
+        "compact_to_compact_space": {
+          "gains": [
+            "point-dev-01-00-low",
+            "point-dev-01-10-low",
+            "point-dev-01-11-low",
+            "point-dev-05-00-low",
+            "point-dev-05-01-low",
+            "point-dev-07-10-low",
+            "point-dev-07-11-low"
+          ],
+          "losses": []
+        },
+        "multiline_tight_to_multiline": {
+          "gains": [
+            "point-dev-05-11-high",
+            "point-dev-07-11-low"
+          ],
+          "losses": []
+        },
+        "compact_to_multiline_tight": {
+          "gains": [
+            "point-dev-01-00-low",
+            "point-dev-01-10-low",
+            "point-dev-01-11-low"
+          ],
+          "losses": []
+        },
+        "compact_space_to_multiline": {
+          "gains": [
+            "point-dev-05-11-high"
+          ],
+          "losses": [
+            "point-dev-05-00-low",
+            "point-dev-05-01-low",
+            "point-dev-07-10-low"
+          ]
+        }
+      }
+    },
+    "distractor": {
+      "counts": {
+        "compact": {
+          "digit_next": 0,
+          "first_right": 27,
+          "valid": 0,
+          "strict": 5,
+          "no_eos": 0
+        },
+        "compact_space": {
+          "digit_next": 32,
+          "first_right": 28,
+          "valid": 32,
+          "strict": 12,
+          "no_eos": 0
+        },
+        "multiline_tight": {
+          "digit_next": 0,
+          "first_right": 28,
+          "valid": 14,
+          "strict": 8,
+          "no_eos": 0
+        },
+        "multiline": {
+          "digit_next": 32,
+          "first_right": 28,
+          "valid": 32,
+          "strict": 11,
+          "no_eos": 0
+        }
+      },
+      "strict_changes": {
+        "compact_to_compact_space": {
+          "gains": [
+            "point-dev-01-00-low",
+            "point-dev-01-10-low",
+            "point-dev-01-11-low",
+            "point-dev-05-00-low",
+            "point-dev-05-01-low",
+            "point-dev-07-10-low",
+            "point-dev-07-11-low"
+          ],
+          "losses": []
+        },
+        "multiline_tight_to_multiline": {
+          "gains": [
+            "point-dev-05-11-high",
+            "point-dev-07-10-low",
+            "point-dev-07-11-low"
+          ],
+          "losses": []
+        },
+        "compact_to_multiline_tight": {
+          "gains": [
+            "point-dev-01-00-low",
+            "point-dev-01-10-low",
+            "point-dev-01-11-low"
+          ],
+          "losses": []
+        },
+        "compact_space_to_multiline": {
+          "gains": [
+            "point-dev-05-11-high"
+          ],
+          "losses": [
+            "point-dev-05-00-low",
+            "point-dev-05-01-low"
+          ]
+        }
+      }
+    }
+  },
+  "paired_sha256": "157166e8709bdbb9c54da644776cdbe5f112b6b907c5edece0c1be74c2512c71"
+}

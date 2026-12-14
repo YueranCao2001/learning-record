@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 14 日完成换色组与干扰点组各 192 步的训练。原开发筛选各通过 5/7 项，配对场景中两组各答对 16/32 道差值，单点读数均少答对 3 题。新独立留出集仍封存。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [训练对照](#v3-换色和干扰点训练对照) · [筛选结果](results/2026-12-14/v3-point-train/scores/selection.json)
+**项目进行中。** 12 月 14 日补测回答前缀。预填紧凑 JSON 并在冒号后留一个空格，基座和两组 LoRA 的无标注读数均为 12/32，直接差值相对自由生成没有提升。两组 LoRA 的原开发筛选仍为 5/7，新独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [回答前缀对照](#v3-回答前缀对照) · [筛选结果](results/2026-12-14/v3-point-train/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -468,6 +468,51 @@ if ($LASTEXITCODE -ne 0) { throw 'Adapter loading audit failed' }
 正式评测始终采用独立加载。当前环境中，第二份 adapter 的追加加载可能导致精度变化。需要复用同一实例时，先检查活动权重和磁盘文件的张量值，再确认原生损失与基准一致。详见[核对脚本](audit_point_loading.py)。
 
 新运行产生的训练和推理收据含计时，按当次结果成套保留。两份权重都留在本机，Git 中仅记录指纹。
+
+## v3 回答前缀对照
+
+[主实验登记](https://github.com/YueranCao2001/learning-record/commit/60daecad80af7b156f07a0a2c005e9b4ecba62b9)固定了[三种前缀](prefix-protocol.json)、生成设置和评分代码。使用第 13 节的 32 张配对开发图、三种既有权重和相同问题，不更新权重。自由生成基线的原始文本、模型版本和数据指纹沿用[训练对照](results/2026-12-14/v3-point-train/scores/selection.json)。不调用独立留出集，不改变候选排序。
+
+| 证据 | 如何解释 |
+| --- | --- |
+| [基座](results/2026-12-14/v3-prefix/scores/base.json) · [换色组](results/2026-12-14/v3-prefix/scores/palette.json) · [干扰点组](results/2026-12-14/v3-prefix/scores/distractor.json) | 每份结果分别按全部、无标注、有标注统计。首位数字、完整数值、单位、严格正确和原始格式分开计数。`strict_changes` 记录答对与答错之间翻转的题号 |
+| [干扰点组差值](results/2026-12-14/v3-prefix/scores/distractor-difference.jsonl) · [干扰点组读数](results/2026-12-14/v3-prefix/scores/distractor-read.jsonl) | 每行是同一题的四种回答。原始文本保存在各模型和前缀子目录的 `predictions.jsonl`。每条 `output` 含预填部分，`first_token` 只记录首个续写词元 |
+| [空格对照](results/2026-12-14/v3-prefix/space/summary.json) · [逐题判分](results/2026-12-14/v3-prefix/space/paired.jsonl) | 事后补充，仅复核 4 个无标注场景的 32 次单点提问。复用两种纯 JSON 的主实验结果，补齐另外两个条件。两位目标的提问共享图片 |
+| [紧凑加空格的全题复查](results/2026-12-14/v3-prefix/complete/summary.json) | 看到无标注读数结果后补测。每组复用 32 条已有回复，补跑 32 道带标注读数和 32 道直接差值，按题号与自由、紧凑和换行条件比较 |
+| [基座词元回放](results/2026-12-14/v3-prefix/trace.json) | 事后复查基座在已有相同可见开头、补全结果却变化时的实际词元序列。仅覆盖被选中的差异样本 |
+
+**离线重放。** 在仓库根目录执行。归档包含完整回答、计数、权重指纹和复查样本的词元编号。无需安装视觉库。以下命令不生成新回复。
+
+```powershell
+$project = 'practice/chart-vlm'
+$prefixArchive = "$project/results/2026-12-14/v3-prefix"
+python -B -m unittest discover -s $project -p 'test_prefix*.py' -v
+if ($LASTEXITCODE -ne 0) { throw 'Prefix tests failed' }
+foreach ($script in @('score_prefix_dev', 'cross_prefix_spacing', 'trace_prefix_tokens', 'complete_prefix_panel')) {
+    python -B "$project/$script.py" --root $prefixArchive --replay
+    if ($LASTEXITCODE -ne 0) { throw "Replay failed for $script" }
+}
+```
+
+**重新生成。** 按上节准备两份本地 adapter（`$trainRun`）、开发图片目录（`$panel`）和离线模型环境。将 `$prefixRun` 指向新目录，首次运行前目录须不存在。预检只核对输入和分词。正式运行时每组独立加载，并检查 LoRA 张量与文件逐一相等。所有模式按单图贪心生成，预填与续写合计最多 64 个词元。
+
+```powershell
+$prefixArgs = @('--model-snapshot', $snapshot, '--data', $panel, '--root', $prefixRun)
+& $modelPython "$project/run_prefix_dev.py" @prefixArgs --reference $trainRun --check-only
+if ($LASTEXITCODE -ne 0) { throw 'Prefix preflight failed' }
+& $modelPython "$project/run_prefix_dev.py" @prefixArgs --reference $trainRun
+if ($LASTEXITCODE -ne 0) { throw 'Prefix generation failed' }
+python -B "$project/score_prefix_dev.py" --root $prefixRun
+if ($LASTEXITCODE -ne 0) { throw 'Prefix scoring failed' }
+& $modelPython "$project/trace_prefix_tokens.py" @prefixArgs
+if ($LASTEXITCODE -ne 0) { throw 'Base trace failed' }
+& $modelPython "$project/cross_prefix_spacing.py" @prefixArgs --reference $trainRun
+if ($LASTEXITCODE -ne 0) { throw 'Spacing diagnostic failed' }
+& $modelPython "$project/complete_prefix_panel.py" @prefixArgs --reference $trainRun
+if ($LASTEXITCODE -ne 0) { throw 'Full panel diagnostic failed' }
+```
+
+补全评测将模型续写接回预填内容再评分。输出格式合规仅说明拼接后的文本符合结构约定。上线前仍需按原始提示验证模型自行生成的完整回答。
 
 ## 首阶段原定计划
 
