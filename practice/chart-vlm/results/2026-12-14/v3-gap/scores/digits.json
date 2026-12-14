@@ -1,0 +1,1376 @@
+{
+  "scope": "Post hoc only. Teacher force the baseline response up to the first differing digit. Gold logit minus baseline digit logit, not sequence probability or a selection input.",
+  "selection_sha256": "72897b11ab1794b0e4fd19ce28f2ef0d9e2eb71476c45b5db41d16d4ed108893",
+  "script_sha256": "9888f6f9867273eaf7d292cdf4cfa6891b072f0199bd8b47ebeb7e6d8731837e",
+  "skipped_numeric_errors": [],
+  "cases": [
+    {
+      "split": "dev",
+      "case_id": "v3-dev-05-a",
+      "task": "difference",
+      "probe": false,
+      "observed": 10,
+      "expected": 9,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "1",
+      "gold_digit": "9",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -8.125,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -8.125,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -8.375,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -8.125,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -8.0,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-05-b",
+      "task": "difference",
+      "probe": false,
+      "observed": 10,
+      "expected": 9,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "1",
+      "gold_digit": "9",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -8.5,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -8.375,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -8.375,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -8.375,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -8.375,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-09-a",
+      "task": "read",
+      "probe": false,
+      "observed": 40,
+      "expected": 41,
+      "prefix": "```json\n{\n  \"answer\": 4",
+      "wrong_digit": "0",
+      "gold_digit": "1",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -2.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -2.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -2.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -2.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -2.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-09-b",
+      "task": "read",
+      "probe": false,
+      "observed": 40,
+      "expected": 41,
+      "prefix": "```json\n{\n  \"answer\": 4",
+      "wrong_digit": "0",
+      "gold_digit": "1",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -2.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -1.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -1.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -2.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -1.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-03-a-high",
+      "task": "read",
+      "probe": true,
+      "observed": 65,
+      "expected": 64,
+      "prefix": "```json\n{\n  \"answer\": \"6",
+      "wrong_digit": "5",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -8.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -9.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -8.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -9.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -9.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-03-a-low",
+      "task": "read",
+      "probe": true,
+      "observed": 13,
+      "expected": 14,
+      "prefix": "```json\n{\n  \"answer\": 1",
+      "wrong_digit": "3",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -3.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -2.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -3.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -3.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -3.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-03-b-high",
+      "task": "read",
+      "probe": true,
+      "observed": 65,
+      "expected": 64,
+      "prefix": "```json\n{\n  \"answer\": \"6",
+      "wrong_digit": "5",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -8.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -8.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -8.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -8.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -8.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-03-b-low",
+      "task": "read",
+      "probe": true,
+      "observed": 13,
+      "expected": 14,
+      "prefix": "```json\n{\n  \"answer\": 1",
+      "wrong_digit": "3",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -1.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -1.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -2.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -2.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -2.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-05-a-high",
+      "task": "read",
+      "probe": true,
+      "observed": 100,
+      "expected": 101,
+      "prefix": "```json\n{\n  \"answer\": 10",
+      "wrong_digit": "0",
+      "gold_digit": "1",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -17.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -17.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -17.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -17.5,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -17.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-05-a-low",
+      "task": "read",
+      "probe": true,
+      "observed": 95,
+      "expected": 92,
+      "prefix": "```json\n{\n  \"answer\": \"9",
+      "wrong_digit": "5",
+      "gold_digit": "2",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -14.0,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -14.0,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -14.25,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -14.25,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -14.5,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-05-b-high",
+      "task": "read",
+      "probe": true,
+      "observed": 100,
+      "expected": 101,
+      "prefix": "```json\n{\n  \"answer\": 10",
+      "wrong_digit": "0",
+      "gold_digit": "1",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -17.75,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -17.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -17.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -17.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -17.75,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case_id": "v3-dev-05-b-low",
+      "task": "read",
+      "probe": true,
+      "observed": 95,
+      "expected": 92,
+      "prefix": "```json\n{\n  \"answer\": \"9",
+      "wrong_digit": "5",
+      "gold_digit": "2",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -14.25,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -14.25,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -13.5,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -14.5,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -14.0,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-01-a",
+      "task": "difference",
+      "probe": false,
+      "observed": 3,
+      "expected": 4,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "3",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -1.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -1.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -1.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -1.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -1.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-01-b",
+      "task": "difference",
+      "probe": false,
+      "observed": 15,
+      "expected": 23,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "1",
+      "gold_digit": "2",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -9.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -10.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -10.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -10.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -10.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-02-a",
+      "task": "difference",
+      "probe": false,
+      "observed": 26,
+      "expected": 8,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "2",
+      "gold_digit": "8",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -5.0,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -5.0,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -5.25,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -5.0,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-02-b",
+      "task": "difference",
+      "probe": false,
+      "observed": 36,
+      "expected": 34,
+      "prefix": "```json\n{\n  \"answer\": 3",
+      "wrong_digit": "6",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -7.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -7.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -6.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -6.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -7.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-04-a",
+      "task": "difference",
+      "probe": false,
+      "observed": 30,
+      "expected": 32,
+      "prefix": "```json\n{\n  \"answer\": 3",
+      "wrong_digit": "0",
+      "gold_digit": "2",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -9.25,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -9.75,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -9.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -9.25,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -9.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-04-b",
+      "task": "difference",
+      "probe": false,
+      "observed": 15,
+      "expected": 7,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "1",
+      "gold_digit": "7",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -12.5,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -12.125,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -12.625,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -12.5,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -12.375,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-05-b",
+      "task": "difference",
+      "probe": false,
+      "observed": 4,
+      "expected": 3,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "4",
+      "gold_digit": "3",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -0.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -0.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -0.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -0.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -0.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-06-a",
+      "task": "difference",
+      "probe": false,
+      "observed": 20,
+      "expected": 27,
+      "prefix": "```json\n{\n  \"answer\": 2",
+      "wrong_digit": "0",
+      "gold_digit": "7",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -4.625,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -4.875,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-06-b",
+      "task": "difference",
+      "probe": false,
+      "observed": 10,
+      "expected": 6,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "1",
+      "gold_digit": "6",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -4.125,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -4.375,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -4.375,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -4.375,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -4.125,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-07-a",
+      "task": "difference",
+      "probe": false,
+      "observed": 10,
+      "expected": 17,
+      "prefix": "```json\n{\n  \"answer\": 1",
+      "wrong_digit": "0",
+      "gold_digit": "7",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -4.625,
+          "gold_rank": 8,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -4.375,
+          "gold_rank": 8,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -4.625,
+          "gold_rank": 8,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 9,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -4.625,
+          "gold_rank": 8,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-07-b",
+      "task": "difference",
+      "probe": false,
+      "observed": 80,
+      "expected": 43,
+      "prefix": "```json\n{\n  \"answer\": ",
+      "wrong_digit": "8",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -5.5,
+          "gold_rank": 8,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -5.375,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -5.5,
+          "gold_rank": 8,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -5.25,
+          "gold_rank": 7,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -5.25,
+          "gold_rank": 6,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-11-a",
+      "task": "read",
+      "probe": false,
+      "observed": 105,
+      "expected": 106,
+      "prefix": "```json\n{\n  \"answer\": 10",
+      "wrong_digit": "5",
+      "gold_digit": "6",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -5.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -5.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -5.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -5.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-11-b",
+      "task": "read",
+      "probe": false,
+      "observed": 80,
+      "expected": 83,
+      "prefix": "```json\n{\n  \"answer\": 8",
+      "wrong_digit": "0",
+      "gold_digit": "3",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -5.0,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -5.25,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -5.75,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -5.75,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -5.5,
+          "gold_rank": 3,
+          "argmax_is_wrong": false
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-01-a-low",
+      "task": "read",
+      "probe": true,
+      "observed": 35,
+      "expected": 34,
+      "prefix": "```json\n{\n  \"answer\": 3",
+      "wrong_digit": "5",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -5.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -5.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -5.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -5.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-01-b-low",
+      "task": "read",
+      "probe": true,
+      "observed": 35,
+      "expected": 34,
+      "prefix": "```json\n{\n  \"answer\": 3",
+      "wrong_digit": "5",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -6.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -6.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -5.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -6.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -6.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-04-a-high",
+      "task": "read",
+      "probe": true,
+      "observed": 125,
+      "expected": 124,
+      "prefix": "```json\n{\n  \"answer\": 12",
+      "wrong_digit": "5",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -9.5,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -9.75,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -9.5,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -9.75,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -9.25,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-04-a-low",
+      "task": "read",
+      "probe": true,
+      "observed": 90,
+      "expected": 92,
+      "prefix": "```json\n{\n  \"answer\": 9",
+      "wrong_digit": "0",
+      "gold_digit": "2",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -16.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -16.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -16.5,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -16.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -16.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-04-b-high",
+      "task": "read",
+      "probe": true,
+      "observed": 125,
+      "expected": 124,
+      "prefix": "```json\n{\n  \"answer\": 12",
+      "wrong_digit": "5",
+      "gold_digit": "4",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -10.75,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -11.0,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -11.25,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -11.0,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -11.0,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-04-b-low",
+      "task": "read",
+      "probe": true,
+      "observed": 118,
+      "expected": 117,
+      "prefix": "```json\n{\n  \"answer\": 11",
+      "wrong_digit": "8",
+      "gold_digit": "7",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -1.0,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -0.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -0.5,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -0.75,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -0.75,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-06-a-low",
+      "task": "read",
+      "probe": true,
+      "observed": 30,
+      "expected": 31,
+      "prefix": "```json\n{\n  \"answer\": 3",
+      "wrong_digit": "0",
+      "gold_digit": "1",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -2.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -2.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -3.25,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -2.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -3.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-07-a-high",
+      "task": "read",
+      "probe": true,
+      "observed": 110,
+      "expected": 113,
+      "prefix": "```json\n{\n  \"answer\": 11",
+      "wrong_digit": "0",
+      "gold_digit": "3",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -11.0,
+          "gold_rank": 5,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -10.5,
+          "gold_rank": 5,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -10.5,
+          "gold_rank": 5,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -10.5,
+          "gold_rank": 5,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -11.0,
+          "gold_rank": 5,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-07-a-low",
+      "task": "read",
+      "probe": true,
+      "observed": 95,
+      "expected": 96,
+      "prefix": "```json\n{\n  \"answer\": 9",
+      "wrong_digit": "5",
+      "gold_digit": "6",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -4.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -4.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -4.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -4.75,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-07-b-high",
+      "task": "read",
+      "probe": true,
+      "observed": 140,
+      "expected": 139,
+      "prefix": "```json\n{\n  \"answer\": 1",
+      "wrong_digit": "4",
+      "gold_digit": "3",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -8.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -7.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -8.0,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -7.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -7.75,
+          "gold_rank": 2,
+          "argmax_is_wrong": true
+        }
+      }
+    },
+    {
+      "split": "fresh",
+      "case_id": "gap-dev-07-b-low",
+      "task": "read",
+      "probe": true,
+      "observed": 95,
+      "expected": 96,
+      "prefix": "```json\n{\n  \"answer\": 9",
+      "wrong_digit": "5",
+      "gold_digit": "6",
+      "models": {
+        "base": {
+          "gold_minus_wrong": -4.5,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "prior-control": {
+          "gold_minus_wrong": -4.25,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "control": {
+          "gold_minus_wrong": -4.25,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        },
+        "prior-operands": {
+          "gold_minus_wrong": -4.25,
+          "gold_rank": 4,
+          "argmax_is_wrong": true
+        },
+        "operands": {
+          "gold_minus_wrong": -4.5,
+          "gold_rank": 3,
+          "argmax_is_wrong": true
+        }
+      }
+    }
+  ]
+}

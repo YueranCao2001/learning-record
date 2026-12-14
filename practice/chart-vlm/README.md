@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 14 日在 v3 原有四组训练后追加四次学习率对照。`5e-7` 两组的直接差值恢复到基座的 10/12，但没有新增正确答案。四个新候选均未通过开发筛选，新留出集保持封存。下一轮在开发侧单独验证短差值样本覆盖。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [学习率对照](#v3-学习率对照) · [筛选结果](results/2026-12-14/v3-lr/scores/dev/selection.json)
+**项目进行中。** 12 月 14 日在学习率对照后完成两组短差值训练。两组在原开发集和新场景均未超过基座，分别答对 10/12 和 5/16 道差值。原开发筛选通过 5/7 项，独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [学习率对照](#v3-学习率对照) · [短差值对照](#v3-短差值对照) · [筛选结果](results/2026-12-14/v3-gap/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -327,6 +327,49 @@ if ($LASTEXITCODE -ne 0) { throw 'Selection failed' }
 & $modelPython "$project/measure_lr_updates.py" --reference $referenceRoot --root $lrRoot --output "$lrRoot/updates.json"
 if ($LASTEXITCODE -ne 0) { throw 'Weight diagnostics failed' }
 ```
+
+## v3 短差值对照
+
+[训练前的提交](https://github.com/YueranCao2001/learning-record/commit/9f542fc184c02c03c991d211e2e4e70da404cfb8) 固定了[方案](short-gap-protocol.json)、[数据](results/2026-12-14/v3-gap/data/data-receipt.json)和[预算](results/2026-12-14/v3-gap/preflight.json)。每一组都和自己上轮的 `5e-7` 权重比较。原开发集继续用 7 项门槛筛选，新场景只做诊断。两套题各自的分母和用途如下。
+
+| 入口 | 内容 | 读法 |
+| --- | --- | --- |
+| [原开发集](results/2026-12-14/v3-gap/scores/dev.jsonl) | 24 道主问题和 24 道读数探针 | `base` 是基座。`prior-control` 与 `prior-operands` 是上一轮非目标点组与操作数组。`control` 与 `operands` 是本轮两组 |
+| [新场景](results/2026-12-14/v3-gap/scores/fresh.jsonl) | 8 对差值、4 对单点及 32 道读数探针 | 同一 `pair_id` 内按 `gap` 找到短差值和常规差值。a、b 的先后顺序不代表差值大小 |
+| [筛选结果](results/2026-12-14/v3-gap/scores/selection.json) | 原开发集与新增诊断分开汇总 | `checks` 只来自原开发集。`short_to_regular` 按常规减短差值记录方向和变化量，属于事后分析 |
+| [逐位诊断](results/2026-12-14/v3-gap/scores/digits.json) | 基座数值答错的主问题和探针 | 固定基座回答中首个不同数字之前的内容，再比较正确位与误答位的 logit。此项需要模型前向计算，不能替代自然生成 |
+
+**离线复核。** 以下命令用标准库从归档回复重算两份逐题表和筛选结果。测试还会检查逐位诊断的脚本指纹和错题覆盖，不重新计算 GPU 输出。
+
+```powershell
+$project = 'practice/chart-vlm'
+$gapArchive = "$project/results/2026-12-14/v3-gap"
+python -B -m unittest discover -s $project -p 'test_gap*.py' -v
+if ($LASTEXITCODE -ne 0) { throw 'Gap study tests failed' }
+python -B "$project/select_gap_study.py" --root $gapArchive --replay
+if ($LASTEXITCODE -ne 0) { throw 'Gap study replay failed' }
+```
+
+**重新训练和诊断。** 沿用前文的模型快照、视觉依赖与字体。`$renderPython` 使用与数据收据一致的 Python 和 Pillow。`$data` 指向原 v3 数据，`$lrRoot` 下应保留上轮两组低学习率的 adapter。训练所需权重和渲染图均不入库。将 `$trial` 设为一个新的工作目录，先重建清单并逐字节核对预检结果。训练入口的 `--check-only` 只核对输入，不写入训练结果。
+
+```powershell
+$gapData = "$trial/data"
+$gapRoot = "$trial/run"
+& $renderPython "$project/build_gap_data.py" --font $font --output $gapData
+if ($LASTEXITCODE -ne 0) { throw 'Data build failed' }
+& $modelPython "$project/preflight_difference_v3.py" --data $gapData --model-snapshot $snapshot --output "$trial/preflight.json"
+if ($LASTEXITCODE -ne 0) { throw 'Preflight failed' }
+if ((Get-FileHash "$trial/preflight.json").Hash -ne (Get-FileHash "$gapArchive/preflight.json").Hash) { throw 'Preflight differs' }
+$inputs = @('--data', $gapData, '--prior-data', $data, '--reference', $lrRoot, '--root', $gapRoot, '--model-snapshot', $snapshot)
+& $modelPython "$project/run_gap_study.py" @inputs
+if ($LASTEXITCODE -ne 0) { throw 'Training or inference failed' }
+python -B "$project/select_gap_study.py" --root $gapRoot
+if ($LASTEXITCODE -ne 0) { throw 'Selection failed' }
+& $modelPython "$project/measure_gap_digits.py" @inputs --output "$gapRoot/scores/digits.json"
+if ($LASTEXITCODE -ne 0) { throw 'Digit comparison failed' }
+```
+
+[训练入口](run_gap_study.py) 只调用原开发集和新场景。首次[评分](select_gap_study.py)核对本轮本地权重，重放时沿用训练与推理收据中的指纹。[逐位诊断](measure_gap_digits.py)独立加载五组模型配置，先复核筛选输出，再对相同的回答前缀做前向计算。重新运行的计时及 GPU 浮点结果应与当次收据一起保存。
 
 ## 首阶段原定计划
 
