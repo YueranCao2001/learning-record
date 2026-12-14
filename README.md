@@ -31,7 +31,9 @@
 
 12 月 10 日用 16 张无标签图实测刻度间读数。直接差值 5/16，两次读数加程序相减 10/16，非中点的两道正确差值均由读数误差抵消。[当日笔记](daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
 
-12 月 11 日完成图表项目的阶段复验，核对 Hugging Face 固定发布和 GitHub 归档，重放 48 条已归档回复并真机抽查，复现本地 LoRA 的已知差值退化。项目继续进行，无标注图的差值 LoRA 验证安排在 12 月 14 日至 18 日。[阶段验收笔记](daily/2026/12/2026-12-11-chart-vlm-closure.md) · [五天计划](practice/chart-vlm/README.md#下一轮-lora-计划)
+12 月 11 日完成图表项目的阶段复验，核对 Hugging Face 固定发布和 GitHub 归档，重放 48 条已归档回复并真机抽查，复现本地 LoRA 的已知差值退化。[阶段验收笔记](daily/2026/12/2026-12-11-chart-vlm-closure.md) · [五天计划](practice/chart-vlm/README.md#下一轮-lora-计划)
+
+12 月 14 日完成图表 LoRA 的差值复盘、四组训练和新留出集验收。候选通过原有 7/9 项门槛，无标注差值与基座同为 0/8，单点读数从 15/16 降到 10/16，项目继续进行。[当日笔记](daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
@@ -153,6 +155,7 @@
 - [中文图表数值标注对照与差值诊断](daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
 - [刻度间读数与程序差值对照](daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
 - [中文图表理解阶段验收与发布复验](daily/2026/12/2026-12-11-chart-vlm-closure.md)
+- [图表 LoRA 差值退化复盘与独立验收](daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
 
 ## 提交约定
 

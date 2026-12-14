@@ -2,7 +2,9 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目状态：进行中。** 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测，首轮 LoRA 作为本地对照。下一轮聚焦无数值标注图的差值准确性。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
+**项目进行中。** 12 月 14 日完成四组 LoRA 对照和新留出集验收。补强 96 步候选通过原有 7/9 项门槛和新增 2/7 项检查，权重留在本机。无标注差值仍为 0/8，后续重点复核单点读数的退化。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [验收判定](results/2026-12-14/v2/decision.json)
+
+12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
 ## 12 月 8 日开放开发基线
 
@@ -163,6 +165,47 @@ if (-not $summary.eligible_for_release) { throw 'Archived release gates failed' 
 
 预期结果为三份输出逐字节一致，`eligible_for_release` 为 `true`，严格正确 42/48。完整的模型加载和真机生成沿用上面的复现说明。
 
+## 12 月 14 日差值复盘与复现
+
+先复盘首轮 16 道差值，用 32 条独立单点提问检查两个读数。旧基座和旧 LoRA 各读对 32/32，差值分别答对 11/16 和 7/16。有标注组从 8/8 降至 5/8，贡献了四题净退化中的三题。两个读数在单独提问时正确，仍无法确定模型直接答差值时取了哪两个数。[首轮诊断](results/2026-12-14/diagnosis/score/summary.json) · [逐题结果](results/2026-12-14/diagnosis/score/paired.jsonl)
+
+本轮按 [v2 协议](difference-protocol-v2.json) 进行，保留原 9 项门槛的原始输出口径。基座与候选再共用已发布的格式化器，另外要求无标注差值和全部差值严格正确数各至少多一题，单点题的数值、严格正确数及数字题单位正确数均不下降，额外探针的数值与单位也各自不下降。主问题直接使用模型回答，单点相减只用于诊断。换配色的两题属于同一组，分数按题统计，另附配对变化。
+
+### 离线复核
+
+从仓库根目录运行，先把 `$renderPython` 设为带 Pillow 的 Python 解释器路径。首轮错例复盘需要导入原始绘图模块，v2 重算只用 Python 标准库。每次运行选择新的临时目录。
+
+```powershell
+$project = 'practice/chart-vlm'
+$day = Join-Path $project 'results/2026-12-14'
+$archive = Join-Path $day 'v2'
+$check = Join-Path ([IO.Path]::GetTempPath()) ('chart-review-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $check -ErrorAction Stop | Out-Null
+& $renderPython "$project/diagnose_difference.py" --runs "$day/diagnosis" --output "$check/diagnosis"
+if ($LASTEXITCODE -ne 0) { throw 'First holdout replay failed' }
+foreach ($name in @('summary.json', 'paired.jsonl')) {
+    if ((Get-FileHash "$check/diagnosis/$name" -ErrorAction Stop).Hash -ne (Get-FileHash "$day/diagnosis/score/$name" -ErrorAction Stop).Hash) {
+        throw "Diagnosis replay differs for $name"
+    }
+}
+python "$project/verify_difference_v2.py" --root $archive --output "$check/selection.json"
+if ($LASTEXITCODE -ne 0) { throw 'Selection replay failed' }
+python "$project/verify_difference_v2.py" --root $archive --selection "$archive/selection.json" --output "$check/decision.json"
+if ($LASTEXITCODE -ne 0) { throw 'Independent evaluation replay failed' }
+foreach ($name in @('selection.json', 'decision.json')) {
+    if ((Get-FileHash "$check/$name" -ErrorAction Stop).Hash -ne (Get-FileHash "$archive/$name" -ErrorAction Stop).Hash) {
+        throw "Replay differs for $name"
+    }
+}
+```
+
+### 重新生成与训练
+
+- 首轮复盘沿用 [首轮训练与发布复现](#首轮训练与发布复现) 的图像和冻结权重。用 `diagnose_difference.py --holdout <原始 holdout 目录> --output <工作目录>/inputs` 生成探针，分别用 `run_baseline.py` 对这份清单运行基座和原候选，输出到工作目录的 `base` 与 `candidate`。再按上方命令将 `--runs` 指向工作目录。
+- v2 用渲染环境运行 `build_difference_v2.py --font <msyh.ttc 路径> --output <工作目录>/data`。对照 [数据记录](results/2026-12-14/v2/data/data-receipt.json) 和 [冻结指纹](results/2026-12-14/v2/input-freeze.json)。训练使用 `train_lora.py`，原 96 图和补强 96 图各跑两种预算，种子 608，32 步使用 `5e-5`，96 步使用 `2.5e-5`，其余参数沿用首轮。按协议中的四个名称分别保存在 `train/<名称>`。
+- 对开发集和留出集，各自在原目录将 `manifest.jsonl` 和 `probes.jsonl` 的字节按此顺序拼接为推理清单。保留图像相对路径。开发集运行基座和四组 adapter，输出到 `dev/base` 与 `dev/<名称>`。执行上方筛选命令生成选择记录，锁定候选后，留出集只运行基座和该候选，输出到 `holdout/base` 与 `holdout/candidate`。重算时 `--root` 指向含冻结记录的工作目录。独立重训的权重与原始训练收据分别核对。
+- 复查某组逐题结果时，运行 `score_difference_v2.py --manifest <分组目录>/manifest.jsonl --protocol <项目目录>/release-protocol-v1.json --base <基座输出> --candidate <候选输出> --output <新目录>`。它自动读取同目录的 `probes.jsonl`。最终数值门槛由 `decision.json` 的 `quality_passed` 给出，发布还需完成独立重载验证。
+
 ## 首阶段原定计划
 
 | 日期 | 验收目标 |
@@ -174,7 +217,7 @@ if (-not $summary.eligible_for_release) { throw 'Archived release gates failed' 
 
 ## 下一轮 LoRA 计划
 
-12 月 14 日至 18 日验证补强训练数据能否提高无标注图的差值准确性，同时保住单点读数和单位准确性。有时间提前接续时，从第一天的错例复盘开始。
+下表保留 12 月 14 日至 18 日的原定安排。12 月 14 日已提前完成从复盘到独立验收的首轮迭代，候选未达到发布条件。接续时先用已见数据检验如何减少单点退化，再冻结新留出集验收。此前的 48 张留出图转为已见回归输入。
 
 | 日期 | 工作 | 验收证据 |
 | --- | --- | --- |

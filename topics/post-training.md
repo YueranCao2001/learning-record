@@ -10,7 +10,9 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 12 月 10 日实测刻度间点值。在 16 张无标签图上，程序差值严格正确 10/16，直接回答 5/16。非中点组程序正确的两题都存在两个读数同向等量偏差。[刻度间对照](../daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
 
-12 月 11 日完成阶段验收。Hugging Face 固定发布成功回读，48 条归档输出重放一致，GPU 抽查与本地 LoRA 已知错误均复现。项目进行中，下一轮验证无标注图的差值 LoRA。[阶段复验](../daily/2026/12/2026-12-11-chart-vlm-closure.md) · [五天计划](../practice/chart-vlm/README.md#下一轮-lora-计划)
+12 月 11 日完成阶段验收。Hugging Face 固定发布成功回读，48 条归档输出重放一致，GPU 抽查与本地 LoRA 已知错误均复现。[阶段复验](../daily/2026/12/2026-12-11-chart-vlm-closure.md) · [五天计划](../practice/chart-vlm/README.md#下一轮-lora-计划)
+
+12 月 14 日首轮错例复测中，基座和原 LoRA 的 32 个单点读数均正确。新一轮训练后，选出的补强 96 步候选在独立留出集的无标注差值仍为 0/8，单点从 15/16 降至 10/16。项目继续进行，待验证操作数监督能否改善差值并保住单点读数。[差值复盘](../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
 
 ## 客服意图路由微调
 
@@ -24,6 +26,7 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 ## 日期笔记
 
+- 2026-12-14 [图表 LoRA 差值退化复盘与独立验收](../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
 - 2026-12-11 [中文图表理解阶段验收与发布复验](../daily/2026/12/2026-12-11-chart-vlm-closure.md)
 - 2026-12-10 [刻度间读数与程序差值对照](../daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
 - 2026-12-09 [中文图表数值标注对照与差值诊断](../daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
