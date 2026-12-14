@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 14 日在学习率对照后完成两组短差值训练。两组在原开发集和新场景均未超过基座，分别答对 10/12 和 5/16 道差值。原开发筛选通过 5/7 项，独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [学习率对照](#v3-学习率对照) · [短差值对照](#v3-短差值对照) · [筛选结果](results/2026-12-14/v3-gap/scores/selection.json)
+**项目进行中。** 12 月 14 日追加目标点与干扰点对照。基座和两组 LoRA 在 32 道开发题上答对同样的 16 道。只改无关点时，LoRA 改答次数下降，但整对正确数没有增加。原开发筛选仍通过 5/7 项，独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [目标点与干扰点对照](#v3-目标点与干扰点对照) · [诊断结果](results/2026-12-14/v3-points/scores/summary.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -370,6 +370,51 @@ if ($LASTEXITCODE -ne 0) { throw 'Digit comparison failed' }
 ```
 
 [训练入口](run_gap_study.py) 只调用原开发集和新场景。首次[评分](select_gap_study.py)核对本轮本地权重，重放时沿用训练与推理收据中的指纹。[逐位诊断](measure_gap_digits.py)独立加载五组模型配置，先复核筛选输出，再对相同的回答前缀做前向计算。重新运行的计时及 GPU 浮点结果应与当次收据一起保存。
+
+## v3 目标点与干扰点对照
+
+[预先登记的方案](point-protocol.json)和[输入提交](https://github.com/YueranCao2001/learning-record/commit/21f98693777c2846f0ff9bb286e2da621f07b1cb)固定了基座和两份短差值 LoRA。本次不更新参数，只验证对图中数值变化的反应。配对数据来自 8 个开发场景，每个场景的四图共用题目、横轴标签、颜色和坐标轴范围。高低两个目标各自单问一次，与直接差值分开生成。
+
+| 复核入口 | 解释 |
+| --- | --- |
+| [输入清单](results/2026-12-14/v3-points/data/manifest.jsonl) | `variant` 的第一位表示是否移动目标点，第二位表示是否移动干扰点。沿用原评分器时 `pair_id` 对应固定干扰点的两张图 |
+| [像素校验](results/2026-12-14/v3-points/render.json) | 32 张图共 160 个点。柱图允许柱体及标注变化，折线图同时允许相邻线段变化。未做文字识别 |
+| [逐题输出](results/2026-12-14/v3-points/scores/paired.jsonl) | 32 条直接回答和 64 条单点探针对齐三种配置。按 `probe` 分开，`raw` 是原始文本判分 |
+| [逐对结果](results/2026-12-14/v3-points/scores/edges.jsonl) | 每种配置 16 对只改干扰点，16 对只改目标点。两次都对记作 `both_correct`，变化量正确另计。同一图参与两次对照 |
+| [诊断汇总](results/2026-12-14/v3-points/scores/summary.json) | `direct` 使用直接回答。`computed` 由两道探针单独读数后相减，遇到无效输入会拒算，不计作 LoRA 的直接回答 |
+| [倒序复跑](results/2026-12-14/v3-points/repeat/summary.json) | 事后选择场景 02、07，各含 4 道差值、8 道探针。每种配置重新加载模型，按原顺序的逆序执行，再按题号逐字比较 |
+
+**只用 Git 归档复核。** 在仓库根目录运行。脚本核对回复、收据、场景配对和统计结果，不能从归档重建未发布的权重。
+
+```powershell
+$project = 'practice/chart-vlm'
+$points = "$project/results/2026-12-14/v3-points"
+python -B -m unittest discover -s $project -p 'test_point*.py' -v
+if ($LASTEXITCODE -ne 0) { throw 'Point tests failed' }
+python -B "$project/score_point_dev.py" --root $points --replay
+if ($LASTEXITCODE -ne 0) { throw 'Panel replay failed' }
+python -B "$project/repeat_point_dev.py" --root $points --replay
+if ($LASTEXITCODE -ne 0) { throw 'Reverse replay failed' }
+```
+
+**重建图像和重跑模型。** 使用前述渲染环境、字体与模型环境。将 `$pointWork` 指向一个新的工作目录。`$gapRoot` 是上一节保留两份本地 adapter 的运行目录，启动时会核对权重指纹。可先在 `run_point_dev.py` 命令末尾加 `--check-only` 检查环境。
+
+```powershell
+$panel = "$pointWork/data"
+$pointRun = "$pointWork/run"
+& $renderPython "$project/build_point_dev.py" --font $font --output $panel
+if ($LASTEXITCODE -ne 0) { throw 'Point build failed' }
+& $renderPython "$project/check_point_render.py" --data $panel --output "$pointWork/render.json"
+if ($LASTEXITCODE -ne 0) { throw 'Render audit failed' }
+if ((Get-FileHash "$pointWork/render.json").Hash -ne (Get-FileHash "$points/render.json").Hash) { throw 'Pixel evidence differs' }
+$inputs = @('--data', $panel, '--model-snapshot', $snapshot, '--reference', $gapRoot, '--root', $pointRun)
+& $modelPython "$project/run_point_dev.py" @inputs
+if ($LASTEXITCODE -ne 0) { throw 'Point inference failed' }
+python -B "$project/score_point_dev.py" --root $pointRun
+if ($LASTEXITCODE -ne 0) { throw 'Point scoring failed' }
+& $modelPython "$project/repeat_point_dev.py" @inputs
+if ($LASTEXITCODE -ne 0) { throw 'Reverse inference failed' }
+```
 
 ## 首阶段原定计划
 
