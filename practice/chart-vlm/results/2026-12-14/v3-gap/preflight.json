@@ -1,0 +1,71 @@
+{
+  "scope": "CPU training template and token counts only. No weights, training or inference.",
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "processor_files_sha256": {
+    "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "config.json": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "sources_sha256": {
+    "preflight_difference_v3.py": "a598932683c3aab93592177dac697c4ee22f0335d6b50d18f5d8009341789af1",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3"
+  },
+  "software": {
+    "python": "3.12.14",
+    "pillow": "11.3.0",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "transformers": "4.57.1",
+    "peft": "0.17.1"
+  },
+  "shared_main_cases": 96,
+  "same_case_image_task_order": true,
+  "arms": {
+    "control": {
+      "manifest_sha256": "300a9ed873f78815f20a1e0a5db1110217c8a0a334bb115a120fcfbe53efeca8",
+      "training_cases": 192,
+      "by_task": {
+        "difference": 48,
+        "read": 128,
+        "highest": 16
+      },
+      "input_tokens_including_response": 87760,
+      "supervised_tokens": 2120,
+      "main_supervised_tokens": 1051,
+      "auxiliary_supervised_tokens": 1069
+    },
+    "operands": {
+      "manifest_sha256": "3cceec0234ae8212cd9d0688ac0cfb79f4099d053e31d1905109dd0c7a8c8cbf",
+      "training_cases": 192,
+      "by_task": {
+        "difference": 48,
+        "read": 128,
+        "highest": 16
+      },
+      "input_tokens_including_response": 87752,
+      "supervised_tokens": 2120,
+      "main_supervised_tokens": 1051,
+      "auxiliary_supervised_tokens": 1069
+    }
+  },
+  "supervised_tokens_operands_minus_control": 0,
+  "nonzero_supervised_token_deltas_by_case": {
+    "v3-train-02-a-high": 1,
+    "v3-train-02-b-high": -1,
+    "v3-train-05-a-high": -1,
+    "v3-train-05-b-high": 1,
+    "v3-train-18-a-high": -1,
+    "v3-train-18-b-high": 1,
+    "v3-train-20-a-high": -1,
+    "v3-train-20-b-high": -1,
+    "v3-train-23-a-high": 1,
+    "v3-train-23-b-high": 1
+  }
+}

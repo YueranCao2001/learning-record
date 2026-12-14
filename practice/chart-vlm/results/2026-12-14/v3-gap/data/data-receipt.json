@@ -1,0 +1,390 @@
+{
+  "python": "3.12.14",
+  "pillow": "13.0.0",
+  "font_sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+  "sources_sha256": {
+    "build_gap_data.py": "a871ff18fbc67907d8a8ae44cc687c05abab1f54facb60b98321450dfc186b43",
+    "build_gap_dev.py": "91f41eaf7bde128bd9bf67a897a0f7c14e02bfac405318a00adf848464a1462c",
+    "build_difference_v3.py": "3f0fb9313da02ff8eb88578a2284a94c59afdddcc9733ee5109410e05c001fd3",
+    "build_difference_v2.py": "5a45b8401b9a759a011a53fc464b59a247cde7723404fadcf92da601df94c175",
+    "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+    "verify_data_v3.py": "1a3985028d486927fbf1bbdb83f57ae512d17000739209571ea08e596205be55",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf"
+  },
+  "splits": {
+    "train": {
+      "files_sha256": {
+        "manifest.jsonl": "a92b44e09dda0bae6cf5ac10a3e0681ce08dcc0e6ec95420f7e1a159d8912b99",
+        "control-aux.jsonl": "4d7e6f59812024e848922ae8e0630bc6903a6a215ad244734b36993591d076d6",
+        "control.jsonl": "300a9ed873f78815f20a1e0a5db1110217c8a0a334bb115a120fcfbe53efeca8",
+        "operands-aux.jsonl": "6f2ca93f9e163c303b269921c5257a776305380de48e9cf7e342c5c9a23c6b6a",
+        "operands.jsonl": "3cceec0234ae8212cd9d0688ac0cfb79f4099d053e31d1905109dd0c7a8c8cbf"
+      },
+      "main": 96,
+      "modified": {
+        "v3-train-03-a": {
+          "before": [
+            59,
+            33
+          ],
+          "after": [
+            39,
+            33
+          ]
+        },
+        "v3-train-03-b": {
+          "before": [
+            59,
+            33
+          ],
+          "after": [
+            39,
+            33
+          ]
+        },
+        "v3-train-04-a": {
+          "before": [
+            116,
+            35
+          ],
+          "after": [
+            108,
+            96
+          ]
+        },
+        "v3-train-04-b": {
+          "before": [
+            116,
+            35
+          ],
+          "after": [
+            108,
+            96
+          ]
+        },
+        "v3-train-05-a": {
+          "before": [
+            81,
+            34
+          ],
+          "after": [
+            81,
+            74
+          ]
+        },
+        "v3-train-05-b": {
+          "before": [
+            113,
+            56
+          ],
+          "after": [
+            113,
+            96
+          ]
+        },
+        "v3-train-06-a": {
+          "before": [
+            34,
+            18
+          ],
+          "after": [
+            34,
+            31
+          ]
+        },
+        "v3-train-06-b": {
+          "before": [
+            68,
+            56
+          ],
+          "after": [
+            64,
+            56
+          ]
+        },
+        "v3-train-09-a": {
+          "before": [
+            131,
+            99
+          ],
+          "after": [
+            117,
+            99
+          ]
+        },
+        "v3-train-09-b": {
+          "before": [
+            111,
+            48
+          ],
+          "after": [
+            107,
+            96
+          ]
+        },
+        "v3-train-10-a": {
+          "before": [
+            59,
+            42
+          ],
+          "after": [
+            48,
+            42
+          ]
+        },
+        "v3-train-10-b": {
+          "before": [
+            23,
+            16
+          ],
+          "after": [
+            23,
+            16
+          ]
+        },
+        "v3-train-15-a": {
+          "before": [
+            58,
+            29
+          ],
+          "after": [
+            33,
+            29
+          ]
+        },
+        "v3-train-15-b": {
+          "before": [
+            58,
+            29
+          ],
+          "after": [
+            33,
+            29
+          ]
+        },
+        "v3-train-16-a": {
+          "before": [
+            87,
+            49
+          ],
+          "after": [
+            87,
+            74
+          ]
+        },
+        "v3-train-16-b": {
+          "before": [
+            87,
+            49
+          ],
+          "after": [
+            87,
+            74
+          ]
+        }
+      },
+      "unchanged_images": 80,
+      "short": 17,
+      "axis_only_short": 9,
+      "by_task": {
+        "difference": 48,
+        "read": 32,
+        "highest": 16
+      }
+    },
+    "fresh": {
+      "cases": 24,
+      "pairs": 12,
+      "probes": 32,
+      "read": 8,
+      "difference": 16,
+      "short": 8,
+      "at_least_one_tick": 8,
+      "files_sha256": {
+        "manifest.jsonl": "21533672a6193e1d6d18e67e96b5bdf8140fb93aae4ba762f9c03263cabe3354",
+        "probes.jsonl": "84a0c942b8541cbe6201a838a8f0ae550f74e568e9707c64529f355fcf46b1ba",
+        "combined.jsonl": "67d2044389c6543e807f2f9eabdc19de196c25f6891874d286c61de57b6be720"
+      },
+      "sources": [
+        {
+          "group": "gap-strings",
+          "title": "各款乐器的租出量",
+          "unit": "件",
+          "labels": [
+            "古筝",
+            "二胡",
+            "扬琴",
+            "琵琶",
+            "阮琴"
+          ]
+        },
+        {
+          "group": "gap-fruit",
+          "title": "不同果干的订单量",
+          "unit": "份",
+          "labels": [
+            "葡萄干",
+            "芒果干",
+            "杏干",
+            "梨干",
+            "柿饼"
+          ]
+        },
+        {
+          "group": "gap-water",
+          "title": "各类水杯的售出量",
+          "unit": "个",
+          "labels": [
+            "搪瓷杯",
+            "陶土杯",
+            "玻璃杯",
+            "保温杯",
+            "折叠杯"
+          ]
+        },
+        {
+          "group": "gap-names",
+          "title": "各社团的入会人数",
+          "unit": "人",
+          "labels": [
+            "棋社",
+            "诗社",
+            "舞社",
+            "剧社",
+            "茶社"
+          ]
+        },
+        {
+          "group": "gap-ferry",
+          "title": "沿途各码头的下船人数",
+          "unit": "人",
+          "labels": [
+            "芙蓉埠",
+            "白鹭洲",
+            "蕉林湾",
+            "小渔港",
+            "落霞渡"
+          ]
+        },
+        {
+          "group": "gap-kites",
+          "title": "各周的风筝修复量",
+          "unit": "件",
+          "labels": [
+            "第六周",
+            "第七周",
+            "第八周",
+            "第九周",
+            "第十周"
+          ]
+        },
+        {
+          "group": "gap-bread",
+          "title": "面包店各时段的出炉量",
+          "unit": "个",
+          "labels": [
+            "六时半",
+            "七时半",
+            "八时半",
+            "九时半",
+            "十时半"
+          ]
+        },
+        {
+          "group": "gap-survey",
+          "title": "各轮问卷的回收量",
+          "unit": "份",
+          "labels": [
+            "第六轮",
+            "第七轮",
+            "第八轮",
+            "第九轮",
+            "第十轮"
+          ]
+        },
+        {
+          "group": "gap-curtain",
+          "title": "不同窗帘的送洗量",
+          "unit": "件",
+          "labels": [
+            "百叶帘",
+            "卷帘",
+            "纱帘",
+            "绣花帘",
+            "遮光帘"
+          ]
+        },
+        {
+          "group": "gap-fan",
+          "title": "各款扇面的制作量",
+          "unit": "张",
+          "labels": [
+            "芭蕉",
+            "喜鹊",
+            "荷叶",
+            "墨梅",
+            "细柳"
+          ]
+        },
+        {
+          "group": "gap-run",
+          "title": "沿途各补给站的领水人数",
+          "unit": "人",
+          "labels": [
+            "西山口",
+            "香樟路",
+            "银杏道",
+            "杜鹃坡",
+            "北堤口"
+          ]
+        },
+        {
+          "group": "gap-pastry",
+          "title": "各场次发放茶点的数量",
+          "unit": "盒",
+          "labels": [
+            "甲场",
+            "乙场",
+            "丙场",
+            "丁场",
+            "戊场"
+          ]
+        }
+      ],
+      "template_families": [
+        "gap-dev-bar-10-axis",
+        "gap-dev-bar-10-labels",
+        "gap-dev-bar-20-axis",
+        "gap-dev-bar-20-labels",
+        "gap-dev-line-10-axis",
+        "gap-dev-line-10-labels",
+        "gap-dev-line-20-axis",
+        "gap-dev-line-20-labels"
+      ],
+      "size": [
+        812,
+        524
+      ],
+      "plot": [
+        102,
+        136,
+        762,
+        436
+      ],
+      "prompts": {
+        "difference": "请比较图上的『{high}』与『{low}』，前者多出多少{unit}？",
+        "read": "请从图上查出『{high}』的数量，单位是{unit}。"
+      }
+    }
+  },
+  "fresh_intersections_with_original_train_dev_and_modified_train": {
+    "image_sha256": 0,
+    "question": 0,
+    "source_group": 0,
+    "template_family": 0,
+    "values": 0,
+    "labels": 0,
+    "title": 0
+  }
+}
