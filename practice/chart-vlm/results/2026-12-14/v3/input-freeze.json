@@ -1,0 +1,235 @@
+{
+  "version": "chart-vlm-difference-v3",
+  "scope": "Data freeze only. No model predictions.",
+  "data_receipt_sha256": "c6bef25c3945df18b3b07fd414432c06ebedf8733479619bed7fd575776aa17a",
+  "preflight_sha256": "a78d96ec7154872b3df9e3a242a784d15a5f7a99cdf16a6b6cf1ec8dbad1eb04",
+  "sources_sha256": {
+    "release-protocol-v1.json": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406",
+    "difference-protocol-v2.json": "f83790e6fd237e6cf0574753ab545e92c2a1da7a8bdb52233bea5533903be6f9",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf",
+    "score_offgrid_difference.py": "5f3cc6bbb85b9c872ff1c5a964802c84b90165ee0acf20f84a2c676dea25d7ea",
+    "compare_release.py": "388f32151630f35e02d9b8cf2e72b8e344c6111ff3323bff3ee3af1edac63d90",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "verify_data_v3.py": "1a3985028d486927fbf1bbdb83f57ae512d17000739209571ea08e596205be55"
+  },
+  "rebuild_identical_files": 180,
+  "history": {
+    "files_sha256": {
+      "results/2026-12-08/open-baseline/manifest.jsonl": "2d5e86ca2e6eaf22f743ccb76df7feec0a9704db4a27d01f11ba041411466a38",
+      "results/2026-12-08/release/confirmation-manifest.jsonl": "7cc2b267030867d77fe7660f968d78bfefe7dbcfcd619e3448b1f46c0ccc7308",
+      "results/2026-12-08/release/holdout-manifest.jsonl": "9707bb77b3639813de3c38e2a731cf48bc96b2d9abe6130dc094d6e36b527853",
+      "results/2026-12-08/release/train-manifest.jsonl": "46a4d6b8cfde3302da957086c70f68dc61ade8aef34e61a45ddb93bc65349921",
+      "results/2026-12-09/annotation-audit/manifest.jsonl": "7fb66de0a6e630c23565fe29813f363458a02abf81a79f2eab6c25bc96feb740",
+      "results/2026-12-10/offgrid-difference/manifest.jsonl": "85efb2f21a16fa012fa564547224b43ae9ca430bbc3b350962856070eb2b761b",
+      "results/2026-12-14/diagnosis/inputs/manifest.jsonl": "1903ed06e3e2bba6cece57c408c73c6ddeab4485812a1cb28082dd42186b9e4d",
+      "results/2026-12-14/v2/data/dev/manifest.jsonl": "a9e79be69fb0a9285c64ff5192615dc12a5dab59bbff4dead9b7a0ecef9f6e49",
+      "results/2026-12-14/v2/data/dev/probes.jsonl": "b9e051b63ff0396f88884c745fa837f3f74c41cab32d8387290e6edb1d257295",
+      "results/2026-12-14/v2/data/holdout/manifest.jsonl": "bd24cf657916c107966d719a89108f77eeda0e4193fa8aff4cef325e24b32cae",
+      "results/2026-12-14/v2/data/holdout/probes.jsonl": "be218493d5d85b37ee0617eb114f623a5ca0e08bc0dd0e37b499f98ed9b28259",
+      "results/2026-12-14/v2/data/train/manifest.jsonl": "a85ffd1896c2dcaad564275e13ebb409f862e31ecd6547ba1f6646d3550ec08b"
+    },
+    "generators_sha256": {
+      "build_dev.py": "97daf485845b0668e754162c5a68337967df0fb1dde529b28f27ca60d3e23675",
+      "build_annotation_audit.py": "e7ff415d1ce7a8587a97446e07e577a6e130e24a8c56a7a647015d9576ad4853",
+      "build_offgrid_difference.py": "227772669423fe5377f923a17a4968e29e7edef73e20d6ff0a4ee1be82ae6a1f",
+      "build_confirmation_data.py": "7edb75a643eff1d38693ec786c18837ae9a592c7bb071882653dba7235f5f161",
+      "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+      "build_difference_v2.py": "5a45b8401b9a759a011a53fc464b59a247cde7723404fadcf92da601df94c175"
+    },
+    "source_definitions": 74,
+    "unique_labels": 340,
+    "unique_images": 414,
+    "rows": 584,
+    "rows_missing_field": {
+      "image_sha256": 0,
+      "question": 0,
+      "source_group": 96,
+      "template_family": 168
+    }
+  },
+  "splits": {
+    "train": {
+      "images": 96,
+      "pairs_per_kind": 24,
+      "points_checked": 480,
+      "tasks": {
+        "difference": 48,
+        "read": 32,
+        "highest": 16
+      },
+      "extra_per_manifest": 96,
+      "by_annotation": {
+        "axis_only": {
+          "difference": {
+            "midpoint": 12,
+            "nonmidpoint": 12
+          },
+          "read": {
+            "nonmidpoint": 8,
+            "midpoint": 8
+          },
+          "highest": {
+            "midpoint": 4,
+            "nonmidpoint": 4
+          }
+        },
+        "annotated": {
+          "difference": {
+            "midpoint": 12,
+            "nonmidpoint": 12
+          },
+          "read": {
+            "nonmidpoint": 8,
+            "midpoint": 8
+          },
+          "highest": {
+            "midpoint": 4,
+            "nonmidpoint": 4
+          }
+        }
+      }
+    },
+    "dev": {
+      "images": 24,
+      "pairs_per_kind": 6,
+      "points_checked": 120,
+      "tasks": {
+        "difference": 12,
+        "read": 8,
+        "highest": 4
+      },
+      "extra_per_manifest": 24,
+      "by_annotation": {
+        "axis_only": {
+          "difference": {
+            "midpoint": 2,
+            "nonmidpoint": 4
+          },
+          "read": {
+            "midpoint": 2,
+            "nonmidpoint": 2
+          },
+          "highest": {
+            "midpoint": 2
+          }
+        },
+        "annotated": {
+          "difference": {
+            "nonmidpoint": 2,
+            "midpoint": 4
+          },
+          "read": {
+            "nonmidpoint": 2,
+            "midpoint": 2
+          },
+          "highest": {
+            "nonmidpoint": 2
+          }
+        }
+      }
+    },
+    "holdout": {
+      "images": 48,
+      "pairs_per_kind": 12,
+      "points_checked": 240,
+      "tasks": {
+        "difference": 16,
+        "read": 16,
+        "highest": 16
+      },
+      "extra_per_manifest": 32,
+      "by_annotation": {
+        "axis_only": {
+          "difference": {
+            "midpoint": 4,
+            "nonmidpoint": 4
+          },
+          "read": {
+            "nonmidpoint": 4,
+            "midpoint": 4
+          },
+          "highest": {
+            "midpoint": 4,
+            "nonmidpoint": 4
+          }
+        },
+        "annotated": {
+          "difference": {
+            "midpoint": 4,
+            "nonmidpoint": 4
+          },
+          "read": {
+            "nonmidpoint": 4,
+            "midpoint": 4
+          },
+          "highest": {
+            "midpoint": 4,
+            "nonmidpoint": 4
+          }
+        }
+      }
+    }
+  },
+  "pairwise_intersections": {
+    "history/train": {
+      "image_sha256": 0,
+      "question": 0,
+      "source_group": 0,
+      "template_family": 0,
+      "title": 0,
+      "label": 0
+    },
+    "history/dev": {
+      "image_sha256": 0,
+      "question": 0,
+      "source_group": 0,
+      "template_family": 0,
+      "title": 0,
+      "label": 0
+    },
+    "history/holdout": {
+      "image_sha256": 0,
+      "question": 0,
+      "source_group": 0,
+      "template_family": 0,
+      "title": 0,
+      "label": 0
+    },
+    "train/dev": {
+      "image_sha256": 0,
+      "question": 0,
+      "source_group": 0,
+      "template_family": 0,
+      "series": 0,
+      "geometry": 0,
+      "title": 0,
+      "label": 0,
+      "prompt": 0
+    },
+    "train/holdout": {
+      "image_sha256": 0,
+      "question": 0,
+      "source_group": 0,
+      "template_family": 0,
+      "series": 0,
+      "geometry": 0,
+      "title": 0,
+      "label": 0,
+      "prompt": 0
+    },
+    "dev/holdout": {
+      "image_sha256": 0,
+      "question": 0,
+      "source_group": 0,
+      "template_family": 0,
+      "series": 0,
+      "geometry": 0,
+      "title": 0,
+      "label": 0,
+      "prompt": 0
+    }
+  }
+}

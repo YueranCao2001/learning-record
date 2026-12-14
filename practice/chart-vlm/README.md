@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 14 日完成四组 LoRA 对照和新留出集验收。补强 96 步候选通过原有 7/9 项门槛和新增 2/7 项检查，权重留在本机。无标注差值仍为 0/8，后续重点复核单点读数的退化。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [验收判定](results/2026-12-14/v2/decision.json)
+**项目进行中。** 12 月 14 日完成 v2 的四组 LoRA 对照和独立验收。补强 96 步候选通过原有 7/9 项门槛和新增 2/7 项检查，权重留在本机。当天提前完成原定周二的 v3 数据冻结，两组等量读数练习已通过 CPU 预检，尚未训练。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [v2 验收判定](results/2026-12-14/v2/decision.json) · [v3 数据复核](#v3-数据冻结与复核)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -206,6 +206,52 @@ foreach ($name in @('selection.json', 'decision.json')) {
 - 对开发集和留出集，各自在原目录将 `manifest.jsonl` 和 `probes.jsonl` 的字节按此顺序拼接为推理清单。保留图像相对路径。开发集运行基座和四组 adapter，输出到 `dev/base` 与 `dev/<名称>`。执行上方筛选命令生成选择记录，锁定候选后，留出集只运行基座和该候选，输出到 `holdout/base` 与 `holdout/candidate`。重算时 `--root` 指向含冻结记录的工作目录。独立重训的权重与原始训练收据分别核对。
 - 复查某组逐题结果时，运行 `score_difference_v2.py --manifest <分组目录>/manifest.jsonl --protocol <项目目录>/release-protocol-v1.json --base <基座输出> --candidate <候选输出> --output <新目录>`。它自动读取同目录的 `probes.jsonl`。最终数值门槛由 `decision.json` 的 `quality_passed` 给出，发布还需完成独立重载验证。
 
+## v3 数据冻结与复核
+
+目标是检验额外读数练习是否应该对准直接差值题中的两个点。训练组共用 96 张图和 96 道主问题。每张差值图有两道辅助题，对照组读两个无关点，实验组读两个操作数。每组共 192 条训练输入。开发和留出按主问题与探针分开评分。三组均包含刻度间中点、非中点、数值交换和配色替换。
+
+| 入口 | 用途 |
+| --- | --- |
+| [生成脚本](build_difference_v3.py) · [清单指纹](results/2026-12-14/v3/data/data-receipt.json) | 渲染图像，分别生成主问题、附加题及按顺序拼接的完整输入 |
+| [训练模板预检](preflight_difference_v3.py) · [预检记录](results/2026-12-14/v3/preflight.json) | 只读训练清单，核对两组样本顺序、来源图、监督掩码和 token 数。只加载本地处理器 |
+| [交叉检查](verify_data_v3.py) · [冻结记录](results/2026-12-14/v3/input-freeze.json) | 核对两次生成、图中点位、配对变化、目标读数及历史交叉情况。复用评分器的输入检查，不产生模型分数 |
+| [反例测试](test_data_v3.py) | 在训练与开发记录的内存副本中注入六类错误，验证检查能拒绝错误输入 |
+
+从仓库根目录执行，沿用[本地复现](#本地复现)的两个 Python 环境、字体与固定模型快照，模型环境还需 PEFT 0.17.1。将 `$runRoot` 指向新的输出目录。若视觉依赖安装在单独的目录，将 `$visionDeps` 指向该目录，仅在预检时加载，避免替换渲染环境的 Pillow。若已安装在模型环境内，设 `$visionDeps = $null`。
+
+```powershell
+$project = 'practice/chart-vlm'
+$archive = "$project/results/2026-12-14/v3"
+$font = Join-Path $env:WINDIR 'Fonts\msyh.ttc'
+foreach ($name in @('data', 'rebuild')) {
+    & $renderPython "$project/build_difference_v3.py" --font $font --output "$runRoot/$name"
+    if ($LASTEXITCODE -ne 0) { throw "Rendering failed for $name" }
+}
+$previousPath = $env:PYTHONPATH
+try {
+    if ($visionDeps) { $env:PYTHONPATH = $visionDeps }
+    & $modelPython "$project/preflight_difference_v3.py" --data "$runRoot/data" --model-snapshot $snapshot --output "$runRoot/preflight.json"
+    if ($LASTEXITCODE -ne 0) { throw 'Template check failed' }
+} finally {
+    $env:PYTHONPATH = $previousPath
+}
+& $renderPython "$project/test_data_v3.py" --data "$runRoot/data"
+if ($LASTEXITCODE -ne 0) { throw 'Negative checks failed' }
+& $renderPython "$project/verify_data_v3.py" --data "$runRoot/data" --rebuild "$runRoot/rebuild" --preflight "$runRoot/preflight.json" --output "$runRoot/input-freeze.json"
+if ($LASTEXITCODE -ne 0) { throw 'Input verification failed' }
+$frozen = @(Get-Item "$archive/input-freeze.json", "$archive/preflight.json") + @(Get-ChildItem "$archive/data" -Recurse -File)
+foreach ($f in $frozen) {
+    $relative = $f.FullName.Substring((Get-Item $archive).FullName.Length + 1)
+    if ((Get-FileHash "$runRoot/$relative" -ErrorAction Stop).Hash -ne (Get-FileHash $f.FullName).Hash) {
+        throw "Archive mismatch in $relative"
+    }
+}
+```
+
+仓库保留七份分项清单和三份记录，图像和四份合并输入在本地生成。复核时比较的是同一环境生成的字节，字体、软件版本和分词器文件也会影响指纹。历史对照使用 12 份归档清单，旧清单缺失的字段计数保存在 `history.rows_missing_field`。三个新集合另核对有序数列、实际画布和绘图区、标题、横轴标签及提问模板。
+
+下一轮训练将 `train/control.jsonl` 与 `train/operands.jsonl` 分别交给 `train_lora.py`，各自使用同目录的图像。不要合并两组，也不要只训练共用的 `manifest.jsonl`。开发推理使用 `dev/combined.jsonl`，评分传入 `dev/manifest.jsonl`。沿用 `score_difference_v2.py` 的评分与原有门槛。旧的 `verify_difference_v2.py` 固定了 v2 的四个候选和数据路径，v3 选模前需另行登记训练配置、排序规则和权重指纹核验方式。锁定候选前不执行 `holdout/combined.jsonl` 上的推理。
+
 ## 首阶段原定计划
 
 | 日期 | 验收目标 |
@@ -217,12 +263,12 @@ foreach ($name in @('selection.json', 'decision.json')) {
 
 ## 下一轮 LoRA 计划
 
-下表保留 12 月 14 日至 18 日的原定安排。12 月 14 日已提前完成从复盘到独立验收的首轮迭代，候选未达到发布条件。接续时先用已见数据检验如何减少单点退化，再冻结新留出集验收。此前的 48 张留出图转为已见回归输入。
+下表保留 12 月 14 日至 18 日的原定安排。12 月 14 日已完成 v2 复盘、训练与独立验收，候选未达到发布条件，原 48 张留出图转为已见回归输入。同日提前完成周二的 v3 数据工作，下一项是原定周三的等预算训练和开发筛选。
 
 | 日期 | 工作 | 验收证据 |
 | --- | --- | --- |
 | 12 月 14 日 | 复盘首轮差值错题，区分单点误读、计算错误和单位错误。固定基座、格式化器和原有 9 项发布门槛，提前定义差值提升的判定 | 错例表与评测协议 |
-| 12 月 15 日 | 补充无标注图、刻度中点和非中点、同题换数值及同数据换配色。按模板和来源隔离训练、开发与新留出集，冻结清单并检查重叠 | 数据清单、指纹和交叉检查结果 |
+| 12 月 15 日 | 补充无标注图、刻度中点和非中点、同题换数值及同数据换配色。按模板和来源隔离训练、开发与新留出集，冻结清单并检查重叠 | 12 月 14 日提前完成。[清单指纹](results/2026-12-14/v3/data/data-receipt.json) · [交叉检查](results/2026-12-14/v3/input-freeze.json) |
 | 12 月 16 日 | 在相同训练预算下比较原训练数据与补强数据。只用开发集评估单点、差值、单位及格式，根据预先确定的规则筛选候选 | 对照的训练收据、开发集逐题评分及候选权重指纹 |
 | 12 月 17 日 | 在新留出集上用同一格式化器比较基座和候选 LoRA。报告原有 9 项门槛、差值变化、单点退化和读数误差抵消 | 配对评测摘要、逐题输出和失败切片 |
 | 12 月 18 日 | 独立复跑关键结果并更新 GitHub。达到预定标准后发布 adapter 和模型卡，从 Hugging Face 固定版本下载并重载 | 可追溯的发布决定、复跑记录及达标时的下载核验 |
