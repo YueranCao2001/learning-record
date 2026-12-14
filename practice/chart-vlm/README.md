@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 14 日追加目标点与干扰点对照。基座和两组 LoRA 在 32 道开发题上答对同样的 16 道。只改无关点时，LoRA 改答次数下降，但整对正确数没有增加。原开发筛选仍通过 5/7 项，独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [目标点与干扰点对照](#v3-目标点与干扰点对照) · [诊断结果](results/2026-12-14/v3-points/scores/summary.json)
+**项目进行中。** 12 月 14 日完成换色组与干扰点组各 192 步的训练。原开发筛选各通过 5/7 项，配对场景中两组各答对 16/32 道差值，单点读数均少答对 3 题。新独立留出集仍封存。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [训练对照](#v3-换色和干扰点训练对照) · [筛选结果](results/2026-12-14/v3-point-train/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -415,6 +415,59 @@ if ($LASTEXITCODE -ne 0) { throw 'Point scoring failed' }
 & $modelPython "$project/repeat_point_dev.py" @inputs
 if ($LASTEXITCODE -ne 0) { throw 'Reverse inference failed' }
 ```
+
+## v3 换色和干扰点训练对照
+
+[训练前的版本](https://github.com/YueranCao2001/learning-record/commit/49c7c63345a6de1f669d307f40fe516b1dbe82f8)固定了[方案](point-training-protocol.json)、两组清单、[监督预算](results/2026-12-14/v3-point-train/preflight.json)和上一轮基座输出的指纹。16 个新训练场景各有四张图。两组共用原图和目标变化图，另外两张分别只换色或只移动无关点。模型始终回答直接差值及两个目标的单点读数。
+
+| 文件 | 复核方法 |
+| --- | --- |
+| [输入收据](results/2026-12-14/v3-point-train/data/data-receipt.json) | 每组清单按编号归档为四段，每段 48 行。直接拼接字节即可恢复训练清单，每组前 64 行是差值，后 128 行是单点 |
+| [原开发集逐题表](results/2026-12-14/v3-point-train/scores/dev.jsonl)与[选模报告](results/2026-12-14/v3-point-train/scores/selection.json) | `base`、`palette`、`distractor` 分别表示原基座、换色组、干扰点组。原 7 项门槛只用原 v3 开发题计算 |
+| [配对场景逐题表](results/2026-12-14/v3-point-train/scores/points.jsonl)与[两种变动的逐对结果](results/2026-12-14/v3-point-train/scores/edges.jsonl) | 复用上轮的 8 个开发场景，按有无标注拆分。该组数据已用于设计实验，不能当作独立验收 |
+| [权重对照](results/2026-12-14/v3-point-train/updates.json) | 以 CPU 双精度计算缩放后的 LoRA 权重增量，逐个投影显式展开核对。重算需要两份本地 adapter |
+| [答案词元损失](results/2026-12-14/v3-point-train/loss/summary.json) | 事后诊断。对相同图和相同正确前缀，分开记录第一个输出词元、答案数字及其余监督词元的负对数似然。每项按词元数加权，不参与选模 |
+| [加载顺序复核](results/2026-12-14/v3-point-train/loading.json) | 对照独立加载、追加第二份权重、在同名位置再次加载。核对 224 个张量并用模型原生损失抽查每种配置的 4 道题 |
+
+**从 Git 归档复核。** 在仓库根目录运行。无需 GPU。离线复核会从逐题回复计算筛选和配对统计，从逐题损失表恢复各分组均值，并检查权重对照的指纹和数值关系。模型前向计算与矩阵乘法需要下方的模型环境。
+
+```powershell
+$project = 'practice/chart-vlm'
+$contrast = "$project/results/2026-12-14/v3-point-train"
+python -B -m unittest discover -s $project -p 'test_training_contrast.py' -v
+if ($LASTEXITCODE -ne 0) { throw 'Contrast tests failed' }
+python -B "$project/score_point_training.py" --root $contrast --replay
+if ($LASTEXITCODE -ne 0) { throw 'Selection replay failed' }
+python -B "$project/point_answer_loss.py" --root $contrast --replay
+if ($LASTEXITCODE -ne 0) { throw 'Loss replay failed' }
+```
+
+**重跑训练。** 先按上文重建 v3 的 `$data/dev` 与目标点对照的 `$panel`，二者都应有 `combined.jsonl` 和对应 PNG。沿用同一模型环境和本地快照，设 `$contrastWork` 为新的工作目录。训练入口会在第一次优化器更新前核对初始化指纹。仅检查数据和快照时，可给训练入口加 `--check-only` 并停在该步。
+
+```powershell
+$trainData = "$contrastWork/data"
+$trainRun = "$contrastWork/run"
+& $renderPython "$project/build_point_train.py" --font $font --output $trainData
+if ($LASTEXITCODE -ne 0) { throw 'Training data build failed' }
+& $modelPython "$project/preflight_point_train.py" --data $trainData --model-snapshot $snapshot --output "$contrastWork/preflight.json"
+if ($LASTEXITCODE -ne 0) { throw 'Preflight failed' }
+if ((Get-FileHash "$contrastWork/preflight.json").Hash -ne (Get-FileHash "$contrast/preflight.json").Hash) { throw 'Preflight differs' }
+$inputs = @('--data', $trainData, '--points', $panel, '--model-snapshot', $snapshot, '--root', $trainRun)
+& $modelPython "$project/run_point_training.py" @inputs --dev "$data/dev"
+if ($LASTEXITCODE -ne 0) { throw 'Matched training failed' }
+python -B "$project/score_point_training.py" --root $trainRun
+if ($LASTEXITCODE -ne 0) { throw 'Selection failed' }
+& $modelPython "$project/compare_point_updates.py" --root $trainRun --output "$trainRun/updates.json"
+if ($LASTEXITCODE -ne 0) { throw 'Update comparison failed' }
+& $modelPython "$project/point_answer_loss.py" @inputs
+if ($LASTEXITCODE -ne 0) { throw 'Loss analysis failed' }
+& $modelPython "$project/audit_point_loading.py" @inputs --output "$trainRun/loading.json"
+if ($LASTEXITCODE -ne 0) { throw 'Adapter loading audit failed' }
+```
+
+正式评测始终采用独立加载。当前环境中，第二份 adapter 的追加加载可能导致精度变化。需要复用同一实例时，先检查活动权重和磁盘文件的张量值，再确认原生损失与基准一致。详见[核对脚本](audit_point_loading.py)。
+
+新运行产生的训练和推理收据含计时，按当次结果成套保留。两份权重都留在本机，Git 中仅记录指纹。
 
 ## 首阶段原定计划
 

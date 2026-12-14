@@ -1,0 +1,70 @@
+{
+  "scope": "Post hoc weight geometry only. No inference or selection.",
+  "protocol_sha256": "fb2a6664586628c1ae2e2333f6222da6d3e88202d5d85d426c4ddbf0460b991f",
+  "script_sha256": "e1b09961b5932b6446aafc91269bf7387fd701309904b2fd92f258931f1a668d",
+  "base_weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "initial_parameter_sha256": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2",
+  "runs": {
+    "palette": {
+      "training_receipt_sha256": "95f3949c0305e13f17e4f9f890b8e253ace5ba3c7c628824b683d9c3bf9fcf2e",
+      "artifact_sha256": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "5ab3ee9a55a7ece59746ca8f4e7770737cee6f4a751477649e5c6e74131462d1"
+      },
+      "parameter_sha256_after": "929b2658a67a29ad9cc5a0a3308aa88fce8c05a56e73aa5b3c2421e4eb1ced18"
+    },
+    "distractor": {
+      "training_receipt_sha256": "6ce648503b0d3255c47d46f20dca73df75ec1b87c1e4a83494a0dac43fdd23bf",
+      "artifact_sha256": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "d8792f0082f78633e1aa99012256baf6da7ab0a0766f8cfcef4582d2f3bbbad1"
+      },
+      "parameter_sha256_after": "abb933d139799f0a12729d4dee749edf4217132bad84a9804abf46b65ec1b3e5"
+    }
+  },
+  "scale": 2.0,
+  "modules_per_arm": 112,
+  "method": "CPU float64. Concatenate scaled B @ A matrices conceptually, sum products before normalization.",
+  "cross_check": {
+    "expanded_module_pairs": 112,
+    "quantities": [
+      "xx",
+      "yy",
+      "xy",
+      "squared_distance"
+    ],
+    "absolute_tolerance": "1e-10 * max(xx, yy) per module"
+  },
+  "all": {
+    "palette_frobenius": 0.089579635637,
+    "distractor_frobenius": 0.089944219667,
+    "difference_frobenius": 0.003833052855,
+    "cosine_similarity": 0.999096495922
+  },
+  "by_projection": {
+    "q_proj": {
+      "palette_frobenius": 0.050114667159,
+      "distractor_frobenius": 0.050382923354,
+      "difference_frobenius": 0.002332087322,
+      "cosine_similarity": 0.998937260865
+    },
+    "k_proj": {
+      "palette_frobenius": 0.035246650889,
+      "distractor_frobenius": 0.035413073561,
+      "difference_frobenius": 0.001601252756,
+      "cosine_similarity": 0.998984005108
+    },
+    "v_proj": {
+      "palette_frobenius": 0.038183998867,
+      "distractor_frobenius": 0.038299200656,
+      "difference_frobenius": 0.001474094123,
+      "cosine_similarity": 0.999261605078
+    },
+    "o_proj": {
+      "palette_frobenius": 0.053034772443,
+      "distractor_frobenius": 0.05320346921,
+      "difference_frobenius": 0.002125252701,
+      "cosine_similarity": 0.999204673493
+    }
+  }
+}

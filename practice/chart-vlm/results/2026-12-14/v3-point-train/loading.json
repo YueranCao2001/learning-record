@@ -1,0 +1,217 @@
+{
+  "scope": "Post hoc loading audit in this environment only. Selection uses separate processes.",
+  "script_sha256": "1fe4edd1a69b50cc4e670e1a132f0a2f3f9a5e2b4b5488e098a70b4fc9a9fbf5",
+  "loss_summary_sha256": "226cb4d5c66aee49571133037a0ca8d9212108dd63147fedbf8fd41df4b9a92f",
+  "peft": "0.17.1",
+  "torch": "2.7.1+cu128",
+  "tolerance": 1e-05,
+  "independent": {
+    "base": {
+      "cases": [
+        {
+          "case_id": "train-point-01-00",
+          "native_loss": 2.8767170906066895,
+          "pooled_loss": 2.8767169892781075
+        },
+        {
+          "case_id": "train-point-01-00-high",
+          "native_loss": 1.0869730710983276,
+          "pooled_loss": 1.0869730819347547
+        },
+        {
+          "case_id": "point-dev-01-00",
+          "native_loss": 3.4002959728240967,
+          "pooled_loss": 3.400296014546799
+        },
+        {
+          "case_id": "point-dev-01-00-high",
+          "native_loss": 2.6569573879241943,
+          "pooled_loss": 2.6569574773264764
+        }
+      ],
+      "max_abs_error": 1.0132858196953975e-07
+    },
+    "palette": {
+      "cases": [
+        {
+          "case_id": "train-point-01-00",
+          "native_loss": 2.632761001586914,
+          "pooled_loss": 2.6327609434716948
+        },
+        {
+          "case_id": "train-point-01-00-high",
+          "native_loss": 0.8541282415390015,
+          "pooled_loss": 0.8541282354424647
+        },
+        {
+          "case_id": "point-dev-01-00",
+          "native_loss": 3.177381992340088,
+          "pooled_loss": 3.177382157742426
+        },
+        {
+          "case_id": "point-dev-01-00-high",
+          "native_loss": 2.433631181716919,
+          "pooled_loss": 2.4336310902742797
+        }
+      ],
+      "max_abs_error": 1.6540233804818172e-07,
+      "tensors": 224,
+      "exact": 224,
+      "matches_bf16_roundtrip": 0,
+      "differing_values": 0
+    },
+    "distractor": {
+      "cases": [
+        {
+          "case_id": "train-point-01-00",
+          "native_loss": 2.557450771331787,
+          "pooled_loss": 2.5574509739867066
+        },
+        {
+          "case_id": "train-point-01-00-high",
+          "native_loss": 0.8102266192436218,
+          "pooled_loss": 0.810226573862347
+        },
+        {
+          "case_id": "point-dev-01-00",
+          "native_loss": 3.129241704940796,
+          "pooled_loss": 3.1292416170233905
+        },
+        {
+          "case_id": "point-dev-01-00-high",
+          "native_loss": 2.3576409816741943,
+          "pooled_loss": 2.357640886169504
+        }
+      ],
+      "max_abs_error": 2.0265491951221293e-07,
+      "tensors": 224,
+      "exact": 224,
+      "matches_bf16_roundtrip": 0,
+      "differing_values": 0
+    }
+  },
+  "appended": {
+    "distractor": {
+      "loaded_after": "palette",
+      "tensors": 224,
+      "exact": 0,
+      "matches_bf16_roundtrip": 224,
+      "differing_values": 3211201,
+      "cases": [
+        {
+          "case_id": "train-point-01-00",
+          "native_loss": 2.6573474407196045,
+          "pooled_loss": 2.5574509739867066
+        },
+        {
+          "case_id": "train-point-01-00-high",
+          "native_loss": 0.843686044216156,
+          "pooled_loss": 0.810226573862347
+        },
+        {
+          "case_id": "point-dev-01-00",
+          "native_loss": 3.1545121669769287,
+          "pooled_loss": 3.1292416170233905
+        },
+        {
+          "case_id": "point-dev-01-00-high",
+          "native_loss": 2.4107472896575928,
+          "pooled_loss": 2.357640886169504
+        }
+      ],
+      "max_abs_error": 0.09989646673289787
+    },
+    "palette": {
+      "loaded_after": "distractor",
+      "tensors": 224,
+      "exact": 0,
+      "matches_bf16_roundtrip": 224,
+      "differing_values": 3211210,
+      "cases": [
+        {
+          "case_id": "train-point-01-00",
+          "native_loss": 2.670990228652954,
+          "pooled_loss": 2.6327609434716948
+        },
+        {
+          "case_id": "train-point-01-00-high",
+          "native_loss": 0.7741758227348328,
+          "pooled_loss": 0.8541282354424647
+        },
+        {
+          "case_id": "point-dev-01-00",
+          "native_loss": 3.1309056282043457,
+          "pooled_loss": 3.177382157742426
+        },
+        {
+          "case_id": "point-dev-01-00-high",
+          "native_loss": 2.4136335849761963,
+          "pooled_loss": 2.4336310902742797
+        }
+      ],
+      "max_abs_error": 0.07995241270763198
+    }
+  },
+  "same_name_reload": {
+    "distractor": {
+      "loaded_after": "palette",
+      "tensors": 224,
+      "exact": 224,
+      "matches_bf16_roundtrip": 0,
+      "differing_values": 0,
+      "cases": [
+        {
+          "case_id": "train-point-01-00",
+          "native_loss": 2.557450771331787,
+          "pooled_loss": 2.5574509739867066
+        },
+        {
+          "case_id": "train-point-01-00-high",
+          "native_loss": 0.8102266192436218,
+          "pooled_loss": 0.810226573862347
+        },
+        {
+          "case_id": "point-dev-01-00",
+          "native_loss": 3.129241704940796,
+          "pooled_loss": 3.1292416170233905
+        },
+        {
+          "case_id": "point-dev-01-00-high",
+          "native_loss": 2.3576409816741943,
+          "pooled_loss": 2.357640886169504
+        }
+      ],
+      "max_abs_error": 2.0265491951221293e-07
+    },
+    "palette": {
+      "loaded_after": "distractor",
+      "tensors": 224,
+      "exact": 224,
+      "matches_bf16_roundtrip": 0,
+      "differing_values": 0,
+      "cases": [
+        {
+          "case_id": "train-point-01-00",
+          "native_loss": 2.632761001586914,
+          "pooled_loss": 2.6327609434716948
+        },
+        {
+          "case_id": "train-point-01-00-high",
+          "native_loss": 0.8541282415390015,
+          "pooled_loss": 0.8541282354424647
+        },
+        {
+          "case_id": "point-dev-01-00",
+          "native_loss": 3.177381992340088,
+          "pooled_loss": 3.177382157742426
+        },
+        {
+          "case_id": "point-dev-01-00-high",
+          "native_loss": 2.433631181716919,
+          "pooled_loss": 2.4336310902742797
+        }
+      ],
+      "max_abs_error": 1.6540233804818172e-07
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "scope": "Post hoc only. Teacher forcing with the training template, natural logs, per-token averages. Opening + answer digits + all remaining supervised tokens including unit and EOS.",
+  "script_sha256": "337a03b914471689f8ddc1df05c2c602b65a41077e7895c0d655f157d2ac8477",
+  "protocol_sha256": "fb2a6664586628c1ae2e2333f6222da6d3e88202d5d85d426c4ddbf0460b991f",
+  "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "adapter_sha256": {
+    "palette": {
+      "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+      "adapter_model.safetensors": "5ab3ee9a55a7ece59746ca8f4e7770737cee6f4a751477649e5c6e74131462d1"
+    },
+    "distractor": {
+      "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+      "adapter_model.safetensors": "d8792f0082f78633e1aa99012256baf6da7ab0a0766f8cfcef4582d2f3bbbad1"
+    }
+  },
+  "inputs_sha256": {
+    "base-shared.jsonl": "9c5153eb7b66a076b3c1d5937586cc59856d77de9354316d09c6c0b7fa11adc4",
+    "palette-shared.jsonl": "46a843c0dcc9a876b6a57a7c1ba971bd6a491b66e8aaea73d6478d682cf03ae6",
+    "distractor-shared.jsonl": "f470e2944c7c0cc00f275bba1d4eab55400d0b5cebefc870b29ff1bfdfde7c84",
+    "base-points.jsonl": "6a86dda7e741f290767b69230c7985e13143bc79b7ac246d54cb25d0b079e9a0",
+    "palette-points.jsonl": "e9a607599c6205f857ab5908d0d922be36902fed1c196f51a23b4d834a921a60",
+    "distractor-points.jsonl": "f0eeec04ec1174be88cf0166da96526f6800f9f6bb7b838ddbf94f83116512b4"
+  },
+  "shared": {
+    "base": {
+      "all": {
+        "cases": 96,
+        "tokens": 1059,
+        "digits": 195,
+        "digit_hits": 34,
+        "mean_nll": 2.2639317660090503,
+        "digit_nll": 10.10271811078353,
+        "opening_nll": 2.248049400125941,
+        "other_nll": 0.2756002163915442,
+        "total_nll": 2397.503740203584,
+        "digit_sum": 1970.030031602788,
+        "opening_sum": 215.8127424120903
+      },
+      "difference": {
+        "cases": 32,
+        "tokens": 341,
+        "digits": 53,
+        "digit_hits": 7,
+        "mean_nll": 2.9425175973998825,
+        "digit_nll": 14.450732246924778,
+        "opening_nll": 3.161024749279022,
+        "other_nll": 0.5326441392555391,
+        "total_nll": 1003.3985007133599,
+        "digit_sum": 765.8888090870132,
+        "opening_sum": 101.15279197692871
+      },
+      "read": {
+        "cases": 64,
+        "tokens": 718,
+        "digits": 142,
+        "digit_hits": 27,
+        "mean_nll": 1.9416507513791428,
+        "digit_nll": 8.479867764195598,
+        "opening_nll": 1.7915617255493999,
+        "other_nll": 0.14707825495954677,
+        "total_nll": 1394.1052394902244,
+        "digit_sum": 1204.1412225157749,
+        "opening_sum": 114.65995043516159
+      }
+    },
+    "palette": {
+      "all": {
+        "cases": 96,
+        "tokens": 1059,
+        "digits": 195,
+        "digit_hits": 35,
+        "mean_nll": 1.9330445592433383,
+        "digit_nll": 8.744820946791114,
+        "opening_nll": 1.961564387505253,
+        "other_nll": 0.19992698230979655,
+        "total_nll": 2047.0941882386953,
+        "digit_sum": 1705.2400846242672,
+        "opening_sum": 188.3101812005043
+      },
+      "difference": {
+        "cases": 32,
+        "tokens": 341,
+        "digits": 53,
+        "digit_hits": 7,
+        "mean_nll": 2.601619938299491,
+        "digit_nll": 12.820867118041415,
+        "opening_nll": 2.8704254031181335,
+        "other_nll": 0.45231573751621523,
+        "total_nll": 887.1523989601263,
+        "digit_sum": 679.505957256195,
+        "opening_sum": 91.85361289978027
+      },
+      "read": {
+        "cases": 64,
+        "tokens": 718,
+        "digits": 142,
+        "digit_hits": 28,
+        "mean_nll": 1.6155178123656948,
+        "digit_nll": 7.223479770197692,
+        "opening_nll": 1.507133879698813,
+        "other_nll": 0.0737326047065872,
+        "total_nll": 1159.9417892785689,
+        "digit_sum": 1025.7341273680722,
+        "opening_sum": 96.45656830072403
+      }
+    },
+    "distractor": {
+      "all": {
+        "cases": 96,
+        "tokens": 1059,
+        "digits": 195,
+        "digit_hits": 34,
+        "mean_nll": 1.9161737265855785,
+        "digit_nll": 8.731213262467174,
+        "opening_nll": 1.8941901878764231,
+        "other_nll": 0.1885405367667867,
+        "total_nll": 2029.2279764541277,
+        "digit_sum": 1702.586586181099,
+        "opening_sum": 181.84225803613663
+      },
+      "difference": {
+        "cases": 32,
+        "tokens": 341,
+        "digits": 53,
+        "digit_hits": 7,
+        "mean_nll": 2.5790708561442255,
+        "digit_nll": 12.768820235498836,
+        "opening_nll": 2.7899438850581646,
+        "other_nll": 0.4431151763354737,
+        "total_nll": 879.4631619451809,
+        "digit_sum": 676.7474724814383,
+        "opening_sum": 89.27820432186127
+      },
+      "read": {
+        "cases": 64,
+        "tokens": 718,
+        "digits": 142,
+        "digit_hits": 27,
+        "mean_nll": 1.6013437527979764,
+        "digit_nll": 7.22421911056099,
+        "opening_nll": 1.4463133392855525,
+        "other_nll": 0.06125321698244318,
+        "total_nll": 1149.764814508947,
+        "digit_sum": 1025.8391136996606,
+        "opening_sum": 92.56405371427536
+      }
+    }
+  },
+  "points": {
+    "base": {
+      "all": {
+        "cases": 96,
+        "tokens": 1056,
+        "digits": 192,
+        "digit_hits": 55,
+        "mean_nll": 1.9067961517462206,
+        "digit_nll": 8.390586056797929,
+        "opening_nll": 2.6738885504504046,
+        "other_nll": 0.18996212564527049,
+        "total_nll": 2013.576736244009,
+        "digit_sum": 1610.9925229052023,
+        "opening_sum": 256.69330084323883
+      },
+      "difference": {
+        "cases": 32,
+        "tokens": 344,
+        "digits": 56,
+        "digit_hits": 13,
+        "mean_nll": 2.5492753106819763,
+        "digit_nll": 12.513013124376032,
+        "opening_nll": 3.9282770305871964,
+        "other_nll": 0.19733244894824906,
+        "total_nll": 876.9507068745999,
+        "digit_sum": 700.7287349650578,
+        "opening_sum": 125.70486497879028
+      },
+      "read": {
+        "cases": 64,
+        "tokens": 712,
+        "digits": 136,
+        "digit_hits": 42,
+        "mean_nll": 1.5963848727098442,
+        "digit_nll": 6.693116087795181,
+        "opening_nll": 2.0466943103820086,
+        "other_nll": 0.18627696399378119,
+        "total_nll": 1136.626029369409,
+        "digit_sum": 910.2637879401445,
+        "opening_sum": 130.98843586444855
+      }
+    },
+    "palette": {
+      "all": {
+        "cases": 96,
+        "tokens": 1056,
+        "digits": 192,
+        "digit_hits": 56,
+        "mean_nll": 1.5842980517684562,
+        "digit_nll": 7.090993830191034,
+        "opening_nll": 2.331221659978231,
+        "other_nll": 0.11425865613658996,
+        "total_nll": 1673.0187426674897,
+        "digit_sum": 1361.4708153966785,
+        "opening_sum": 223.79727935791016
+      },
+      "difference": {
+        "cases": 32,
+        "tokens": 344,
+        "digits": 56,
+        "digit_hits": 13,
+        "mean_nll": 2.231763952252437,
+        "digit_nll": 11.066735581208766,
+        "opening_nll": 3.6175158843398094,
+        "other_nll": 0.12589491690731822,
+        "total_nll": 767.7267995748383,
+        "digit_sum": 619.7371925476909,
+        "opening_sum": 115.7605082988739
+      },
+      "read": {
+        "cases": 64,
+        "tokens": 712,
+        "digits": 136,
+        "digit_hits": 43,
+        "mean_nll": 1.271477448163836,
+        "digit_nll": 5.453923697419025,
+        "opening_nll": 1.6880745477974415,
+        "other_nll": 0.10844052575122581,
+        "total_nll": 905.2919430926513,
+        "digit_sum": 741.7336228489875,
+        "opening_sum": 108.03677105903625
+      }
+    },
+    "distractor": {
+      "all": {
+        "cases": 96,
+        "tokens": 1056,
+        "digits": 192,
+        "digit_hits": 55,
+        "mean_nll": 1.5659330694051399,
+        "digit_nll": 7.026637282504453,
+        "opening_nll": 2.3199519316355386,
+        "other_nll": 0.10650465835151196,
+        "total_nll": 1653.6253212918277,
+        "digit_sum": 1349.114358240855,
+        "opening_sum": 222.71538543701172
+      },
+      "difference": {
+        "cases": 32,
+        "tokens": 344,
+        "digits": 56,
+        "digit_hits": 13,
+        "mean_nll": 2.22628792995166,
+        "digit_nll": 11.054950643765292,
+        "opening_nll": 3.6073022857308388,
+        "other_nll": 0.1223911668325309,
+        "total_nll": 765.843047903371,
+        "digit_sum": 619.0772360508563,
+        "opening_sum": 115.43367314338684
+      },
+      "read": {
+        "cases": 64,
+        "tokens": 712,
+        "digits": 136,
+        "digit_hits": 42,
+        "mean_nll": 1.246885215433226,
+        "digit_nll": 5.367920016102931,
+        "opening_nll": 1.6762767545878887,
+        "other_nll": 0.09856140411100249,
+        "total_nll": 887.7822733884568,
+        "digit_sum": 730.0371221899986,
+        "opening_sum": 107.28171229362488
+      }
+    }
+  }
+}
