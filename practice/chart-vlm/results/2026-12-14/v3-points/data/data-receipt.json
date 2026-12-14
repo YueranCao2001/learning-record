@@ -1,0 +1,440 @@
+{
+  "python": "3.12.14",
+  "pillow": "13.0.0",
+  "font_sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+  "sources_sha256": {
+    "build_point_dev.py": "bc3f3bb5365137bac9aaabf97086ee14d52aae1e1a4bab3b39e9b0a7213694a2",
+    "build_gap_dev.py": "91f41eaf7bde128bd9bf67a897a0f7c14e02bfac405318a00adf848464a1462c",
+    "build_difference_v3.py": "3f0fb9313da02ff8eb88578a2284a94c59afdddcc9733ee5109410e05c001fd3",
+    "build_difference_v2.py": "5a45b8401b9a759a011a53fc464b59a247cde7723404fadcf92da601df94c175",
+    "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf"
+  },
+  "files_sha256": {
+    "manifest.jsonl": "6279b6dad41e0da05219fb23b34c60a0e89917b88dc8915385190508cd4777ed",
+    "probes.jsonl": "c83f53f1d864fda129f379fa791d7ac6447fb4cd71387689d573b86ebbec180d",
+    "combined.jsonl": "6d1fd349ab6221ef652efd894afa8d82f7ae4550a1ff6c2c4107a6b0d18f8d07"
+  },
+  "main": 32,
+  "probes": 64,
+  "scenes": [
+    {
+      "scene_id": "point-dev-01",
+      "source": {
+        "group": "point-tools",
+        "title": "各类工具的借用量",
+        "unit": "件",
+        "labels": [
+          "扳手",
+          "卷尺",
+          "锉刀",
+          "手钳",
+          "木锤"
+        ]
+      },
+      "layout": {
+        "family": "point-dev-bar-10-axis",
+        "size": [
+          812,
+          524
+        ],
+        "plot": [
+          102,
+          136,
+          762,
+          436
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": false,
+        "left_title": true,
+        "background": "#F8FAFC"
+      },
+      "chart_type": "bar",
+      "color": "#22608F",
+      "original": [
+        26,
+        42,
+        16,
+        49,
+        64
+      ],
+      "indices": [
+        3,
+        1,
+        2
+      ],
+      "target_role": "high",
+      "target_shift": 12,
+      "distractor_shift": 12
+    },
+    {
+      "scene_id": "point-dev-02",
+      "source": {
+        "group": "point-seeds",
+        "title": "各类种子的分装量",
+        "unit": "袋",
+        "labels": [
+          "芝麻",
+          "大豆",
+          "高粱",
+          "小米",
+          "荞麦"
+        ]
+      },
+      "layout": {
+        "family": "point-dev-bar-10-labels",
+        "size": [
+          812,
+          524
+        ],
+        "plot": [
+          102,
+          136,
+          762,
+          436
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": true,
+        "left_title": true,
+        "background": "#F8FAFC"
+      },
+      "chart_type": "bar",
+      "color": "#22608F",
+      "original": [
+        53,
+        17,
+        64,
+        47,
+        28
+      ],
+      "indices": [
+        0,
+        3,
+        4
+      ],
+      "target_role": "low",
+      "target_shift": -13,
+      "distractor_shift": 13
+    },
+    {
+      "scene_id": "point-dev-03",
+      "source": {
+        "group": "point-plants",
+        "title": "各类绿植的移栽量",
+        "unit": "盆",
+        "labels": [
+          "吊兰",
+          "文竹",
+          "绿萝",
+          "虎皮兰",
+          "芦荟"
+        ]
+      },
+      "layout": {
+        "family": "point-dev-bar-20-axis",
+        "size": [
+          812,
+          524
+        ],
+        "plot": [
+          102,
+          136,
+          762,
+          436
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": false,
+        "left_title": true,
+        "background": "#F8FAFC"
+      },
+      "chart_type": "bar",
+      "color": "#22608F",
+      "original": [
+        137,
+        93,
+        71,
+        54,
+        82
+      ],
+      "indices": [
+        1,
+        4,
+        0
+      ],
+      "target_role": "low",
+      "target_shift": -23,
+      "distractor_shift": -23
+    },
+    {
+      "scene_id": "point-dev-04",
+      "source": {
+        "group": "point-guides",
+        "title": "各类图鉴的借阅量",
+        "unit": "册",
+        "labels": [
+          "昆虫",
+          "岩石",
+          "珊瑚",
+          "蕨类",
+          "贝壳"
+        ]
+      },
+      "layout": {
+        "family": "point-dev-bar-20-labels",
+        "size": [
+          812,
+          524
+        ],
+        "plot": [
+          102,
+          136,
+          762,
+          436
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": true,
+        "left_title": true,
+        "background": "#F8FAFC"
+      },
+      "chart_type": "bar",
+      "color": "#22608F",
+      "original": [
+        81,
+        118,
+        94,
+        132,
+        34
+      ],
+      "indices": [
+        2,
+        0,
+        1
+      ],
+      "target_role": "high",
+      "target_shift": 29,
+      "distractor_shift": -29
+    },
+    {
+      "scene_id": "point-dev-05",
+      "source": {
+        "group": "point-walk",
+        "title": "山道沿途各处的打卡人数",
+        "unit": "人",
+        "labels": [
+          "北门",
+          "石阶",
+          "松亭",
+          "望塔",
+          "峰顶"
+        ]
+      },
+      "layout": {
+        "family": "point-dev-line-10-axis",
+        "size": [
+          812,
+          524
+        ],
+        "plot": [
+          102,
+          136,
+          762,
+          436
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": false,
+        "left_title": false,
+        "background": "#F8FAFC"
+      },
+      "chart_type": "line",
+      "color": "#8B3B60",
+      "original": [
+        19,
+        64,
+        36,
+        28,
+        43
+      ],
+      "indices": [
+        4,
+        2,
+        1
+      ],
+      "target_role": "low",
+      "target_shift": -13,
+      "distractor_shift": -13
+    },
+    {
+      "scene_id": "point-dev-06",
+      "source": {
+        "group": "point-dyes",
+        "title": "各批次染料的质检数量",
+        "unit": "瓶",
+        "labels": [
+          "甲批",
+          "乙批",
+          "丙批",
+          "丁批",
+          "戊批"
+        ]
+      },
+      "layout": {
+        "family": "point-dev-line-10-labels",
+        "size": [
+          812,
+          524
+        ],
+        "plot": [
+          102,
+          136,
+          762,
+          436
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": true,
+        "left_title": false,
+        "background": "#F8FAFC"
+      },
+      "chart_type": "line",
+      "color": "#8B3B60",
+      "original": [
+        38,
+        26,
+        67,
+        32,
+        44
+      ],
+      "indices": [
+        0,
+        3,
+        4
+      ],
+      "target_role": "high",
+      "target_shift": 16,
+      "distractor_shift": -16
+    },
+    {
+      "scene_id": "point-dev-07",
+      "source": {
+        "group": "point-photos",
+        "title": "各年度收录的照片数量",
+        "unit": "张",
+        "labels": [
+          "2020年",
+          "2021年",
+          "2022年",
+          "2023年",
+          "2024年"
+        ]
+      },
+      "layout": {
+        "family": "point-dev-line-20-axis",
+        "size": [
+          812,
+          524
+        ],
+        "plot": [
+          102,
+          136,
+          762,
+          436
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": false,
+        "left_title": false,
+        "background": "#F8FAFC"
+      },
+      "chart_type": "line",
+      "color": "#8B3B60",
+      "original": [
+        49,
+        91,
+        126,
+        36,
+        77
+      ],
+      "indices": [
+        1,
+        4,
+        0
+      ],
+      "target_role": "high",
+      "target_shift": 24,
+      "distractor_shift": 24
+    },
+    {
+      "scene_id": "point-dev-08",
+      "source": {
+        "group": "point-laps",
+        "title": "接力赛各段领取饮料的数量",
+        "unit": "罐",
+        "labels": [
+          "首段",
+          "第二段",
+          "第三段",
+          "第四段",
+          "末段"
+        ]
+      },
+      "layout": {
+        "family": "point-dev-line-20-labels",
+        "size": [
+          812,
+          524
+        ],
+        "plot": [
+          102,
+          136,
+          762,
+          436
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": true,
+        "left_title": false,
+        "background": "#F8FAFC"
+      },
+      "chart_type": "line",
+      "color": "#8B3B60",
+      "original": [
+        64,
+        98,
+        52,
+        113,
+        129
+      ],
+      "indices": [
+        3,
+        1,
+        2
+      ],
+      "target_role": "low",
+      "target_shift": -27,
+      "distractor_shift": 27
+    }
+  ],
+  "prompts": {
+    "difference": "请比较图上的『{high}』与『{low}』，前者多出多少{unit}？",
+    "read": "请从图上查出『{high}』的数量，单位是{unit}。"
+  },
+  "variant_bits": [
+    "target_changed",
+    "distractor_changed"
+  ],
+  "intersections_with_v3_and_gap_train_dev": {
+    "image_sha256": 0,
+    "question": 0,
+    "source_group": 0,
+    "template_family": 0,
+    "values": 0,
+    "labels": 0,
+    "title": 0
+  }
+}

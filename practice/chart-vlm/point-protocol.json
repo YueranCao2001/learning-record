@@ -1,0 +1,56 @@
+{
+  "protocol": "point-intervention-dev-v1",
+  "registered_on": "2026-12-14",
+  "scope": "Development diagnostics only. Keep the existing selection, seven thresholds, independent panel and release decision unchanged. Previous short-gap panel outcomes known.",
+  "reference_selection_sha256": "72897b11ab1794b0e4fd19ce28f2ef0d9e2eb71476c45b5db41d16d4ed108893",
+  "models": [
+    "base",
+    "control",
+    "operands"
+  ],
+  "receipt_sha256": "f88676abd48dc5cc16b331de912bfe5d6c8d21523f38392d9bb6c6d6bf266085",
+  "combined_sha256": "6d1fd349ab6221ef652efd894afa8d82f7ae4550a1ff6c2c4107a6b0d18f8d07",
+  "sources_sha256": {
+    "build_difference_v2.py": "5a45b8401b9a759a011a53fc464b59a247cde7723404fadcf92da601df94c175",
+    "build_difference_v3.py": "3f0fb9313da02ff8eb88578a2284a94c59afdddcc9733ee5109410e05c001fd3",
+    "build_gap_dev.py": "91f41eaf7bde128bd9bf67a897a0f7c14e02bfac405318a00adf848464a1462c",
+    "build_point_dev.py": "bc3f3bb5365137bac9aaabf97086ee14d52aae1e1a4bab3b39e9b0a7213694a2",
+    "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+    "compare_release.py": "388f32151630f35e02d9b8cf2e72b8e344c6111ff3323bff3ee3af1edac63d90",
+    "difference-protocol-v2.json": "f83790e6fd237e6cf0574753ab545e92c2a1da7a8bdb52233bea5533903be6f9",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "release-protocol-v1.json": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "run_development_v3.py": "6ae439043286da561bf901667dec2e482b014ed595f87a0bb6fc835d5cb3e57f",
+    "run_point_dev.py": "808af8b65c073c61abc9343a298d896d9e3d0abea264a2885ce780a66fef8083",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf",
+    "score_offgrid_difference.py": "5f3cc6bbb85b9c872ff1c5a964802c84b90165ee0acf20f84a2c676dea25d7ea",
+    "select_difference_v3.py": "4f8d0c154008e84cc625c2e375c69b620f1c8b9febf16030ac40d0a69760f7d0",
+    "select_lr_study.py": "41bde949e7a63cb20f2c47d7f94b0adf0f22af5b9b71cf61d51edaa0c42440a7",
+    "point_metrics.py": "4949a332d6fa04aeed8e9474f3e7a5bf7e9220ecb723b8f463ecaecfd1fbb11d"
+  },
+  "design": {
+    "scenes": 8,
+    "variants": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "main": 32,
+    "probes": 64,
+    "reference": "v3-gap",
+    "factors": "One scene per chart type x tick step x label visibility. First bit moves one target, second bit moves one distractor. Two contrasts of each kind per scene. Each image occurs in both contrasts. Scenes, not edges, are independent design units."
+  },
+  "metrics": {
+    "primary": "Compare formatted direct answers with correct units. For each intervention report valid pairs, both correct and exact signed change. For distractors report changed responses and scenes, including when all four probes were correct. For targets report increasing direction. Invalid outputs never count as invariant or correct.",
+    "subgroups": [
+      "all",
+      "axis",
+      "labelled"
+    ],
+    "secondary": "Report strict raw and formatted scores, unit and probe counts. Separately subtract independently queried operands, count cancellation and compare with direct accuracy. No substitution in release metrics."
+  },
+  "interpretation": "Changes on untargeted edits across scenes with accurate probes motivate a controlled distractor-training experiment. Stable wrong answers do not demonstrate correct grounding. This is a mechanistic diagnostic, not evidence of statistical significance or a new gate."
+}
