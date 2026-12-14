@@ -1,0 +1,22 @@
+{
+  "protocol": "chart-vlm-v3-learning-rate",
+  "registered_on": "2026-12-14",
+  "scope": "Development only. The original v3 results are known. No lower-rate trial observed at registration.",
+  "reference_protocol_sha256": "396e4c769111cd47e782415fda892f7be29831a1b7b60de51f7079b3f2fedef5",
+  "reference_selection_sha256": "4d75afad26bbc7845d9371b913a3560b01d5663794674029dbce2bbc52daa5fe",
+  "training": {
+    "reference": "Reuse the archived v3 control and operands at 1.25e-5, together with their shared base. Initialize each new adapter from the same pinned base, never a previous adapter.",
+    "fixed": "Inherit v3 manifests, trainer, seed 608, one 192-step pass, batch size 1, optimizer, clipping, adapter settings and precision. Match sample order and per-example supervised tokens against the same arm at the reference rate.",
+    "trials": [
+      {"name": "control-2e-6", "arm": "control", "lr": 0.000002},
+      {"name": "operands-2e-6", "arm": "operands", "lr": 0.000002},
+      {"name": "control-5e-7", "arm": "control", "lr": 0.0000005},
+      {"name": "operands-5e-7", "arm": "operands", "lr": 0.0000005}
+    ]
+  },
+  "development": {
+    "comparison": "Use only the fixed v3 dev inputs (24 main questions plus 24 probes), one run per new trial. Show matched changes vs the same training arm at 1.25e-5 and vs the base. Count direct errors with two exact reads, cancellations and affected chart pairs. Program subtraction never replaces a direct answer.",
+    "selection": "Keep all seven minimum_formatted_deltas and selection.order_descending from difference-protocol-v2.json. Filter against the archived v3 base and rank eligible new trials only, breaking ties by trials order. With no eligible trial, selected stays null.",
+    "limits": "Exploratory comparison on previously observed synthetic dev cases. No holdout generation, gate changes, or publication in this study."
+  }
+}
