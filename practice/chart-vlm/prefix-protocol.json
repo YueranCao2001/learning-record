@@ -1,0 +1,46 @@
+{
+  "protocol": "chart-answer-prefix-dev-v1",
+  "registered_on": "2026-12-14",
+  "scope": "Offline diagnostics only. Earlier free results and teacher-forced scores known. No training, no independent set, no selection or release change.",
+  "models": [
+    "base",
+    "palette",
+    "distractor"
+  ],
+  "prefixes": {
+    "compact": "{\"answer\":",
+    "multiline": "{\n  \"answer\": ",
+    "fenced": "```json\n{\n  \"answer\": "
+  },
+  "combined_sha256": "6d1fd349ab6221ef652efd894afa8d82f7ae4550a1ff6c2c4107a6b0d18f8d07",
+  "peft": "0.17.1",
+  "processor_files_sha256": {
+    "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "config.json": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "sources_sha256": {
+    "run_prefix_dev.py": "dbb68b0acc86be03a7f7a399bc9e780b0faaac105021a76b13c36006a132e20a",
+    "prefix_metrics.py": "53e217cbfb67da193a73fea29e58a33e0e4f198b38e0de65ea60bdfa54cedd2d",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "point_metrics.py": "4949a332d6fa04aeed8e9474f3e7a5bf7e9220ecb723b8f463ecaecfd1fbb11d",
+    "run_development_v3.py": "6ae439043286da561bf901667dec2e482b014ed595f87a0bb6fc835d5cb3e57f",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf",
+    "score_offgrid_difference.py": "5f3cc6bbb85b9c872ff1c5a964802c84b90165ee0acf20f84a2c676dea25d7ea",
+    "select_difference_v3.py": "4f8d0c154008e84cc625c2e375c69b620f1c8b9febf16030ac40d0a69760f7d0",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "compare_release.py": "388f32151630f35e02d9b8cf2e72b8e344c6111ff3323bff3ee3af1edac63d90",
+    "release-protocol-v1.json": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406"
+  },
+  "free_reference_sha256": "8330554633b76ad3b57b35d610105c57413204605bea7cd871737e2c78f59379",
+  "inputs": "Reuse all 32 point development charts (8 scenes x 4), one direct difference and two operand reads per chart. Prior free predictions for base and the two independently loaded trained adapters are the reference.",
+  "decoding": "Append fixed tokens after the assistant prompt, before the first value. Do not supply digits, unit, closing syntax or label. Single-image greedy generation. Prefix and generated continuation together have at most 64 tokens, including EOS. Score the reconstructed text. An imposed fence conflicts with bare JSON by design.",
+  "metrics": "Split first answer digit (optional quote, may include malformed JSON), formatted answer, unit, strict exact, raw schema, both probes and chart pairs. Count gains and losses vs free by ID and scene. Inspect the four tape-measure probes including the three known failures. Examine text agreement for matching free prefixes.",
+  "interpretation": "Compact vs multiline changes both layout and whitespace before the value. Fenced vs multiline only adds a Markdown opener. Compare all and axis-only results. Direct scores, stable wrong pairs and probes are distinct. Fixed prefixes are not autonomous generation."
+}
