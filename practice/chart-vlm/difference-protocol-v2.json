@@ -1,0 +1,91 @@
+{
+  "protocol": "chart-vlm-difference-v2",
+  "date": "2026-12-14",
+  "status_at_registration": "No v2 model outputs observed. First-holdout diagnosis is development evidence only.",
+  "reference": {
+    "model": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "sha256": {
+      "release-protocol-v1.json": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406",
+      "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+      "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+      "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+      "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e"
+    }
+  },
+  "training": {
+    "seed": 608,
+    "control_data": "2026-12-08 train pool, 96 images",
+    "reinforced_data": "96 new images with more difference and off-grid examples",
+    "fixed": "Same initialization, optimizer, schedule and update count within each pair. Token counts measured separately.",
+    "pairs": [
+      {
+        "steps": 32,
+        "lr": 0.00005
+      },
+      {
+        "steps": 96,
+        "lr": 0.000025
+      }
+    ],
+    "order": [
+      "control-32",
+      "reinforced-32",
+      "control-96",
+      "reinforced-96"
+    ]
+  },
+  "design": {
+    "dev": {
+      "main": 24,
+      "difference": 12,
+      "read": 8,
+      "highest": 4,
+      "probes": 24
+    },
+    "holdout": {
+      "main": 48,
+      "difference": 16,
+      "read": 16,
+      "highest": 16,
+      "probes": 32,
+      "axis_only_difference": 8
+    },
+    "isolation": "Keep pairs together. Isolate templates, image hashes and source groups across splits. Hash both manifests before dev. Select and freeze one adapter before holdout generation.",
+    "probes": "Two independent reads per difference image. Report exact reads, unit failures and cancellation separately. Never count probes as main items or use them to replace direct answers."
+  },
+  "selection": {
+    "scope": "One candidate from the four runs on dev only. All candidates evaluated once. Ties resolved by training.order. The independent decision is made only on the fresh holdout.",
+    "order_descending": [
+      "formatted.axis_only_difference.strict_correct",
+      "formatted.difference.strict_correct",
+      "formatted.read.strict_correct",
+      "formatted.probes.strict_correct",
+      "formatted.all.strict_correct",
+      "raw.all.strict_correct"
+    ]
+  },
+  "acceptance": {
+    "original": "All nine original v1 gates on raw model output, including v1 visual_answer normalization. Preserve raw strict gain vs raw base.",
+    "comparison": "Apply the pinned formatter to both sides. Compare direct answers with exact unit and type. Each minimum is an absolute change in correct count (candidate minus base).",
+    "minimum_formatted_deltas": {
+      "axis_only_difference.strict_correct": 1,
+      "difference.strict_correct": 1,
+      "read.strict_correct": 0,
+      "read.answer_correct": 0,
+      "numeric.unit_correct": 0,
+      "probes.answer_correct": 0,
+      "probes.unit_correct": 0
+    },
+    "interpretation": "Small paired synthetic test. One additional correct case is an engineering threshold, not a claim of statistical significance. Report case IDs, pair-level wins/losses and correlated palette changes."
+  },
+  "release": {
+    "visibility": "private",
+    "requirements": [
+      "All v1 and v2 gates passed",
+      "Independent reload reproduces the selected outputs",
+      "Upload adapter and model card, then match downloaded hashes and rerun inference from a pinned Hub revision"
+    ],
+    "failure": "Keep project open. Any further tuned candidate requires a fresh disjoint, frozen holdout. Do not reselect on the observed holdout."
+  }
+}

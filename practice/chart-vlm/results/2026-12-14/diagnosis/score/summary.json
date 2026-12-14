@@ -1,0 +1,64 @@
+{
+  "scope": "Visible first-holdout diagnosis. Independent point probes do not reveal internal calculations.",
+  "original_manifest_sha256": "9707bb77b3639813de3c38e2a731cf48bc96b2d9abe6130dc094d6e36b527853",
+  "probe_manifest_sha256": "1903ed06e3e2bba6cece57c408c73c6ddeab4485812a1cb28082dd42186b9e4d",
+  "formatter_sha256": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+  "new_generations": 64,
+  "direct_sources": {
+    "base": "bf0d4909e228fb19a32cc135aa997bdff2badf7b2f91109d73aaefad7c3048fa",
+    "candidate": "f957395fcf5e0fd6c8af579b03092addfeb92d6e42468574f6a8f953e594bad7"
+  },
+  "base": {
+    "scenarios": 16,
+    "raw_direct_status": {
+      "invalid_json": 16
+    },
+    "formatted_direct_status": {
+      "wrong_numeric": 5,
+      "correct": 11
+    },
+    "formatted_operand_status": {
+      "correct": 32
+    },
+    "both_operands_exact": 16,
+    "wrong_direct_number_with_exact_operands": 5,
+    "program_correct": 16,
+    "equal_errors_cancel": 0,
+    "direct_correct_by_annotation": {
+      "axis_only": 3,
+      "value_labels": 8
+    }
+  },
+  "candidate": {
+    "scenarios": 16,
+    "raw_direct_status": {
+      "correct": 7,
+      "wrong_numeric": 9
+    },
+    "formatted_direct_status": {
+      "correct": 7,
+      "wrong_numeric": 9
+    },
+    "formatted_operand_status": {
+      "correct": 32
+    },
+    "both_operands_exact": 16,
+    "wrong_direct_number_with_exact_operands": 9,
+    "program_correct": 16,
+    "equal_errors_cancel": 0,
+    "direct_correct_by_annotation": {
+      "axis_only": 2,
+      "value_labels": 5
+    }
+  },
+  "lost": [
+    "holdout-03-b",
+    "holdout-10-a",
+    "holdout-10-b",
+    "holdout-15-b",
+    "holdout-16-a"
+  ],
+  "gained": [
+    "holdout-03-a"
+  ]
+}
