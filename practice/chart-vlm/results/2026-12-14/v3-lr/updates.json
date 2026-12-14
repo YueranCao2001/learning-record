@@ -1,0 +1,150 @@
+{
+  "scope": "Diagnostic only. Frobenius norm of the scaled LoRA update across modules. No base or predictions.",
+  "study_sha256": "84ddd74332dc697ab365a7dc4d44a47570eb4bf22ae7819d551e9e7d2e750e35",
+  "script_sha256": "4e8955aa16347bc23c6b727e5ed6a9066d1d2588f97af6d83f195d984719c055",
+  "method": "CPU float64, sqrt(sum((alpha/r)^2 * trace((B.T @ B) @ (A @ A.T))))",
+  "modules_per_adapter": 112,
+  "rank": 8,
+  "alpha": 16,
+  "explicit_check": "Layer 0 of each projection in every adapter, squared norm relative tolerance 1e-10",
+  "runs": {
+    "control": {
+      "arm": "control",
+      "learning_rate": 1.25e-05,
+      "training_receipt_sha256": "93644d6aa96aefb71012c80921784dd15fb28673e43ffb3fd6625eeeace9aac3",
+      "artifact_sha256": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "dfef9684b3fd2a24d80a3da5469fe41b3ade0eaa892f759be395a9ada7e3580d"
+      },
+      "frobenius": {
+        "all": 0.583397044794,
+        "q_proj": 0.322223813782,
+        "k_proj": 0.221066848795,
+        "v_proj": 0.245961846157,
+        "o_proj": 0.35658960207
+      },
+      "ratio_to_same_arm_reference": {
+        "all": 1.0,
+        "q_proj": 1.0,
+        "k_proj": 1.0,
+        "v_proj": 1.0,
+        "o_proj": 1.0
+      }
+    },
+    "operands": {
+      "arm": "operands",
+      "learning_rate": 1.25e-05,
+      "training_receipt_sha256": "79675495cf8a97319c36254e51db83c563a0781ea9a23aa01442c6e4f3427bc5",
+      "artifact_sha256": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "77f2f660f30db714403fb9d8b675dbc4da665a57bc24fae60af21a7495a21ecb"
+      },
+      "frobenius": {
+        "all": 0.569702022607,
+        "q_proj": 0.315896311577,
+        "k_proj": 0.216945611794,
+        "v_proj": 0.241145503389,
+        "o_proj": 0.345764894998
+      },
+      "ratio_to_same_arm_reference": {
+        "all": 1.0,
+        "q_proj": 1.0,
+        "k_proj": 1.0,
+        "v_proj": 1.0,
+        "o_proj": 1.0
+      }
+    },
+    "control-2e-6": {
+      "arm": "control",
+      "learning_rate": 2e-06,
+      "training_receipt_sha256": "856004ddcdb6039596c4002a360d3a036f0f52ff57a652eb153207f5c38f7ce4",
+      "artifact_sha256": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "95435d5b4bd8d32cf3fe5bfedb6b57b07e0b7ad4206c58bcda3b8d1e5be5eb27"
+      },
+      "frobenius": {
+        "all": 0.303506470892,
+        "q_proj": 0.170382826468,
+        "k_proj": 0.114935939339,
+        "v_proj": 0.126775327373,
+        "o_proj": 0.183857598527
+      },
+      "ratio_to_same_arm_reference": {
+        "all": 0.520239986817,
+        "q_proj": 0.528771677264,
+        "k_proj": 0.519914858176,
+        "v_proj": 0.515426800352,
+        "o_proj": 0.515599999157
+      }
+    },
+    "operands-2e-6": {
+      "arm": "operands",
+      "learning_rate": 2e-06,
+      "training_receipt_sha256": "e447c4b492de0a89fed89dc124891862d4c37b33936e43fccad5052ccbc68250",
+      "artifact_sha256": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "acb38fa480d4005d62c4b84068c1a5b74b771cd763d781fd962c07cb549f974a"
+      },
+      "frobenius": {
+        "all": 0.302264524108,
+        "q_proj": 0.170208265489,
+        "k_proj": 0.114469567189,
+        "v_proj": 0.126029208993,
+        "o_proj": 0.182774028685
+      },
+      "ratio_to_same_arm_reference": {
+        "all": 0.530566001372,
+        "q_proj": 0.538810550334,
+        "k_proj": 0.527641772712,
+        "v_proj": 0.522627240492,
+        "o_proj": 0.52860782378
+      }
+    },
+    "control-5e-7": {
+      "arm": "control",
+      "learning_rate": 5e-07,
+      "training_receipt_sha256": "af2d490928aaad47884870b6172b98297784b3e139e8969fa18252f4e0323e73",
+      "artifact_sha256": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "2dcc58eb5b74338131b7a12e97aeef3ceb4126b35b74b6cad8c4f39cda9a3c85"
+      },
+      "frobenius": {
+        "all": 0.090700881311,
+        "q_proj": 0.050727802247,
+        "k_proj": 0.035460933143,
+        "v_proj": 0.038418452387,
+        "o_proj": 0.054035957349
+      },
+      "ratio_to_same_arm_reference": {
+        "all": 0.155470244699,
+        "q_proj": 0.157430332821,
+        "k_proj": 0.160408190265,
+        "v_proj": 0.156196796323,
+        "o_proj": 0.151535426258
+      }
+    },
+    "operands-5e-7": {
+      "arm": "operands",
+      "learning_rate": 5e-07,
+      "training_receipt_sha256": "7a835a110af8a173dd7bf04ce2793ca2f96d8a05207735b4da6fa34ccbc9be0c",
+      "artifact_sha256": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "e930c0996fbccb4e731153adb62ff59ab97f7e2bf5d85ecba3c686ff3f3ba87e"
+      },
+      "frobenius": {
+        "all": 0.090181574667,
+        "q_proj": 0.050499183702,
+        "k_proj": 0.035237340605,
+        "v_proj": 0.038209500275,
+        "o_proj": 0.053674135025
+      },
+      "ratio_to_same_arm_reference": {
+        "all": 0.158296040892,
+        "q_proj": 0.159859997889,
+        "k_proj": 0.162424767727,
+        "v_proj": 0.158449980357,
+        "o_proj": 0.155233037827
+      }
+    }
+  }
+}

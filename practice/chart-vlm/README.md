@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 14 日提前完成原定周三的 v3 训练和开发筛选。四组各跑 192 步，基座直接差值为 10/12，四个候选中最高为 5/12。没有候选满足 7 项开发条件，独立留出集继续封存。下一轮先在开发侧验证更低的学习率。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [v2 验收判定](results/2026-12-14/v2/decision.json) · [v3 训练与开发筛选](#v3-训练与开发筛选)
+**项目进行中。** 12 月 14 日在 v3 原有四组训练后追加四次学习率对照。`5e-7` 两组的直接差值恢复到基座的 10/12，但没有新增正确答案。四个新候选均未通过开发筛选，新留出集保持封存。下一轮在开发侧单独验证短差值样本覆盖。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [学习率对照](#v3-学习率对照) · [筛选结果](results/2026-12-14/v3-lr/scores/dev/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -290,6 +290,44 @@ if ($LASTEXITCODE -ne 0) { throw 'Adapter verification or development selection 
 
 首次筛选会读取四组本地 adapter 配置和权重，核对实际字节与训练和推理时的 SHA-256。重新训练产生的新收据含计时，须与当次运行的结果配套使用。新留出集不在上述运行入口内。
 
+## v3 学习率对照
+
+[追加方案](lr-study-v3.json) 在[新训练前登记](https://github.com/YueranCao2001/learning-record/commit/279106bd2becf6a047cb80977983099da4b9063f)。只变更学习率，在非目标点组和操作数组内分别比较 `1.25e-5`、`2e-6`、`5e-7`。最高一档和基座直接复用上一轮开发记录。其余四次训练都从同一基座开始，每组按种子 608 遍历 192 条训练样本一次。当前开发题已经用于选模，本次结果只能用于诊断。
+
+| 文件 | 复核内容 |
+| --- | --- |
+| [逐题对照](results/2026-12-14/v3-lr/scores/dev/paired.jsonl) | 用 `case_id` 对齐基座及六组 LoRA，按 `probe` 区分主问题和额外读数题 |
+| [筛选与变化明细](results/2026-12-14/v3-lr/scores/dev/selection.json) | 对基座执行原 7 项检查。另与同组旧学习率逐题比较，列出改善、退化及涉及的图对 |
+| [权重增量](results/2026-12-14/v3-lr/updates.json) | 用保存的 A、B 矩阵计算缩放后权重增量的 Frobenius 范数，按相同训练组的旧学习率归一化。仅用于分析 |
+
+**离线重算。** 在仓库根目录运行。此过程读取归档的训练和推理收据、原始回复及固定清单，不需要 GPU 或本机权重。它不重新计算权重范数。
+
+```powershell
+$project = 'practice/chart-vlm'
+python "$project/test_selection_v3.py" -v
+if ($LASTEXITCODE -ne 0) { throw 'Selection tests failed' }
+python "$project/test_lr_study.py" -v
+if ($LASTEXITCODE -ne 0) { throw 'Comparison tests failed' }
+python "$project/select_lr_study.py" --root "$project/results/2026-12-14/v3-lr" --replay
+if ($LASTEXITCODE -ne 0) { throw 'Replay failed' }
+```
+
+**重新训练。** 按上文重建 v3 数据，将 `$data` 指向含训练和开发清单的 `data` 目录，`$lrRoot` 指向尚不存在的目录。使用前述离线模型环境，运行 [训练入口](run_lr_study.py) 后由 [筛选脚本](select_lr_study.py) 对照本地 adapter 与训练、推理收据。仅需核对输入时，在第一条命令末尾加 `--check-only`，无需执行第二条。
+
+```powershell
+& $modelPython "$project/run_lr_study.py" --data $data --model-snapshot $snapshot --root $lrRoot
+if ($LASTEXITCODE -ne 0) { throw 'Training or development inference failed' }
+python "$project/select_lr_study.py" --root $lrRoot
+if ($LASTEXITCODE -ne 0) { throw 'Selection failed' }
+```
+
+**单独核对权重增量。** [CPU 诊断脚本](measure_lr_updates.py) 需要本轮四份本地 adapter 和上轮两份原始 adapter。`$referenceRoot` 下应保留 `train/control` 与 `train/operands` 目录，以及与归档完全一致的训练收据。只有 Git 归档时可核对已记录的数字与指纹，无法还原二进制权重。
+
+```powershell
+& $modelPython "$project/measure_lr_updates.py" --reference $referenceRoot --root $lrRoot --output "$lrRoot/updates.json"
+if ($LASTEXITCODE -ne 0) { throw 'Weight diagnostics failed' }
+```
+
 ## 首阶段原定计划
 
 | 日期 | 验收目标 |
@@ -301,7 +339,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Adapter verification or development selection 
 
 ## 下一轮 LoRA 计划
 
-下表保留 12 月 14 日至 18 日的原定安排。12 月 14 日已完成 v2 复盘、训练与独立验收，原 48 张留出图转为已见回归输入。同日完成 v3 数据冻结与开发筛选。周四独立验收的前提是有合格候选，当前继续在开发侧迭代。
+下表保留 12 月 14 日至 18 日的原定安排。当天已完成 v2 复盘、训练与独立验收，原 48 张留出图转为已见回归输入。v3 数据、开发筛选及追加的学习率对照也已完成。周四独立验收须先有合格候选，当前继续在开发侧迭代。
 
 | 日期 | 工作 | 验收证据 |
 | --- | --- | --- |
