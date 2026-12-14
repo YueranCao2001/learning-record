@@ -1,0 +1,62 @@
+{
+  "protocol": "chart-point-training-v1",
+  "registered_on": "2026-12-14",
+  "scope": "Development only. Previous point diagnostics known. No independent data or publication in this experiment.",
+  "data_receipt_sha256": "77dca95b52ef1f72d21db268e1fbd8b2d75448f3e3bd1d438092616f0e5f78f5",
+  "preflight_sha256": "0a87ae856331037275cb9366600bdc3d4b10877427a6b35896a2b84387a8b203",
+  "sources_sha256": {
+    "build_difference_v2.py": "5a45b8401b9a759a011a53fc464b59a247cde7723404fadcf92da601df94c175",
+    "build_difference_v3.py": "3f0fb9313da02ff8eb88578a2284a94c59afdddcc9733ee5109410e05c001fd3",
+    "build_gap_dev.py": "91f41eaf7bde128bd9bf67a897a0f7c14e02bfac405318a00adf848464a1462c",
+    "build_point_dev.py": "bc3f3bb5365137bac9aaabf97086ee14d52aae1e1a4bab3b39e9b0a7213694a2",
+    "build_point_train.py": "77ba13462f1f4535231a456d2228ab647c2468d663de75314fa3abeaa78cf751",
+    "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+    "compare_release.py": "388f32151630f35e02d9b8cf2e72b8e344c6111ff3323bff3ee3af1edac63d90",
+    "difference-protocol-v2.json": "f83790e6fd237e6cf0574753ab545e92c2a1da7a8bdb52233bea5533903be6f9",
+    "difference-protocol-v3.json": "396e4c769111cd47e782415fda892f7be29831a1b7b60de51f7079b3f2fedef5",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "point-protocol.json": "055795aeec9489b06f527339ca4136eefb0941bb7f924032489cce20fb90bd00",
+    "point_metrics.py": "4949a332d6fa04aeed8e9474f3e7a5bf7e9220ecb723b8f463ecaecfd1fbb11d",
+    "preflight_point_train.py": "afade7b1562cd8f093ad91a6f1b80ff6e3f970b5d2bb500ececd9bb3727aff8f",
+    "release-protocol-v1.json": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "run_development_v3.py": "6ae439043286da561bf901667dec2e482b014ed595f87a0bb6fc835d5cb3e57f",
+    "run_point_dev.py": "808af8b65c073c61abc9343a298d896d9e3d0abea264a2885ce780a66fef8083",
+    "run_point_training.py": "aff84c233061e60db57b18d358d7b649b102acb8c2d9f81f0fc9d54ea612862f",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf",
+    "score_offgrid_difference.py": "5f3cc6bbb85b9c872ff1c5a964802c84b90165ee0acf20f84a2c676dea25d7ea",
+    "score_point_dev.py": "222c5a6d77e30017007c830f863d9469c71a72fe6ffc8a1964b487788fe3eec9",
+    "select_difference_v3.py": "4f8d0c154008e84cc625c2e375c69b620f1c8b9febf16030ac40d0a69760f7d0",
+    "select_lr_study.py": "41bde949e7a63cb20f2c47d7f94b0adf0f22af5b9b71cf61d51edaa0c42440a7",
+    "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3"
+  },
+  "training": {
+    "order": [
+      "palette",
+      "distractor"
+    ],
+    "steps": 192,
+    "seed": 608,
+    "lr": 5e-07,
+    "initial_sha256": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2",
+    "manifest_sha256": {
+      "palette": "1b843f193d937b2851f1de77f445723e09f9caa643a23ce1adb494c5b6ee52c7",
+      "distractor": "d379cb94174959ede41237aeb5d94dec2fa39188a35f59ac915069ec85ed89fb"
+    },
+    "design": "Sixteen new four-chart training scenes, three axis-only for every one annotated scene. Same high/low reads and direct targets. Bit 1 moves the target. Bit 2 changes only color in palette or only a non-target value in distractor. Compare within this study, not vs the older mixed-task training pool.",
+    "archived_parts": "Join each arm's four numbered 48-row UTF-8 JSONL parts in ascending order with no extra separator."
+  },
+  "panels": {
+    "dev": {
+      "receipt_sha256": "e2be17331188f6af4cbd07c75dce2f54d8aaa32b164076344a4ddc53b50d806d",
+      "predictions_sha256": "3a2f16444793f825df8b6d5faf6655ee602b43475dd10dc17ddbbee22888425a"
+    },
+    "points": {
+      "receipt_sha256": "79773a631ed040e819e1289e2c0183ce4567b883f87ae4ef4df2c7ebd2b7df4b",
+      "predictions_sha256": "c71be4d74204ed0469a50e2a29571973360c6f0b4e50589d5fdc6bda37ff9f30"
+    }
+  },
+  "selection": "Use the original seven development minima on the same v3 primary set vs base and rank eligible arms by the fixed v2 order, stable tie break palette first. If neither passes, no selection. No independent evaluation.",
+  "diagnostics": "Report point panel separately using the original scorer and 8 paired scenes. Report fully correct axis-only probe pairs, individual probes, both correct on distractor edits, exact changes on target edits, raw JSON and unit counts. Inspect direct gains and losses by ID vs base and palette. Fewer changed responses without new correct replies or with probe regression cannot establish improvement. Diagnostic panel never affects ranking."
+}

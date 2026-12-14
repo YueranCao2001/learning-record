@@ -1,0 +1,857 @@
+{
+  "python": "3.12.14",
+  "pillow": "13.0.0",
+  "font_sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+  "sources_sha256": {
+    "build_point_train.py": "77ba13462f1f4535231a456d2228ab647c2468d663de75314fa3abeaa78cf751",
+    "build_point_dev.py": "bc3f3bb5365137bac9aaabf97086ee14d52aae1e1a4bab3b39e9b0a7213694a2",
+    "build_gap_dev.py": "91f41eaf7bde128bd9bf67a897a0f7c14e02bfac405318a00adf848464a1462c",
+    "build_difference_v3.py": "3f0fb9313da02ff8eb88578a2284a94c59afdddcc9733ee5109410e05c001fd3",
+    "build_difference_v2.py": "5a45b8401b9a759a011a53fc464b59a247cde7723404fadcf92da601df94c175",
+    "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf"
+  },
+  "files_sha256": {
+    "palette.jsonl": "1b843f193d937b2851f1de77f445723e09f9caa643a23ce1adb494c5b6ee52c7",
+    "distractor.jsonl": "d379cb94174959ede41237aeb5d94dec2fa39188a35f59ac915069ec85ed89fb"
+  },
+  "seed": 121419,
+  "scenes": [
+    {
+      "scene_id": "train-point-01",
+      "chart_type": "bar",
+      "layout": {
+        "family": "pt-train-bar-10-labels",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": true,
+        "left_title": true,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-pens",
+        "title": "各类笔的领用量",
+        "unit": "支",
+        "labels": [
+          "钢笔",
+          "毛笔",
+          "铅笔",
+          "彩笔",
+          "水笔"
+        ]
+      },
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "original": [
+        32,
+        28,
+        37,
+        67,
+        11
+      ],
+      "target_role": "high",
+      "target_shift": 17,
+      "distractor_shift": 17,
+      "color": "#1B617C",
+      "alternate": "#8D4056"
+    },
+    {
+      "scene_id": "train-point-02",
+      "chart_type": "bar",
+      "layout": {
+        "family": "pt-train-bar-10-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": false,
+        "left_title": true,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-jam",
+        "title": "各款果酱的装瓶量",
+        "unit": "瓶",
+        "labels": [
+          "蓝莓",
+          "青梅",
+          "树莓",
+          "金橘",
+          "黄桃"
+        ]
+      },
+      "indices": [
+        1,
+        4,
+        3
+      ],
+      "original": [
+        68,
+        47,
+        32,
+        33,
+        44
+      ],
+      "target_role": "high",
+      "target_shift": 17,
+      "distractor_shift": -17,
+      "color": "#8D4056",
+      "alternate": "#1B617C"
+    },
+    {
+      "scene_id": "train-point-03",
+      "chart_type": "bar",
+      "layout": {
+        "family": "pt-train-bar-10-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": false,
+        "left_title": true,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-jars",
+        "title": "各类容器的回收量",
+        "unit": "个",
+        "labels": [
+          "瓦罐",
+          "铁桶",
+          "竹篮",
+          "纸筒",
+          "瓷缸"
+        ]
+      },
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "original": [
+        48,
+        41,
+        16,
+        17,
+        54
+      ],
+      "target_role": "low",
+      "target_shift": -19,
+      "distractor_shift": 19,
+      "color": "#1B617C",
+      "alternate": "#8D4056"
+    },
+    {
+      "scene_id": "train-point-04",
+      "chart_type": "bar",
+      "layout": {
+        "family": "pt-train-bar-10-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": false,
+        "left_title": true,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-tea",
+        "title": "各类茶叶的包装量",
+        "unit": "盒",
+        "labels": [
+          "龙井",
+          "白毫",
+          "岩茶",
+          "红茶",
+          "普洱"
+        ]
+      },
+      "indices": [
+        4,
+        0,
+        2
+      ],
+      "original": [
+        46,
+        33,
+        37,
+        19,
+        48
+      ],
+      "target_role": "low",
+      "target_shift": -15,
+      "distractor_shift": -15,
+      "color": "#8D4056",
+      "alternate": "#1B617C"
+    },
+    {
+      "scene_id": "train-point-05",
+      "chart_type": "bar",
+      "layout": {
+        "family": "pt-train-bar-20-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": false,
+        "left_title": true,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-lamps",
+        "title": "各类灯具的入库量",
+        "unit": "件",
+        "labels": [
+          "吊灯",
+          "台灯",
+          "壁灯",
+          "筒灯",
+          "射灯"
+        ]
+      },
+      "indices": [
+        4,
+        3,
+        1
+      ],
+      "original": [
+        28,
+        24,
+        84,
+        66,
+        85
+      ],
+      "target_role": "high",
+      "target_shift": 24,
+      "distractor_shift": 24,
+      "color": "#1B617C",
+      "alternate": "#8D4056"
+    },
+    {
+      "scene_id": "train-point-06",
+      "chart_type": "bar",
+      "layout": {
+        "family": "pt-train-bar-20-labels",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": true,
+        "left_title": true,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-greens",
+        "title": "各类蔬菜的配送量",
+        "unit": "箱",
+        "labels": [
+          "菠菜",
+          "豆角",
+          "萝卜",
+          "白菜",
+          "西芹"
+        ]
+      },
+      "indices": [
+        1,
+        2,
+        0
+      ],
+      "original": [
+        103,
+        81,
+        72,
+        63,
+        85
+      ],
+      "target_role": "high",
+      "target_shift": 26,
+      "distractor_shift": -26,
+      "color": "#8D4056",
+      "alternate": "#1B617C"
+    },
+    {
+      "scene_id": "train-point-07",
+      "chart_type": "bar",
+      "layout": {
+        "family": "pt-train-bar-20-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": false,
+        "left_title": true,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-stones",
+        "title": "各类矿物的展品数",
+        "unit": "块",
+        "labels": [
+          "萤石",
+          "云母",
+          "石英",
+          "方解石",
+          "石膏"
+        ]
+      },
+      "indices": [
+        4,
+        0,
+        1
+      ],
+      "original": [
+        125,
+        76,
+        75,
+        83,
+        131
+      ],
+      "target_role": "low",
+      "target_shift": -38,
+      "distractor_shift": 38,
+      "color": "#1B617C",
+      "alternate": "#8D4056"
+    },
+    {
+      "scene_id": "train-point-08",
+      "chart_type": "bar",
+      "layout": {
+        "family": "pt-train-bar-20-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": false,
+        "left_title": true,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-hats",
+        "title": "不同帽款的备货量",
+        "unit": "顶",
+        "labels": [
+          "草帽",
+          "棒球帽",
+          "渔夫帽",
+          "礼帽",
+          "贝雷帽"
+        ]
+      },
+      "indices": [
+        4,
+        2,
+        3
+      ],
+      "original": [
+        137,
+        89,
+        123,
+        106,
+        139
+      ],
+      "target_role": "low",
+      "target_shift": -37,
+      "distractor_shift": -37,
+      "color": "#8D4056",
+      "alternate": "#1B617C"
+    },
+    {
+      "scene_id": "train-point-09",
+      "chart_type": "line",
+      "layout": {
+        "family": "pt-train-line-10-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": false,
+        "left_title": false,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-rain",
+        "title": "各月份借出的雨伞数",
+        "unit": "把",
+        "labels": [
+          "三月",
+          "四月",
+          "五月",
+          "六月",
+          "七月"
+        ]
+      },
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "original": [
+        22,
+        48,
+        41,
+        51,
+        58
+      ],
+      "target_role": "high",
+      "target_shift": 18,
+      "distractor_shift": 18,
+      "color": "#8D4056",
+      "alternate": "#1B617C"
+    },
+    {
+      "scene_id": "train-point-10",
+      "chart_type": "line",
+      "layout": {
+        "family": "pt-train-line-10-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": false,
+        "left_title": false,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-birds",
+        "title": "各观测日记录的鸟巢数",
+        "unit": "个",
+        "labels": [
+          "周一",
+          "周二",
+          "周三",
+          "周四",
+          "周五"
+        ]
+      },
+      "indices": [
+        4,
+        3,
+        2
+      ],
+      "original": [
+        49,
+        44,
+        64,
+        37,
+        41
+      ],
+      "target_role": "high",
+      "target_shift": 11,
+      "distractor_shift": -11,
+      "color": "#1B617C",
+      "alternate": "#8D4056"
+    },
+    {
+      "scene_id": "train-point-11",
+      "chart_type": "line",
+      "layout": {
+        "family": "pt-train-line-10-labels",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": true,
+        "left_title": false,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-park",
+        "title": "游园沿途各处的打卡量",
+        "unit": "人",
+        "labels": [
+          "月洞门",
+          "雪松林",
+          "听雨阁",
+          "迎春桥",
+          "锦鲤池"
+        ]
+      },
+      "indices": [
+        0,
+        4,
+        2
+      ],
+      "original": [
+        64,
+        57,
+        12,
+        39,
+        56
+      ],
+      "target_role": "low",
+      "target_shift": -12,
+      "distractor_shift": 12,
+      "color": "#8D4056",
+      "alternate": "#1B617C"
+    },
+    {
+      "scene_id": "train-point-12",
+      "chart_type": "line",
+      "layout": {
+        "family": "pt-train-line-10-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 10,
+        "top_tick": 80,
+        "annotate": false,
+        "left_title": false,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-parcels",
+        "title": "各时刻的快递签收量",
+        "unit": "件",
+        "labels": [
+          "八时",
+          "十时",
+          "十二时",
+          "十四时",
+          "十六时"
+        ]
+      },
+      "indices": [
+        0,
+        4,
+        3
+      ],
+      "original": [
+        32,
+        48,
+        54,
+        38,
+        28
+      ],
+      "target_role": "low",
+      "target_shift": -16,
+      "distractor_shift": -16,
+      "color": "#1B617C",
+      "alternate": "#8D4056"
+    },
+    {
+      "scene_id": "train-point-13",
+      "chart_type": "line",
+      "layout": {
+        "family": "pt-train-line-20-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": false,
+        "left_title": false,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-books",
+        "title": "各学年的新书采购量",
+        "unit": "册",
+        "labels": [
+          "2015年",
+          "2016年",
+          "2017年",
+          "2018年",
+          "2019年"
+        ]
+      },
+      "indices": [
+        1,
+        3,
+        0
+      ],
+      "original": [
+        86,
+        78,
+        101,
+        59,
+        77
+      ],
+      "target_role": "high",
+      "target_shift": 21,
+      "distractor_shift": 21,
+      "color": "#8D4056",
+      "alternate": "#1B617C"
+    },
+    {
+      "scene_id": "train-point-14",
+      "chart_type": "line",
+      "layout": {
+        "family": "pt-train-line-20-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": false,
+        "left_title": false,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-races",
+        "title": "各组次的参赛人数",
+        "unit": "人",
+        "labels": [
+          "一组",
+          "二组",
+          "三组",
+          "四组",
+          "五组"
+        ]
+      },
+      "indices": [
+        3,
+        1,
+        2
+      ],
+      "original": [
+        105,
+        38,
+        104,
+        42,
+        117
+      ],
+      "target_role": "high",
+      "target_shift": 23,
+      "distractor_shift": -23,
+      "color": "#1B617C",
+      "alternate": "#8D4056"
+    },
+    {
+      "scene_id": "train-point-15",
+      "chart_type": "line",
+      "layout": {
+        "family": "pt-train-line-20-axis",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": false,
+        "left_title": false,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-rail",
+        "title": "沿线各站的换票量",
+        "unit": "张",
+        "labels": [
+          "枫林站",
+          "金山站",
+          "云峰站",
+          "白泉站",
+          "玉河站"
+        ]
+      },
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "original": [
+        97,
+        133,
+        118,
+        39,
+        121
+      ],
+      "target_role": "low",
+      "target_shift": -27,
+      "distractor_shift": 27,
+      "color": "#8D4056",
+      "alternate": "#1B617C"
+    },
+    {
+      "scene_id": "train-point-16",
+      "chart_type": "line",
+      "layout": {
+        "family": "pt-train-line-20-labels",
+        "size": [
+          784,
+          504
+        ],
+        "plot": [
+          104,
+          128,
+          736,
+          416
+        ],
+        "step": 20,
+        "top_tick": 160,
+        "annotate": true,
+        "left_title": false,
+        "background": "#FBFBFE"
+      },
+      "source": {
+        "group": "pt-craft",
+        "title": "各课次制作的纸鹤数",
+        "unit": "只",
+        "labels": [
+          "第一课",
+          "第二课",
+          "第三课",
+          "第四课",
+          "第五课"
+        ]
+      },
+      "indices": [
+        4,
+        0,
+        1
+      ],
+      "original": [
+        108,
+        96,
+        116,
+        23,
+        126
+      ],
+      "target_role": "low",
+      "target_shift": -24,
+      "distractor_shift": -24,
+      "color": "#1B617C",
+      "alternate": "#8D4056"
+    }
+  ],
+  "prompts": {
+    "difference": "按图中数据，{high}比{low}多出多少{unit}？",
+    "read": "请读出图中{high}的数值，单位为{unit}。"
+  },
+  "main_per_arm": 64,
+  "reads_per_arm": 128,
+  "variant_bits": [
+    "target_changed",
+    "palette_or_distractor_changed"
+  ],
+  "intersections_with_previous_train_dev": {
+    "labels": 0,
+    "title": 0,
+    "image_sha256": 0,
+    "question": 0,
+    "source_group": 0,
+    "template_family": 0,
+    "values": 0
+  }
+}
