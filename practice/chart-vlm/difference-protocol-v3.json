@@ -1,0 +1,34 @@
+{
+  "protocol": "chart-vlm-difference-v3-dev",
+  "registered_on": "2026-12-14",
+  "scope": "Training and development only. No v3 model outputs observed at registration.",
+  "input_freeze_sha256": "476d006673c4763549ab44a6e95266b02a969facb0414805c90b8d05b7462df8",
+  "training": {
+    "seed": 608,
+    "steps": 192,
+    "lr": 0.0000125,
+    "order": ["original", "reinforced", "control", "operands"],
+    "settings": "Each run starts from the same pinned base and LoRA initialization. Use the frozen train_lora.py defaults except steps, seed and constant learning rate as specified.",
+    "manifest_sha256": {
+      "original": "46a4d6b8cfde3302da957086c70f68dc61ade8aef34e61a45ddb93bc65349921",
+      "reinforced": "a85ffd1896c2dcaad564275e13ebb409f862e31ecd6547ba1f6646d3550ec08b",
+      "control": "69b610533bb6fd68a16aa955976856297e5d20b749d866a49c9ee5202e07dfde",
+      "operands": "c0b5e63edcc07252e1aab4a36fb4941e2ea0d6a0d645c88984e250b7e0ed8787"
+    },
+    "comparisons": {
+      "original_vs_reinforced": "Two passes each over the 96 rows of the original and v2 pools. Compare equal updates and report token counts separately.",
+      "control_vs_operands": "One pass each over v3. Identical main questions, image order and total supervised tokens. Vary whether the two auxiliary reads target other points or the operands."
+    }
+  },
+  "development": {
+    "combined_sha256": "fdb5b11006eb9fbb6a9e99d4b9bc5514a132edc5d56ad5e7ec5561e5b3cfeec8",
+    "main": 24,
+    "probes": 24,
+    "axis_only_difference": 6,
+    "reference": "One base run and one run per trained adapter. Same frozen greedy runner and formatter. Never replace a direct answer by subtraction.",
+    "eligibility": "Require all seven minimum_formatted_deltas from difference-protocol-v2.json on dev relative to the base. The nine original release gates apply only on independent evaluation.",
+    "selection": "Rank eligible adapters using selection.order_descending from difference-protocol-v2.json, then earlier training.order. Report the full dev ranking separately. If no adapter qualifies, select none and keep the new holdout unused.",
+    "evidence": "Recompute from raw predictions and verify both adapter files against training and inference receipts. Record both directions of per-case changes and affected pair IDs."
+  },
+  "release": "No release at this stage. Preserve the independent 9 + 7 gates, replay and private Hub reload requirements."
+}
