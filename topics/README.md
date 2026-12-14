@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 14 日的 v2 候选未改善无标注差值，单点读数退化。v3 数据已冻结，下一步对照练习目标点和非目标点的效果。[阶段报告](../practice/chart-vlm/stage-report.md) · [实验记录](../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
+中文图表理解与视觉语言模型微调进行中。12 月 14 日完成 v3 四组 LoRA 训练和开发筛选，直接差值均低于基座，保留新留出集。[阶段报告](../practice/chart-vlm/stage-report.md) · [实验记录](../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
 
 ## 已收尾的实践阶段
 
