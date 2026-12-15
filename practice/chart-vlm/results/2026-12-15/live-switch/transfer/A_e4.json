@@ -1,0 +1,25 @@
+{
+ "model": "A_e4",
+ "cases_sha256": "be3d1c4bc18780ee47dfaaac632e961501a648cf0e7afe9a20839261695cbc6a",
+ "script_sha256": "72fed0162027afc2823037f4654b5bf7832d6c0e10e97bdacbe29ed5364f1b75",
+ "switch_sha256": "0e11804e2128e04e1a2824b3443ac6caccccf77bfaefcc85cbb8d53bf21f5767",
+ "generation": {
+  "do_sample": false,
+  "use_model_defaults": false,
+  "max_new_tokens": 64,
+  "system_prompt": "根据图表回答问题。只输出一个 JSON 对象，包含 answer 和 unit 两个键。数值答案用整数，类别答案用图上的原文字符串。数值的单位使用图中的中文单位；类别答案的 unit 为 null。不要添加 Markdown 围栏或解释。"
+ },
+ "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "adapter": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "fdc35b46d36cfd7d00908b561cfb19649a2218ce6179ff7e163840836d53c20a"
+ },
+ "n": 32,
+ "scenes": [
+  "train-point-04",
+  "train-point-08",
+  "train-point-10",
+  "train-point-14"
+ ],
+ "rows_sha256": "80b578c99e84fd914b35db712b50092ebc0c1e5dbb8387cb7a8ce66aec511451"
+}

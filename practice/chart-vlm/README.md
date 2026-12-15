@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 15 日复查 8 个场景的读数。排除雨伞图后，固定整数开头时三份模型各答对 12/56，原自由回答均为 9/56。仅增加格式提示让基座退至 6/56。保留原提示，最近一次开发筛选为 5/7，独立验收集继续封存。[当日记录](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#29-整数开头的优势只出现在雨伞图上吗) · [复现步骤](openings-study.md) · [主要结果](results/2026-12-15/openings/scores/summary.json) · [上轮交换训练](mirror-study.md)
+**项目进行中。** 12 月 15 日实测只改一次引号。排除雨伞图，覆盖四种开头后三份模型各读对 12/56。补测中 A 组新增一次固定点误变。保留原推理方式，最近一次正式开发筛选为 5/7，独立验收集继续封存。[当日记录](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#32-实际解码能复现离线估算吗) · [复现步骤](live-switch-study.md) · [补测结果](results/2026-12-15/live-switch/scores/transfer.json) · [上轮格式实验](openings-study.md)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
