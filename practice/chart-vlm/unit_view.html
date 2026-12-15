@@ -1,0 +1,130 @@
+<div id="unit-shift-view" style="display:grid;gap:12px;min-width:0">
+  <style>
+    #unit-shift-view .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #unit-shift-view figure {margin:0;min-width:0;display:grid;gap:5px}
+    #unit-shift-view .chart {display:block;width:100%;height:auto;aspect-ratio:812/524}
+    #unit-shift-view .detail {position:relative;overflow:hidden;aspect-ratio:96/36}
+    #unit-shift-view .detail img {position:absolute;max-width:none;height:auto;image-rendering:pixelated}
+    #unit-shift-view .detail::after {content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--viz-series-2,Highlight)}
+    #unit-shift-view .val {display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:end}
+    #unit-shift-view .loss {color:var(--red)}
+    #unit-shift-view .truth {font-weight:500}
+    #unit-shift-view .cap {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+    @media(max-width:520px){
+      #unit-shift-view .pair {grid-template-columns:minmax(0,1fr)}
+      #unit-shift-view .val {gap:2px}
+    }
+  </style>
+  <h3>移动一个数据点后，读数和差值怎么变</h3>
+  <div class="viz-controls">
+    <label class="form-label">图表<select class="form-select" id="unit-scene"></select></label>
+    <label class="form-label">对照条件<select class="form-select" id="unit-pair"></select></label>
+  </div>
+  <div aria-live="polite" id="unit-caption" class="cap tabular-nums"></div>
+  <div class="pair">
+    <figure>
+      <figcaption class="cap"><span>移动前</span><span class="text-small" id="unit-left"></span></figcaption>
+      <img class="chart" alt="">
+      <div class="detail"><img alt=""></div>
+    </figure>
+    <figure>
+      <figcaption class="cap"><span>移动后</span><span class="text-small" id="unit-right"></span></figcaption>
+      <img class="chart" alt="">
+      <div class="detail"><img alt=""></div>
+    </figure>
+  </div>
+  <div id="unit-focus" class="text-small"></div>
+  <div class="table-responsive">
+    <table class="table table-sm tabular-nums" aria-label="前后图的独立单问与直接差值">
+      <thead><tr><th scope="col">前 → 后</th><th scope="col" class="text-end"></th><th scope="col" class="text-end"></th><th scope="col" class="text-end">直接差值</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="text-small">× 答错　— 无有效读数　·　差值由模型独立作答</div>
+  <script type="application/json" id="unit-data">__UNIT_PAYLOAD__</script>
+  <script>
+  (() => {
+    const root = document.getElementById("unit-shift-view")
+    const find = selector => root.querySelector(selector)
+    const data = JSON.parse(find("#unit-data").textContent)
+    const scenes = find("#unit-scene"), pair = find("#unit-pair")
+    const columns = root.querySelectorAll("thead th")
+    const figures = root.querySelectorAll("figure")
+    const models = [["truth","真值"],["base","基座"],["space","原步长"],["unit","小步长"]]
+    for (const [id,s] of Object.entries(data)) scenes.add(new Option(s.name,id))
+    const loadPairs = () => {
+      pair.replaceChildren()
+      for (const [id,p] of Object.entries(data[scenes.value].pairs)) pair.add(new Option(p.label,id))
+    }
+    function show() {
+      const s=data[scenes.value], p=s.pairs[pair.value], [a,b]=p.ids.map(k => s.images[k])
+      const idx=p.index
+      const dy=b.y[idx]-a.y[idx], x=s.x[idx], y=a.y[idx]
+      const caption=find("#unit-caption")
+      caption.replaceChildren()
+      for (const label of [s.labels[idx]+"　"+a.v[idx]+" → "+b.v[idx]+" "+s.unit,
+                           (dy>0?"下移 ":"上移 ")+Math.abs(dy)+" 像素"]) {
+        const span=document.createElement("span")
+        span.textContent=label
+        caption.append(span)
+      }
+      for (const [i,r] of [a,b].entries()) {
+        const f=figures[i], picture=f.querySelector(".chart"), lens=f.querySelector(".detail img")
+        picture.alt=s.name+"，"+s.labels[idx]+r.v[idx]+s.unit
+        picture.src=r.src
+        f.querySelector("figcaption span:last-child").textContent=p.ids[i]
+        const moved=p.kind==="distractor"
+        const cx=moved?s.x[s.target]:x, cy=moved?a.y[s.target]:y
+        lens.alt=s.labels[moved?s.target:idx]+"局部放大"
+        lens.style.width=(812/96*100)+"%"
+        lens.style.left=((48-cx)/96*100)+"%"
+        lens.style.top=((18-cy)/36*100)+"%"
+        lens.src=r.src
+      }
+      find("#unit-focus").textContent="同区域放大 · "+s.labels[s.target]+"　虚线为原图"+(s.chart==="bar"?"柱顶":"点心")+"位置"
+      columns[1].textContent=s.labels[s.target]
+      columns[2].textContent=s.labels[s.fixed]
+      const body=find("tbody")
+      body.replaceChildren()
+      for (const [key,label] of models) {
+        const tr=body.insertRow(), th=document.createElement("th")
+        th.scope="row"
+        th.textContent=label
+        tr.append(th)
+        if (key==="truth") tr.className="truth"
+        for (let j=0;j<3;j++) {
+          const td=tr.insertCell(), wrap=document.createElement("span")
+          td.className="text-end"
+          wrap.className="val"
+          for (let i=0;i<2;i++) {
+            const v=p[key][i][j], cell=document.createElement("span")
+            const wrong=v!==p.truth[i][j]
+            if (i) wrap.append("→")
+            if (wrong) cell.className="loss"
+            cell.textContent=v===null?"—":String(v)+(wrong?"×":"")
+            wrap.append(cell)
+          }
+          td.append(wrap)
+        }
+      }
+    }
+    function update() {
+      show()
+      window.openai?.setWidgetState?.({modelContent:{scene:scenes.value,pair:pair.value},privateContent:null}).catch(()=>{})
+    }
+    function apply(state) {
+      const value=state?.modelContent
+      scenes.value=Object.hasOwn(data,value?.scene)?value.scene:Object.keys(data)[0]
+      loadPairs()
+      if (Object.hasOwn(data[scenes.value].pairs,value?.pair)) pair.value=value.pair
+      show()
+    }
+    scenes.onchange=()=>{ const last=pair.value; loadPairs(); pair.value=last; update() }
+    pair.onchange=update
+    window.addEventListener("openai:set_globals",ev=>{
+      if (ev.detail?.globals && "widgetState" in ev.detail.globals) apply(ev.detail.globals.widgetState)
+    })
+    apply(window.openai?.widgetState)
+  })()
+  </script>
+</div>

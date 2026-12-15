@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 15 日两组新 LoRA 在原开发集分别通过 5/7 项。额外无标注图上，补空格并监督完整回答的单点正确数为 8/32，基座为 7/32，直接差值都是 2/16。没有选出候选，新独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [等尺寸图像](#12-月-15-日等尺寸图像对照) · [本次训练](#12-月-15-日数字监督对照) · [原开发筛选](results/2026-12-15/numeric/scores/selection.json)
+**项目进行中。** 12 月 15 日小位移训练未达标。原开发筛选通过 5/7，原有无标注图上的单点读数从上轮 8/32 降至 5/32。保留上轮完整回答监督方案作为对照，新独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [单点移动与逐图复核](#12-月-15-日单点移动一个单位) · [最新筛选](results/2026-12-15/unit-shift/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -704,6 +704,74 @@ try {
 ```
 
 最后的追踪只适用于四组产生相同 12 道数值错题的本次结果。如果新训练改变了错误集合或对应词元序列，脚本会停止。应先独立检查新筛选结果，再定义可比样本。
+
+## 12 月 15 日单点移动一个单位
+
+[当天笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#12-只移动一个目标点) · [预先登记的方案](https://github.com/YueranCao2001/learning-record/commit/c9fa1095ad878f78f95364217af7115ce37a1f36) · [原开发筛选](results/2026-12-15/unit-shift/scores/selection.json) · [小位移汇总](results/2026-12-15/unit-shift/scores/micro.json)
+
+### 如何复核
+
+在仓库根目录执行。只核对训练日志、图像指纹、回执和评分时，Python 标准库即可。重建真值所需的场景说明、题目和原始预测均已归档。仓库中不包含模型权重或 PNG 文件。
+
+```powershell
+$project = 'practice/chart-vlm'
+$archive = "$project/results/2026-12-15/unit-shift"
+python -B -m unittest discover -s $project -p 'test_unit_shift*.py'
+if ($LASTEXITCODE -ne 0) { throw 'Unit shift tests failed' }
+python -B "$project/score_unit_shift.py" --root $archive --replay
+if ($LASTEXITCODE -ne 0) { throw 'Score replay failed' }
+```
+
+| 要检查的内容 | 入口与判断 |
+| --- | --- |
+| 训练只改变哪些图 | [生成器](build_unit_shift.py)从原场景重建 64 张训练图与 48 张诊断图。每个点都在 PNG 上核对柱顶或圆心坐标，原始锚点另核对整图 SHA-256。[坐标与清单](results/2026-12-15/unit-shift/inputs.json) 中的 `dy` 按屏幕坐标记录，负数表示上移 |
+| 目标读数、另一读数、直接差值 | 分别查看[基座](results/2026-12-15/unit-shift/scores/base-pairs.jsonl)、[大步长](results/2026-12-15/unit-shift/scores/space-pairs.jsonl)、[小步长](results/2026-12-15/unit-shift/scores/unit-pairs.jsonl)。每行的 `truth` 和 `observed` 各有前后两行，每行三列依次按这三个量排列，无效值为 `null` |
+| 题号与对照关系 | `unit-dev` 末两位的首位为 0、1、2 时分别表示锚点、差值扩大 1、缩小 1。第二位标识无关点是否已移动。按 [EDGES](unit_shift_metrics.py) 配对。通用评分器使用的 `pair_id` 仅为满足每组两题的结构检查，不用于计算上述对照 |
+| 是否能选权重 | [原开发题](results/2026-12-15/unit-shift/scores/dev.jsonl)按照原有 7 项规则筛选。旧的[大位移图](results/2026-12-15/unit-shift/scores/points.jsonl)与小位移的[差值](results/2026-12-15/unit-shift/scores/micro-main.jsonl)、[单点](results/2026-12-15/unit-shift/scores/micro-probes.jsonl)只用于诊断 |
+
+### 逐图查看
+
+沿用[渲染环境](#重建输入与逐图查看)，指定 `$font`、`$renderPython` 及新的工作目录 `$study`。查看全部 56 对图只需要重绘输入，无需 GPU。页面直接嵌入原始 PNG、同位置放大区域和三组真实回答。运行前会核对每幅图的指纹及全部评分文件。
+
+```powershell
+& $renderPython -B "$project/build_unit_shift.py" --font $font --output "$study/data"
+if ($LASTEXITCODE -ne 0) { throw 'Failed to reconstruct charts' }
+if ((Get-FileHash "$study/data/inputs.json").Hash -ne (Get-FileHash "$archive/inputs.json").Hash) { throw 'Image receipt mismatch' }
+python -B "$project/make_unit_view.py" --root $archive --fixtures "$study/data/micro" --output "$study/compare.html"
+if ($LASTEXITCODE -ne 0) { throw 'View check failed' }
+```
+
+### 本地训练与推理
+
+保持上一节的 `$data/dev`、`$panel`、离线快照和模型环境。此处 `$n/train/space` 为已通过指纹验证的上轮完整回答监督对照，重跑无需训练第二份对照。使用上述新建目录，先训练，再按三个面板生成。训练脚本会在首次更新前校验初始化，并逐题检查顺序、输入长度和监督标签。
+
+```powershell
+$previousPath = $env:PYTHONPATH
+try {
+    if ($visionDeps) { $env:PYTHONPATH = $visionDeps }
+    & $modelPython -B "$project/audit_unit_pixels.py" --data "$study/data/micro" --model-snapshot $snapshot --output "$study/pixels.json"
+    if ($LASTEXITCODE -ne 0) { throw 'Processor audit failed' }
+    & $modelPython -B "$project/train_unit_shift.py" --model-snapshot $snapshot --manifest "$study/data/train/combined.jsonl" --output "$study/train/unit"
+    if ($LASTEXITCODE -ne 0) { throw 'Training failed' }
+    foreach ($split in @('dev','points','micro')) {
+        $src = if ($split -eq 'dev') { "$data/dev" } elseif ($split -eq 'points') { $panel } else { "$study/data/micro" }
+        $models = if ($split -eq 'micro') { @('unit','base','space') } else { 'unit' }
+        foreach ($model in $models) {
+            $extras = @()
+            if ($model -eq 'unit') { $extras = @('--adapter', "$study/train/unit/adapter") }
+            if ($model -eq 'space') { $extras = @('--adapter', "$n/train/space/adapter") }
+            & $modelPython -B "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$src/combined.jsonl" --output "$study/$split/$model" @extras
+            if ($LASTEXITCODE -ne 0) { throw "Failed on $split $model" }
+        }
+    }
+} finally {
+    $env:PYTHONPATH = $previousPath
+}
+python -B "$project/score_unit_shift.py" --root $study
+if ($LASTEXITCODE -ne 0) { throw 'Run verification failed' }
+```
+
+重算归档只验证已保存的证据。重新训练时另检查本地 adapter 文件与推理回执是否一致。小位移图和原面板共用 16 张锚点图，三组模型每组 48 条回答都要在两个面板完全一致，才接受配对统计。
 
 ## 首阶段原定计划
 

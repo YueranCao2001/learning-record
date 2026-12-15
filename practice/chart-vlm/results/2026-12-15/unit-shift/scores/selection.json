@@ -1,0 +1,825 @@
+{
+ "scope": "Original v3 dev only. Other panels are diagnostic.",
+ "protocol_sha256": "4fd56f55c1c8ef5f253cb1290a5ae401a2bbf250a940eaa1968f8556a23697c6",
+ "scorer_sha256": "ec8791b97349aa8487e192f03caff2b10305676c48288cf84d8ede1c23da2ecd",
+ "training": {
+  "unit": {
+   "range": [
+    2,
+    20
+   ],
+   "distinct": 15,
+   "one_digit": 42,
+   "frequencies": {
+    "2": 2,
+    "3": 4,
+    "4": 10,
+    "5": 8,
+    "6": 2,
+    "7": 6,
+    "8": 6,
+    "9": 4,
+    "10": 2,
+    "15": 2,
+    "16": 4,
+    "17": 2,
+    "18": 2,
+    "19": 6,
+    "20": 4
+   }
+  },
+  "space": {
+   "range": [
+    2,
+    53
+   ],
+   "distinct": 23,
+   "one_digit": 22,
+   "frequencies": {
+    "2": 2,
+    "3": 2,
+    "4": 8,
+    "6": 2,
+    "7": 4,
+    "8": 2,
+    "9": 2,
+    "15": 4,
+    "16": 2,
+    "17": 2,
+    "18": 2,
+    "19": 4,
+    "20": 6,
+    "21": 2,
+    "25": 2,
+    "26": 2,
+    "27": 2,
+    "35": 2,
+    "40": 2,
+    "42": 4,
+    "43": 2,
+    "44": 2,
+    "53": 2
+   }
+  },
+  "unit_tokens": 2294,
+  "space_tokens": 2310,
+  "changed_images": 32,
+  "changed_answers": 64,
+  "unit_receipt": "30e3e74aa41e0cd35d8b6acf32fb0db43f5db49d6d6f1b1d06ff6a69cd2f43ca",
+  "space_receipt": "f32fd317d81d3131ba7ba7674de6783f48f1450f95291be829980621de1ef973",
+  "unit_adapter": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "71d8ccd9f257f2e7a0d36953da7213eb09c5fe0c95eedca8ab99f3b215f9136a"
+  },
+  "space_adapter": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "70dc43df40380639788e60ced28c0876e40e53c412e3c9040a6bd2fdcbcaf8dc"
+  }
+ },
+ "rank_fields": [
+  "formatted.axis_only_difference.strict_correct",
+  "formatted.difference.strict_correct",
+  "formatted.read.strict_correct",
+  "formatted.probes.strict_correct",
+  "formatted.all.strict_correct",
+  "raw.all.strict_correct"
+ ],
+ "checks": {
+  "unit": {
+   "rank": [
+    4,
+    10,
+    6,
+    16,
+    20,
+    4
+   ],
+   "changes": {
+    "axis_only_difference.strict_correct": {
+     "delta": 0,
+     "minimum": 1,
+     "passed": false
+    },
+    "difference.strict_correct": {
+     "delta": 0,
+     "minimum": 1,
+     "passed": false
+    },
+    "read.strict_correct": {
+     "delta": 0,
+     "minimum": 0,
+     "passed": true
+    },
+    "read.answer_correct": {
+     "delta": 0,
+     "minimum": 0,
+     "passed": true
+    },
+    "numeric.unit_correct": {
+     "delta": 0,
+     "minimum": 0,
+     "passed": true
+    },
+    "probes.answer_correct": {
+     "delta": 0,
+     "minimum": 0,
+     "passed": true
+    },
+    "probes.unit_correct": {
+     "delta": 0,
+     "minimum": 0,
+     "passed": true
+    }
+   },
+   "eligible": false
+  }
+ },
+ "dev_ranking": [
+  "unit"
+ ],
+ "selected": null,
+ "selected_sha256": null,
+ "dev": {
+  "runs": {
+   "base": {
+    "predictions_sha256": "3a2f16444793f825df8b6d5faf6655ee602b43475dd10dc17ddbbee22888425a",
+    "raw_status": {
+     "invalid_json": 20,
+     "correct": 4
+    },
+    "raw_schema_valid": 4,
+    "formatted": {
+     "all": {
+      "total": 24,
+      "strict_correct": 20,
+      "answer_correct": 20,
+      "unit_correct": 24
+     },
+     "axis_only_difference": {
+      "total": 6,
+      "strict_correct": 4,
+      "answer_correct": 4,
+      "unit_correct": 6
+     },
+     "difference": {
+      "total": 12,
+      "strict_correct": 10,
+      "answer_correct": 10,
+      "unit_correct": 12
+     },
+     "read": {
+      "total": 8,
+      "strict_correct": 6,
+      "answer_correct": 6,
+      "unit_correct": 8
+     },
+     "highest": {
+      "total": 4,
+      "strict_correct": 4,
+      "answer_correct": 4,
+      "unit_correct": 4
+     },
+     "numeric": {
+      "total": 20,
+      "strict_correct": 16,
+      "answer_correct": 16,
+      "unit_correct": 20
+     },
+     "probes": {
+      "total": 24,
+      "strict_correct": 16,
+      "answer_correct": 16,
+      "unit_correct": 24
+     }
+    },
+    "diagnostics": {
+     "difference_cases": 12,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 8,
+     "cancellation": 0,
+     "unit_mismatch": 0
+    },
+    "both_read_exact_but_direct_wrong": [],
+    "cancellations": [],
+    "run_receipt_sha256": "e2be17331188f6af4cbd07c75dce2f54d8aaa32b164076344a4ddc53b50d806d"
+   },
+   "space": {
+    "predictions_sha256": "4a1a12299cccb0e73bf898f849cad0750b824aeae0e1ed4558e18a0544243723",
+    "raw_status": {
+     "invalid_json": 20,
+     "correct": 4
+    },
+    "raw_schema_valid": 4,
+    "formatted": {
+     "all": {
+      "total": 24,
+      "strict_correct": 20,
+      "answer_correct": 20,
+      "unit_correct": 24
+     },
+     "axis_only_difference": {
+      "total": 6,
+      "strict_correct": 4,
+      "answer_correct": 4,
+      "unit_correct": 6
+     },
+     "difference": {
+      "total": 12,
+      "strict_correct": 10,
+      "answer_correct": 10,
+      "unit_correct": 12
+     },
+     "read": {
+      "total": 8,
+      "strict_correct": 6,
+      "answer_correct": 6,
+      "unit_correct": 8
+     },
+     "highest": {
+      "total": 4,
+      "strict_correct": 4,
+      "answer_correct": 4,
+      "unit_correct": 4
+     },
+     "numeric": {
+      "total": 20,
+      "strict_correct": 16,
+      "answer_correct": 16,
+      "unit_correct": 20
+     },
+     "probes": {
+      "total": 24,
+      "strict_correct": 16,
+      "answer_correct": 16,
+      "unit_correct": 24
+     }
+    },
+    "diagnostics": {
+     "difference_cases": 12,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 8,
+     "cancellation": 0,
+     "unit_mismatch": 0
+    },
+    "both_read_exact_but_direct_wrong": [],
+    "cancellations": [],
+    "run_receipt_sha256": "6593702b0a72cfc44bef4d0b4d81b2f8199db036ddb308aab60e79348ea57a15"
+   },
+   "unit": {
+    "predictions_sha256": "3f78fe713e8cffb787e6e1d26c315a5fc7ddf2284b02da73ce26e7823eec4bfc",
+    "raw_status": {
+     "invalid_json": 20,
+     "correct": 4
+    },
+    "raw_schema_valid": 4,
+    "formatted": {
+     "all": {
+      "total": 24,
+      "strict_correct": 20,
+      "answer_correct": 20,
+      "unit_correct": 24
+     },
+     "axis_only_difference": {
+      "total": 6,
+      "strict_correct": 4,
+      "answer_correct": 4,
+      "unit_correct": 6
+     },
+     "difference": {
+      "total": 12,
+      "strict_correct": 10,
+      "answer_correct": 10,
+      "unit_correct": 12
+     },
+     "read": {
+      "total": 8,
+      "strict_correct": 6,
+      "answer_correct": 6,
+      "unit_correct": 8
+     },
+     "highest": {
+      "total": 4,
+      "strict_correct": 4,
+      "answer_correct": 4,
+      "unit_correct": 4
+     },
+     "numeric": {
+      "total": 20,
+      "strict_correct": 16,
+      "answer_correct": 16,
+      "unit_correct": 20
+     },
+     "probes": {
+      "total": 24,
+      "strict_correct": 16,
+      "answer_correct": 16,
+      "unit_correct": 24
+     }
+    },
+    "diagnostics": {
+     "difference_cases": 12,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 8,
+     "cancellation": 0,
+     "unit_mismatch": 0
+    },
+    "both_read_exact_but_direct_wrong": [],
+    "cancellations": [],
+    "run_receipt_sha256": "34bff66d54ddc857f5209ff26ad24e9cfbe1fee90ba47726f991719fb8426714"
+   }
+  },
+  "unit_vs": {
+   "base": {
+    "changed_main": [],
+    "changed_probes": [],
+    "gained_main": [],
+    "lost_main": [],
+    "probe_strict": {
+     "gains": [],
+     "losses": [],
+     "affected_pairs": []
+    }
+   },
+   "space": {
+    "changed_main": [],
+    "changed_probes": [],
+    "gained_main": [],
+    "lost_main": [],
+    "probe_strict": {
+     "gains": [],
+     "losses": [],
+     "affected_pairs": []
+    }
+   }
+  }
+ },
+ "points": {
+  "runs": {
+   "base": {
+    "questions": {
+     "all": {
+      "total": 32,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 16,
+      "unit_correct": 32,
+      "probe_correct": 39,
+      "invalid_probes": [],
+      "computed_refused": [],
+      "both_probes_correct": 16,
+      "direct_wrong_with_correct_probes": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "computed_correct": 18,
+      "direct_only": [
+       "point-dev-05-10",
+       "point-dev-05-11"
+      ],
+      "computed_only": [
+       "point-dev-02-00",
+       "point-dev-02-01",
+       "point-dev-05-00",
+       "point-dev-05-01"
+      ],
+      "both_wrong": [
+       "point-dev-01-00",
+       "point-dev-01-01",
+       "point-dev-01-10",
+       "point-dev-01-11",
+       "point-dev-03-00",
+       "point-dev-03-01",
+       "point-dev-03-10",
+       "point-dev-03-11",
+       "point-dev-07-00",
+       "point-dev-07-01",
+       "point-dev-07-10",
+       "point-dev-07-11"
+      ],
+      "computed_correct_without_exact_pair": [
+       "point-dev-05-00",
+       "point-dev-05-01"
+      ]
+     },
+     "axis": {
+      "total": 16,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 2,
+      "unit_correct": 16,
+      "probe_correct": 7,
+      "invalid_probes": [],
+      "computed_refused": [],
+      "both_probes_correct": 0,
+      "direct_wrong_with_correct_probes": [],
+      "computed_correct": 2,
+      "direct_only": [
+       "point-dev-05-10",
+       "point-dev-05-11"
+      ],
+      "computed_only": [
+       "point-dev-05-00",
+       "point-dev-05-01"
+      ],
+      "both_wrong": [
+       "point-dev-01-00",
+       "point-dev-01-01",
+       "point-dev-01-10",
+       "point-dev-01-11",
+       "point-dev-03-00",
+       "point-dev-03-01",
+       "point-dev-03-10",
+       "point-dev-03-11",
+       "point-dev-07-00",
+       "point-dev-07-01",
+       "point-dev-07-10",
+       "point-dev-07-11"
+      ],
+      "computed_correct_without_exact_pair": [
+       "point-dev-05-00",
+       "point-dev-05-01"
+      ]
+     },
+     "labelled": {
+      "total": 16,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 14,
+      "unit_correct": 16,
+      "probe_correct": 32,
+      "invalid_probes": [],
+      "computed_refused": [],
+      "both_probes_correct": 16,
+      "direct_wrong_with_correct_probes": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "computed_correct": 16,
+      "direct_only": [],
+      "computed_only": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "both_wrong": [],
+      "computed_correct_without_exact_pair": []
+     }
+    },
+    "axis_errors": {
+     "difference": {
+      "total": 16,
+      "valid": 16,
+      "invalid": [],
+      "sum_abs": 145,
+      "mae": 9.0625
+     },
+     "reads": {
+      "total": 32,
+      "valid": 32,
+      "invalid": [],
+      "sum_abs": 37,
+      "mae": 1.15625
+     }
+    },
+    "predictions_sha256": "c71be4d74204ed0469a50e2a29571973360c6f0b4e50589d5fdc6bda37ff9f30",
+    "run_receipt_sha256": "79773a631ed040e819e1289e2c0183ce4567b883f87ae4ef4df2c7ebd2b7df4b"
+   },
+   "space": {
+    "questions": {
+     "all": {
+      "total": 32,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 16,
+      "unit_correct": 32,
+      "probe_correct": 40,
+      "invalid_probes": [],
+      "computed_refused": [],
+      "both_probes_correct": 16,
+      "direct_wrong_with_correct_probes": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "computed_correct": 17,
+      "direct_only": [
+       "point-dev-05-10",
+       "point-dev-05-11"
+      ],
+      "computed_only": [
+       "point-dev-02-00",
+       "point-dev-02-01",
+       "point-dev-05-01"
+      ],
+      "both_wrong": [
+       "point-dev-01-00",
+       "point-dev-01-01",
+       "point-dev-01-10",
+       "point-dev-01-11",
+       "point-dev-03-00",
+       "point-dev-03-01",
+       "point-dev-03-10",
+       "point-dev-03-11",
+       "point-dev-05-00",
+       "point-dev-07-00",
+       "point-dev-07-01",
+       "point-dev-07-10",
+       "point-dev-07-11"
+      ],
+      "computed_correct_without_exact_pair": [
+       "point-dev-05-01"
+      ]
+     },
+     "axis": {
+      "total": 16,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 2,
+      "unit_correct": 16,
+      "probe_correct": 8,
+      "invalid_probes": [],
+      "computed_refused": [],
+      "both_probes_correct": 0,
+      "direct_wrong_with_correct_probes": [],
+      "computed_correct": 1,
+      "direct_only": [
+       "point-dev-05-10",
+       "point-dev-05-11"
+      ],
+      "computed_only": [
+       "point-dev-05-01"
+      ],
+      "both_wrong": [
+       "point-dev-01-00",
+       "point-dev-01-01",
+       "point-dev-01-10",
+       "point-dev-01-11",
+       "point-dev-03-00",
+       "point-dev-03-01",
+       "point-dev-03-10",
+       "point-dev-03-11",
+       "point-dev-05-00",
+       "point-dev-07-00",
+       "point-dev-07-01",
+       "point-dev-07-10",
+       "point-dev-07-11"
+      ],
+      "computed_correct_without_exact_pair": [
+       "point-dev-05-01"
+      ]
+     },
+     "labelled": {
+      "total": 16,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 14,
+      "unit_correct": 16,
+      "probe_correct": 32,
+      "invalid_probes": [],
+      "computed_refused": [],
+      "both_probes_correct": 16,
+      "direct_wrong_with_correct_probes": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "computed_correct": 16,
+      "direct_only": [],
+      "computed_only": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "both_wrong": [],
+      "computed_correct_without_exact_pair": []
+     }
+    },
+    "axis_errors": {
+     "difference": {
+      "total": 16,
+      "valid": 16,
+      "invalid": [],
+      "sum_abs": 150,
+      "mae": 9.375
+     },
+     "reads": {
+      "total": 32,
+      "valid": 32,
+      "invalid": [],
+      "sum_abs": 36,
+      "mae": 1.125
+     }
+    },
+    "predictions_sha256": "111f3e357a854eaa6c444bcc5538341eba6b035c902ba9036b7c891a1de195a7",
+    "run_receipt_sha256": "bab5042251de399367a6bd3178c04ca9686122feff12e29793dd0f2397ac6e76"
+   },
+   "unit": {
+    "questions": {
+     "all": {
+      "total": 32,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 16,
+      "unit_correct": 32,
+      "probe_correct": 37,
+      "invalid_probes": [
+       "point-dev-01-00-low",
+       "point-dev-01-11-low"
+      ],
+      "computed_refused": [
+       "point-dev-01-00",
+       "point-dev-01-11"
+      ],
+      "both_probes_correct": 16,
+      "direct_wrong_with_correct_probes": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "computed_correct": 18,
+      "direct_only": [
+       "point-dev-05-10",
+       "point-dev-05-11"
+      ],
+      "computed_only": [
+       "point-dev-02-00",
+       "point-dev-02-01",
+       "point-dev-05-00",
+       "point-dev-05-01"
+      ],
+      "both_wrong": [
+       "point-dev-01-00",
+       "point-dev-01-01",
+       "point-dev-01-10",
+       "point-dev-01-11",
+       "point-dev-03-00",
+       "point-dev-03-01",
+       "point-dev-03-10",
+       "point-dev-03-11",
+       "point-dev-07-00",
+       "point-dev-07-01",
+       "point-dev-07-10",
+       "point-dev-07-11"
+      ],
+      "computed_correct_without_exact_pair": [
+       "point-dev-05-00",
+       "point-dev-05-01"
+      ]
+     },
+     "axis": {
+      "total": 16,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 2,
+      "unit_correct": 16,
+      "probe_correct": 5,
+      "invalid_probes": [
+       "point-dev-01-00-low",
+       "point-dev-01-11-low"
+      ],
+      "computed_refused": [
+       "point-dev-01-00",
+       "point-dev-01-11"
+      ],
+      "both_probes_correct": 0,
+      "direct_wrong_with_correct_probes": [],
+      "computed_correct": 2,
+      "direct_only": [
+       "point-dev-05-10",
+       "point-dev-05-11"
+      ],
+      "computed_only": [
+       "point-dev-05-00",
+       "point-dev-05-01"
+      ],
+      "both_wrong": [
+       "point-dev-01-00",
+       "point-dev-01-01",
+       "point-dev-01-10",
+       "point-dev-01-11",
+       "point-dev-03-00",
+       "point-dev-03-01",
+       "point-dev-03-10",
+       "point-dev-03-11",
+       "point-dev-07-00",
+       "point-dev-07-01",
+       "point-dev-07-10",
+       "point-dev-07-11"
+      ],
+      "computed_correct_without_exact_pair": [
+       "point-dev-05-00",
+       "point-dev-05-01"
+      ]
+     },
+     "labelled": {
+      "total": 16,
+      "raw_schema_valid": 0,
+      "raw_correct": 0,
+      "direct_correct": 14,
+      "unit_correct": 16,
+      "probe_correct": 32,
+      "invalid_probes": [],
+      "computed_refused": [],
+      "both_probes_correct": 16,
+      "direct_wrong_with_correct_probes": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "computed_correct": 16,
+      "direct_only": [],
+      "computed_only": [
+       "point-dev-02-00",
+       "point-dev-02-01"
+      ],
+      "both_wrong": [],
+      "computed_correct_without_exact_pair": []
+     }
+    },
+    "axis_errors": {
+     "difference": {
+      "total": 16,
+      "valid": 16,
+      "invalid": [],
+      "sum_abs": 147,
+      "mae": 9.1875
+     },
+     "reads": {
+      "total": 32,
+      "valid": 30,
+      "invalid": [
+       "point-dev-01-00-low",
+       "point-dev-01-11-low"
+      ],
+      "sum_abs": 37,
+      "mae": 1.2333333333333334
+     }
+    },
+    "predictions_sha256": "1673ff88ff039e07e5543e245e9a06c586d5bea27249136ac017c2858a4b664b",
+    "run_receipt_sha256": "252ed1902653c9c6104f62e7ffd064559a27f7f24bf8eb604d054bed6f9415ce"
+   }
+  },
+  "unit_vs": {
+   "base": {
+    "changed_main": [
+     "point-dev-05-01"
+    ],
+    "changed_probes": [
+     "point-dev-01-00-low",
+     "point-dev-01-11-low"
+    ],
+    "gained_main": [],
+    "lost_main": [],
+    "probe_strict": {
+     "gains": [],
+     "losses": [
+      "point-dev-01-00-low",
+      "point-dev-01-11-low"
+     ],
+     "affected_pairs": [
+      "point-dev-01-0-low",
+      "point-dev-01-1-low"
+     ]
+    }
+   },
+   "space": {
+    "changed_main": [
+     "point-dev-03-10",
+     "point-dev-05-01"
+    ],
+    "changed_probes": [
+     "point-dev-01-00-low",
+     "point-dev-01-11-low",
+     "point-dev-05-00-high"
+    ],
+    "gained_main": [],
+    "lost_main": [],
+    "probe_strict": {
+     "gains": [],
+     "losses": [
+      "point-dev-01-00-low",
+      "point-dev-01-11-low",
+      "point-dev-05-00-high"
+     ],
+     "affected_pairs": [
+      "point-dev-01-0-low",
+      "point-dev-01-1-low",
+      "point-dev-05-0-high"
+     ]
+    }
+   }
+  },
+  "joint_axis_gain": false
+ },
+ "improved_tracking": false,
+ "diagnostics_sha256": {
+  "dev.jsonl": "db59d702bd746ea582919dbc3f5163ced185fc7d1a04d1fefcc7d80d93640d7c",
+  "points.jsonl": "f083b4fd135603a1dcf9a23edb815a9761a8ed126b8e48c55d7e257bcb24fe9d",
+  "micro-main.jsonl": "31695aa67f2b3b7f7c0b3ec575559d253ff7b1fd3a0b34cc36a17f5e09918cb0",
+  "micro-probes.jsonl": "6071c37ba8fde8c9271c8f8eefb1d16725a4e23efdd67a600b84fd10c3017b3f",
+  "base-pairs.jsonl": "9422f3fe84996bf7285e753b7ee8a3083524619ace3457e71f9c474320199e38",
+  "base-groups.json": "a7a84724d31cdf6210969c15b1cc3e3239138d68f185062d6c5580a9d85498e6",
+  "space-pairs.jsonl": "08418fb1a1e9ba1cee245e4c611b6b169ed3544ae2661c65733ff0c2823d15f0",
+  "space-groups.json": "6a3dda6c24506208e66065da28fb0ca74dfecb71f6e51d17305a9b1e49a1abd6",
+  "unit-pairs.jsonl": "5dc7be0e843ebbf69e92e856fd53609e48841fe55a243ad9176db6f3363afb87",
+  "unit-groups.json": "06b45243973a3798e10fd02c57eeebe903ec7d722c117d9e962d29f52ffa7cfe",
+  "micro.json": "d7dbe15431e69290359348a57f3913a2a392ffee524e617d9f7e880424ed47f0"
+ }
+}
