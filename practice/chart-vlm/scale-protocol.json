@@ -1,0 +1,26 @@
+{
+  "name": "chart-scale-v1",
+  "scope": "Follow-up after original location check failed. Base only, development diagnosis. No holdout or adapter selection.",
+  "files": {
+    "build_scale_shift.py": "3d797676d825dd49ecbdc519526bddde80c61773d74290859e96c3a39d8fda4d",
+    "encoder-protocol.json": "8dc8fc0e9f206d38ba38dd64559a191efa2f89c59bb8f3fd8d1ac2d6274926e5",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "unit_shift_metrics.py": "ea09aea31a1f6cb0eb48d4e0813e0008e069dd20d24bd4680eb54a78835c6269",
+    "score_unit_shift.py": "ec8791b97349aa8487e192f03caff2b10305676c48288cf84d8ede1c23da2ecd",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "results/2026-12-15/unit-shift/scores/micro.json": "d7dbe15431e69290359348a57f3913a2a392ffee524e617d9f7e880424ed47f0",
+    "results/2026-12-15/scale/scale.json": "c94abeaecb2bbc044ec56bc737ee328a373cc40cd335c0caa15b423ad12e5781"
+  },
+  "encoder_train_sha": "047556394c9569506f1b83c86329044e3d36d37d08f99901732eee30f1781ce6",
+  "encoder_micro_sha": "280e757c60b28698f68ed6f7951225579bb58d3a85d734e2ddd1d74e3b407c5a",
+  "modes": {
+    "original": "Already observed. 812x524, processed to 800x512.",
+    "full": "Bicubic full image to 1600x1024.",
+    "crop": "Fixed exclusive box [48,76,784,492] to 1600x904 plus 60px padding above and below. Title removed. No answer-based crop."
+  },
+  "design": "Keep all 144 questions, generation and formatter unchanged. Both transforms use 1600 merged tokens. Score the 32 target pairs and 24 distractor pairs separately. Compare absolute strict counts, same-ID gains/losses, invalid and changed-point tracking.",
+  "decision": "Consider further testing only if unlabelled target all-deltas and both-strict each exceed original, direct differences and single reads both improve, and labelled direct and unlabelled distractor stability do not decline. Do not substitute for original development scores.",
+  "diagnostic": "Separately measure raw L2 global peaks at each output on a common 16x25 source grid. Invert crop/scale before binning each peak center. Keep out-of-frame peaks as misses. No recalibration on development."
+}
