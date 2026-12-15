@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 15 日完成刻度密度、提供读数和无图对照。两组 LoRA 在无点值标注图上直接答对 2/16，给定真值后均能答对 14/16。回填模型读数仍然只有 2/16。原开发筛选维持 5/7，新独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [读数对照](#12-月-15-日提供读数的差值对照) · [原开发筛选](results/2026-12-14/v3-point-train/scores/selection.json)
+**项目进行中。** 12 月 15 日两组新 LoRA 在原开发集分别通过 5/7 项。额外无标注图上，补空格并监督完整回答的单点正确数为 8/32，基座为 7/32，直接差值都是 2/16。没有选出候选，新独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [等尺寸图像](#12-月-15-日等尺寸图像对照) · [本次训练](#12-月-15-日数字监督对照) · [原开发筛选](results/2026-12-15/numeric/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -628,6 +628,82 @@ try {
 python -B "$project/score_operand_dev.py" --root $opWork
 if ($LASTEXITCODE -ne 0) { throw 'Scoring failed' }
 ```
+
+## 12 月 15 日等尺寸图像对照
+
+[当日记录](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#8-等尺寸空白图能复现原来的错误吗) · [运行前的方案](https://github.com/YueranCao2001/learning-record/commit/2523309da3546846cf751c257e17b739852c6c0e) · [像素与文本输入](results/2026-12-15/context/inputs.json) · [逐题结果](results/2026-12-15/context/summary.json)
+
+16 条问题已给出两个真值。三组模型在纯背景图上均为 16/16，仅保留静态图表元素时均为 14/16。后者的两道错误与完整原图的错误没有重合。四张配图的文本词元、掩码和网格逐题相同。这个实验能检验加入图像内容会不会影响已有数字的计算，不能估计模型自行读图的准确率。
+
+## 12 月 15 日数字监督对照
+
+[当日记录](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#9-把空格和数字监督带回训练) · [训练方案](numeric-protocol.json) · [训练脚本](train_numeric_context.py) · [原开发筛选](results/2026-12-15/numeric/scores/selection.json) · [额外图逐题对照](results/2026-12-15/numeric/scores/points.jsonl) · [错题数字分数](results/2026-12-15/numeric/digit-trace.json)
+
+以 12 月 14 日的干扰点组为紧凑 JSON 对照。新建两份同初始化的语言注意力 LoRA。每题只插入一个空格词元，`space` 监督完整回答到结束符，`digits` 只监督答案数字。两组在原开发题均通过 5/7。额外无标注图的单点严格正确分别为 8/32 和 6/32，直接差值都是 2/16。两项同时超过基座的条件未满足。
+
+### 从仓库复核两项实验
+
+在仓库根目录运行。标准库能重算分数、核对预测与回执、重算已存的数字分差。图像绘制测试需要 Pillow。离线检查不重新计算模型权重或图像张量。
+
+```powershell
+$project = 'practice/chart-vlm'
+$day = "$project/results/2026-12-15"
+foreach ($group in @('context','numeric')) {
+    python -B -m unittest discover -s $project -p "test_$group*.py"
+    if ($LASTEXITCODE -ne 0) { throw "Tests failed for $group" }
+}
+python -B "$project/score_context_dev.py" --root "$day/context" --replay
+if ($LASTEXITCODE -ne 0) { throw 'Context replay failed' }
+python -B "$project/score_numeric_context.py" --root "$day/numeric" --replay
+if ($LASTEXITCODE -ne 0) { throw 'Numeric replay failed' }
+python -B "$project/trace_numeric_errors.py" --root "$day/numeric" --replay
+if ($LASTEXITCODE -ne 0) { throw 'Digit replay failed' }
+```
+
+### 重新生成对照图并训练
+
+沿用[换色和干扰点训练](#v3-换色和干扰点训练对照)的 `$trainData`、`$trainRun`、`$panel`、`$data/dev`、离线快照与两套 Python 环境。使用新的 `$study` 目录，先渲染，再加载视觉依赖。图像对照需要旧的两份 adapter。新训练生成的权重只保存在本地。训练参数、样本顺序、推理输入与旧对照的指纹均须匹配。
+
+```powershell
+$c = "$study/context"
+$n = "$study/numeric"
+& $renderPython -B "$project/build_context_dev.py" --output "$c/data" --font $font
+if ($LASTEXITCODE -ne 0) { throw 'Control rendering failed' }
+Copy-Item -LiteralPath "$c/data/images.json" -Destination "$c/images.json" -ErrorAction Stop
+$control = @('--data', $panel, '--fixtures', "$c/data", '--model-snapshot', $snapshot)
+$previousPath = $env:PYTHONPATH
+try {
+    if ($visionDeps) { $env:PYTHONPATH = $visionDeps }
+    & $modelPython -B "$project/verify_context_tokens.py" @control --output "$c/inputs.json"
+    if ($LASTEXITCODE -ne 0) { throw 'Processor audit failed' }
+    & $modelPython -B "$project/run_context_dev.py" @control --reference $trainRun --root "$c/run"
+    if ($LASTEXITCODE -ne 0) { throw 'Control run failed' }
+    & $modelPython -B "$project/run_context_dev.py" @control --reference $trainRun --root "$c/recheck" --recheck
+    if ($LASTEXITCODE -ne 0) { throw 'Control repeat failed' }
+    & $modelPython -B "$project/score_context_dev.py" --root $c
+    if ($LASTEXITCODE -ne 0) { throw 'Control score failed' }
+    $arms = @('space','digits')
+    foreach ($arm in $arms) {
+        & $modelPython -B "$project/train_numeric_context.py" --arm $arm --model-snapshot $snapshot --manifest "$trainData/distractor.jsonl" --output "$n/train/$arm" --steps 192 --lr 5e-7 --seed 608
+        if ($LASTEXITCODE -ne 0) { throw "Training failed for $arm" }
+    }
+    foreach ($split in @('dev','points')) {
+        $source = if ($split -eq 'dev') { "$data/dev" } else { $panel }
+        foreach ($arm in $arms) {
+            & $modelPython -B "$project/run_baseline.py" --model-snapshot $snapshot --manifest "$source/combined.jsonl" --adapter "$n/train/$arm/adapter" --output "$n/$split/$arm"
+            if ($LASTEXITCODE -ne 0) { throw "Generation failed for $split $arm" }
+        }
+    }
+    & $modelPython -B "$project/score_numeric_context.py" --root $n
+    if ($LASTEXITCODE -ne 0) { throw 'Numeric score failed' }
+    & $modelPython -B "$project/trace_numeric_errors.py" --root $n --data "$data/dev" --reference $trainRun --model-snapshot $snapshot
+    if ($LASTEXITCODE -ne 0) { throw 'Digit trace failed' }
+} finally {
+    $env:PYTHONPATH = $previousPath
+}
+```
+
+最后的追踪只适用于四组产生相同 12 道数值错题的本次结果。如果新训练改变了错误集合或对应词元序列，脚本会停止。应先独立检查新筛选结果，再定义可比样本。
 
 ## 首阶段原定计划
 
