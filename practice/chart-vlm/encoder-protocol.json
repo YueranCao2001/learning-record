@@ -1,0 +1,24 @@
+{
+  "protocol": "encoder-shift-v1",
+  "scope": "Development diagnosis, existing answers already observed. No model selection or independent data.",
+  "files": {
+    "run_encoder_shift.py": "0d82e4cb7a2cea2c503622299b83331e629e7fedf9570f128239e749ab25a247",
+    "build_unit_shift.py": "fa9ecd25131ddb7e47528bea24f698034f92d7acefbef0f2ff8e6580cc350263",
+    "train_unit_shift.py": "7b1a6eae4d4415766c9395e5c58ff33ace415bfe081e83a687a6cc7b8a95c90f",
+    "unit_shift_metrics.py": "ea09aea31a1f6cb0eb48d4e0813e0008e069dd20d24bd4680eb54a78835c6269",
+    "audit_unit_pixels.py": "4723f2728277e36716b5b9cb5ac1f9ed62634ff1f0daf9aa617ab515f4e21a3b",
+    "run_prefix_dev.py": "dbb68b0acc86be03a7f7a399bc9e780b0faaac105021a76b13c36006a132e20a",
+    "results/2026-12-15/unit-shift/inputs.json": "a65f1521d8cfb6a71a472f75c9e317defbd22e6a57fb007ba4c1042ffa966bbd",
+    "results/2026-12-15/unit-shift/pixels.json": "93171bbafd902f74065b4e74cda4e19fc1750c43886fbf9b6b7ba102567f2707",
+    "results/2026-12-15/unit-shift/micro/base/run-receipt.json": "d0e9932c842271df9a0beebd4b8f97fcf80af6b57558a7af70745146bb7c0d6d",
+    "results/2026-12-15/unit-shift/scores/selection.json": "b2037a45f3c59f15cd9d3801ae1b877e2f83659b3faaf1faefe04c1788b64d64",
+    "results/2026-12-15/unit-shift/scores/base-pairs.jsonl": "9422f3fe84996bf7285e753b7ee8a3083524619ace3457e71f9c474320199e38",
+    "results/2026-12-15/unit-shift/scores/space-pairs.jsonl": "08418fb1a1e9ba1cee245e4c611b6b169ed3544ae2661c65733ff0c2823d15f0",
+    "results/2026-12-15/unit-shift/scores/unit-pairs.jsonl": "5dc7be0e843ebbf69e92e856fd53609e48841fe55a243ad9176db6f3363afb87"
+  },
+  "location": "Maximum distance across all final merged cells on a pair. Hit when within one cell in both axes of the original moved point. Choose raw L2 or L2 of normalized features by number of training hits on 32 pairs. Prefer raw on ties.",
+  "controls": "Compare equal 3x3 windows over all five original points and the max over cells with the same input as the top-left flat background tile on both images. Intermediate paths 5/11/17 always use raw L2. Large distractor movements separately.",
+  "direction": "Only for +/-1 target points. Orient normalized mean feature changes at the known original 3x3 region by sign of the training change, then normalize the mean on training. Report sign hits by direction, zero is a miss. No dev calibration.",
+  "decision": "Stable location needs >=12/16 unlabelled targets with >=2/4 per scene. Then test matched paired training. Direction results and prior answer scores are descriptive. No causal attribution.",
+  "replay": "Fresh model, reverse all picture inputs within each panel. Require identical image feature digests, pair records and selected metric."
+}
