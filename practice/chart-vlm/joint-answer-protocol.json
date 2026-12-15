@@ -1,0 +1,38 @@
+{
+  "scope": "Development only. Matched 24 plain charts and the same 24 with both operand labels. No training or model selection. No independent holdout.",
+  "arms": [
+    "base",
+    "unit"
+  ],
+  "systems": {
+    "reads_first": "根据图表回答问题。只输出一个 JSON 对象，按顺序包含 high、low、answer、unit 四个键。high 是问题中前者的读数，low 是后者的读数，answer 是前者比后者多出的数量，unit 是图中的中文单位。数值用整数。不要添加 Markdown 围栏或解释。",
+    "answer_first": "根据图表回答问题。只输出一个 JSON 对象，按顺序包含 answer、high、low、unit 四个键。high 是问题中前者的读数，low 是后者的读数，answer 是前者比后者多出的数量，unit 是图中的中文单位。数值用整数。不要添加 Markdown 围栏或解释。"
+  },
+  "primary": "reads_first only. Baseline direct and two independent reads from existing plain responses. Use the prior both-labelled direct answers and run two unmodified independent point questions on the both-labelled pictures. No oracle operands in the prompt.",
+  "secondary": "answer_first has the same field definitions and changes requested key order only. Do not swap it into the primary decision after seeing scores. Total per arm: 48 reads_first + 48 answer_first + 48 both-label independent reads.",
+  "generation": "Original user text and image per condition; greedy BF16 SDPA batch 1. Max 64 tokens including EOS, no constraints or prefill. Reverse order and reload both models. Require byte-identical raw responses, token sequences, counts, grids and hashes. Count the first run once.",
+  "valid": "Ordered schema with high, low and answer as integers and the exact unit. Report raw and allow the previous formatter's single code fence and decimal integer strings separately. Reject extra or duplicate fields, bool, float, malformed, trailing text and bad order. No sorting or absolute values. Invalid results remain in every denominator.",
+  "evaluation": "By arm, image condition and scene: both reads correct, answer equals own high-low, answer equals true gap, all three correct, program subtraction, strict gains and losses, invalid, units and order; target edits 16 signed answer changes and both endpoints correct, nuisance edits 12 unchanged valid. Investigate the ten prior both-label misses and any newly lost hits. Never credit arithmetic recomputation as the reported answer.",
+  "decision": "Per arm only consider new supervision if reads_first on plain images beats the original single direct question on both exact answers and exact signed changes, with no decline in strict direct count in any scene, and reverse replay is identical. This does not change the original seven development checks.",
+  "files": {
+    "run_digit_shift.py": "54813197861e91438bcd266054ee15fd70d0b29c41c385deb79f3914df212f68",
+    "run_prefix_dev.py": "dbb68b0acc86be03a7f7a399bc9e780b0faaac105021a76b13c36006a132e20a",
+    "score_operand_labels.py": "8fb3c7b404b947741bf70a9856559c20d8dcad671d5d2049994aa23128ac68b4",
+    "prepare_operand_labels.py": "48702720fadfeb7495454a5aab737cfb9a3eea88ace5514297bd63745c889e73",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf",
+    "audit_unit_pixels.py": "4723f2728277e36716b5b9cb5ac1f9ed62634ff1f0daf9aa617ab515f4e21a3b",
+    "unit_shift_metrics.py": "ea09aea31a1f6cb0eb48d4e0813e0008e069dd20d24bd4680eb54a78835c6269",
+    "digit-shift-protocol.json": "4407d324be860e43d65de8e86acbbeff82e0b918909d3de167f19f8cfe054dd7",
+    "operand-labels-protocol.json": "6135eca6ba1131213d2888775662c580cb15a16693f387aa6a0ba752cab4ec3f",
+    "prefix-protocol.json": "634b5b9388e384c170da3859b00fc6ba03a5b8a43b184f9c984be26c84004357",
+    "results/2026-12-15/operand-labels/data/labels.json": "87ba26e4485ad7b702e9f87798d0e40da23bd693771ddce0ce3944b0aa19c74f",
+    "results/2026-12-15/operand-labels/scores/summary.json": "1729467ebc8317bc504137fbed0738177056f762519b30ae10a75aa7abcd1245",
+    "results/2026-12-15/unit-shift/scores/micro-probes.jsonl": "6071c37ba8fde8c9271c8f8eefb1d16725a4e23efdd67a600b84fd10c3017b3f",
+    "results/2026-12-15/unit-shift/scores/micro-main.jsonl": "31695aa67f2b3b7f7c0b3ec575559d253ff7b1fd3a0b34cc36a17f5e09918cb0",
+    "results/2026-12-15/operand-labels/scores/base-questions.jsonl": "44ae5dea4867a4760c32e1d923f9b045cfcc444192a2377ad6d5cb510422b88f",
+    "results/2026-12-15/operand-labels/run/base/predictions.jsonl": "8f1270968780d7536c27744eb65434e1d09645090c1a1d48caed5dc4dc774b25",
+    "results/2026-12-15/operand-labels/scores/unit-questions.jsonl": "d7b806e7a592841a8c3fa65220fa054a0669e28a31f37d6b17539f8dc75a07e1",
+    "results/2026-12-15/operand-labels/run/unit/predictions.jsonl": "fd3f621c2ada15880a7936796c77ba1044b2be5d6e4085afbf20f9ae6c1ccc0e"
+  }
+}
