@@ -1,0 +1,55 @@
+{
+  "protocol": "chart-tick-dev-v1",
+  "date": "2026-12-15",
+  "scope": "Development-only diagnosis. Previous results on original charts known. No training, selection, holdout access or release.",
+  "images_sha256": "aff9a70ab708fc854aae4bc580c46fe0a333618aa774929dd0c213e95f933a6d",
+  "sources": {
+    "build_tick_dev.py": "ab6294e967f3ed35e7bdecaf760891cd42406f5f875e4f41d1875d4ca2b378b9",
+    "run_tick_dev.py": "fa89ae5d070e25641a2f7b15b568764e9974d8cb15201a2ad82c5be32f474dfd",
+    "tick_metrics.py": "9d8285945f4c2601c6a6d219e49531441446396433c22c2453150441807f2293",
+    "run_prefix_dev.py": "dbb68b0acc86be03a7f7a399bc9e780b0faaac105021a76b13c36006a132e20a",
+    "prefix-protocol.json": "634b5b9388e384c170da3859b00fc6ba03a5b8a43b184f9c984be26c84004357",
+    "prefix_metrics.py": "53e217cbfb67da193a73fea29e58a33e0e4f198b38e0de65ea60bdfa54cedd2d"
+  },
+  "modes": [
+    "original",
+    "grid",
+    "ticks"
+  ],
+  "models": [
+    "base",
+    "palette",
+    "distractor"
+  ],
+  "generation": "No assistant prefix. Match prior free decoding and all original responses before comparison.",
+  "comparisons": [
+    "original_to_grid",
+    "grid_to_ticks",
+    "original_to_ticks"
+  ],
+  "groups": [
+    "all",
+    "axis",
+    "labelled"
+  ],
+  "metrics": [
+    "formatted strict reads",
+    "formatted strict differences",
+    "both probes correct",
+    "all three correct",
+    "invalid and unit errors",
+    "absolute error on common valid pairs",
+    "gain and loss IDs per scene"
+  ],
+  "repeat_variants": {
+    "point-dev-01": "00",
+    "point-dev-02": "11",
+    "point-dev-03": "01",
+    "point-dev-04": "10",
+    "point-dev-05": "10",
+    "point-dev-06": "01",
+    "point-dev-07": "11",
+    "point-dev-08": "00"
+  },
+  "repeat": "Reload all weights, reverse the condition and question order, score exact replay separately. Do not pool repeated responses."
+}
