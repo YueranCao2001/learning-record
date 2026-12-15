@@ -1,0 +1,28 @@
+{
+  "scope": "Post hoc follow-up to the paired digit study. Original plain development charts only. No model selection.",
+  "arms": [
+    "base",
+    "unit"
+  ],
+  "modes": [
+    "target",
+    "fixed",
+    "both",
+    "other"
+  ],
+  "comparison": "Reuse the 24 original plain direct answers for each arm. Same four scenes and chart variants, layout, values, system, prompt and decoding. Add a value label to the designated target, the fixed operand, both or two unused columns (never the moving nuisance point). Other controls label count only. Do not feed or prefill the answer.",
+  "primary": "24 strict direct answers, 16 pairs with both answers correct, 16 exact changes and 12 nuisance pairs with unchanged valid answers. Report corrected and lost cases vs original. Never count invalid as unchanged.",
+  "checks": "Two-operand labels must beat unlabelled and other on strict and exact changes separately with no loss in strict per scene to claim a consistent benefit on this panel. Also compare both singleton arms. Never pool arms. No revisions to release gates.",
+  "repeat": "Reverse 00 and 10 endpoints in each scene for all 4 modes, 32 per arm. Require output, input token count, generated token count and grid identical.",
+  "files": {
+    "build_operand_labels.py": "7fe631165365d27b3e1e1730d2a1d3555842228398181d327f1451c05253aa1a",
+    "prepare_operand_labels.py": "48702720fadfeb7495454a5aab737cfb9a3eea88ace5514297bd63745c889e73",
+    "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+    "run_digit_shift.py": "54813197861e91438bcd266054ee15fd70d0b29c41c385deb79f3914df212f68",
+    "digit-shift-protocol.json": "4407d324be860e43d65de8e86acbbeff82e0b918909d3de167f19f8cfe054dd7",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "score_difference_v2.py": "8f5f86404aba2cf58c5d7da8d907f9accd8a994cbe4d67c7ab0e7022e3b8efaf",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e"
+  },
+  "labels_sha256": "87ba26e4485ad7b702e9f87798d0e40da23bd693771ddce0ce3944b0aa19c74f"
+}
