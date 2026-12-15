@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 15 日追加一组 192 步 LoRA 训练，调整整五附近的读数分布。原开发筛选保持 5/7，额外无标注图上两点同时读对从 5/24 降至 3/24。未选出候选，独立验收集继续封存。[当日记录](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#20-把读数移到整五附近) · [复核命令](offset-study.md) · [评估结果](results/2026-12-15/offset/scores/summary.json)
+**项目进行中。** 12 月 15 日完成 32 道题的小样本训练。第 4 轮原图从 6/32 提至 7/32，改变无关点的对照仍为 5/32。原开发筛选上次通过 5/7，本次未重新排名。独立验收集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#23-模型能学会这-32-道读数题吗) · [复算及重训](small-fit-study.md) · [逐项结果](results/2026-12-15/small-fit/scores/summary.json) · [上一轮训练](offset-study.md)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
