@@ -1,0 +1,968 @@
+{
+  "scope": "Diagnostic only. No assisted scores count toward selection. Upstream failures are misses.",
+  "protocol_sha256": "92f6a7154e28b99ec97aa8ce13f76e707c227a516619fc0b46a01d6955854582",
+  "scorer_sha256": "0ddbecf6cb0f3e236d28dfd6beaf29b5534e08ffc85c39b556c116adafca8371",
+  "runs": {
+    "base": {
+      "reused": 32,
+      "generated": 96,
+      "repeated_exact": {
+        "original": 8,
+        "names": 8,
+        "given": 8,
+        "self_read": 8
+      },
+      "identical_prompt_checks": 16,
+      "receipts": {
+        "run/names": "07e25306a96dc1f2b5f3f6de4887d9ac898a36aaa5f7500db584652109170a37",
+        "run/given": "74bcbc9dc8ee599c06d0de71ca40c874b77b7ecd4acec3d1ac54e88406e683aa",
+        "run/self_read": "8b20710b4f401e8a2f87eb161e01d9a1ccb75e696f08c438713044c8e1d046fa",
+        "recheck/original": "55ed4fa296ca539222145507144efdb583d3e2e491d9f717ffcb5a4bd4506f6f",
+        "recheck/names": "d0e0976595c93d4aeef2b37940b57ecdd1924a623b8acf2c121969d0e7d337bd",
+        "recheck/given": "b51842a33b0f45c61cc9521d737b126cbd2146be13a1c4fab8a4a787ef2dc07a",
+        "recheck/self_read": "6579c8332ae1ded774420949808ec0c7919230f9cb614773c3d13ff2509315a3"
+      },
+      "missing_eos": {
+        "original": [],
+        "names": [],
+        "given": [],
+        "self_read": []
+      },
+      "scores": {
+        "original": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 16,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 194,
+            "mae": 6.0625,
+            "wrong_equal_high": [
+              "point-dev-02-00"
+            ],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 14,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 145,
+            "mae": 9.0625,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 14,
+            "wrong_numeric": 2,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 49,
+            "mae": 3.0625,
+            "wrong_equal_high": [
+              "point-dev-02-00"
+            ],
+            "wrong_equal_low": []
+          }
+        },
+        "names": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 16,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 183,
+            "mae": 5.71875,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 14,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 180,
+            "mae": 11.25,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 14,
+            "wrong_numeric": 2,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 3,
+            "mae": 0.1875,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        },
+        "given": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 29,
+            "wrong_numeric": 3,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 3,
+            "mae": 0.09375,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 13,
+            "wrong_numeric": 3,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 3,
+            "mae": 0.1875,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 0,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 0,
+            "mae": 0.0,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        },
+        "self_read": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 18,
+            "wrong_numeric": 14,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 31,
+            "mae": 0.96875,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 14,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 31,
+            "mae": 1.9375,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 0,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 0,
+            "mae": 0.0,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        }
+      },
+      "read_path": {
+        "axis": {
+          "total": 16,
+          "available": 16,
+          "valid_replies": 16,
+          "blocked": [],
+          "both_readings_correct": 0,
+          "derived_correct": 2,
+          "cancelled_errors": [
+            "point-dev-05-00",
+            "point-dev-05-01"
+          ],
+          "matches_derived": 12,
+          "different_targets": 14,
+          "matches_wrong_delta": 10,
+          "recovers_truth": []
+        },
+        "labelled": {
+          "total": 16,
+          "available": 16,
+          "valid_replies": 16,
+          "blocked": [],
+          "both_readings_correct": 16,
+          "derived_correct": 16,
+          "cancelled_errors": [],
+          "matches_derived": 16,
+          "different_targets": 0,
+          "matches_wrong_delta": 0,
+          "recovers_truth": []
+        }
+      }
+    },
+    "palette": {
+      "reused": 32,
+      "generated": 93,
+      "repeated_exact": {
+        "original": 8,
+        "names": 8,
+        "given": 8,
+        "self_read": 8
+      },
+      "identical_prompt_checks": 16,
+      "receipts": {
+        "run/names": "e5c7bdc0ae477ca123154ee87dfcecfed3e65c66d7faa67b1753a1ff2275e61d",
+        "run/given": "6b22834c0fe23c88f9a6599cede34be475df80959305e86e3f02bf3b8df92840",
+        "run/self_read": "f89e8a1b6f5993bc69efdbfb874a3cd72bf0188cd7e5fabf175451eff576a049",
+        "recheck/original": "1f5f3c3ccc2eb2d2fc4ff8487a23f6f3ae539680e745c1de7e9a7dcde6600259",
+        "recheck/names": "ff1fdbc238c732aa0dd397c763160bf552c34af658527e4a6c576d2fa27e4176",
+        "recheck/given": "46318cb49f5d83b514a71adb8c73f5dc9c0ceafde3549f774d205729dbacbc95",
+        "recheck/self_read": "f20f3e2172f2624c56928323161ea075231cfd42c03cac8c3e7eef3cf248ece9"
+      },
+      "missing_eos": {
+        "original": [],
+        "names": [],
+        "given": [],
+        "self_read": []
+      },
+      "scores": {
+        "original": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 16,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 194,
+            "mae": 6.0625,
+            "wrong_equal_high": [
+              "point-dev-02-00"
+            ],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 14,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 145,
+            "mae": 9.0625,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 14,
+            "wrong_numeric": 2,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 49,
+            "mae": 3.0625,
+            "wrong_equal_high": [
+              "point-dev-02-00"
+            ],
+            "wrong_equal_low": []
+          }
+        },
+        "names": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 16,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 183,
+            "mae": 5.71875,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 14,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 180,
+            "mae": 11.25,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 14,
+            "wrong_numeric": 2,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 3,
+            "mae": 0.1875,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        },
+        "given": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 30,
+            "wrong_numeric": 2,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 2,
+            "mae": 0.0625,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 14,
+            "wrong_numeric": 2,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 2,
+            "mae": 0.125,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 0,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 0,
+            "mae": 0.0,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        },
+        "self_read": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 18,
+            "wrong_numeric": 11,
+            "raw_invalid": 29,
+            "invalid": 3,
+            "wrong_unit": 0,
+            "valid": 29,
+            "abs_sum": 24,
+            "mae": 0.8275862068965517,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 11,
+            "raw_invalid": 13,
+            "invalid": 3,
+            "wrong_unit": 0,
+            "valid": 13,
+            "abs_sum": 24,
+            "mae": 1.8461538461538463,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 0,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 0,
+            "mae": 0.0,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        }
+      },
+      "read_path": {
+        "axis": {
+          "total": 16,
+          "available": 13,
+          "valid_replies": 13,
+          "blocked": [
+            "point-dev-01-00",
+            "point-dev-01-01",
+            "point-dev-01-10"
+          ],
+          "both_readings_correct": 0,
+          "derived_correct": 2,
+          "cancelled_errors": [
+            "point-dev-05-00",
+            "point-dev-05-01"
+          ],
+          "matches_derived": 12,
+          "different_targets": 11,
+          "matches_wrong_delta": 10,
+          "recovers_truth": []
+        },
+        "labelled": {
+          "total": 16,
+          "available": 16,
+          "valid_replies": 16,
+          "blocked": [],
+          "both_readings_correct": 16,
+          "derived_correct": 16,
+          "cancelled_errors": [],
+          "matches_derived": 16,
+          "different_targets": 0,
+          "matches_wrong_delta": 0,
+          "recovers_truth": []
+        }
+      }
+    },
+    "distractor": {
+      "reused": 32,
+      "generated": 93,
+      "repeated_exact": {
+        "original": 8,
+        "names": 8,
+        "given": 8,
+        "self_read": 8
+      },
+      "identical_prompt_checks": 16,
+      "receipts": {
+        "run/names": "1055a1b4f6e4716a663cd5a64718dcd3ccbb51db18a4620b250191c01c8e87b0",
+        "run/given": "2e54cfac73db447454291352981d7f7527b7aa319e03b035df1f287ceec448b5",
+        "run/self_read": "69304ee924b2f079f2d7aba5a163347b1541bed54e88d5d489c8753e60f8d6c5",
+        "recheck/original": "28a49b07ac56d5884672372a32abc996ba6e05f5bf7f3f38dbe7fe440f7641ca",
+        "recheck/names": "42ab07d5584818d07daeca2a373295d3cf9976b55cb531bace7e6f5b32d21185",
+        "recheck/given": "01ffee63172893da71c299ef7d7828976b422b3850ad7da54e20bd307d51097e",
+        "recheck/self_read": "349fa4677d53a438d13ed9f556fa49c9f1ebedb82410b97db6e4cae189119a34"
+      },
+      "missing_eos": {
+        "original": [],
+        "names": [],
+        "given": [],
+        "self_read": []
+      },
+      "scores": {
+        "original": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 16,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 201,
+            "mae": 6.28125,
+            "wrong_equal_high": [
+              "point-dev-02-00"
+            ],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 14,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 152,
+            "mae": 9.5,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 14,
+            "wrong_numeric": 2,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 49,
+            "mae": 3.0625,
+            "wrong_equal_high": [
+              "point-dev-02-00"
+            ],
+            "wrong_equal_low": []
+          }
+        },
+        "names": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 16,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 185,
+            "mae": 5.78125,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 14,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 182,
+            "mae": 11.375,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 14,
+            "wrong_numeric": 2,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 3,
+            "mae": 0.1875,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        },
+        "given": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 30,
+            "wrong_numeric": 2,
+            "raw_invalid": 32,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 32,
+            "abs_sum": 2,
+            "mae": 0.0625,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 14,
+            "wrong_numeric": 2,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 2,
+            "mae": 0.125,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 0,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 0,
+            "mae": 0.0,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        },
+        "self_read": {
+          "all": {
+            "total": 32,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-02",
+              "point-dev-03",
+              "point-dev-04",
+              "point-dev-05",
+              "point-dev-06",
+              "point-dev-07",
+              "point-dev-08"
+            ],
+            "strict_correct": 18,
+            "wrong_numeric": 11,
+            "raw_invalid": 29,
+            "invalid": 3,
+            "wrong_unit": 0,
+            "valid": 29,
+            "abs_sum": 21,
+            "mae": 0.7241379310344828,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "axis": {
+            "total": 16,
+            "scenes": [
+              "point-dev-01",
+              "point-dev-03",
+              "point-dev-05",
+              "point-dev-07"
+            ],
+            "strict_correct": 2,
+            "wrong_numeric": 11,
+            "raw_invalid": 13,
+            "invalid": 3,
+            "wrong_unit": 0,
+            "valid": 13,
+            "abs_sum": 21,
+            "mae": 1.6153846153846154,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          },
+          "labelled": {
+            "total": 16,
+            "scenes": [
+              "point-dev-02",
+              "point-dev-04",
+              "point-dev-06",
+              "point-dev-08"
+            ],
+            "strict_correct": 16,
+            "wrong_numeric": 0,
+            "raw_invalid": 16,
+            "invalid": 0,
+            "wrong_unit": 0,
+            "valid": 16,
+            "abs_sum": 0,
+            "mae": 0.0,
+            "wrong_equal_high": [],
+            "wrong_equal_low": []
+          }
+        }
+      },
+      "read_path": {
+        "axis": {
+          "total": 16,
+          "available": 13,
+          "valid_replies": 13,
+          "blocked": [
+            "point-dev-01-00",
+            "point-dev-01-01",
+            "point-dev-01-10"
+          ],
+          "both_readings_correct": 0,
+          "derived_correct": 2,
+          "cancelled_errors": [
+            "point-dev-05-00",
+            "point-dev-05-01"
+          ],
+          "matches_derived": 12,
+          "different_targets": 11,
+          "matches_wrong_delta": 10,
+          "recovers_truth": []
+        },
+        "labelled": {
+          "total": 16,
+          "available": 16,
+          "valid_replies": 16,
+          "blocked": [],
+          "both_readings_correct": 16,
+          "derived_correct": 16,
+          "cancelled_errors": [],
+          "matches_derived": 16,
+          "different_targets": 0,
+          "matches_wrong_delta": 0,
+          "recovers_truth": []
+        }
+      }
+    }
+  },
+  "sha256": {
+    "base-charts.jsonl": "9bf4a2d7b74a091e2e487b3b5af7f3a1240ea410d07d923ba9f9d2e2ac56b122",
+    "base-changes.json": "de9883e3b2067f6e0107179b2b0dab6220f089454956f105896c6d203deb31c7",
+    "palette-charts.jsonl": "e3ab136669a2065801f9d777ff5d9851854789b4d92240ce57fc7a069cf876c0",
+    "palette-changes.json": "d834869987ec4a844c5f7f56d0eaf3b4d41a164ede85d7bdbb052b620ea7f8e6",
+    "distractor-charts.jsonl": "e68dfaedadd5c9d1458b967741101f1bf44a1255f2f822181678cdf5787c1cda",
+    "distractor-changes.json": "e98e2662afb4cad365356c24d82bb07cf0604b004ed8eb71c1bc75103846d436"
+  }
+}

@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 15 日完成刻度密度对照。补线和刻度值后，无标注图的单点正确数提高，但同题误差变大，直接差值仍为 2/16。保留原始输入。开发筛选维持 5/7，独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [逐图复核](#12-月-15-日刻度密度对照) · [原开发筛选](results/2026-12-14/v3-point-train/scores/selection.json)
+**项目进行中。** 12 月 15 日完成刻度密度、提供读数和无图对照。两组 LoRA 在无点值标注图上直接答对 2/16，给定真值后均能答对 14/16。回填模型读数仍然只有 2/16。原开发筛选维持 5/7，新独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [读数对照](#12-月-15-日提供读数的差值对照) · [原开发筛选](results/2026-12-14/v3-point-train/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -569,6 +569,63 @@ try {
 }
 Copy-Item -LiteralPath "$tickWork/panel/images.json" -Destination "$tickWork/images.json"
 python -B "$project/score_tick_dev.py" --root $tickWork
+if ($LASTEXITCODE -ne 0) { throw 'Scoring failed' }
+```
+
+## 12 月 15 日提供读数的差值对照
+
+[当日分析](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#5-把两个数写进问题后差值能算对吗) · [运行前固定的条件](https://github.com/YueranCao2001/learning-record/commit/3234354b380a5502963c67c714aeb8e39db5619e) · [问题原文](results/2026-12-15/operands/prompts.jsonl) · [汇总](results/2026-12-15/operands/scores/summary.json)
+
+固定上一节的原图与三个模型。复用每组 32 条原始差值回复和 64 条单问，保留原来两个目标的先后顺序。所有新增输入只改变用户问题的第一句，助手端不预填。本实验只做开发诊断，带真值的条件不进入候选筛选。
+
+| 条件 | 输入与评分 |
+| --- | --- |
+| `original` | [原图归档](results/2026-12-15/ticks/run)中每个模型的 `original` 目录。读入前核对运行收据和输出指纹 |
+| `names` | 原问前重述两个目标名，用于检查额外提示本身是否改变回答 |
+| `given` | 在名称后附上真实读数及单位。衡量在图像仍存在、两数已明确给出的条件下能否答对差值 |
+| `self_read` | 按同样句式写入该模型两次独立读数，保持顺序，不校正数值。若任一读数无效或单位错误，跳过生成，记作 `invalid_upstream` 并保留在总分母内 |
+
+在下表中，`derived` 是读数相减的离线参照，`predictions.self_read` 才是回填后模型直接生成的差值。`cancellation` 标出两次误读相互抵消的图。`wrong_equal_high` 与 `wrong_equal_low` 按真实图中两个数判定，仅记录数值碰巧相等的错答。
+
+| 模型 | 逐图明细 | 两种输入之间的变化 |
+| --- | --- | --- |
+| 基座 | [答案与读数](results/2026-12-15/operands/scores/base-charts.jsonl) | [配对统计](results/2026-12-15/operands/scores/base-changes.json) |
+| 换色 LoRA | [答案与读数](results/2026-12-15/operands/scores/palette-charts.jsonl) | [配对统计](results/2026-12-15/operands/scores/palette-changes.json) |
+| 干扰点 LoRA | [答案与读数](results/2026-12-15/operands/scores/distractor-charts.jsonl) | [配对统计](results/2026-12-15/operands/scores/distractor-changes.json) |
+
+**事后追加的无图对照。** 发现基座在 `03-00/01` 的同文问题上给出不同答案后，保留系统和用户的文字，移除图像与图像占位符。每两幅图对应相同文字，只保留一条纯文本输入。每组实际只有 16 条，其中 8 条来自无点值标注场景。另复跑 4 道带图题，不追加到主实验分母。[文本与带图逐对结果](results/2026-12-15/operands/text/summary.json)
+
+**只用标准库重算。** 从仓库根目录运行。保留上轮的归档目录结构。
+
+```powershell
+$project = 'practice/chart-vlm'
+$op = "$project/results/2026-12-15/operands"
+python -B -m unittest discover -s $project -p 'test_operand*.py'
+if ($LASTEXITCODE -ne 0) { throw 'Operand tests failed' }
+python -B "$project/score_operand_dev.py" --root $op --replay
+if ($LASTEXITCODE -ne 0) { throw 'Operand replay failed' }
+python -B "$project/check_operand_text.py" --root "$op/text" --manifest "$op/prompts.jsonl" --replay
+if ($LASTEXITCODE -ne 0) { throw 'Text replay failed' }
+```
+
+**本地重新生成。** 令 `$opWork` 指向空工作目录。沿用原开发图片目录 `$panel`、训练输出 `$trainRun`、离线快照 `$snapshot` 和上一节模型环境，使用新的输出路径。下列命令不会训练模型。
+
+```powershell
+Copy-Item -LiteralPath "$op/prompts.jsonl" -Destination "$opWork/prompts.jsonl"
+$opArgs = @('--data', $panel, '--manifest', "$opWork/prompts.jsonl", '--reference', $trainRun, '--model-snapshot', $snapshot)
+$previousPath = $env:PYTHONPATH
+try {
+    if ($visionDeps) { $env:PYTHONPATH = $visionDeps }
+    & $modelPython -B "$project/run_operand_dev.py" @opArgs --root "$opWork/run"
+    if ($LASTEXITCODE -ne 0) { throw 'Operand run failed' }
+    & $modelPython -B "$project/run_operand_dev.py" @opArgs --root "$opWork/recheck" --recheck
+    if ($LASTEXITCODE -ne 0) { throw 'Recheck failed' }
+    & $modelPython -B "$project/check_operand_text.py" @opArgs --root "$opWork/text"
+    if ($LASTEXITCODE -ne 0) { throw 'Text control failed' }
+} finally {
+    $env:PYTHONPATH = $previousPath
+}
+python -B "$project/score_operand_dev.py" --root $opWork
 if ($LASTEXITCODE -ne 0) { throw 'Scoring failed' }
 ```
 
