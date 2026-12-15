@@ -1,0 +1,1424 @@
+{
+ "by_model": {
+  "base": {
+   "groups": {
+    "rain": {
+     "n": 8,
+     "routes": {
+      "integer": 6,
+      "string": 2
+     },
+     "tied": 1,
+     "free": {
+      "correct": 2,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "integer": {
+      "correct": 4,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "string": {
+      "correct": 0,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "integer_vs_string": {
+      "gained": 4,
+      "lost": 0,
+      "net": 4,
+      "newly_invalid": 0,
+      "common_valid": 8,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       8,
+       4
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 2,
+      "lost": 0,
+      "net": 2,
+      "newly_invalid": 0,
+      "common_valid": 8,
+      "changed_among_valid": 2,
+      "sum_absolute_error": [
+       6,
+       4
+      ],
+      "improved": true
+     }
+    },
+    "bar": {
+     "n": 32,
+     "routes": {
+      "integer": 22,
+      "outside": 1,
+      "string": 9
+     },
+     "tied": 2,
+     "free": {
+      "correct": 8,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "integer": {
+      "correct": 10,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "string": {
+      "correct": 4,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "integer_vs_string": {
+      "gained": 6,
+      "lost": 0,
+      "net": 6,
+      "newly_invalid": 0,
+      "common_valid": 32,
+      "changed_among_valid": 10,
+      "sum_absolute_error": [
+       64,
+       34
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 2,
+      "lost": 0,
+      "net": 2,
+      "newly_invalid": 0,
+      "common_valid": 32,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       58,
+       34
+      ],
+      "improved": true
+     }
+    },
+    "line": {
+     "n": 24,
+     "routes": {
+      "string": 13,
+      "integer": 7,
+      "outside": 4
+     },
+     "tied": 0,
+     "free": {
+      "correct": 1,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "integer": {
+      "correct": 2,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "string": {
+      "correct": 1,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "integer_vs_string": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 24,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       39,
+       34
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 24,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       39,
+       34
+      ],
+      "improved": true
+     }
+    },
+    "all": {
+     "n": 64,
+     "routes": {
+      "integer": 35,
+      "outside": 5,
+      "string": 24
+     },
+     "tied": 3,
+     "free": {
+      "correct": 11,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "integer": {
+      "correct": 16,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "string": {
+      "correct": 5,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "integer_vs_string": {
+      "gained": 11,
+      "lost": 0,
+      "net": 11,
+      "newly_invalid": 0,
+      "common_valid": 64,
+      "changed_among_valid": 22,
+      "sum_absolute_error": [
+       111,
+       72
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 5,
+      "lost": 0,
+      "net": 5,
+      "newly_invalid": 0,
+      "common_valid": 64,
+      "changed_among_valid": 14,
+      "sum_absolute_error": [
+       103,
+       72
+      ],
+      "improved": true
+     }
+    },
+    "other": {
+     "n": 56,
+     "routes": {
+      "integer": 29,
+      "outside": 5,
+      "string": 22
+     },
+     "tied": 2,
+     "free": {
+      "correct": 9,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "integer": {
+      "correct": 12,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "string": {
+      "correct": 5,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "integer_vs_string": {
+      "gained": 7,
+      "lost": 0,
+      "net": 7,
+      "newly_invalid": 0,
+      "common_valid": 56,
+      "changed_among_valid": 16,
+      "sum_absolute_error": [
+       103,
+       68
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 3,
+      "lost": 0,
+      "net": 3,
+      "newly_invalid": 0,
+      "common_valid": 56,
+      "changed_among_valid": 12,
+      "sum_absolute_error": [
+       97,
+       68
+      ],
+      "improved": true
+     }
+    }
+   },
+   "scenes": {
+    "train-point-02": {
+     "correct": {
+      "free": 4,
+      "integer": 6,
+      "string": 2
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 1
+    },
+    "train-point-03": {
+     "correct": {
+      "free": 4,
+      "integer": 4,
+      "string": 2
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-05": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-07": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-09": {
+     "correct": {
+      "free": 2,
+      "integer": 4,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-12": {
+     "correct": {
+      "free": 1,
+      "integer": 2,
+      "string": 1
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-13": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-15": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 4
+    }
+   },
+   "drop_one_scene_net": {
+    "integer_vs_string": {
+     "bar": {
+      "train-point-02": 2,
+      "train-point-03": 4,
+      "train-point-05": 6,
+      "train-point-07": 6
+     },
+     "line": {
+      "train-point-12": 0,
+      "train-point-13": 1,
+      "train-point-15": 1
+     }
+    },
+    "integer_vs_free": {
+     "bar": {
+      "train-point-02": 0,
+      "train-point-03": 2,
+      "train-point-05": 2,
+      "train-point-07": 2
+     },
+     "line": {
+      "train-point-12": 0,
+      "train-point-13": 1,
+      "train-point-15": 1
+     }
+    }
+   },
+   "free_route_other": {
+    "integer": {
+     "n": 29,
+     "correct": {
+      "free": 6,
+      "integer": 6,
+      "string": 2
+     },
+     "integer_vs_free": {
+      "gained": 0,
+      "lost": 0,
+      "net": 0,
+      "newly_invalid": 0,
+      "common_valid": 29,
+      "changed_among_valid": 0,
+      "sum_absolute_error": [
+       36,
+       36
+      ],
+      "improved": false
+     }
+    },
+    "string": {
+     "n": 22,
+     "correct": {
+      "free": 2,
+      "integer": 5,
+      "string": 2
+     },
+     "integer_vs_free": {
+      "gained": 3,
+      "lost": 0,
+      "net": 3,
+      "newly_invalid": 0,
+      "common_valid": 22,
+      "changed_among_valid": 12,
+      "sum_absolute_error": [
+       55,
+       26
+      ],
+      "improved": true
+     }
+    },
+    "outside": {
+     "n": 5,
+     "correct": {
+      "free": 1,
+      "integer": 1,
+      "string": 1
+     },
+     "integer_vs_free": {
+      "gained": 0,
+      "lost": 0,
+      "net": 0,
+      "newly_invalid": 0,
+      "common_valid": 5,
+      "changed_among_valid": 0,
+      "sum_absolute_error": [
+       6,
+       6
+      ],
+      "improved": false
+     }
+    }
+   },
+   "decision": {
+    "integer_vs_string": {
+     "by_chart": {
+      "bar": true,
+      "line": true
+     },
+     "both": true
+    },
+    "integer_vs_free": {
+     "by_chart": {
+      "bar": true,
+      "line": true
+     },
+     "both": true
+    }
+   }
+  },
+  "A_e4": {
+   "groups": {
+    "rain": {
+     "n": 8,
+     "routes": {
+      "integer": 7,
+      "string": 1
+     },
+     "tied": 1,
+     "free": {
+      "correct": 3,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "integer": {
+      "correct": 4,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "string": {
+      "correct": 0,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "integer_vs_string": {
+      "gained": 4,
+      "lost": 0,
+      "net": 4,
+      "newly_invalid": 0,
+      "common_valid": 8,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       8,
+       4
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 8,
+      "changed_among_valid": 1,
+      "sum_absolute_error": [
+       5,
+       4
+      ],
+      "improved": true
+     }
+    },
+    "bar": {
+     "n": 32,
+     "routes": {
+      "integer": 23,
+      "string": 9
+     },
+     "tied": 1,
+     "free": {
+      "correct": 8,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "integer": {
+      "correct": 10,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "string": {
+      "correct": 4,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "integer_vs_string": {
+      "gained": 6,
+      "lost": 0,
+      "net": 6,
+      "newly_invalid": 0,
+      "common_valid": 32,
+      "changed_among_valid": 10,
+      "sum_absolute_error": [
+       64,
+       34
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 2,
+      "lost": 0,
+      "net": 2,
+      "newly_invalid": 0,
+      "common_valid": 32,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       58,
+       34
+      ],
+      "improved": true
+     }
+    },
+    "line": {
+     "n": 24,
+     "routes": {
+      "outside": 9,
+      "string": 6,
+      "integer": 9
+     },
+     "tied": 1,
+     "free": {
+      "correct": 1,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "integer": {
+      "correct": 2,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "string": {
+      "correct": 1,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "integer_vs_string": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 24,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       39,
+       34
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 24,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       39,
+       34
+      ],
+      "improved": true
+     }
+    },
+    "all": {
+     "n": 64,
+     "routes": {
+      "integer": 39,
+      "string": 16,
+      "outside": 9
+     },
+     "tied": 3,
+     "free": {
+      "correct": 12,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "integer": {
+      "correct": 16,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "string": {
+      "correct": 5,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "integer_vs_string": {
+      "gained": 11,
+      "lost": 0,
+      "net": 11,
+      "newly_invalid": 0,
+      "common_valid": 64,
+      "changed_among_valid": 22,
+      "sum_absolute_error": [
+       111,
+       72
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 4,
+      "lost": 0,
+      "net": 4,
+      "newly_invalid": 0,
+      "common_valid": 64,
+      "changed_among_valid": 13,
+      "sum_absolute_error": [
+       102,
+       72
+      ],
+      "improved": true
+     }
+    },
+    "other": {
+     "n": 56,
+     "routes": {
+      "integer": 32,
+      "string": 15,
+      "outside": 9
+     },
+     "tied": 2,
+     "free": {
+      "correct": 9,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "integer": {
+      "correct": 12,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "string": {
+      "correct": 5,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "integer_vs_string": {
+      "gained": 7,
+      "lost": 0,
+      "net": 7,
+      "newly_invalid": 0,
+      "common_valid": 56,
+      "changed_among_valid": 16,
+      "sum_absolute_error": [
+       103,
+       68
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 3,
+      "lost": 0,
+      "net": 3,
+      "newly_invalid": 0,
+      "common_valid": 56,
+      "changed_among_valid": 12,
+      "sum_absolute_error": [
+       97,
+       68
+      ],
+      "improved": true
+     }
+    }
+   },
+   "scenes": {
+    "train-point-02": {
+     "correct": {
+      "free": 4,
+      "integer": 6,
+      "string": 2
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-03": {
+     "correct": {
+      "free": 4,
+      "integer": 4,
+      "string": 2
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-05": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-07": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-09": {
+     "correct": {
+      "free": 3,
+      "integer": 4,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-12": {
+     "correct": {
+      "free": 1,
+      "integer": 2,
+      "string": 1
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 6
+    },
+    "train-point-13": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-15": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 3
+    }
+   },
+   "drop_one_scene_net": {
+    "integer_vs_string": {
+     "bar": {
+      "train-point-02": 2,
+      "train-point-03": 4,
+      "train-point-05": 6,
+      "train-point-07": 6
+     },
+     "line": {
+      "train-point-12": 0,
+      "train-point-13": 1,
+      "train-point-15": 1
+     }
+    },
+    "integer_vs_free": {
+     "bar": {
+      "train-point-02": 0,
+      "train-point-03": 2,
+      "train-point-05": 2,
+      "train-point-07": 2
+     },
+     "line": {
+      "train-point-12": 0,
+      "train-point-13": 1,
+      "train-point-15": 1
+     }
+    }
+   },
+   "free_route_other": {
+    "integer": {
+     "n": 32,
+     "correct": {
+      "free": 6,
+      "integer": 6,
+      "string": 2
+     },
+     "integer_vs_free": {
+      "gained": 0,
+      "lost": 0,
+      "net": 0,
+      "newly_invalid": 0,
+      "common_valid": 32,
+      "changed_among_valid": 0,
+      "sum_absolute_error": [
+       42,
+       42
+      ],
+      "improved": false
+     }
+    },
+    "string": {
+     "n": 15,
+     "correct": {
+      "free": 2,
+      "integer": 4,
+      "string": 2
+     },
+     "integer_vs_free": {
+      "gained": 2,
+      "lost": 0,
+      "net": 2,
+      "newly_invalid": 0,
+      "common_valid": 15,
+      "changed_among_valid": 11,
+      "sum_absolute_error": [
+       46,
+       18
+      ],
+      "improved": true
+     }
+    },
+    "outside": {
+     "n": 9,
+     "correct": {
+      "free": 1,
+      "integer": 2,
+      "string": 1
+     },
+     "integer_vs_free": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 9,
+      "changed_among_valid": 1,
+      "sum_absolute_error": [
+       9,
+       8
+      ],
+      "improved": true
+     }
+    }
+   },
+   "decision": {
+    "integer_vs_string": {
+     "by_chart": {
+      "bar": true,
+      "line": true
+     },
+     "both": true
+    },
+    "integer_vs_free": {
+     "by_chart": {
+      "bar": true,
+      "line": true
+     },
+     "both": true
+    }
+   }
+  },
+  "B_e4": {
+   "groups": {
+    "rain": {
+     "n": 8,
+     "routes": {
+      "integer": 6,
+      "string": 2
+     },
+     "tied": 0,
+     "free": {
+      "correct": 2,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "integer": {
+      "correct": 4,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "string": {
+      "correct": 0,
+      "invalid": 0,
+      "raw_invalid": 8
+     },
+     "integer_vs_string": {
+      "gained": 4,
+      "lost": 0,
+      "net": 4,
+      "newly_invalid": 0,
+      "common_valid": 8,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       8,
+       4
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 2,
+      "lost": 0,
+      "net": 2,
+      "newly_invalid": 0,
+      "common_valid": 8,
+      "changed_among_valid": 2,
+      "sum_absolute_error": [
+       6,
+       4
+      ],
+      "improved": true
+     }
+    },
+    "bar": {
+     "n": 32,
+     "routes": {
+      "integer": 24,
+      "outside": 3,
+      "string": 5
+     },
+     "tied": 1,
+     "free": {
+      "correct": 8,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "integer": {
+      "correct": 10,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "string": {
+      "correct": 1,
+      "invalid": 0,
+      "raw_invalid": 32
+     },
+     "integer_vs_string": {
+      "gained": 9,
+      "lost": 0,
+      "net": 9,
+      "newly_invalid": 0,
+      "common_valid": 32,
+      "changed_among_valid": 13,
+      "sum_absolute_error": [
+       68,
+       34
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 2,
+      "lost": 0,
+      "net": 2,
+      "newly_invalid": 0,
+      "common_valid": 32,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       58,
+       34
+      ],
+      "improved": true
+     }
+    },
+    "line": {
+     "n": 24,
+     "routes": {
+      "string": 8,
+      "outside": 8,
+      "integer": 8
+     },
+     "tied": 1,
+     "free": {
+      "correct": 1,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "integer": {
+      "correct": 2,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "string": {
+      "correct": 1,
+      "invalid": 0,
+      "raw_invalid": 24
+     },
+     "integer_vs_string": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 24,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       39,
+       34
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 24,
+      "changed_among_valid": 6,
+      "sum_absolute_error": [
+       39,
+       34
+      ],
+      "improved": true
+     }
+    },
+    "all": {
+     "n": 64,
+     "routes": {
+      "integer": 38,
+      "outside": 11,
+      "string": 15
+     },
+     "tied": 2,
+     "free": {
+      "correct": 11,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "integer": {
+      "correct": 16,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "string": {
+      "correct": 2,
+      "invalid": 0,
+      "raw_invalid": 64
+     },
+     "integer_vs_string": {
+      "gained": 14,
+      "lost": 0,
+      "net": 14,
+      "newly_invalid": 0,
+      "common_valid": 64,
+      "changed_among_valid": 25,
+      "sum_absolute_error": [
+       115,
+       72
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 5,
+      "lost": 0,
+      "net": 5,
+      "newly_invalid": 0,
+      "common_valid": 64,
+      "changed_among_valid": 14,
+      "sum_absolute_error": [
+       103,
+       72
+      ],
+      "improved": true
+     }
+    },
+    "other": {
+     "n": 56,
+     "routes": {
+      "integer": 32,
+      "outside": 11,
+      "string": 13
+     },
+     "tied": 2,
+     "free": {
+      "correct": 9,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "integer": {
+      "correct": 12,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "string": {
+      "correct": 2,
+      "invalid": 0,
+      "raw_invalid": 56
+     },
+     "integer_vs_string": {
+      "gained": 10,
+      "lost": 0,
+      "net": 10,
+      "newly_invalid": 0,
+      "common_valid": 56,
+      "changed_among_valid": 19,
+      "sum_absolute_error": [
+       107,
+       68
+      ],
+      "improved": true
+     },
+     "integer_vs_free": {
+      "gained": 3,
+      "lost": 0,
+      "net": 3,
+      "newly_invalid": 0,
+      "common_valid": 56,
+      "changed_among_valid": 12,
+      "sum_absolute_error": [
+       97,
+       68
+      ],
+      "improved": true
+     }
+    }
+   },
+   "scenes": {
+    "train-point-02": {
+     "correct": {
+      "free": 4,
+      "integer": 6,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 3
+    },
+    "train-point-03": {
+     "correct": {
+      "free": 4,
+      "integer": 4,
+      "string": 1
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-05": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-07": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-09": {
+     "correct": {
+      "free": 2,
+      "integer": 4,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-12": {
+     "correct": {
+      "free": 1,
+      "integer": 2,
+      "string": 1
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 4
+    },
+    "train-point-13": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 0
+    },
+    "train-point-15": {
+     "correct": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "invalid": {
+      "free": 0,
+      "integer": 0,
+      "string": 0
+     },
+     "outside": 4
+    }
+   },
+   "drop_one_scene_net": {
+    "integer_vs_string": {
+     "bar": {
+      "train-point-02": 3,
+      "train-point-03": 6,
+      "train-point-05": 9,
+      "train-point-07": 9
+     },
+     "line": {
+      "train-point-12": 0,
+      "train-point-13": 1,
+      "train-point-15": 1
+     }
+    },
+    "integer_vs_free": {
+     "bar": {
+      "train-point-02": 0,
+      "train-point-03": 2,
+      "train-point-05": 2,
+      "train-point-07": 2
+     },
+     "line": {
+      "train-point-12": 0,
+      "train-point-13": 1,
+      "train-point-15": 1
+     }
+    }
+   },
+   "free_route_other": {
+    "integer": {
+     "n": 32,
+     "correct": {
+      "free": 6,
+      "integer": 6,
+      "string": 1
+     },
+     "integer_vs_free": {
+      "gained": 0,
+      "lost": 0,
+      "net": 0,
+      "newly_invalid": 0,
+      "common_valid": 32,
+      "changed_among_valid": 0,
+      "sum_absolute_error": [
+       42,
+       42
+      ],
+      "improved": false
+     }
+    },
+    "string": {
+     "n": 13,
+     "correct": {
+      "free": 0,
+      "integer": 1,
+      "string": 0
+     },
+     "integer_vs_free": {
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "newly_invalid": 0,
+      "common_valid": 13,
+      "changed_among_valid": 10,
+      "sum_absolute_error": [
+       44,
+       18
+      ],
+      "improved": true
+     }
+    },
+    "outside": {
+     "n": 11,
+     "correct": {
+      "free": 3,
+      "integer": 5,
+      "string": 1
+     },
+     "integer_vs_free": {
+      "gained": 2,
+      "lost": 0,
+      "net": 2,
+      "newly_invalid": 0,
+      "common_valid": 11,
+      "changed_among_valid": 2,
+      "sum_absolute_error": [
+       11,
+       8
+      ],
+      "improved": true
+     }
+    }
+   },
+   "decision": {
+    "integer_vs_string": {
+     "by_chart": {
+      "bar": true,
+      "line": true
+     },
+     "both": true
+    },
+    "integer_vs_free": {
+     "by_chart": {
+      "bar": true,
+      "line": true
+     },
+     "both": true
+    }
+   }
+  }
+ },
+ "unequal_or_invalid_ids": {
+  "free": [
+   "train-point-09-10-low"
+  ],
+  "integer": [],
+  "string": [
+   "train-point-02-00-low",
+   "train-point-02-10-low",
+   "train-point-03-10-low"
+  ]
+ },
+ "primary": "integer_vs_string",
+ "per_model": {
+  "questions": 64,
+  "repeat_pairs": 8,
+  "rain_anchors": 4
+ }
+}
