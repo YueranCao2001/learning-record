@@ -1,0 +1,107 @@
+{
+ "origin": "ba94af06fbfaea4e2916073b5a1c515203c69de539c2388db0995f626606a198",
+ "reference": "3f9ea95374fd05ee0a5435c3040a86b9c9906f04a3fdf41f46d138c4759e325d",
+ "scripts": {
+  "build_mirror.py": "1e48dbf6df2e156099d543a0285035e101b1453b8768894a9307decd007b01f2",
+  "train_mirror.py": "a6bdd7c8676bc704dde95ca0c391d32af9c97701e92a11e15179be2a2a8c5f96",
+  "build_small_fit.py": "be9794323e8fe4a343dafbc414c495c588e938b15fc8000a857b696b3e93f7d8",
+  "train_small_fit.py": "68d83dd70a319c14acaaba831c1243ce1df24442e8805a00c2291992b9c5b269",
+  "score_small_fit.py": "af09ce5b5d2e929a4c09f3b7d45b189a272aeaa997b68656bf7254acaa7257f8",
+  "small_fit_metrics.py": "8cbb9a8c0784ac831967836787faf2462abb195c1301b77fae69d129ffb38f3e",
+  "small_rain.py": "5d1a4f5e720d6617e06efebcc4445142f54578f8cec2f8f1b0e9ae546fd81e17",
+  "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "train_numeric_context.py": "51fc572a0ace3bb27b5c07b05dec4fa793cfee5e64edb7c8e8f13b07a3d1a68e",
+  "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+  "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8"
+ },
+ "manifest_sha256": {
+  "train.jsonl": "5e5c3c5b8a6cf036e5ad278010d332db14adf24cb09f2231e9c185c89f64bd52",
+  "combined.jsonl": "2062e10e5eee9d9c7075cf72f4c4916402f87828325bc1eea14f47fe0d523180"
+ },
+ "train": {
+  "seed": 608,
+  "lr": 5e-07,
+  "epochs": [
+   1,
+   2,
+   4
+  ],
+  "train_variants": [
+   "01",
+   "11"
+  ],
+  "mask": "full_assistant_including_eos",
+  "answer_space": true,
+  "initial": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2"
+ },
+ "decision": {
+  "primary": "e4",
+  "descriptive": [
+   "e1",
+   "e2"
+  ],
+  "baseline": "base",
+  "sides": [
+   "fit",
+   "control"
+  ],
+  "require_strict_formatted_exact_gain_per_side": true,
+  "max_new_invalid_per_side": {
+   "raw": 0,
+   "formatted": 0
+  },
+  "diagnostic_only": true,
+  "release_candidate": false
+ },
+ "physical_sides": {
+  "A": [
+   "00",
+   "10"
+  ],
+  "B": [
+   "01",
+   "11"
+  ]
+ },
+ "mapping": {
+  "train-point-02-00-high": "train-point-02-01-high",
+  "train-point-02-00-low": "train-point-02-01-low",
+  "train-point-02-10-high": "train-point-02-11-high",
+  "train-point-02-10-low": "train-point-02-11-low",
+  "train-point-03-00-high": "train-point-03-01-high",
+  "train-point-03-00-low": "train-point-03-01-low",
+  "train-point-03-10-high": "train-point-03-11-high",
+  "train-point-03-10-low": "train-point-03-11-low",
+  "train-point-05-00-high": "train-point-05-01-high",
+  "train-point-05-00-low": "train-point-05-01-low",
+  "train-point-05-10-high": "train-point-05-11-high",
+  "train-point-05-10-low": "train-point-05-11-low",
+  "train-point-07-00-high": "train-point-07-01-high",
+  "train-point-07-00-low": "train-point-07-01-low",
+  "train-point-07-10-high": "train-point-07-11-high",
+  "train-point-07-10-low": "train-point-07-11-low",
+  "train-point-09-00-high": "train-point-09-01-high",
+  "train-point-09-00-low": "train-point-09-01-low",
+  "train-point-09-10-high": "train-point-09-11-high",
+  "train-point-09-10-low": "train-point-09-11-low",
+  "train-point-12-00-high": "train-point-12-01-high",
+  "train-point-12-00-low": "train-point-12-01-low",
+  "train-point-12-10-high": "train-point-12-11-high",
+  "train-point-12-10-low": "train-point-12-11-low",
+  "train-point-13-00-high": "train-point-13-01-high",
+  "train-point-13-00-low": "train-point-13-01-low",
+  "train-point-13-10-high": "train-point-13-11-high",
+  "train-point-13-10-low": "train-point-13-11-low",
+  "train-point-15-00-high": "train-point-15-01-high",
+  "train-point-15-00-low": "train-point-15-01-low",
+  "train-point-15-10-high": "train-point-15-11-high",
+  "train-point-15-10-low": "train-point-15-11-low"
+ },
+ "scope": "Previous model trains on A, mirror trains on B. Use the same physical sides.",
+ "diagnostics": [
+  "target movement",
+  "fixed point stability",
+  "four May anchors",
+  "repeat prior rain grid excluding four anchors from the new-image count"
+ ]
+}
