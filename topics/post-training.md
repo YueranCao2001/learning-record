@@ -32,6 +32,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 同日做小样本拟合检查。第 4 轮在 32 对题中有 28 对答值相同，其中 24 对同错。只看答值一致率会高估读图能力。把无关点移动和目标点移动分开看，后者的前后读数都正确才算跟对了数值。[同题训练对照](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#23-模型能学会这-32-道读数题吗) · [相邻月份的影响](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#25-五月的-39-把雨伞能读稳吗) · [复算](../practice/chart-vlm/small-fit-study.md)
 
+同日交换训练图后，唯一改善没有换边。进一步固定回答开头，在 12 张雨伞图上，基座和两份 LoRA 在同一开头下的数值逐题相同。整数开头各读对 10 张，字符串开头各读对 6 张。生成后去掉引号不能恢复生成时另一条路径的答案。[交换训练](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#26-交换训练图后改对的题会换边吗) · [格式复查](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#28-同一张图为什么有时答-39-有时答-40) · [复算](../practice/chart-vlm/mirror-study.md)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
