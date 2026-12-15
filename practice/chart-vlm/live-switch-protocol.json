@@ -1,0 +1,131 @@
+{
+ "sources": {
+  "run_live_switch.py": "0e11804e2128e04e1a2824b3443ac6caccccf77bfaefcc85cbb8d53bf21f5767",
+  "run_openings.py": "ac79740f316e31a7de1cd86bc13a69080a670d80b8fba3fd4e57c666c716ff52",
+  "score_openings.py": "dbad902feef345d77bf6b63882cdab0262155c14587e45bee80e9c8dbda3434a",
+  "simulate_opening.py": "f4fccc0533588f5bb8c607b70a4802e5317177adc60644a45b9fc16d276ff63a",
+  "opening_motion.py": "a90ef33871789cb69ea4f215c3c875981f55c844fa3b1c3b042357757e261892",
+  "run_prefix_dev.py": "dbb68b0acc86be03a7f7a399bc9e780b0faaac105021a76b13c36006a132e20a",
+  "run_digit_shift.py": "54813197861e91438bcd266054ee15fd70d0b29c41c385deb79f3914df212f68",
+  "openings-protocol.json": "2bdd591f620f804085a45436be842e3b57bfdfd9bfa392d00dd11ecd8b24742d",
+  "results/2026-12-15/openings/all/base.jsonl": "572bc0e3946475242775980f50f6aa29ea326fb51deddb0198d1ae9491c3552b",
+  "results/2026-12-15/openings/all/A_e4.jsonl": "eb924670dadc7c3fdba4027ebecd8017742ed44ac9f63de1ae8ecb7206426a2e",
+  "results/2026-12-15/openings/all/B_e4.jsonl": "a2b59a0c89d6838141774726ea5b42e9abb6262f2f37bcbbe48892c50a8c2ee6",
+  "results/2026-12-15/openings/scores/route.json": "71da1b6a7c3992fec67fcb54a68211a4555b493503b575663bb1a495581c0b68"
+ },
+ "models": [
+  "base",
+  "A_e4",
+  "B_e4"
+ ],
+ "manifest": "2062e10e5eee9d9c7075cf72f4c4916402f87828325bc1eea14f47fe0d523180",
+ "primary": {
+  "stem": [
+   73594,
+   2236,
+   198,
+   515,
+   220,
+   330,
+   9217,
+   788
+  ],
+  "position": 9,
+  "before": 330,
+  "after": 220,
+  "no_prefix_forcing": true
+ },
+ "repeat": [
+  "train-point-02-00-high",
+  "train-point-03-00-low",
+  "train-point-05-00-high",
+  "train-point-07-00-low",
+  "train-point-09-00-high",
+  "train-point-12-00-low",
+  "train-point-13-00-high",
+  "train-point-15-00-low",
+  "train-point-02-01-low",
+  "train-point-02-11-low"
+ ],
+ "exploratory": {
+  "layouts": {
+   "fenced_lines": [
+    73594,
+    2236,
+    198,
+    515,
+    220,
+    330,
+    9217,
+    788
+   ],
+   "plain_lines": [
+    515,
+    220,
+    330,
+    9217,
+    788
+   ],
+   "plain_compact": [
+    4913,
+    9217,
+    788
+   ],
+   "fenced_compact": [
+    73594,
+    2236,
+    198,
+    4913,
+    9217,
+    788
+   ]
+  },
+  "only_outside": {
+   "base": [
+    "train-point-02-00-low",
+    "train-point-15-00-low",
+    "train-point-15-01-low",
+    "train-point-15-10-low",
+    "train-point-15-11-low"
+   ],
+   "A_e4": [
+    "train-point-12-00-high",
+    "train-point-12-01-high",
+    "train-point-12-01-low",
+    "train-point-12-10-high",
+    "train-point-12-11-high",
+    "train-point-12-11-low",
+    "train-point-15-00-low",
+    "train-point-15-01-low",
+    "train-point-15-10-low"
+   ],
+   "B_e4": [
+    "train-point-02-00-low",
+    "train-point-02-10-low",
+    "train-point-02-11-low",
+    "train-point-12-00-low",
+    "train-point-12-01-high",
+    "train-point-12-01-low",
+    "train-point-12-11-low",
+    "train-point-15-00-low",
+    "train-point-15-01-low",
+    "train-point-15-10-low",
+    "train-point-15-11-low"
+   ]
+  }
+ },
+ "evaluation": {
+  "exclude_scene": "train-point-09",
+  "by_chart": [
+   "bar",
+   "line"
+  ],
+  "check_exact_match_to_offline": true,
+  "require_gain_each_chart": true,
+  "max_new_invalid": 0,
+  "max_new_fixed_changes": 0,
+  "reject_shared_rule_if_added_fixed_change": true,
+  "exploratory_cannot_rescue_primary": true,
+  "release_candidate": false
+ }
+}
