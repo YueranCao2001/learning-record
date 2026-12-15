@@ -1,0 +1,40 @@
+{
+  "name": "chart-vlm-offset",
+  "scope": "Development study. Compare a new adapter with the frozen one-unit run and base. Never use a holdout during training or development scoring.",
+  "change": "Translate both operands together in each of the twelve unlabelled training scenes. Preserve all 64 differences and question strings, all 128 probe identities, decimal widths, colours, layouts, target shifts and the 16 labelled charts. Signed distances to the closest multiple of five: 18,28,4,28,18 for -2 through +2. Frequency is over questions, not independent scenes.",
+  "controls": "Initialize from the identical model and seed, same LoRA modules, original full space response and masks, one pass. No joint output. All 192 updates in original order, 2294 supervised tokens.",
+  "evaluation": "Reuse the frozen base and unit answers. Evaluate original dev 48 questions, points 96, micro 144. Reload adapter in a fresh process and reproduce all 48 original development questions. Cross-check 48 point anchor answers shared with micro. Report movement, signed errors, MAE on valid reads and invalid counts, rounding to multiples of five, paired hits and regressions by scene.",
+  "decision": "Use the original seven development checks vs base, then require strict increases in both operand hits together and direct answers on the 24 plain micro charts vs both base and unit. Review points regressions separately. No release without separate independent verification.",
+  "files": {
+    "build_offset.py": "6c1993414544d8d6f77417a2274fb83b42abc08e70959bf2a60ae0d5493656d2",
+    "train_offset.py": "66dd90904598949f237fab2b5a14a4453ddf414be81c4efcbdb80199ec04005c",
+    "offset_panels.py": "cbcb6a0e8f955c2c94e9ca193795466e29c59f3e54ea121e98c57e1e0c9e6360",
+    "train_unit_shift.py": "7b1a6eae4d4415766c9395e5c58ff33ace415bfe081e83a687a6cc7b8a95c90f",
+    "build_unit_shift.py": "fa9ecd25131ddb7e47528bea24f698034f92d7acefbef0f2ff8e6580cc350263",
+    "train_numeric_context.py": "51fc572a0ace3bb27b5c07b05dec4fa793cfee5e64edb7c8e8f13b07a3d1a68e",
+    "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+    "score_numeric_context.py": "3ba768f5708cf774ccba62e382f590dd578db0dba52e7f8890206ac830ef0a26",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "difference-protocol-v2.json": "f83790e6fd237e6cf0574753ab545e92c2a1da7a8bdb52233bea5533903be6f9",
+    "score_unit_shift.py": "ec8791b97349aa8487e192f03caff2b10305676c48288cf84d8ede1c23da2ecd",
+    "unit_shift_metrics.py": "ea09aea31a1f6cb0eb48d4e0813e0008e069dd20d24bd4680eb54a78835c6269",
+    "select_lr_study.py": "41bde949e7a63cb20f2c47d7f94b0adf0f22af5b9b71cf61d51edaa0c42440a7",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "results/2026-12-15/unit-shift/train/unit/train-receipt.json": "30e3e74aa41e0cd35d8b6acf32fb0db43f5db49d6d6f1b1d06ff6a69cd2f43ca",
+    "results/2026-12-15/unit-shift/scores/selection.json": "b2037a45f3c59f15cd9d3801ae1b877e2f83659b3faaf1faefe04c1788b64d64"
+  },
+  "inputs_sha256": "0821075fe3f66020ae41babad7eae47832ff7e0007e2bade846e0574dcf878e2",
+  "training": {
+    "manifest_sha256": {
+      "offset": "c955bad391a17a4b5ba0b29ec26df23ce9b2e0c1c049b0ee012133991d75373d"
+    },
+    "lr": 5e-7,
+    "seed": 608,
+    "steps": 192
+  },
+  "panels": {
+    "dev": "fdb5b11006eb9fbb6a9e99d4b9bc5514a132edc5d56ad5e7ec5561e5b3cfeec8",
+    "points": "6d1fd349ab6221ef652efd894afa8d82f7ae4550a1ff6c2c4107a6b0d18f8d07",
+    "micro": "eeaf49b9ff0a5e3dbe4638c2eae7d046cb1def3d58df14add0ade76ec1a3f374"
+  }
+}
