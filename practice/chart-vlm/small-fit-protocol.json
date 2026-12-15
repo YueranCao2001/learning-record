@@ -1,0 +1,159 @@
+{
+ "files": {
+  "build_small_fit.py": "be9794323e8fe4a343dafbc414c495c588e938b15fc8000a857b696b3e93f7d8",
+  "build_offset.py": "6c1993414544d8d6f77417a2274fb83b42abc08e70959bf2a60ae0d5493656d2",
+  "train_offset.py": "66dd90904598949f237fab2b5a14a4453ddf414be81c4efcbdb80199ec04005c",
+  "train_numeric_context.py": "51fc572a0ace3bb27b5c07b05dec4fa793cfee5e64edb7c8e8f13b07a3d1a68e",
+  "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+  "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "offset-protocol.json": "5fab256a90297b26b7452bc74fd72a7c229ccaf14a2d8e302bf562ec23a85608"
+ },
+ "inputs_sha256": "0821075fe3f66020ae41babad7eae47832ff7e0007e2bade846e0574dcf878e2",
+ "scenes": [
+  "train-point-02",
+  "train-point-03",
+  "train-point-05",
+  "train-point-07",
+  "train-point-09",
+  "train-point-12",
+  "train-point-13",
+  "train-point-15"
+ ],
+ "axes": [
+  {
+   "scene": "train-point-02",
+   "side": "fit",
+   "target": "high",
+   "delta": 1
+  },
+  {
+   "scene": "train-point-02",
+   "side": "control",
+   "target": "high",
+   "delta": 1
+  },
+  {
+   "scene": "train-point-03",
+   "side": "fit",
+   "target": "low",
+   "delta": -1
+  },
+  {
+   "scene": "train-point-03",
+   "side": "control",
+   "target": "low",
+   "delta": -1
+  },
+  {
+   "scene": "train-point-05",
+   "side": "fit",
+   "target": "high",
+   "delta": 1
+  },
+  {
+   "scene": "train-point-05",
+   "side": "control",
+   "target": "high",
+   "delta": 1
+  },
+  {
+   "scene": "train-point-07",
+   "side": "fit",
+   "target": "low",
+   "delta": -1
+  },
+  {
+   "scene": "train-point-07",
+   "side": "control",
+   "target": "low",
+   "delta": -1
+  },
+  {
+   "scene": "train-point-09",
+   "side": "fit",
+   "target": "high",
+   "delta": 1
+  },
+  {
+   "scene": "train-point-09",
+   "side": "control",
+   "target": "high",
+   "delta": 1
+  },
+  {
+   "scene": "train-point-12",
+   "side": "fit",
+   "target": "low",
+   "delta": -1
+  },
+  {
+   "scene": "train-point-12",
+   "side": "control",
+   "target": "low",
+   "delta": -1
+  },
+  {
+   "scene": "train-point-13",
+   "side": "fit",
+   "target": "high",
+   "delta": 1
+  },
+  {
+   "scene": "train-point-13",
+   "side": "control",
+   "target": "high",
+   "delta": 1
+  },
+  {
+   "scene": "train-point-15",
+   "side": "fit",
+   "target": "low",
+   "delta": -1
+  },
+  {
+   "scene": "train-point-15",
+   "side": "control",
+   "target": "low",
+   "delta": -1
+  }
+ ],
+ "manifest_sha256": {
+  "train.jsonl": "b8e08fb51a1b774db587735af9028a54d6f09be388ddb9b3fc1da07275dd4c9d",
+  "combined.jsonl": "2062e10e5eee9d9c7075cf72f4c4916402f87828325bc1eea14f47fe0d523180"
+ },
+ "train": {
+  "seed": 608,
+  "lr": 5e-07,
+  "epochs": [
+   1,
+   2,
+   4
+  ],
+  "train_variants": [
+   "00",
+   "10"
+  ],
+  "mask": "full_assistant_including_eos",
+  "answer_space": true,
+  "initial": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2"
+ },
+ "decision": {
+  "primary": "e4",
+  "descriptive": [
+   "e1",
+   "e2"
+  ],
+  "baseline": "base",
+  "sides": [
+   "fit",
+   "control"
+  ],
+  "require_strict_formatted_exact_gain_per_side": true,
+  "max_new_invalid_per_side": {
+   "raw": 0,
+   "formatted": 0
+  },
+  "diagnostic_only": true,
+  "release_candidate": false
+ }
+}
