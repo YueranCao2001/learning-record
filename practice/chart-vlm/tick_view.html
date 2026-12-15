@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>逐图复核 · 图表刻度对照</title>
+<style>
+:root {color-scheme: light dark; --foreground: CanvasText; --background: Canvas; --border: color-mix(in srgb,CanvasText 16%,Canvas); --muted-foreground: color-mix(in srgb,CanvasText 75%,Canvas); --green: light-dark(#11614c,#79ddbc); --red: light-dark(#ab3737,#ffa899)}
+body {background:Canvas;color:CanvasText;max-width:812px;margin:0 auto;padding:20px;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+h3 {font-size:1.17rem;margin:0}
+.viz-controls,.viz-row {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.form-label {display:grid;gap:4px;font-size:13px;color:var(--muted-foreground);flex:1}
+select,button {background:Canvas;color:CanvasText;border:1px solid var(--border);font:inherit;padding:9px 12px;border-radius:9px}
+button[aria-pressed="true"] {background:CanvasText;color:Canvas}
+button {cursor:pointer}
+table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td {font-weight:400;text-align:right;padding:7px;border-bottom:1px solid var(--border)}
+th:first-child {text-align:left}
+thead th {color:var(--muted-foreground)}
+.text-small {font-size:13px}
+@media(max-width:480px){body{padding:10px;font-size:14px}button,select{padding:9px 7px}th,td{padding:6px 2px}}
+</style>
+</head>
+<body>
+<!-- comparison-start -->
+<div id="tick-evidence" style="display:grid;gap:12px;min-width:0">
+  <style>
+    #tick-evidence img {display:block;width:100%;max-width:812px;height:auto;border-radius:8px}
+    #tick-evidence :is(td,th) {overflow-wrap:anywhere}
+    #tick-evidence table {width:100%;table-layout:fixed}
+    #tick-evidence .focus-row {background:color-mix(in srgb,var(--foreground) 7%,transparent)}
+    #tick-evidence .focus-row th {font-weight:600}
+    #tick-evidence .good {color:var(--green)}
+    #tick-evidence .miss {color:var(--red)}
+  </style>
+  <h3>刻度变化与三次独立回答</h3>
+  <div class="viz-controls">
+    <label class="form-label">开发图<select class="form-select" id="tick-scene"></select></label>
+    <label class="form-label">模型<select class="form-select" id="tick-model">
+      <option value="distractor">干扰点 LoRA</option>
+      <option value="palette">换色 LoRA</option>
+      <option value="base">基座</option>
+    </select></label>
+  </div>
+  <div class="viz-row" role="group" aria-label="图像条件">
+    <button type="button" class="btn" data-mode="original" aria-pressed="true">原图</button>
+    <button type="button" class="btn" data-mode="grid" aria-pressed="false">加线</button>
+    <button type="button" class="btn" data-mode="ticks" aria-pressed="false">加线和数字</button>
+  </div>
+  <img id="tick-chart" width="812" height="524" alt="开发图">
+  <div id="tick-question"></div>
+  <div aria-live="polite">
+    <table class="table table-sm tabular-nums" aria-label="两次读数和直接差值的逐题结果">
+      <thead><tr><th scope="col">条件</th><th scope="col" class="text-end" id="tick-high"></th><th scope="col" class="text-end" id="tick-low"></th><th class="text-end" scope="col">直接差值</th></tr></thead>
+      <tbody id="tick-results"></tbody>
+    </table>
+  </div>
+  <div class="text-small">✓ 正确　× 错答　— 无法解析</div>
+  <script type="application/json" id="tick-data">__CHART_DATA__</script>
+  <script>
+  (() => {
+    const root = document.getElementById("tick-evidence")
+    const get = name => root.querySelector("#tick-" + name)
+    const data = JSON.parse(get("data").textContent)
+    const buttons = Array.from(root.querySelectorAll("button[data-mode]"))
+    const scene = get("scene"), model = get("model")
+    for (const [key, row] of Object.entries(data)) scene.add(new Option(row.title, key))
+    let mode = "original"
+    function show() {
+      const item = data[scene.value]
+      const image = get("chart")
+      image.src = item.images[mode]
+      image.alt = item.title + " · " + buttons.find(b => b.dataset.mode === mode).textContent
+      get("question").textContent = item.question
+      get("high").textContent = item.labels[0]
+      get("low").textContent = item.labels[1]
+      const table = get("results")
+      table.replaceChildren()
+      function add(label, values, status, active) {
+        const tr = table.insertRow()
+        if (active) tr.className = "focus-row"
+        const head = document.createElement("th")
+        head.scope = "row"
+        head.textContent = label
+        tr.append(head)
+        values.forEach((v,i) => {
+          const cell = tr.insertCell()
+          cell.className = "text-end"
+          if (!status) {cell.textContent = v; return}
+          const ok = status[i] === "correct"
+          cell.textContent = status[i].startsWith("invalid_") ? "—" : (ok ? "✓ " : "× ") + v
+          cell.classList.add(ok ? "good" : "miss")
+        })
+      }
+      add("真值", item.truth)
+      for (const button of buttons) {
+        const key = button.dataset.mode
+        const output = item.outputs[model.value][key]
+        button.setAttribute("aria-pressed", String(key === mode))
+        add(button.textContent, output.values, output.status, mode === key)
+      }
+    }
+    function apply(state) {
+      const saved = state?.modelContent
+      if (saved && Object.hasOwn(data, saved.scene)) scene.value = saved.scene
+      if (saved && [...model.options].some(opt => opt.value === saved.model)) model.value = saved.model
+      if (saved && buttons.some(btn => btn.dataset.mode === saved.mode)) mode = saved.mode
+      show()
+    }
+    function change() {
+      show()
+      window.openai?.setWidgetState?.({modelContent:{scene:scene.value,model:model.value,mode}})?.catch(() => {})
+    }
+    for (const button of buttons) button.addEventListener("click", () => {mode = button.dataset.mode; change()})
+    for (const select of [scene, model]) select.addEventListener("change", change)
+    window.addEventListener("openai:set_globals", ev => {
+      if (ev.detail?.globals?.widgetState) apply(ev.detail.globals.widgetState)
+    })
+    apply(window.openai?.widgetState)
+  })()
+  </script>
+</div>
+<!-- comparison-end -->
+</body>
+</html>

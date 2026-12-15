@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 14 日补测回答前缀。预填紧凑 JSON 并在冒号后留一个空格，基座和两组 LoRA 的无标注读数均为 12/32，直接差值相对自由生成没有提升。两组 LoRA 的原开发筛选仍为 5/7，新独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [回答前缀对照](#v3-回答前缀对照) · [筛选结果](results/2026-12-14/v3-point-train/scores/selection.json)
+**项目进行中。** 12 月 15 日完成刻度密度对照。补线和刻度值后，无标注图的单点正确数提高，但同题误差变大，直接差值仍为 2/16。保留原始输入。开发筛选维持 5/7，独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [逐图复核](#12-月-15-日刻度密度对照) · [原开发筛选](results/2026-12-14/v3-point-train/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -513,6 +513,64 @@ if ($LASTEXITCODE -ne 0) { throw 'Full panel diagnostic failed' }
 ```
 
 补全评测将模型续写接回预填内容再评分。输出格式合规仅说明拼接后的文本符合结构约定。上线前仍需按原始提示验证模型自行生成的完整回答。
+
+## 12 月 15 日刻度密度对照
+
+[当天笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [预先固定的方案](tick-protocol.json) · [输入指纹与像素检查](results/2026-12-15/ticks/images.json) · [总分与复跑](results/2026-12-15/ticks/scores/summary.json)
+
+在 12 月 14 日的 32 张配对开发图上做三种自由生成。原图记作 `original`，只加中间网格线记作 `grid`，在线的左侧补上刻度值记作 `ticks`。三个版本的题号、问题及真值共用[差值清单](results/2026-12-14/v3-points/data/manifest.jsonl)和[读数清单](results/2026-12-14/v3-points/data/probes.jsonl)。所有坐标均以原图左上角为原点。
+
+| 要核查的内容 | 复核入口 |
+| --- | --- |
+| 每张图上两个单问和直接差值 | [基座](results/2026-12-15/ticks/scores/base-charts.jsonl) · [换色组](results/2026-12-15/ticks/scores/palette-charts.jsonl) · [干扰点组](results/2026-12-15/ticks/scores/distractor-charts.jsonl)。按高点、低点、直接差值排列，`status` 用固定格式化器评分，`raw` 保留原始判定 |
+| 哪些题得分，哪些题退步 | [基座](results/2026-12-15/ticks/scores/base-changes.json) · [换色组](results/2026-12-15/ticks/scores/palette-changes.json) · [干扰点组](results/2026-12-15/ticks/scores/distractor-changes.json)。先选条件对，再看 `axis` 或 `labelled`，误差只比较两边都有效的题 |
+| 哪些场景贡献了差异 | [逐场景结果](results/2026-12-15/ticks/scores/scenes.json) · [事后检查](results/2026-12-15/ticks/scores/sensitivity.json)。后者按三版共同有效题统计刻度位置，并逐场景剔除后重算严格正确数 |
+| 原始输出和权重指纹 | [正式生成](results/2026-12-15/ticks/run) · [倒序抽查](results/2026-12-15/ticks/recheck)。每份 `predictions.jsonl` 在同目录中都有对应的 `run-receipt.json` |
+
+### 仅用仓库复核
+
+在仓库根目录运行。用 Python 标准库重算，不下载模型、图片或权重。复核脚本依次校验登记文件、输入清单、模型与运行记录、原图回答、倒序抽样和每份评分文件。
+
+```powershell
+$project = 'practice/chart-vlm'
+$archive = "$project/results/2026-12-15/ticks"
+python -B -m unittest discover -s $project -p 'test_tick*.py'
+if ($LASTEXITCODE -ne 0) { throw 'Tick tests failed' }
+python -B "$project/score_tick_dev.py" --root $archive --replay
+if ($LASTEXITCODE -ne 0) { throw 'Tick replay failed' }
+```
+
+### 重建输入与逐图查看
+
+使用新的工作目录。渲染环境为 Python 3.12.16、Pillow 13.0.0 和与原开发图相同的微软雅黑。渲染收据记录 Python 补丁版本，逐字节核验时也要匹配。预先指定 `$renderPython`、`$font` 和 `$tickWork`，并在加载模型依赖前渲染。查看页只含本地生成的图和已经核验的结果，不联网。
+
+```powershell
+& $renderPython -B "$project/build_tick_dev.py" --output "$tickWork/panel" --font $font
+if ($LASTEXITCODE -ne 0) { throw 'Rendering failed' }
+python -B "$project/make_tick_view.py" --fixtures "$tickWork/panel" --root $archive --output "$tickWork/ticks.html"
+if ($LASTEXITCODE -ne 0) { throw 'Viewer verification failed' }
+```
+
+### 用本地权重复跑
+
+沿用[训练对照](#v3-换色和干扰点训练对照)的原图目录 `$panel`、训练输出 `$trainRun`、离线快照 `$snapshot` 和模型环境。原图目录须有原始 `combined.jsonl` 与图片。推理使用 Python 3.12.14、Pillow 11.3.0 和 PEFT 0.17.1，其余版本由运行收据逐项核对。每次启动时校验基座及 adapter，生成时只接收问题和图片。若原图复跑与归档不一致，程序立即停止。
+
+```powershell
+$common = @('--data', $panel, '--fixtures', "$tickWork/panel", '--reference', $trainRun, '--model-snapshot', $snapshot)
+$previousPath = $env:PYTHONPATH
+try {
+    if ($visionDeps) { $env:PYTHONPATH = $visionDeps }
+    & $modelPython -B "$project/run_tick_dev.py" @common --root "$tickWork/run"
+    if ($LASTEXITCODE -ne 0) { throw 'Tick generation failed' }
+    & $modelPython -B "$project/run_tick_dev.py" @common --root "$tickWork/recheck" --recheck
+    if ($LASTEXITCODE -ne 0) { throw 'Reverse replay failed' }
+} finally {
+    $env:PYTHONPATH = $previousPath
+}
+Copy-Item -LiteralPath "$tickWork/panel/images.json" -Destination "$tickWork/images.json"
+python -B "$project/score_tick_dev.py" --root $tickWork
+if ($LASTEXITCODE -ne 0) { throw 'Scoring failed' }
+```
 
 ## 首阶段原定计划
 
