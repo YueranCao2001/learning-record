@@ -1,0 +1,43 @@
+{
+  "scope": "Original one-unit development charts only. Diagnostic, never model selection. No training or new holdout.",
+  "arms": [
+    "base",
+    "unit"
+  ],
+  "questions_per_arm": 144,
+  "charts": 48,
+  "target_pairs": 32,
+  "distractor_pairs": 24,
+  "prefix": "```json\n{\n  \"answer\": ",
+  "digits": "0123456789",
+  "decode": "Original question, original system, BF16 SDPA batch 1, greedy generate with KV cache. Force the response header then preceding true digits, save raw logits BEFORE each forced digit. Stop at final digit. Check where the unforced token history agrees. Reload and repeat in reverse.",
+  "comparison": "For target and direct answer use the first differing digit in the two correct strings, after the exact same prefix. Margin = score(new digit) minus score(old). Report increase, tie, strict negative to positive flip, both full-vocabulary greedy hits, natural prefix coverage and strict free hits separately. No credit for an invalid answer.",
+  "control": "At both endpoint values contrast the two distractor states using the SAME candidate digits and prefix. Require signed margin increase strictly larger than both absolute control shifts. Count each of the 24 distractor edges once per role for last-digit drift. For unchanged operand use its correct last-digit score minus best of the other nine. Count stable if absolute drift <= larger control drift and both free reads are valid and unchanged. Also report both correct.",
+  "breakdowns": [
+    "value_labels",
+    "scene",
+    "widen/narrow",
+    "target up/down",
+    "digit index",
+    "unchanged free direct",
+    "control only"
+  ],
+  "decision": "For each arm separately, consider paired training only if on unlabelled pairs all three conditions (target adjusted gain, direct adjusted gain, fixed stable) hold together on >=12/16 and >=2/4 in each scene. Otherwise isolate the weakest link. No pooling, no new deployment claim. Original 7/7 dev requirement unchanged.",
+  "files": {
+    "prefix-protocol.json": "634b5b9388e384c170da3859b00fc6ba03a5b8a43b184f9c984be26c84004357",
+    "audit_unit_pixels.py": "4723f2728277e36716b5b9cb5ac1f9ed62634ff1f0daf9aa617ab515f4e21a3b",
+    "train_unit_shift.py": "7b1a6eae4d4415766c9395e5c58ff33ace415bfe081e83a687a6cc7b8a95c90f",
+    "build_unit_shift.py": "fa9ecd25131ddb7e47528bea24f698034f92d7acefbef0f2ff8e6580cc350263",
+    "run_prefix_dev.py": "dbb68b0acc86be03a7f7a399bc9e780b0faaac105021a76b13c36006a132e20a",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "unit_shift_metrics.py": "ea09aea31a1f6cb0eb48d4e0813e0008e069dd20d24bd4680eb54a78835c6269",
+    "results/2026-12-15/unit-shift/pixels.json": "93171bbafd902f74065b4e74cda4e19fc1750c43886fbf9b6b7ba102567f2707",
+    "results/2026-12-15/unit-shift/inputs.json": "a65f1521d8cfb6a71a472f75c9e317defbd22e6a57fb007ba4c1042ffa966bbd",
+    "results/2026-12-15/unit-shift/micro/base/run-receipt.json": "d0e9932c842271df9a0beebd4b8f97fcf80af6b57558a7af70745146bb7c0d6d",
+    "results/2026-12-15/unit-shift/micro/base/predictions.jsonl": "0cc700d0ebdd293e0ab527b5f835cc1ddd4c16332d20280cdb99410e84056ab2",
+    "results/2026-12-15/unit-shift/scores/base-pairs.jsonl": "9422f3fe84996bf7285e753b7ee8a3083524619ace3457e71f9c474320199e38",
+    "results/2026-12-15/unit-shift/micro/unit/run-receipt.json": "68accc27228e651da689f4d84eb55adb88c95aed15a083a99b335d2ce9d57f47",
+    "results/2026-12-15/unit-shift/micro/unit/predictions.jsonl": "02a56bd91db51a5f5c30c7f04d0230b1108867ec8aac3967a69e5435b3795152",
+    "results/2026-12-15/unit-shift/scores/unit-pairs.jsonl": "5dc7be0e843ebbf69e92e856fd53609e48841fe55a243ad9176db6f3363afb87"
+  }
+}
