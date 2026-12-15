@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 15 日小位移训练未达标。原开发筛选通过 5/7，原有无标注图上的单点读数从上轮 8/32 降至 5/32。保留上轮完整回答监督方案作为对照，新独立留出集继续封存。[当日笔记](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md) · [单点移动与逐图复核](#12-月-15-日单点移动一个单位) · [最新筛选](results/2026-12-15/unit-shift/scores/selection.json)
+**项目进行中。** 12 月 15 日的原图视觉定位未达到预定条件，转向输入尺寸对照。整图放大和固定裁图均未提高无标注直接差值。保留原输入。上一轮 LoRA 仍只通过 5/7 项开发检查，新独立留出集继续封存。[当日记录](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#14-哪个点动了) · [输入、方法与命令](encoder-study.md) · [尺寸对照](results/2026-12-15/scale/scores/summary.json) · [权重筛选](results/2026-12-15/unit-shift/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
