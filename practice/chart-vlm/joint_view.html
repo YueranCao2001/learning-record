@@ -1,0 +1,88 @@
+<div id="chart-joint-inspector" style="display:grid;gap:12px;min-width:0">
+  <style>
+    #chart-joint-inspector .columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(307px,100%),1fr));gap:16px}
+    #chart-joint-inspector figure{min-width:0;margin:0;display:grid;gap:6px}
+    #chart-joint-inspector .evidence{width:100%;height:auto;display:block;aspect-ratio:812/524}
+    #chart-joint-inspector .state-ok{color:var(--green)}
+    #chart-joint-inspector .state-miss{color:var(--red)}
+    #chart-joint-inspector .question{padding-right:78px}
+  </style>
+  <h3 class="question">双标注错题复查</h3>
+  <div class="viz-controls">
+    <label class="form-label">原题<select class="form-select" data-slot="case"></select></label>
+    <label class="form-label">模型<select class="form-select" data-slot="arm">
+      <option value="base">基座</option>
+      <option value="unit">小位移 LoRA</option>
+    </select></label>
+  </div>
+  <div aria-live="polite" style="min-width:0;display:grid;gap:10px">
+    <div data-slot="question"></div>
+    <div class="columns" data-slot="comparison"></div>
+    <div class="viz-row text-small"><span class="state-ok">✓ 符合真值</span><span class="state-miss">× 不符合真值</span><span>— 未提供或无效</span></div>
+  </div>
+  <script>
+  (() => {
+    const root = document.getElementById("chart-joint-inspector")
+    const slot = name => root.querySelector('[data-slot="'+name+'"]')
+    const cases = __JOINT_PAYLOAD__
+    const choice = slot("case")
+    const arm = slot("arm")
+    for (const [key,row] of Object.entries(cases)) {
+      choice.add(new Option(row.label,key))
+    }
+    function add(parent,tag,text,cls) {
+      const el = document.createElement(tag)
+      if (text != null) el.textContent = text
+      if (cls) el.className = cls
+      parent.appendChild(el)
+      return el
+    }
+    function show() {
+      const row = cases[choice.value]
+      slot("question").textContent = row.question
+      const container = slot("comparison")
+      container.replaceChildren()
+      for (const [key,caption] of [["plain","原图"],["both","两个操作数有标注"]]) {
+        const figure = add(container,"figure")
+        add(figure,"figcaption",caption)
+        const image = add(figure,"img",null,"evidence")
+        image.alt = caption+" · "+row.label+" · "+row.names.join("、")+" · "+row.truth.slice(0,2).join("、")
+        image.src = "data:image/png;base64,"+row.images[key]
+        const table = add(figure,"table",null,"table table-sm text-small")
+        table.setAttribute("aria-label",caption+"读数与差值")
+        const header = add(add(table,"thead"),"tr")
+        for (const name of ["顺序",...row.names,"差值"]) add(header,"th",name).scope = "col"
+        const body = add(table,"tbody")
+        const results = row.answers[arm.value][key]
+        for (const [index,label] of ["真值","原单问","读数优先","差值优先","独立问后相减"].entries()) {
+          const tr = add(body,"tr")
+          add(tr,"th",label).scope = "row"
+          const values = index === 0 ? row.truth : results[index-1]
+          values.forEach((value,column) => {
+            const mark = !index || value == null ? "" : value === row.truth[column] ? " ✓" : " ×"
+            const td = add(tr,"td",value == null ? "—" : String(value)+mark,
+              "text-end tabular-nums"+(mark ? mark === " ✓" ? " state-ok" : " state-miss" : ""))
+            td.setAttribute("aria-label",value == null ? "无有效值" : String(value)+(mark ? mark === " ✓" ? " 正确" : " 错误" : ""))
+          })
+        }
+      }
+    }
+    function apply(state) {
+      const saved = state?.modelContent
+      choice.value = Object.hasOwn(cases,saved?.caseId) ? saved.caseId : "unit-dev-05-01"
+      arm.value = saved?.model === "unit" ? "unit" : "base"
+      show()
+    }
+    function update() {
+      show()
+      window.openai?.setWidgetState?.({modelContent:{caseId:choice.value,model:arm.value},privateContent:null}).catch(()=>{})
+    }
+    choice.addEventListener("change",update)
+    arm.addEventListener("change",update)
+    window.addEventListener("openai:set_globals",event=>{
+      if (event.detail?.globals && "widgetState" in event.detail.globals) apply(event.detail.globals.widgetState)
+    })
+    apply(window.openai?.widgetState)
+  })()
+  </script>
+</div>

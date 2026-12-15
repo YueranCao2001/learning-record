@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**项目进行中。** 12 月 15 日的数字分差对照未达到成对训练条件。相同图表给出两个操作数后，基座与小位移 LoRA 的直接差值均从 2/24 升到 14/24。继续使用原图验收。原开发筛选 5/7，新独立集继续封存。[当日记录](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#16-点移动了数字分数跟着变了吗) · [复核命令](digit-study.md) · [局部标注](results/2026-12-15/operand-labels/scores/summary.json) · [权重筛选](results/2026-12-15/unit-shift/scores/selection.json)
+**项目进行中。** 12 月 15 日先写读数后，双标注图的 10 道旧错题全部改对，但原图没有提高。继续使用原始问法。LoRA 原开发筛选 5/7，尚无新候选。[当日记录](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#18-先写读数能让差值更准吗) · [复核与错题查看](joint-study.md) · [联合读数对照](results/2026-12-15/joint-answer/scores/summary.json) · [权重筛选](results/2026-12-15/unit-shift/scores/selection.json)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
