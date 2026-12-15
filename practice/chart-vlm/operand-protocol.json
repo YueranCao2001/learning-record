@@ -1,0 +1,48 @@
+{
+  "protocol": "chart-operand-dev-v1",
+  "date": "2026-12-15",
+  "scope": "Development only. Original free responses and all prior tick outcomes known. No training, holdout access, selection or deployment.",
+  "models": [
+    "base",
+    "palette",
+    "distractor"
+  ],
+  "modes": [
+    "original",
+    "names",
+    "given",
+    "self_read"
+  ],
+  "original_summary_sha256": "8c79e252c11d98e865cebed1d5e19058227f63ddf9760e90b56f4b4104cf19d6",
+  "manifest_sha256": "333d47d986ae9dfe8dcfdcff798fa1fda114c569c3f6e35d34aec5132f5f59e5",
+  "sources_sha256": {
+    "operand_inputs.py": "7499f705b513442a4c57d2be2b0469a659ccb01c6760a513a40331253bb6dc06",
+    "operand_metrics.py": "0fb9bc5bcf0ee369c362fc4a52fe78c545f5875b312e50dd9b9436d3ea08a39a",
+    "run_operand_dev.py": "034a1a33bf5572ed7f7e7ebe3765f7de3e816c29a2adf67c705d2c84b510e143",
+    "prefix_metrics.py": "53e217cbfb67da193a73fea29e58a33e0e4f198b38e0de65ea60bdfa54cedd2d",
+    "run_prefix_dev.py": "dbb68b0acc86be03a7f7a399bc9e780b0faaac105021a76b13c36006a132e20a",
+    "prefix-protocol.json": "634b5b9388e384c170da3859b00fc6ba03a5b8a43b184f9c984be26c84004357",
+    "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e"
+  },
+  "contrasts": [
+    "original_to_names",
+    "names_to_given",
+    "original_to_given",
+    "given_to_self_read",
+    "original_to_self_read"
+  ],
+  "scoring": "Keep all denominators. Separate axis and labelled images. Fixed formatted integer with exact unit. Count paired gains, losses, valid absolute errors and wrong answers equal to an operand.",
+  "self_read": "Use the original two probes in order. Skip inference if either is invalid or has the wrong unit. Score that chart as failed. Report subtraction of the two reads separately, including error cancellation and whether generated answers match that subtraction.",
+  "recheck": "Reverse condition and question order, fresh model loads in a separate process. One chart per scene, including seeds and photos, with two usable reads on each model. Not pooled.",
+  "sample": [
+    "point-dev-01-11",
+    "point-dev-02-00",
+    "point-dev-03-01",
+    "point-dev-04-00",
+    "point-dev-05-10",
+    "point-dev-06-11",
+    "point-dev-07-11",
+    "point-dev-08-01"
+  ]
+}
