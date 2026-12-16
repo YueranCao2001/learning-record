@@ -1,0 +1,423 @@
+{
+ "meta": {
+  "scope": "Post hoc first-token logits in BF16, not sequence probabilities or acceptance data.",
+  "evidence": {
+   "full": {
+    "run": "f50111db928a85e0884972c8b5f0221b4cebf6b3f065a6cf1437f02e7b554421",
+    "answers": "8f7653b269112f51f54d46f1d66945d361d05a42738a334898543994e2963d5a",
+    "adapter": {
+     "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+     "adapter_model.safetensors": "f3229d4bb6be74f4828986d8d00b177fc23da843fb163f18b01398070f3c52ed"
+    }
+   },
+   "both": {
+    "run": "4a3ba88217c213f11279a7d980335f0060bd406c6a5640ba236be95040420d5c",
+    "answers": "44cbdc9b40e8af7b3fbdc84dfdb43e93c7f6a832b39336c9db55f93e57247d43",
+    "adapter": {
+     "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+     "adapter_model.safetensors": "eab9e721f218a170f68d69ad391432fc0fe076e5b7755bd872fc6da42e80656e"
+    }
+   },
+   "local": {
+    "run": "b50d423504b471af77f0318be87decfea8396e04bee5babb4c370e9523ee1de3",
+    "answers": "39b454e3acbe2adb70cb94bbb8c129057012c5dc9ba911e9e2ab5832d5a0ea37",
+    "adapter": {
+     "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+     "adapter_model.safetensors": "55829ec80be11a7f9ba5464fcf934355d304d2f4c35c983beda24aee1ed6b397"
+    }
+   },
+   "restart": {
+    "run": "f09a6405df8aaa60b2bfe614977afeb0cdc3f93638265b07699c0cd1a0792611",
+    "answers": "609e2a2b605272c46ae772b5904402cf6718b504903550b112eef7fafed44404",
+    "adapter": {
+     "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+     "adapter_model.safetensors": "9d5b5aada1e2cd76330afd0eae6f9afbb17004c539e99104a400269aa43e9fc4"
+    }
+   },
+   "midpoint": {
+    "run": "beee3fe89ded2dcf11d6f790597d932abe438bc218a59060b3608ea2656bb8b6",
+    "answers": "490698f7200dcb3c025e79c0534cdf4d9eff0553bbc97891b5e7b58e96e19b25",
+    "adapter": {
+     "adapter_config.json": "ced2d2cc1d22488b8a2c9581d91436531f9324e7307b654f2a4b3c78c8a3778b",
+     "adapter_model.safetensors": "55105d2745e08e0cf9019617895234c1d89ab40b485714e7595bcf470cccf4dc"
+    }
+   }
+  },
+  "source": "9bf2c3e205c7045aa361970d6118b5d8a7543c3b0f5ac0aef45c4484813b86b5",
+  "wrapper": "ec5a6542b0745e4eb85cf3969b6c9e68bf19ee45e990ee6f7df7eb54429f8fd5",
+  "helper": "9888f6f9867273eaf7d292cdf4cfa6891b072f0199bd8b47ebeb7e6d8731837e",
+  "manifest": "fdb5b11006eb9fbb6a9e99d4b9bc5514a132edc5d56ad5e7ec5561e5b3cfeec8",
+  "weight": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "training": {
+   "full": {
+    "9": {
+     "rows": 32,
+     "distinct_pairs": 12,
+     "no_labels": 32,
+     "crossing_100": 2
+    },
+    "10": {
+     "rows": 18,
+     "distinct_pairs": 11,
+     "no_labels": 16,
+     "crossing_100": 0
+    }
+   },
+   "local": {
+    "9": {
+     "rows": 4,
+     "distinct_pairs": 2,
+     "no_labels": 4,
+     "crossing_100": 0
+    },
+    "10": {
+     "rows": 22,
+     "distinct_pairs": 13,
+     "no_labels": 20,
+     "crossing_100": 0
+    }
+   },
+   "extra": {
+    "9": {
+     "rows": 0,
+     "distinct_pairs": 0,
+     "no_labels": 0,
+     "crossing_100": 0
+    },
+    "10": {
+     "rows": 0,
+     "distinct_pairs": 0,
+     "no_labels": 0,
+     "crossing_100": 0
+    }
+   }
+  }
+ },
+ "tasks": [
+  {
+   "case_id": "v3-dev-01-a",
+   "image_sha256": "5f4e038e5fbb408349bf96c2567490e0c158c5a44787ca972a8306448f8a0b4c",
+   "input_tokens": 476,
+   "contrast": "9 vs 1",
+   "expected": 10,
+   "prefix": "{\n  \"answer\": ",
+   "answers": {
+    "full": "{\n  \"answer\": 9,\n  \"unit\": \"个\"\n}",
+    "both": "{\n  \"answer\": 9,\n  \"unit\": \"个\"\n}",
+    "local": "{\n  \"answer\": 10,\n  \"unit\": \"个\"\n}",
+    "restart": "{\n  \"answer\": 10,\n  \"unit\": \"个\"\n}",
+    "midpoint": "{\n  \"answer\": 10,\n  \"unit\": \"个\"\n}"
+   },
+   "options": [
+    "9",
+    "1"
+   ],
+   "token_ids": [
+    24,
+    16
+   ],
+   "scores": {
+    "full": {
+     "left": 47.5,
+     "right": 41.0,
+     "margin": 6.5,
+     "top": 24,
+     "generated": 24,
+     "agrees": true
+    },
+    "both": {
+     "left": 47.0,
+     "right": 41.5,
+     "margin": 5.5,
+     "top": 24,
+     "generated": 24,
+     "agrees": true
+    },
+    "local": {
+     "left": 35.5,
+     "right": 38.5,
+     "margin": -3.0,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "restart": {
+     "left": 36.0,
+     "right": 38.0,
+     "margin": -2.0,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "midpoint": {
+     "left": 40.5,
+     "right": 41.75,
+     "margin": -1.25,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    }
+   }
+  },
+  {
+   "case_id": "v3-dev-05-a",
+   "image_sha256": "c1d04158f8f30738bf168fbed7fd9209261adb87a1d98c221012fa9e1ed2bf03",
+   "input_tokens": 475,
+   "contrast": "9 vs 1",
+   "expected": 9,
+   "prefix": "{\n  \"answer\": ",
+   "answers": {
+    "full": "{\n  \"answer\": 9,\n  \"unit\": \"份\"\n}",
+    "both": "{\n  \"answer\": 9,\n  \"unit\": \"份\"\n}",
+    "local": "{\n  \"answer\": 10,\n  \"unit\": \"份\"\n}",
+    "restart": "{\n  \"answer\": 10,\n  \"unit\": \"份\"\n}",
+    "midpoint": "{\n  \"answer\": 10,\n  \"unit\": \"份\"\n}"
+   },
+   "options": [
+    "9",
+    "1"
+   ],
+   "token_ids": [
+    24,
+    16
+   ],
+   "scores": {
+    "full": {
+     "left": 44.5,
+     "right": 38.0,
+     "margin": 6.5,
+     "top": 24,
+     "generated": 24,
+     "agrees": true
+    },
+    "both": {
+     "left": 43.25,
+     "right": 37.5,
+     "margin": 5.75,
+     "top": 24,
+     "generated": 24,
+     "agrees": true
+    },
+    "local": {
+     "left": 26.5,
+     "right": 35.0,
+     "margin": -8.5,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "restart": {
+     "left": 26.75,
+     "right": 35.25,
+     "margin": -8.5,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "midpoint": {
+     "left": 34.25,
+     "right": 36.5,
+     "margin": -2.25,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    }
+   }
+  },
+  {
+   "case_id": "v3-dev-05-b",
+   "image_sha256": "0907d2eac9994c59fb8d161aaa1c60b1aebb7f8024c78ca3da66757a359c6c35",
+   "input_tokens": 475,
+   "contrast": "9 vs 1",
+   "expected": 9,
+   "prefix": "{\n  \"answer\": ",
+   "answers": {
+    "full": "{\n  \"answer\": 9,\n  \"unit\": \"份\"\n}",
+    "both": "{\n  \"answer\": 9,\n  \"unit\": \"份\"\n}",
+    "local": "{\n  \"answer\": 10,\n  \"unit\": \"份\"\n}",
+    "restart": "{\n  \"answer\": 10,\n  \"unit\": \"份\"\n}",
+    "midpoint": "{\n  \"answer\": 10,\n  \"unit\": \"份\"\n}"
+   },
+   "options": [
+    "9",
+    "1"
+   ],
+   "token_ids": [
+    24,
+    16
+   ],
+   "scores": {
+    "full": {
+     "left": 44.75,
+     "right": 38.0,
+     "margin": 6.75,
+     "top": 24,
+     "generated": 24,
+     "agrees": true
+    },
+    "both": {
+     "left": 43.5,
+     "right": 38.0,
+     "margin": 5.5,
+     "top": 24,
+     "generated": 24,
+     "agrees": true
+    },
+    "local": {
+     "left": 27.125,
+     "right": 35.75,
+     "margin": -8.625,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "restart": {
+     "left": 27.0,
+     "right": 36.0,
+     "margin": -9.0,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "midpoint": {
+     "left": 34.75,
+     "right": 36.75,
+     "margin": -2.0,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    }
+   }
+  },
+  {
+   "case_id": "v3-dev-06-a",
+   "image_sha256": "c61ad158a4676b61bebde55f4398c30f130e38affd286064de97696034f04dae",
+   "input_tokens": 475,
+   "contrast": "9 vs 1",
+   "expected": 10,
+   "prefix": "{\n  \"answer\": ",
+   "answers": {
+    "full": "{\n  \"answer\": 10,\n  \"unit\": \"盒\"\n}",
+    "both": "{\n  \"answer\": 10,\n  \"unit\": \"盒\"\n}",
+    "local": "{\n  \"answer\": 10,\n  \"unit\": \"盒\"\n}",
+    "restart": "{\n  \"answer\": 10,\n  \"unit\": \"盒\"\n}",
+    "midpoint": "{\n  \"answer\": 10,\n  \"unit\": \"盒\"\n}"
+   },
+   "options": [
+    "9",
+    "1"
+   ],
+   "token_ids": [
+    24,
+    16
+   ],
+   "scores": {
+    "full": {
+     "left": 36.0,
+     "right": 37.0,
+     "margin": -1.0,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "both": {
+     "left": 35.0,
+     "right": 36.25,
+     "margin": -1.25,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "local": {
+     "left": 28.25,
+     "right": 32.75,
+     "margin": -4.5,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "restart": {
+     "left": 28.375,
+     "right": 33.0,
+     "margin": -4.625,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    },
+    "midpoint": {
+     "left": 30.0,
+     "right": 34.25,
+     "margin": -4.25,
+     "top": 16,
+     "generated": 16,
+     "agrees": true
+    }
+   }
+  },
+  {
+   "case_id": "v3-dev-12-a",
+   "image_sha256": "8d013c1c96690ccbdc78ce8c0629bd7bc60b5cd976b0f135073385f8a6e213ca",
+   "input_tokens": 472,
+   "contrast": "JSON opening vs bare name",
+   "expected": "亲子餐",
+   "prefix": "",
+   "answers": {
+    "full": "{\n  \"answer\": \"亲子餐\",\n  \"unit\": null\n}",
+    "both": "{\n  \"answer\": \"亲子餐\",\n  \"unit\": null\n}",
+    "local": "{\n  \"answer\": \"亲子餐\",\n  \"unit\": null\n}",
+    "restart": "亲子餐",
+    "midpoint": "{\n  \"answer\": \"亲子餐\",\n  \"unit\": null\n}"
+   },
+   "options": [
+    "{\n",
+    "亲子"
+   ],
+   "token_ids": [
+    515,
+    107963
+   ],
+   "scores": {
+    "full": {
+     "left": 40.25,
+     "right": 4.4375,
+     "margin": 35.8125,
+     "top": 515,
+     "generated": 515,
+     "agrees": true
+    },
+    "both": {
+     "left": 40.0,
+     "right": 4.96875,
+     "margin": 35.03125,
+     "top": 515,
+     "generated": 515,
+     "agrees": true
+    },
+    "local": {
+     "left": 31.875,
+     "right": 31.375,
+     "margin": 0.5,
+     "top": 515,
+     "generated": 515,
+     "agrees": true
+    },
+    "restart": {
+     "left": 31.5,
+     "right": 32.25,
+     "margin": -0.75,
+     "top": 107963,
+     "generated": 107963,
+     "agrees": true
+    },
+    "midpoint": {
+     "left": 38.25,
+     "right": 15.5625,
+     "margin": 22.6875,
+     "top": 515,
+     "generated": 515,
+     "agrees": true
+    }
+   }
+  }
+ ]
+}

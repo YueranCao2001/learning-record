@@ -60,6 +60,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 [四组小差值训练对照](../practice/chart-vlm/density-v12.md)固定图像、问题出现次数和更新顺序，只交换部分题目指向的低点类别。四组的开发答案均与父模型相同。对照和候选换图后仅 3 条生成文本不同，改对 1 题。候选迁移 1/3。复核发现新图没有一道正确差值为 4，候选却在有标注图上答了 9 次 4。下一轮固定清单与步数，只更换起始权重。[逐题得失](../practice/chart-vlm/results/2026-12-16/density-v12/scores/differences.svg)
 
+[训练起点与等权合并](../practice/chart-vlm/origin-v13.md)复用了相同图片、顺序和 571 个监督 token。已见图差值答对数从 26 增至 44，复习前两个起点就相差 21 题。另按逐题变化追踪，原先 49 道高频错答只有 11 道改对，24 道换成其他错误答案。等权合并修复了最大项结构，差值仍有两项未达标，开发 5/7。[错答去向](../practice/chart-vlm/results/2026-12-16/origin-v13/scores/transitions.svg)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)

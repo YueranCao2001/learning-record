@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 16 日四组微调均通过开发 7/7，指定候选换图后只通过单点读数。下一步检验训练起点的影响。[小差值训练比例对照](../practice/chart-vlm/density-v12.md) · [三点对照、像素核验与混合训练](../practice/chart-vlm/triangle-v11.md) · [当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 提问对照](../practice/chart-vlm/prompt-v10.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+中文图表理解与视觉语言模型微调进行中。12 月 16 日更换微调起点，复查高频错答。两次开发检查均为 5/7，未进入新数列迁移。[训练起点与等权合并](../practice/chart-vlm/origin-v13.md) · [小差值训练比例对照](../practice/chart-vlm/density-v12.md) · [三点对照、像素核验与混合训练](../practice/chart-vlm/triangle-v11.md) · [当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 提问对照](../practice/chart-vlm/prompt-v10.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
 
 ## 已收尾的实践阶段
 

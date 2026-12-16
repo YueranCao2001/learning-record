@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**v12 增加小差值训练题，开发 7/7，迁移 1/3。** 四组在相同图像、顺序和预算下复习 32 步。小于一格的训练题从 5 道增至 13 道，换图后同类题从 17/76 提至 18/76，仍低于基座 31/76。最近一次独立验收为 v5 的 7/9 和 2/7，LoRA 权重尚未发布。[v12 报告](density-v12.md) · [逐题变化](results/2026-12-16/density-v12/scores/differences.svg) · [v12 迁移](results/2026-12-16/density-v12/scores/panel.json) · [v11 报告与复算](triangle-v11.md) · [三点对照图](results/2026-12-16/triangle-v11/scores/routes.svg) · [v11 开发判定](results/2026-12-16/mixed-v11/scores/dev.json) · [v11 迁移判定](results/2026-12-16/triangle-v11/transfer/summary.json) · [v10 报告](prompt-v10.md) · [问句对照图](results/2026-12-16/prompt-v10/scores/changes.svg) · [v9 报告](operand-v9.md) · [逐题矩阵](results/2026-12-16/operand-v9/scores/matrix.svg) · [v8 报告](halfstep-v8.md) · [逐组图示](results/2026-12-16/halfstep-v8/scores/triples.svg) · [v8 开发判定](results/2026-12-16/local-gaps-v8/scores/dev.json) · [v7 分布对照](stop-v7.md) · [v5 独立验收](motion-v5.md) · [当日笔记](../../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [阶段报告](stage-report.md)
+**v13 更换起点，开发 5/7。** 对同一批已见图，v6 和 v8 续训后的差值分别为 26/96、44/96。v8 复习前已达 46/96。等权合并恢复了最大项的回答格式，未改善直接差值。最近一次独立验收仍为 v5 的 7/9 和 2/7，LoRA 权重尚未发布。[v13 实验报告](origin-v13.md) · [高频错答去向](results/2026-12-16/origin-v13/scores/transitions.svg) · [复习前后对比](results/2026-12-16/origin-v13/scores/parents.json) · [v12 报告](density-v12.md) · [逐题变化](results/2026-12-16/density-v12/scores/differences.svg) · [v12 迁移](results/2026-12-16/density-v12/scores/panel.json) · [v11 报告与复算](triangle-v11.md) · [三点对照图](results/2026-12-16/triangle-v11/scores/routes.svg) · [v11 开发判定](results/2026-12-16/mixed-v11/scores/dev.json) · [v11 迁移判定](results/2026-12-16/triangle-v11/transfer/summary.json) · [v10 报告](prompt-v10.md) · [问句对照图](results/2026-12-16/prompt-v10/scores/changes.svg) · [v9 报告](operand-v9.md) · [逐题矩阵](results/2026-12-16/operand-v9/scores/matrix.svg) · [v8 报告](halfstep-v8.md) · [逐组图示](results/2026-12-16/halfstep-v8/scores/triples.svg) · [v8 开发判定](results/2026-12-16/local-gaps-v8/scores/dev.json) · [v7 分布对照](stop-v7.md) · [v5 独立验收](motion-v5.md) · [当日笔记](../../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [阶段报告](stage-report.md)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -784,7 +784,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Run verification failed' }
 
 ## 下一轮 LoRA 计划
 
-下表保留 12 月 14 日至 18 日的原定安排。12 月 14 日已完成 v2 复盘、训练与独立验收，原 48 张留出图转为已见回归输入。v3 数据、开发筛选及追加的学习率对照也已完成。12 月 16 日追加两轮开发筛选，冻结通过七项的候选，提前完成 17 日的独立评测和 18 日的本地重载复核。同日追加 v4 格式修复与 v5 移动点训练，均完成回归、独立验收和本地重载。三批已见题转为回归与诊断用途。v6、v7 与 v8 分别做了监督范围、停训时机和半格数值对照，均未进入新独立验收。v9 增加了 480 次[读数与求差对照](operand-v9.md)，只用于诊断。v10 用两批图[比较两种问法](prompt-v10.md)，未达到加入训练的条件。v11 完成[三点求差、像素核验和混合复习](triangle-v11.md)。模型停在迁移检查，后续 [v12 四组对照](density-v12.md)仅在一题上实现净增，下一步对照训练起点。
+下表保留 12 月 14 日至 18 日的原定安排。12 月 14 日已完成 v2 复盘、训练与独立验收，原 48 张留出图转为已见回归输入。v3 数据、开发筛选及追加的学习率对照也已完成。12 月 16 日追加两轮开发筛选，冻结通过七项的候选，提前完成 17 日的独立评测和 18 日的本地重载复核。同日追加 v4 格式修复与 v5 移动点训练，均完成回归、独立验收和本地重载。三批已见题转为回归与诊断用途。v6、v7 与 v8 分别做了监督范围、停训时机和半格数值对照，均未进入新独立验收。v9 增加了 480 次[读数与求差对照](operand-v9.md)，只用于诊断。v10 用两批图[比较两种问法](prompt-v10.md)，未达到加入训练的条件。v11 完成[三点求差、像素核验和混合复习](triangle-v11.md)。模型停在迁移检查，后续 [v12 四组对照](density-v12.md)仅在一题上实现净增，随后用 [v13 起点对照](origin-v13.md)复查增益来源。下一步对照 9 和 10 的训练覆盖。
 
 | 日期 | 工作 | 验收证据 |
 | --- | --- | --- |
