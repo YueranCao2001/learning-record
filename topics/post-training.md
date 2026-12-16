@@ -66,6 +66,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 [同图双问与重复训练](../practice/chart-vlm/dual-v15.md)固定问题总频数、配色、训练图片顺序和监督长度，只在第二次出现时切换低点。两组在训练外都只有 3/16 组四问全对。部分输出随图片变化的方向和幅度都正确，却始终少 1。最大项在原问句末尾重申 JSON 要求后，12 张已查图片从 9 道提高到 12 道，另 32 张图保持 28 道。开发仍为 5/7。[逐题对照图](../practice/chart-vlm/results/2026-12-16/dual-v15/scores/swaps.svg)
 
+[同题标注切换](../practice/chart-vlm/views-v16.md)只改变第二次训练是否切换图上的数字标注。训练外两版都答对的场景从固定组的 3/24 增至 4/24，新增的一组沿用了训练问句。只标目标和全标注分别答对 16/24 和 14/24，逐题看是改对 1 道、改错 3 道。训练集按问句和刻度查表可命中 32/32，下一轮固定样式并移动目标点。开发 5/7。[四种标注的逐题输出](../practice/chart-vlm/results/2026-12-16/views-v16/scores/partial.jsonl)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
