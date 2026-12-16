@@ -10,7 +10,8 @@ from score_response_v4 import archive
 from train_step_v17 import V3, development
 
 PREFIX = '{\n  "answer": '
-OPTIONS = ("9,","10,")
+OPTIONS = ("9,\n","10,\n")
+TOKEN_IDS = [[24,345],[16,15,345]]
 NAMES = ("local","repeat","paired")
 
 
@@ -30,8 +31,8 @@ def evidence(root):
                               image_sha256=row["image_sha256"])
     check([sum(r["split"]==k for r in cases.values()) for k in sources]==[32,48,4],"wrong coverage")
     step = load(root/"train/paired/train-receipt.json")
-    meta = dict(scope="Post-decision conditional natural log probabilities through the comma. No decoding.",
-                prefix=PREFIX,options=list(OPTIONS),script=sha(Path(__file__)),dev=sha(root/"scores/dev.json"),
+    meta = dict(scope="Post-decision conditional log probabilities through comma + newline. No decoding.",
+                prefix=PREFIX,options=list(OPTIONS),token_ids=TOKEN_IDS,script=sha(Path(__file__)),dev=sha(root/"scores/dev.json"),
                 manifests={k:sha(path) for k,path in sources.items()},
                 revision=step["revision"],weight=step["weight_sha256"],adapters=dev["adapters"],
                 setup=dict(dtype="bfloat16",attention="sdpa",batch=1,cache=False))
@@ -53,7 +54,10 @@ def run(root,meta,cases,sources,args):
 
     suffixes = [ids(s) for s in OPTIONS]
     check(all(ids(PREFIX+s)==ids(PREFIX)+suffix for s,suffix in zip(OPTIONS,suffixes)),"split token")
-    check(list(map(len,suffixes))==[2,3] and suffixes[0][-1]==suffixes[1][-1],"unexpected tokenization")
+    check(suffixes==TOKEN_IDS,"unexpected tokenization")
+    for s,tokens in zip(OPTIONS,suffixes):
+        full = ids(PREFIX+s+'  "unit": "kg"\n}')
+        check(full[:len(ids(PREFIX))+len(tokens)]==ids(PREFIX)+tokens,"wrong JSON boundary")
     requests = []
     for split,path in sources.items():
         actual = args.dev/"combined.jsonl" if split=="dev" else path
@@ -110,8 +114,9 @@ def run(root,meta,cases,sources,args):
 def margin(parts):
     check(set(parts)==set(OPTIONS),"missing candidate")
     for opt in OPTIONS:
-        check(len(parts[opt])==len(opt) and all(math.isfinite(v) and v<=0 for v in parts[opt]),"bad logp")
-    return sum(parts["10,"])-sum(parts["9,"])
+        check(len(parts[opt])==len(TOKEN_IDS[OPTIONS.index(opt)]) and
+              all(math.isfinite(v) and v<=0 for v in parts[opt]),"bad logp")
+    return sum(parts[OPTIONS[1]])-sum(parts[OPTIONS[0]])
 
 
 def summarize(margins):
@@ -135,7 +140,7 @@ def evaluate(root,args):
     meta,cases,sources = evidence(root)
     folder = root/"scores"
     if args.replay:
-        tasks = read(folder/"likelihood.jsonl")
+        tasks = read(folder/"field.jsonl")
         check(len(tasks)==len(cases),"wrong result count")
     else:
         run(root,meta,cases,sources,args)
@@ -157,7 +162,7 @@ def evaluate(root,args):
     for a in NAMES:
         for split in ("train","probe"):
             print(a,split,[{k:v for k,v in r.items() if k!="scenes"} for r in reports[a][split].values()])
-    archive(folder,{"likelihood.json":encode(report),"likelihood.jsonl":lines(tasks)},args.replay)
+    archive(folder,{"field.json":encode(report),"field.jsonl":lines(tasks)},args.replay)
 
 
 if __name__=="__main__":

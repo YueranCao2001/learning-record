@@ -8,11 +8,13 @@ from recheck_step_v17 import equal_except
 class LikelihoodChecks(unittest.TestCase):
     def test_through_comma(self):
         # The first digit alone prefers 10, but a low comma probability reverses it.
-        score = margin({"10,":[-0.5,-0.25,-3.0],"9,":[-2,-0.25]})
+        score = margin({"10,\n":[-0.5,-0.25,-3.0],"9,\n":[-2,-0.25]})
         self.assertEqual(score,-1.5)
         for suffix in ([-2.0],[-1.0,0.01],[-1.0,math.nan],[-1.0,-math.inf]):
             with self.assertRaises(ValueError):
-                margin({"10,":[-1,-2,-3],"9,":suffix})
+                margin({"10,\n":[-1,-2,-3],"9,\n":suffix})
+        with self.assertRaises(ValueError):
+            margin({"10,":[-1,-2,-3],"9,":[-1,-2]})
 
     def test_ties_and_offsets(self):
         values = {(s,i,v,g):1.0 for s,n in (("train",8),("probe",12)) for i in range(1,n+1)

@@ -1,0 +1,3048 @@
+{
+ "scope": "Diagnostic only. all_four requires four strict direct answers. Delta requires valid units and the true signed change, not correct levels. IDs refer to scenes unless a case ID is given.",
+ "dev": "83480cd730a1c7a0d478af6d54503faa38fdc305e2b0481fd8e938b87ee33ac3",
+ "manifest": "b65a6ad1f3871bd6673bf903adda72cdc3ea053613b3f828fa6d6ae82b01d5e1",
+ "runs": {
+  "local": {
+   "receipt": "df4753d96d5609a0a17fdf662ac37916c71c19d64d8057aff5f408fb01fce9f3",
+   "predictions": "b1c4ffc5da43f8e4543511cacc18899bb4497fc1bd664d9df9bbeb46799ca97f",
+   "n": 144
+  },
+  "repeat": {
+   "receipt": "18aace65312e659837d8763e702abaf7f432529a965847546c67fcccea09dea0",
+   "predictions": "edfe1db73d9e825ae9de1cbefab54a3189a06b725ecb66a0540bd8978b9365df",
+   "n": 144
+  },
+  "paired": {
+   "receipt": "9503e95a09e83bbefc71a4784c59db0eb69ff97dce9505e2941f221807ef18a8",
+   "predictions": "d11495564b76b2cec2ac81de25b0456ea40963937531d572e451d8f52ab74790",
+   "n": 144
+  }
+ },
+ "arms": {
+  "local": {
+   "raw": {
+    "axis": {
+     "both_reads": 0,
+     "direct_wrong_both_reads": [],
+     "diff": {
+      "n": 24,
+      "correct": 12,
+      "unit": 24,
+      "answer": 12,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 1,
+      "unit": 48,
+      "answer": 1,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 0,
+      "ids": []
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 11,
+       "ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [
+       1,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "invalid_ids": []
+     }
+    },
+    "labels": {
+     "both_reads": 24,
+     "direct_wrong_both_reads": [
+      "step-v17-probe-01-9-labels-diff",
+      "step-v17-probe-03-9-labels-diff",
+      "step-v17-probe-06-9-labels-diff",
+      "step-v17-probe-07-9-labels-diff",
+      "step-v17-probe-09-9-labels-diff",
+      "step-v17-probe-09-10-labels-diff",
+      "step-v17-probe-10-9-labels-diff",
+      "step-v17-probe-11-9-labels-diff",
+      "step-v17-probe-12-9-labels-diff"
+     ],
+     "diff": {
+      "n": 24,
+      "correct": 15,
+      "unit": 24,
+      "answer": 15,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 48,
+      "unit": 48,
+      "answer": 48,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 4,
+      "ids": [
+       2,
+       4,
+       5,
+       8
+      ]
+     },
+     "gap10": {
+      "n": 12,
+      "count": 11,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 4,
+       "ids": [
+        2,
+        4,
+        5,
+        8
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 4,
+       "ids": [
+        2,
+        4,
+        5,
+        8
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     }
+    },
+    "all_four": {
+     "n": 12,
+     "count": 0,
+     "ids": []
+    }
+   },
+   "formatted": {
+    "axis": {
+     "both_reads": 0,
+     "direct_wrong_both_reads": [],
+     "diff": {
+      "n": 24,
+      "correct": 12,
+      "unit": 24,
+      "answer": 12,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 1,
+      "unit": 48,
+      "answer": 1,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 0,
+      "ids": []
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 11,
+       "ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [
+       1,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "invalid_ids": []
+     }
+    },
+    "labels": {
+     "both_reads": 24,
+     "direct_wrong_both_reads": [
+      "step-v17-probe-01-9-labels-diff",
+      "step-v17-probe-03-9-labels-diff",
+      "step-v17-probe-06-9-labels-diff",
+      "step-v17-probe-07-9-labels-diff",
+      "step-v17-probe-09-9-labels-diff",
+      "step-v17-probe-09-10-labels-diff",
+      "step-v17-probe-10-9-labels-diff",
+      "step-v17-probe-11-9-labels-diff",
+      "step-v17-probe-12-9-labels-diff"
+     ],
+     "diff": {
+      "n": 24,
+      "correct": 15,
+      "unit": 24,
+      "answer": 15,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 48,
+      "unit": 48,
+      "answer": 48,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 4,
+      "ids": [
+       2,
+       4,
+       5,
+       8
+      ]
+     },
+     "gap10": {
+      "n": 12,
+      "count": 11,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 4,
+       "ids": [
+        2,
+        4,
+        5,
+        8
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 4,
+       "ids": [
+        2,
+        4,
+        5,
+        8
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     }
+    },
+    "all_four": {
+     "n": 12,
+     "count": 0,
+     "ids": []
+    }
+   }
+  },
+  "repeat": {
+   "raw": {
+    "axis": {
+     "both_reads": 0,
+     "direct_wrong_both_reads": [],
+     "diff": {
+      "n": 24,
+      "correct": 12,
+      "unit": 24,
+      "answer": 12,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 2,
+      "unit": 48,
+      "answer": 2,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 0,
+      "ids": []
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "invalid_ids": []
+     }
+    },
+    "labels": {
+     "both_reads": 24,
+     "direct_wrong_both_reads": [
+      "step-v17-probe-01-9-labels-diff",
+      "step-v17-probe-07-9-labels-diff",
+      "step-v17-probe-09-9-labels-diff",
+      "step-v17-probe-10-9-labels-diff",
+      "step-v17-probe-11-9-labels-diff",
+      "step-v17-probe-12-9-labels-diff"
+     ],
+     "diff": {
+      "n": 24,
+      "correct": 18,
+      "unit": 24,
+      "answer": 18,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 48,
+      "unit": 48,
+      "answer": 48,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 6,
+      "ids": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       8
+      ]
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 6,
+       "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 6,
+       "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     }
+    },
+    "all_four": {
+     "n": 12,
+     "count": 0,
+     "ids": []
+    }
+   },
+   "formatted": {
+    "axis": {
+     "both_reads": 0,
+     "direct_wrong_both_reads": [],
+     "diff": {
+      "n": 24,
+      "correct": 12,
+      "unit": 24,
+      "answer": 12,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 2,
+      "unit": 48,
+      "answer": 2,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 0,
+      "ids": []
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "invalid_ids": []
+     }
+    },
+    "labels": {
+     "both_reads": 24,
+     "direct_wrong_both_reads": [
+      "step-v17-probe-01-9-labels-diff",
+      "step-v17-probe-07-9-labels-diff",
+      "step-v17-probe-09-9-labels-diff",
+      "step-v17-probe-10-9-labels-diff",
+      "step-v17-probe-11-9-labels-diff",
+      "step-v17-probe-12-9-labels-diff"
+     ],
+     "diff": {
+      "n": 24,
+      "correct": 18,
+      "unit": 24,
+      "answer": 18,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 48,
+      "unit": 48,
+      "answer": 48,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 6,
+      "ids": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       8
+      ]
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 6,
+       "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 6,
+       "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     }
+    },
+    "all_four": {
+     "n": 12,
+     "count": 0,
+     "ids": []
+    }
+   }
+  },
+  "paired": {
+   "raw": {
+    "axis": {
+     "both_reads": 0,
+     "direct_wrong_both_reads": [],
+     "diff": {
+      "n": 24,
+      "correct": 12,
+      "unit": 24,
+      "answer": 12,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 2,
+      "unit": 48,
+      "answer": 2,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 0,
+      "ids": []
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "invalid_ids": []
+     }
+    },
+    "labels": {
+     "both_reads": 24,
+     "direct_wrong_both_reads": [
+      "step-v17-probe-01-9-labels-diff",
+      "step-v17-probe-07-9-labels-diff",
+      "step-v17-probe-09-9-labels-diff",
+      "step-v17-probe-10-9-labels-diff",
+      "step-v17-probe-11-9-labels-diff",
+      "step-v17-probe-12-9-labels-diff"
+     ],
+     "diff": {
+      "n": 24,
+      "correct": 18,
+      "unit": 24,
+      "answer": 18,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 48,
+      "unit": 48,
+      "answer": 48,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 6,
+      "ids": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       8
+      ]
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 6,
+       "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 6,
+       "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     }
+    },
+    "all_four": {
+     "n": 12,
+     "count": 0,
+     "ids": []
+    }
+   },
+   "formatted": {
+    "axis": {
+     "both_reads": 0,
+     "direct_wrong_both_reads": [],
+     "diff": {
+      "n": 24,
+      "correct": 12,
+      "unit": 24,
+      "answer": 12,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 2,
+      "unit": 48,
+      "answer": 2,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 0,
+      "ids": []
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 0,
+       "ids": []
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "invalid_ids": []
+     }
+    },
+    "labels": {
+     "both_reads": 24,
+     "direct_wrong_both_reads": [
+      "step-v17-probe-01-9-labels-diff",
+      "step-v17-probe-07-9-labels-diff",
+      "step-v17-probe-09-9-labels-diff",
+      "step-v17-probe-10-9-labels-diff",
+      "step-v17-probe-11-9-labels-diff",
+      "step-v17-probe-12-9-labels-diff"
+     ],
+     "diff": {
+      "n": 24,
+      "correct": 18,
+      "unit": 24,
+      "answer": 18,
+      "valid": 24
+     },
+     "read": {
+      "n": 48,
+      "correct": 48,
+      "unit": 48,
+      "answer": 48,
+      "valid": 48
+     },
+     "gap9": {
+      "n": 12,
+      "count": 6,
+      "ids": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       8
+      ]
+     },
+     "gap10": {
+      "n": 12,
+      "count": 12,
+      "ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "direct": {
+      "exact": {
+       "n": 12,
+       "count": 6,
+       "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 6,
+       "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "moving": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     },
+     "stationary": {
+      "exact": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta": {
+       "n": 12,
+       "count": 12,
+       "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      "delta_only_ids": [],
+      "invalid_ids": []
+     }
+    },
+    "all_four": {
+     "n": 12,
+     "count": 0,
+     "ids": []
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "local_to_repeat": {
+   "raw": {
+    "axis_diff": {
+     "n": 24,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_read": {
+     "n": 48,
+     "kept": 1,
+     "gained": 1,
+     "lost": 0,
+     "missed": 46,
+     "gained_ids": [
+      "step-v17-probe-05-10-axis-low"
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "axis_gap9": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_gap10": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_delta": {
+     "n": 12,
+     "kept": 11,
+     "gained": 1,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [
+      2
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "labels_diff": {
+     "n": 24,
+     "kept": 15,
+     "gained": 3,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      "step-v17-probe-03-9-labels-diff",
+      "step-v17-probe-06-9-labels-diff",
+      "step-v17-probe-09-10-labels-diff"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "labels_read": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_gap9": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_gap10": {
+     "n": 12,
+     "kept": 11,
+     "gained": 1,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [
+      9
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "labels_direct_exact": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_direct_delta": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_moving_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_moving_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "all_four": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "formatted": {
+    "axis_diff": {
+     "n": 24,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_read": {
+     "n": 48,
+     "kept": 1,
+     "gained": 1,
+     "lost": 0,
+     "missed": 46,
+     "gained_ids": [
+      "step-v17-probe-05-10-axis-low"
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "axis_gap9": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_gap10": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_delta": {
+     "n": 12,
+     "kept": 11,
+     "gained": 1,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [
+      2
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "labels_diff": {
+     "n": 24,
+     "kept": 15,
+     "gained": 3,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      "step-v17-probe-03-9-labels-diff",
+      "step-v17-probe-06-9-labels-diff",
+      "step-v17-probe-09-10-labels-diff"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "labels_read": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_gap9": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_gap10": {
+     "n": 12,
+     "kept": 11,
+     "gained": 1,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [
+      9
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "labels_direct_exact": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_direct_delta": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_moving_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_moving_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "all_four": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   }
+  },
+  "local_to_paired": {
+   "raw": {
+    "axis_diff": {
+     "n": 24,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_read": {
+     "n": 48,
+     "kept": 1,
+     "gained": 1,
+     "lost": 0,
+     "missed": 46,
+     "gained_ids": [
+      "step-v17-probe-05-10-axis-low"
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "axis_gap9": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_gap10": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_delta": {
+     "n": 12,
+     "kept": 11,
+     "gained": 1,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [
+      2
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "labels_diff": {
+     "n": 24,
+     "kept": 15,
+     "gained": 3,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      "step-v17-probe-03-9-labels-diff",
+      "step-v17-probe-06-9-labels-diff",
+      "step-v17-probe-09-10-labels-diff"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "labels_read": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_gap9": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_gap10": {
+     "n": 12,
+     "kept": 11,
+     "gained": 1,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [
+      9
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "labels_direct_exact": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_direct_delta": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_moving_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_moving_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "all_four": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "formatted": {
+    "axis_diff": {
+     "n": 24,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_read": {
+     "n": 48,
+     "kept": 1,
+     "gained": 1,
+     "lost": 0,
+     "missed": 46,
+     "gained_ids": [
+      "step-v17-probe-05-10-axis-low"
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "axis_gap9": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_gap10": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_delta": {
+     "n": 12,
+     "kept": 11,
+     "gained": 1,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [
+      2
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "labels_diff": {
+     "n": 24,
+     "kept": 15,
+     "gained": 3,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      "step-v17-probe-03-9-labels-diff",
+      "step-v17-probe-06-9-labels-diff",
+      "step-v17-probe-09-10-labels-diff"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "labels_read": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_gap9": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_gap10": {
+     "n": 12,
+     "kept": 11,
+     "gained": 1,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [
+      9
+     ],
+     "lost_ids": [],
+     "net": 1
+    },
+    "labels_direct_exact": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_direct_delta": {
+     "n": 12,
+     "kept": 4,
+     "gained": 2,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [],
+     "net": 2
+    },
+    "labels_moving_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_moving_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "all_four": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   }
+  },
+  "repeat_to_paired": {
+   "raw": {
+    "axis_diff": {
+     "n": 24,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_read": {
+     "n": 48,
+     "kept": 2,
+     "gained": 0,
+     "lost": 0,
+     "missed": 46,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_gap9": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_gap10": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_diff": {
+     "n": 24,
+     "kept": 18,
+     "gained": 0,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_read": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_gap9": {
+     "n": 12,
+     "kept": 6,
+     "gained": 0,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_gap10": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_direct_exact": {
+     "n": 12,
+     "kept": 6,
+     "gained": 0,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_direct_delta": {
+     "n": 12,
+     "kept": 6,
+     "gained": 0,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_moving_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_moving_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "all_four": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "formatted": {
+    "axis_diff": {
+     "n": 24,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_read": {
+     "n": 48,
+     "kept": 2,
+     "gained": 0,
+     "lost": 0,
+     "missed": 46,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_gap9": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_gap10": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_direct_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_moving_delta": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_exact": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "axis_stationary_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_diff": {
+     "n": 24,
+     "kept": 18,
+     "gained": 0,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_read": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_gap9": {
+     "n": 12,
+     "kept": 6,
+     "gained": 0,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_gap10": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_direct_exact": {
+     "n": 12,
+     "kept": 6,
+     "gained": 0,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_direct_delta": {
+     "n": 12,
+     "kept": 6,
+     "gained": 0,
+     "lost": 0,
+     "missed": 6,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_moving_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_moving_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_exact": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "labels_stationary_delta": {
+     "n": 12,
+     "kept": 12,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "all_four": {
+     "n": 12,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   }
+  }
+ }
+}
