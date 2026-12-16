@@ -37,7 +37,7 @@
 
 12 月 15 日实测图表模型在生成时纠正引号的效果。去掉雨伞图后，三组各从 9/56 提到 12/56。另测 4 个场景仍出现固定点误变，保留原推理方式。[当日笔记](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#32-实际解码能复现离线估算吗) · [补测](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#34-换四个场景还会误改固定点吗) · [复算方法](practice/chart-vlm/live-switch-study.md)
 
-12 月 16 日更换图表 LoRA 的训练起点。已见图差值从 26/96 提升到 44/96，补测发现起点原本已答对 46 题。最新开发 5/7，继续核对 9 和 10 的错答。[v13 报告](practice/chart-vlm/origin-v13.md) · [v12 实验与逐题核对](practice/chart-vlm/density-v12.md) · [v11 实验与复算](practice/chart-vlm/triangle-v11.md) · [当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 问句与轮次名称对照](practice/chart-vlm/prompt-v10.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
+12 月 16 日复查图表 LoRA 的相邻差值。增加差 9 的训练后，操作数读数从 15/24 提升到 18/24，开发 5/7。交换两个低点后，16 张图中有 2 张的四个回答全部正确。[v14 同图换问与换图复测](practice/chart-vlm/ratio-v14.md) · [v13 报告](practice/chart-vlm/origin-v13.md) · [v12 实验与逐题核对](practice/chart-vlm/density-v12.md) · [v11 实验与复算](practice/chart-vlm/triangle-v11.md) · [当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 问句与轮次名称对照](practice/chart-vlm/prompt-v10.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
