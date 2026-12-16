@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 16 日修复了输出格式和最大项问题。新独立集主问题严格正确 41/48，全部差值 11/16，尚未达到发布门槛。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [修复报告](../practice/chart-vlm/response-v4.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+中文图表理解与视觉语言模型微调进行中。12 月 16 日图表 LoRA v5 开发通过 7/7，新独立验收通过 7/9 和 2/7。主问题答对 36/48，统一格式后的基座答对 38/48。继续排查混合监督后的读数和差值损失。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v5 报告](../practice/chart-vlm/motion-v5.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
 
 ## 已收尾的实践阶段
 

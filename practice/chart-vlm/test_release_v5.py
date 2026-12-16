@@ -6,6 +6,7 @@ import unittest
 
 from score_motion_v5 import DAY, read, load, regression
 from score_release_v5 import decision, identical, evaluate
+from audit_motion_v5 import analyze
 
 
 class ReleaseChecks(unittest.TestCase):
@@ -47,6 +48,21 @@ class ReleaseChecks(unittest.TestCase):
         self.assertEqual(len(read(root/"independent/paired.jsonl")),80)
         self.assertEqual(len(read(root/"independent/gaps.jsonl")),16)
         self.assertEqual(len(read(root/"independent/review.jsonl")),16)
+
+    def test_same_questions_after_release_decision(self):
+        root = DAY/"motion-v5"
+        with redirect_stdout(StringIO()):
+            result = analyze(root, True)
+        self.assertEqual(result, load(root/"post/audit.json"))
+        self.assertEqual(result["transitions"]["read_to_v5"]["changes"], [])
+        previous = read(root/"post/read/predictions.jsonl")
+        current = read(root/"independent/candidate/predictions.jsonl")
+        self.assertEqual([r["case_id"] for r in previous], [r["case_id"] for r in current])
+        changed = [a["case_id"] for a, b in zip(previous, current, strict=True)
+                   if a["output"] != b["output"]]
+        self.assertEqual(changed, ["v5-holdout-03-b-low", "v5-holdout-07-b-high"])
+        truth = {row["case_id"]: row["expected"] for row in read(root/"independent/paired.jsonl")}
+        self.assertEqual([truth[key] for key in changed], [39, 90])
 
 
 if __name__=="__main__":

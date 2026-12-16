@@ -2,7 +2,7 @@
 
 用本地图像模型读取合成中文柱状图和折线图，检验 LoRA 是否改善读数和比较，并检查同题换数据、同数据换配色时的回答。图表由确定性脚本生成，程序保存原始数值和题目预期答案。
 
-**修复后仍差一项，项目未结项。** 12 月 16 日新候选开发 7/7，独立验收 9/9 和 6/7，重载 80/80 一致。JSON 合规 48/48，最大项 16/16，全部直接差值 11/16，未达到 12/16。未发布 LoRA。[修复与独立验收](response-v4.md) · [正式判定](results/2026-12-16/response-v4/independent/decision.json) · [首轮失败](independent-v3.md) · [当日笔记](../../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [阶段报告](stage-report.md)
+**v5 未通过独立验收，项目继续。** 12 月 16 日候选开发 7/7，原发布要求 7/9，新增要求 2/7，重载 80/80 一致。统一格式后的主问题从基座的 38/48 降至 36/48，直接差值从 10/16 降至 7/16。上一版在同一批新图上给出相同的 48 条主回答。未发布 LoRA。[v5 复盘](motion-v5.md) · [正式判定](results/2026-12-16/motion-v5/independent/decision.json) · [v4 修复](response-v4.md) · [首轮失败](independent-v3.md) · [当日笔记](../../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [阶段报告](stage-report.md)
 
 12 月 8 日完成首轮训练和独立验收，12 月 11 日完成阶段复验。基座加输出格式化在当时的独立确认集通过 9/9，严格正确 42/48，答值正确数保持 42/48。Hugging Face 已发布格式化代码和评测。[阶段报告](stage-report.md) · [Hugging Face 发布](https://huggingface.co/datasets/YueranCao2001/qwen3-vl-2b-zh-chart-qa-evaluation/tree/c681c9523e067cfb3786833bd4aca327620d4255)
 
@@ -784,14 +784,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Run verification failed' }
 
 ## 下一轮 LoRA 计划
 
-下表保留 12 月 14 日至 18 日的原定安排。12 月 14 日已完成 v2 复盘、训练与独立验收，原 48 张留出图转为已见回归输入。v3 数据、开发筛选及追加的学习率对照也已完成。12 月 16 日追加两轮开发筛选，冻结通过七项的候选，提前完成 17 日的独立评测和 18 日的本地重载复核。 同日追加 v4 修复、回归和独立验收。两批已见独立输入都转为回归用途。
+下表保留 12 月 14 日至 18 日的原定安排。12 月 14 日已完成 v2 复盘、训练与独立验收，原 48 张留出图转为已见回归输入。v3 数据、开发筛选及追加的学习率对照也已完成。12 月 16 日追加两轮开发筛选，冻结通过七项的候选，提前完成 17 日的独立评测和 18 日的本地重载复核。同日追加 v4 格式修复与 v5 移动点训练，均完成回归、独立验收和本地重载。三批已见题转为回归与诊断用途。
 
 | 日期 | 工作 | 验收证据 |
 | --- | --- | --- |
 | 12 月 14 日 | 复盘首轮差值错题，区分单点误读、计算错误和单位错误。固定基座、格式化器和原有 9 项发布门槛，提前定义差值提升的判定 | 错例表与评测协议 |
 | 12 月 15 日 | 补充无标注图、刻度中点和非中点、同题换数值及同数据换配色。按模板和来源隔离训练、开发与新留出集，冻结清单并检查重叠 | 12 月 14 日提前完成。[清单指纹](results/2026-12-14/v3/data/data-receipt.json) · [交叉检查](results/2026-12-14/v3/input-freeze.json) |
 | 12 月 16 日 | 在相同训练预算下比较原训练数据与补强数据。只用开发集评估单点、差值、单位及格式，根据预先确定的规则筛选候选 | 12 月 14 日完成原对照。12 月 16 日完成[相邻读数训练](adjacent-training.md)、[四种分布](short-contrast-study.md)及[缩放筛选](strength-study.md)。[逐题评分](results/2026-12-14/v3/scores/dev/paired.jsonl) · [四组权重指纹与筛选结果](results/2026-12-14/v3/scores/dev/selection.json) |
-| 12 月 17 日 | 在新留出集上用同一格式化器比较基座和候选 LoRA。报告原有 9 项门槛、差值变化、单点退化和读数误差抵消 | 12 月 16 日完成[v3 验收](independent-v3.md)、[v4 复验](response-v4.md)、[图对分析](results/2026-12-16/independent/pairs.json)和[误差抵消复核](results/2026-12-16/independent/differences.jsonl) |
-| 12 月 18 日 | 独立复跑关键结果并更新 GitHub。达到预定标准后发布 adapter 和模型卡，从 Hugging Face 固定版本下载并重载 | 两份候选均在 12 月 16 日完成本地重载，各 80/80 一致。[最新判定未通过](results/2026-12-16/response-v4/independent/decision.json)，未触发发布与下载验证 |
+| 12 月 17 日 | 在新留出集上用同一格式化器比较基座和候选 LoRA。报告原有 9 项门槛、差值变化、单点退化和读数误差抵消 | 12 月 16 日完成[v3 验收](independent-v3.md)、[v4 复验](response-v4.md)、[v5 复验](motion-v5.md)、[图对分析](results/2026-12-16/independent/pairs.json)和[误差抵消复核](results/2026-12-16/independent/differences.jsonl) |
+| 12 月 18 日 | 独立复跑关键结果并更新 GitHub。达到预定标准后发布 adapter 和模型卡，从 Hugging Face 固定版本下载并重载 | 三份候选均在 12 月 16 日完成本地重载，各 80/80 一致。[最新判定未通过](results/2026-12-16/motion-v5/independent/decision.json)，未触发发布与下载验证 |
 
 原定 12 月 18 日的阶段验收已提前完成。LoRA 须先在新冻结的独立留出集上达到预定标准，再发布 adapter 和模型卡。通过 Hugging Face 固定版本的下载重载验证后，项目才结项。候选未达标时，项目继续进行。验收报告按错题类型记录差距和数据补强效果，后续针对失败项继续迭代，并用新的独立留出集复验。[现有阶段证据](stage-report.md) · [原有发布协议](release-protocol-v1.json)
