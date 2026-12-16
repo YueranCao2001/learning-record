@@ -1,0 +1,693 @@
+{
+ "scope": "Post hoc BF16 scores under a fixed prefix. No generated answers or model selection.",
+ "prefix": "{\n  \"answer\": ",
+ "token_ids": [
+  24,
+  16
+ ],
+ "digits": [
+  "9",
+  "1"
+ ],
+ "helper": "9888f6f9867273eaf7d292cdf4cfa6891b072f0199bd8b47ebeb7e6d8731837e",
+ "wrapper": "41527169779947fdde280184bb7f34f4eb4eab297b71797224bf6833fb39d141",
+ "plan": "19fc554177b19cd6c88d2e8d5c6195468d7dd750e50c49f7660e4c3539c4c23d",
+ "dev": "4866d2c1acd6b522a622042536c19efff0566a6959bd267496e99c3377a2344d",
+ "probe": "a86bdf2ae9992451cd0b878340ee08995719eb4b1ab651419bcc6753497937d6",
+ "images": "676d73bffcb3ec80b1115f3cef29b1dfc2839788638dca6525bf30ab81bb8e9b",
+ "rows_sha256": "6fc71e33402f3ea0abf8e0982bfa220735410085d704715e2d474163b0562bfb",
+ "arms": {
+  "local": {
+   "stats": {
+    "all": {
+     "n": 16,
+     "mean_margin": -3.33984375,
+     "median_signal": 1.25,
+     "positive": 14,
+     "negative": 2,
+     "ties": 0,
+     "fixed_prompt_up": 27,
+     "fixed_prompt_down": 4,
+     "fixed_prompt_ties": 1,
+     "separated": 0
+    },
+    "bar": {
+     "n": 8,
+     "mean_margin": -2.8125,
+     "median_signal": 2.1875,
+     "positive": 8,
+     "negative": 0,
+     "ties": 0,
+     "fixed_prompt_up": 16,
+     "fixed_prompt_down": 0,
+     "fixed_prompt_ties": 0,
+     "separated": 0
+    },
+    "line": {
+     "n": 8,
+     "mean_margin": -3.8671875,
+     "median_signal": 0.34375,
+     "positive": 6,
+     "negative": 2,
+     "ties": 0,
+     "fixed_prompt_up": 11,
+     "fixed_prompt_down": 4,
+     "fixed_prompt_ties": 1,
+     "separated": 0
+    }
+   },
+   "scenes": [
+    {
+     "case_id": "ratio-v14-01",
+     "chart_type": "bar",
+     "mean": -5.25,
+     "original": 6.375,
+     "swapped": 5.625,
+     "signal": 6.0,
+     "left": 5.625,
+     "right": 6.375,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-02",
+     "chart_type": "bar",
+     "mean": -5.65625,
+     "original": 5.5,
+     "swapped": 4.125,
+     "signal": 4.8125,
+     "left": 5.625,
+     "right": 4.0,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-03",
+     "chart_type": "line",
+     "mean": -7.125,
+     "original": 0.0,
+     "swapped": 0.75,
+     "signal": 0.375,
+     "left": 0.375,
+     "right": 0.375,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-04",
+     "chart_type": "line",
+     "mean": -5.75,
+     "original": 2.375,
+     "swapped": -0.875,
+     "signal": 0.75,
+     "left": 0.875,
+     "right": 0.625,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-05",
+     "chart_type": "bar",
+     "mean": -5.53125,
+     "original": 2.875,
+     "swapped": 3.0,
+     "signal": 2.9375,
+     "left": 2.875,
+     "right": 3.0,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-06",
+     "chart_type": "bar",
+     "mean": -3.40625,
+     "original": 1.375,
+     "swapped": 4.0,
+     "signal": 2.6875,
+     "left": 2.375,
+     "right": 3.0,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-07",
+     "chart_type": "line",
+     "mean": -3.53125,
+     "original": -0.125,
+     "swapped": 0.75,
+     "signal": 0.3125,
+     "left": 0.0,
+     "right": 0.625,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-08",
+     "chart_type": "line",
+     "mean": -2.5625,
+     "original": -0.375,
+     "swapped": 0.125,
+     "signal": -0.125,
+     "left": -0.125,
+     "right": -0.125,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-09",
+     "chart_type": "bar",
+     "mean": -0.625,
+     "original": 0.5,
+     "swapped": 2.5,
+     "signal": 1.5,
+     "left": 2.25,
+     "right": 0.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-10",
+     "chart_type": "bar",
+     "mean": -0.40625,
+     "original": 2.125,
+     "swapped": 1.25,
+     "signal": 1.6875,
+     "left": 2.125,
+     "right": 1.25,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-11",
+     "chart_type": "line",
+     "mean": -2.09375,
+     "original": 0.125,
+     "swapped": 0.25,
+     "signal": 0.1875,
+     "left": -0.25,
+     "right": 0.625,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-12",
+     "chart_type": "line",
+     "mean": -2.03125,
+     "original": -0.625,
+     "swapped": 0.5,
+     "signal": -0.0625,
+     "left": -0.625,
+     "right": 0.5,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-13",
+     "chart_type": "bar",
+     "mean": -1.125,
+     "original": 2.25,
+     "swapped": 0.25,
+     "signal": 1.25,
+     "left": 0.75,
+     "right": 1.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-14",
+     "chart_type": "bar",
+     "mean": -0.5,
+     "original": -0.75,
+     "swapped": 3.25,
+     "signal": 1.25,
+     "left": 1.5,
+     "right": 1.0,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-15",
+     "chart_type": "line",
+     "mean": -4.25,
+     "original": 0.0,
+     "swapped": 2.5,
+     "signal": 1.25,
+     "left": 1.75,
+     "right": 0.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-16",
+     "chart_type": "line",
+     "mean": -3.59375,
+     "original": 2.25,
+     "swapped": -1.125,
+     "signal": 0.5625,
+     "left": 0.5,
+     "right": 0.625,
+     "separated": false
+    }
+   ],
+   "top_tokens": {
+    "16": 56,
+    "23": 6,
+    "20": 2
+   }
+  },
+  "control": {
+   "stats": {
+    "all": {
+     "n": 16,
+     "mean_margin": -4.57421875,
+     "median_signal": 1.03125,
+     "positive": 15,
+     "negative": 0,
+     "ties": 1,
+     "fixed_prompt_up": 29,
+     "fixed_prompt_down": 2,
+     "fixed_prompt_ties": 1,
+     "separated": 0
+    },
+    "bar": {
+     "n": 8,
+     "mean_margin": -4.03125,
+     "median_signal": 2.03125,
+     "positive": 8,
+     "negative": 0,
+     "ties": 0,
+     "fixed_prompt_up": 16,
+     "fixed_prompt_down": 0,
+     "fixed_prompt_ties": 0,
+     "separated": 0
+    },
+    "line": {
+     "n": 8,
+     "mean_margin": -5.1171875,
+     "median_signal": 0.4375,
+     "positive": 7,
+     "negative": 0,
+     "ties": 1,
+     "fixed_prompt_up": 13,
+     "fixed_prompt_down": 2,
+     "fixed_prompt_ties": 1,
+     "separated": 0
+    }
+   },
+   "scenes": [
+    {
+     "case_id": "ratio-v14-01",
+     "chart_type": "bar",
+     "mean": -4.875,
+     "original": 6.5,
+     "swapped": 7.5,
+     "signal": 7.0,
+     "left": 6.25,
+     "right": 7.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-02",
+     "chart_type": "bar",
+     "mean": -5.625,
+     "original": 6.375,
+     "swapped": 3.125,
+     "signal": 4.75,
+     "left": 5.625,
+     "right": 3.875,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-03",
+     "chart_type": "line",
+     "mean": -8.15625,
+     "original": -0.25,
+     "swapped": 1.125,
+     "signal": 0.4375,
+     "left": 0.5,
+     "right": 0.375,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-04",
+     "chart_type": "line",
+     "mean": -6.96875,
+     "original": 2.5,
+     "swapped": -1.125,
+     "signal": 0.6875,
+     "left": 0.625,
+     "right": 0.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-05",
+     "chart_type": "bar",
+     "mean": -5.90625,
+     "original": 2.875,
+     "swapped": 2.5,
+     "signal": 2.6875,
+     "left": 2.875,
+     "right": 2.5,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-06",
+     "chart_type": "bar",
+     "mean": -4.21875,
+     "original": 1.0,
+     "swapped": 3.625,
+     "signal": 2.3125,
+     "left": 2.0,
+     "right": 2.625,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-07",
+     "chart_type": "line",
+     "mean": -4.84375,
+     "original": -0.125,
+     "swapped": 1.0,
+     "signal": 0.4375,
+     "left": 0.25,
+     "right": 0.625,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-08",
+     "chart_type": "line",
+     "mean": -3.8125,
+     "original": 0.25,
+     "swapped": -0.25,
+     "signal": 0.0,
+     "left": -0.125,
+     "right": 0.125,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-09",
+     "chart_type": "bar",
+     "mean": -2.75,
+     "original": -0.25,
+     "swapped": 3.75,
+     "signal": 1.75,
+     "left": 2.5,
+     "right": 1.0,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-10",
+     "chart_type": "bar",
+     "mean": -2.5,
+     "original": 3.5,
+     "swapped": 0.0,
+     "signal": 1.75,
+     "left": 1.75,
+     "right": 1.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-11",
+     "chart_type": "line",
+     "mean": -3.8125,
+     "original": 0.125,
+     "swapped": 0.375,
+     "signal": 0.25,
+     "left": 0.0,
+     "right": 0.5,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-12",
+     "chart_type": "line",
+     "mean": -3.34375,
+     "original": 0.0,
+     "swapped": 0.125,
+     "signal": 0.0625,
+     "left": -0.5,
+     "right": 0.625,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-13",
+     "chart_type": "bar",
+     "mean": -3.6875,
+     "original": 2.5,
+     "swapped": -0.25,
+     "signal": 1.125,
+     "left": 1.0,
+     "right": 1.25,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-14",
+     "chart_type": "bar",
+     "mean": -2.6875,
+     "original": -0.75,
+     "swapped": 3.0,
+     "signal": 1.125,
+     "left": 1.25,
+     "right": 1.0,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-15",
+     "chart_type": "line",
+     "mean": -4.96875,
+     "original": -0.75,
+     "swapped": 2.625,
+     "signal": 0.9375,
+     "left": 1.125,
+     "right": 0.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-16",
+     "chart_type": "line",
+     "mean": -5.03125,
+     "original": 2.125,
+     "swapped": -1.0,
+     "signal": 0.5625,
+     "left": 0.5,
+     "right": 0.625,
+     "separated": false
+    }
+   ],
+   "top_tokens": {
+    "16": 61,
+    "23": 1,
+    "20": 2
+   }
+  },
+  "balanced": {
+   "stats": {
+    "all": {
+     "n": 16,
+     "mean_margin": -1.279296875,
+     "median_signal": 1.0,
+     "positive": 14,
+     "negative": 2,
+     "ties": 0,
+     "fixed_prompt_up": 28,
+     "fixed_prompt_down": 2,
+     "fixed_prompt_ties": 2,
+     "separated": 3
+    },
+    "bar": {
+     "n": 8,
+     "mean_margin": -0.48046875,
+     "median_signal": 1.75,
+     "positive": 8,
+     "negative": 0,
+     "ties": 0,
+     "fixed_prompt_up": 16,
+     "fixed_prompt_down": 0,
+     "fixed_prompt_ties": 0,
+     "separated": 3
+    },
+    "line": {
+     "n": 8,
+     "mean_margin": -2.078125,
+     "median_signal": 0.375,
+     "positive": 6,
+     "negative": 2,
+     "ties": 0,
+     "fixed_prompt_up": 12,
+     "fixed_prompt_down": 2,
+     "fixed_prompt_ties": 2,
+     "separated": 0
+    }
+   },
+   "scenes": [
+    {
+     "case_id": "ratio-v14-01",
+     "chart_type": "bar",
+     "mean": -1.0,
+     "original": 5.5,
+     "swapped": 7.5,
+     "signal": 6.5,
+     "left": 6.0,
+     "right": 7.0,
+     "separated": true
+    },
+    {
+     "case_id": "ratio-v14-02",
+     "chart_type": "bar",
+     "mean": -0.78125,
+     "original": 7.0,
+     "swapped": 2.875,
+     "signal": 4.9375,
+     "left": 5.25,
+     "right": 4.625,
+     "separated": true
+    },
+    {
+     "case_id": "ratio-v14-03",
+     "chart_type": "line",
+     "mean": -4.90625,
+     "original": 0.5,
+     "swapped": 0.875,
+     "signal": 0.6875,
+     "left": 0.75,
+     "right": 0.625,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-04",
+     "chart_type": "line",
+     "mean": -2.78125,
+     "original": 1.875,
+     "swapped": -0.25,
+     "signal": 0.8125,
+     "left": 0.75,
+     "right": 0.875,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-05",
+     "chart_type": "bar",
+     "mean": -2.96875,
+     "original": 3.25,
+     "swapped": 2.375,
+     "signal": 2.8125,
+     "left": 3.0,
+     "right": 2.625,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-06",
+     "chart_type": "bar",
+     "mean": -1.15625,
+     "original": 1.25,
+     "swapped": 3.375,
+     "signal": 2.3125,
+     "left": 1.875,
+     "right": 2.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-07",
+     "chart_type": "line",
+     "mean": -2.0,
+     "original": 0.375,
+     "swapped": 0.375,
+     "signal": 0.375,
+     "left": 0.25,
+     "right": 0.5,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-08",
+     "chart_type": "line",
+     "mean": -1.1875,
+     "original": -0.5,
+     "swapped": 0.25,
+     "signal": -0.125,
+     "left": -0.25,
+     "right": 0.0,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-09",
+     "chart_type": "bar",
+     "mean": 0.59375,
+     "original": 0.375,
+     "swapped": 1.5,
+     "signal": 0.9375,
+     "left": 1.625,
+     "right": 0.25,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-10",
+     "chart_type": "bar",
+     "mean": 0.46875,
+     "original": 1.5,
+     "swapped": 0.625,
+     "signal": 1.0625,
+     "left": 1.125,
+     "right": 1.0,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-11",
+     "chart_type": "line",
+     "mean": -0.71875,
+     "original": 0.0,
+     "swapped": 0.125,
+     "signal": 0.0625,
+     "left": 0.0,
+     "right": 0.125,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-12",
+     "chart_type": "line",
+     "mean": -0.96875,
+     "original": -0.75,
+     "swapped": 0.375,
+     "signal": -0.1875,
+     "left": -0.75,
+     "right": 0.375,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-13",
+     "chart_type": "bar",
+     "mean": 0.28125,
+     "original": 1.375,
+     "swapped": 1.0,
+     "signal": 1.1875,
+     "left": 1.25,
+     "right": 1.125,
+     "separated": true
+    },
+    {
+     "case_id": "ratio-v14-14",
+     "chart_type": "bar",
+     "mean": 0.71875,
+     "original": 0.375,
+     "swapped": 2.0,
+     "signal": 1.1875,
+     "left": 1.125,
+     "right": 1.25,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-15",
+     "chart_type": "line",
+     "mean": -2.0625,
+     "original": 0.125,
+     "swapped": 2.375,
+     "signal": 1.25,
+     "left": 1.75,
+     "right": 0.75,
+     "separated": false
+    },
+    {
+     "case_id": "ratio-v14-16",
+     "chart_type": "line",
+     "mean": -2.0,
+     "original": 1.625,
+     "swapped": -0.875,
+     "signal": 0.375,
+     "left": 0.25,
+     "right": 0.5,
+     "separated": false
+    }
+   ],
+   "top_tokens": {
+    "24": 7,
+    "16": 39,
+    "23": 9,
+    "20": 4,
+    "22": 4,
+    "19": 1
+   }
+  }
+ }
+}

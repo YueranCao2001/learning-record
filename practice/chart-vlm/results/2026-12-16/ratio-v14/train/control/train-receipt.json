@@ -1,0 +1,389 @@
+{
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "manifest_sha256": "de7e60c73f5921020050e0730cb7b86ace701c782b02fc0feab7ec11ab097249",
+ "trainer_sha256": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+ "seed": 608,
+ "training_cases": 48,
+ "steps": 48,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 1.2e-05,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "supervised_tokens": 851,
+ "parameter_sha256_before": "4961fbf9a6ae03b4e7c464a6fa56b7201edf2c8bcaa383d30191948d762378af",
+ "parameter_sha256_after": "93821bc91b79e63095ebd04e7ab16c7ed5b8ac3671c5cb009582fa44ec20d5f4",
+ "cuda_peak_allocated_bytes": 5233244160,
+ "cuda_peak_reserved_bytes": 5475663872,
+ "load_and_train_seconds": 17.714,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "43034c0da10521b725188da5657af6e2c13ba942a509cca25de578a6dfc1860a"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "case_id": "ratio-v14-10",
+   "loss": 0.020667079836130142,
+   "gradient_norm_before_clip": 1.707141399383545,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 2,
+   "case_id": "ratio-v14-04",
+   "loss": 0.028219176456332207,
+   "gradient_norm_before_clip": 1.7283762693405151,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 3,
+   "case_id": "ratio-v14-42",
+   "loss": 0.003914459142833948,
+   "gradient_norm_before_clip": 0.24914129078388214,
+   "supervised_tokens": 16
+  },
+  {
+   "step": 4,
+   "case_id": "ratio-v14-37",
+   "loss": 0.10209660977125168,
+   "gradient_norm_before_clip": 6.418575286865234,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 5,
+   "case_id": "ratio-v14-18",
+   "loss": 0.20498168468475342,
+   "gradient_norm_before_clip": 3.1092634201049805,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 6,
+   "case_id": "ratio-v14-34",
+   "loss": 0.23868224024772644,
+   "gradient_norm_before_clip": 4.8727641105651855,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 7,
+   "case_id": "ratio-v14-27",
+   "loss": 0.0004216616798657924,
+   "gradient_norm_before_clip": 0.026109641417860985,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 8,
+   "case_id": "ratio-v14-03",
+   "loss": 0.11598924547433853,
+   "gradient_norm_before_clip": 2.9411303997039795,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 9,
+   "case_id": "ratio-v14-17",
+   "loss": 0.32385575771331787,
+   "gradient_norm_before_clip": 7.778702259063721,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 10,
+   "case_id": "ratio-v14-47",
+   "loss": 4.015411832369864e-05,
+   "gradient_norm_before_clip": 0.0026067926082760096,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 11,
+   "case_id": "ratio-v14-11",
+   "loss": 0.027521498501300812,
+   "gradient_norm_before_clip": 1.2950372695922852,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 12,
+   "case_id": "ratio-v14-16",
+   "loss": 0.056951411068439484,
+   "gradient_norm_before_clip": 1.4245105981826782,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 13,
+   "case_id": "ratio-v14-07",
+   "loss": 0.020812463015317917,
+   "gradient_norm_before_clip": 0.8523910045623779,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 14,
+   "case_id": "ratio-v14-05",
+   "loss": 0.0344974510371685,
+   "gradient_norm_before_clip": 2.1684441566467285,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 15,
+   "case_id": "ratio-v14-22",
+   "loss": 0.012888173572719097,
+   "gradient_norm_before_clip": 0.5382890701293945,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 16,
+   "case_id": "ratio-v14-19",
+   "loss": 0.09235174208879471,
+   "gradient_norm_before_clip": 8.50075626373291,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 17,
+   "case_id": "ratio-v14-23",
+   "loss": 0.015012945979833603,
+   "gradient_norm_before_clip": 1.942194938659668,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 18,
+   "case_id": "ratio-v14-02",
+   "loss": 0.012541943229734898,
+   "gradient_norm_before_clip": 1.3523023128509521,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 19,
+   "case_id": "ratio-v14-35",
+   "loss": 0.5402337908744812,
+   "gradient_norm_before_clip": 5.979645252227783,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 20,
+   "case_id": "ratio-v14-13",
+   "loss": 0.0024490440264344215,
+   "gradient_norm_before_clip": 0.21979792416095734,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 21,
+   "case_id": "ratio-v14-33",
+   "loss": 0.13111774623394012,
+   "gradient_norm_before_clip": 5.303905010223389,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 22,
+   "case_id": "ratio-v14-48",
+   "loss": 0.0007256178068928421,
+   "gradient_norm_before_clip": 0.035143863409757614,
+   "supervised_tokens": 16
+  },
+  {
+   "step": 23,
+   "case_id": "ratio-v14-31",
+   "loss": 0.1633341759443283,
+   "gradient_norm_before_clip": 3.86738920211792,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 24,
+   "case_id": "ratio-v14-06",
+   "loss": 0.002717784605920315,
+   "gradient_norm_before_clip": 0.11835873872041702,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 25,
+   "case_id": "ratio-v14-41",
+   "loss": 0.0001001882556010969,
+   "gradient_norm_before_clip": 0.008343355730175972,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 26,
+   "case_id": "ratio-v14-28",
+   "loss": 0.005126080941408873,
+   "gradient_norm_before_clip": 0.5712915658950806,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 27,
+   "case_id": "ratio-v14-46",
+   "loss": 0.012971253134310246,
+   "gradient_norm_before_clip": 1.5641276836395264,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 28,
+   "case_id": "ratio-v14-20",
+   "loss": 0.18671268224716187,
+   "gradient_norm_before_clip": 5.487888336181641,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 29,
+   "case_id": "ratio-v14-30",
+   "loss": 0.31973299384117126,
+   "gradient_norm_before_clip": 6.407670974731445,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 30,
+   "case_id": "ratio-v14-38",
+   "loss": 0.0035754640121012926,
+   "gradient_norm_before_clip": 0.11742228269577026,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 31,
+   "case_id": "ratio-v14-15",
+   "loss": 0.02008914016187191,
+   "gradient_norm_before_clip": 0.716767430305481,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 32,
+   "case_id": "ratio-v14-26",
+   "loss": 0.0018190292175859213,
+   "gradient_norm_before_clip": 0.09988381713628769,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 33,
+   "case_id": "ratio-v14-40",
+   "loss": 0.00764606986194849,
+   "gradient_norm_before_clip": 0.2955419719219208,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 34,
+   "case_id": "ratio-v14-08",
+   "loss": 0.05907835438847542,
+   "gradient_norm_before_clip": 2.3957266807556152,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 35,
+   "case_id": "ratio-v14-25",
+   "loss": 0.0045183682814240456,
+   "gradient_norm_before_clip": 0.6316421031951904,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 36,
+   "case_id": "ratio-v14-45",
+   "loss": 0.0001872585853561759,
+   "gradient_norm_before_clip": 0.008401025086641312,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 37,
+   "case_id": "ratio-v14-01",
+   "loss": 0.00029941590037196875,
+   "gradient_norm_before_clip": 0.026417868211865425,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 38,
+   "case_id": "ratio-v14-21",
+   "loss": 0.0038084201514720917,
+   "gradient_norm_before_clip": 0.4293520152568817,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 39,
+   "case_id": "ratio-v14-12",
+   "loss": 0.03155900910496712,
+   "gradient_norm_before_clip": 0.9555145502090454,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 40,
+   "case_id": "ratio-v14-24",
+   "loss": 0.0027467473410069942,
+   "gradient_norm_before_clip": 0.16704881191253662,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 41,
+   "case_id": "ratio-v14-36",
+   "loss": 0.2361694723367691,
+   "gradient_norm_before_clip": 5.704136371612549,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 42,
+   "case_id": "ratio-v14-29",
+   "loss": 0.0061760563403368,
+   "gradient_norm_before_clip": 0.405733197927475,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 43,
+   "case_id": "ratio-v14-39",
+   "loss": 0.011641142889857292,
+   "gradient_norm_before_clip": 1.1158461570739746,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 44,
+   "case_id": "ratio-v14-44",
+   "loss": 4.1036499169422314e-05,
+   "gradient_norm_before_clip": 0.0036756882909685373,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 45,
+   "case_id": "ratio-v14-32",
+   "loss": 0.20659497380256653,
+   "gradient_norm_before_clip": 2.888641357421875,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 46,
+   "case_id": "ratio-v14-14",
+   "loss": 0.014213038608431816,
+   "gradient_norm_before_clip": 1.7258456945419312,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 47,
+   "case_id": "ratio-v14-43",
+   "loss": 0.00011228838411625475,
+   "gradient_norm_before_clip": 0.01404726505279541,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 48,
+   "case_id": "ratio-v14-09",
+   "loss": 0.01341573428362608,
+   "gradient_norm_before_clip": 1.3202775716781616,
+   "supervised_tokens": 18
+  }
+ ],
+ "arm": "control",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "55829ec80be11a7f9ba5464fcf934355d304d2f4c35c983beda24aee1ed6b397"
+ },
+ "optimizer_restarted": true,
+ "plan": "19fc554177b19cd6c88d2e8d5c6195468d7dd750e50c49f7660e4c3539c4c23d",
+ "wrapper": "238b1cc78a074c8ebe483b4422585e6de73093f3c818f8a3f424cb1ac74502c0",
+ "target": "8c4c95279323b717b0616778ca31cf9b5a7d55b44c9789e4000f138ea192477d",
+ "response": "multiline"
+}
