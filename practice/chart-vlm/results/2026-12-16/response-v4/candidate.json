@@ -1,0 +1,67 @@
+{
+ "scope": "One development candidate. Requires both v3 regression safeguards and a separate v4 independent decision before any release.",
+ "recipe": "paired > names > original anchor > read",
+ "adapter": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "0b75920df0b3cd89c25310932f108fa623926bb2bb50e8405163481b2392da86"
+ },
+ "dev": "e7f79ae5d1983578c77c8773f00c905cb64699e6b8951b24e995362752466b31",
+ "train": "2a7ff259aee81dc0a39c27cc511efcb90957c7f833c884167b0d6d0ef9d1c5c0",
+ "fresh": "deb1b41a9f5a429696489c972a9e2efaf33f6a85996e52be3e6ed7748cd0615b",
+ "schema": 24,
+ "highest": 4,
+ "gates": {
+  "rank": [
+   5,
+   11,
+   7,
+   18,
+   22,
+   22
+  ],
+  "changes": {
+   "axis_only_difference.strict_correct": {
+    "delta": 1,
+    "minimum": 1,
+    "passed": true
+   },
+   "difference.strict_correct": {
+    "delta": 1,
+    "minimum": 1,
+    "passed": true
+   },
+   "read.strict_correct": {
+    "delta": 1,
+    "minimum": 0,
+    "passed": true
+   },
+   "read.answer_correct": {
+    "delta": 1,
+    "minimum": 0,
+    "passed": true
+   },
+   "numeric.unit_correct": {
+    "delta": 0,
+    "minimum": 0,
+    "passed": true
+   },
+   "probes.answer_correct": {
+    "delta": 2,
+    "minimum": 0,
+    "passed": true
+   },
+   "probes.unit_correct": {
+    "delta": 0,
+    "minimum": 0,
+    "passed": true
+   }
+  },
+  "eligible": true
+ },
+ "source_plans": {
+  "response-plan-v4.json": "d5f67d7f6baaa5a1322cd944d07087a52fc5c54785c173405305c4ca16b878e2",
+  "follow-plan-v4.json": "40edbf44a5864909fb7f5dedfdc3d1cf980bd82b685d977a0af5d52666917965",
+  "anchor-plan-v4.json": "02422a73c603ff7f8e5bd8d6730d78a95933fb57c574a09b10f4782a9d8cb07c",
+  "read-rehearsal-v4.json": "a26c4d2f8729f3aaacf3b18f0504eba6cc395bf9c2b7df3605c8a420ffb9813c"
+ }
+}
