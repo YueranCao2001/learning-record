@@ -1,0 +1,1495 @@
+{
+ "reference_sha256": "3f9ea95374fd05ee0a5435c3040a86b9c9906f04a3fdf41f46d138c4759e325d",
+ "trainer_sha256": "c7759012c270d1ca4e5eaf2c6b4849ac9e002970ac3a739d32ba347c50a3fbf9",
+ "reference_protocol_sha256": "ba94af06fbfaea4e2916073b5a1c515203c69de539c2388db0995f626606a198",
+ "seed": 608,
+ "manifest_sha256": "b8e08fb51a1b774db587735af9028a54d6f09be388ddb9b3fc1da07275dd4c9d",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainable_parameters": 3211264,
+ "parameter_sha256_before": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2",
+ "after_probe_sha256": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2",
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 5e-07,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "probes": [
+  {
+   "case_id": "train-point-02-00-high",
+   "other_id": "train-point-02-10-high",
+   "supervised_tokens": 12,
+   "scores": [
+    44.25,
+    42.75
+   ],
+   "pair_loss": 0.20141328871250153,
+   "score_grad": [
+    -0.18242551386356354,
+    0.18242551386356354
+   ],
+   "lora_A": {
+    "nonzero": 0,
+    "norm": 0.0
+   },
+   "lora_B": {
+    "nonzero": 112,
+    "norm": 20.47864532470703
+   }
+  },
+  {
+   "case_id": "train-point-02-10-high",
+   "other_id": "train-point-02-00-high",
+   "supervised_tokens": 12,
+   "scores": [
+    51.25,
+    40.75
+   ],
+   "pair_loss": 2.7536072593647987e-05,
+   "score_grad": [
+    -2.7535692424862646e-05,
+    2.7535692424862646e-05
+   ],
+   "lora_A": {
+    "nonzero": 0,
+    "norm": 0.0
+   },
+   "lora_B": {
+    "nonzero": 112,
+    "norm": 0.0028111038263887167
+   }
+  }
+ ],
+ "pair_weight": 1.0,
+ "score_order": [
+  "current",
+  "other"
+ ],
+ "step_logs": [
+  {
+   "step": 1,
+   "case_id": "train-point-09-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.4652175903320312,
+   "gradient_norm_before_clip": 20.2437801361084,
+   "loss": 3.4657704830169678,
+   "other_id": "train-point-09-00-high",
+   "scores": [
+    44.0,
+    36.5
+   ],
+   "pair_loss": 0.0005529314512386918
+  },
+  {
+   "step": 2,
+   "case_id": "train-point-03-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.2135696411132812,
+   "gradient_norm_before_clip": 22.27585220336914,
+   "loss": 3.2135696411132812
+  },
+  {
+   "step": 3,
+   "case_id": "train-point-15-10-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.296910285949707,
+   "gradient_norm_before_clip": 28.42926597595215,
+   "loss": 4.610171794891357,
+   "other_id": "train-point-15-00-low",
+   "scores": [
+    28.625,
+    29.625
+   ],
+   "pair_loss": 1.31326162815094
+  },
+  {
+   "step": 4,
+   "case_id": "train-point-02-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.682274103164673,
+   "gradient_norm_before_clip": 20.87164306640625,
+   "loss": 2.682274103164673
+  },
+  {
+   "step": 5,
+   "case_id": "train-point-13-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 3.0802199840545654,
+   "gradient_norm_before_clip": 22.419036865234375,
+   "loss": 3.0802199840545654
+  },
+  {
+   "step": 6,
+   "case_id": "train-point-13-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 3.099494218826294,
+   "gradient_norm_before_clip": 22.728681564331055,
+   "loss": 3.099494218826294
+  },
+  {
+   "step": 7,
+   "case_id": "train-point-07-00-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.0197641849517822,
+   "gradient_norm_before_clip": 50.859519958496094,
+   "loss": 3.9938411712646484,
+   "other_id": "train-point-07-10-low",
+   "scores": [
+    44.5,
+    45.0
+   ],
+   "pair_loss": 0.9740769863128662
+  },
+  {
+   "step": 8,
+   "case_id": "train-point-02-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.1767280101776123,
+   "gradient_norm_before_clip": 24.36126708984375,
+   "loss": 2.1767733097076416,
+   "other_id": "train-point-02-00-high",
+   "scores": [
+    51.25,
+    41.25
+   ],
+   "pair_loss": 4.5398901420412585e-05
+  },
+  {
+   "step": 9,
+   "case_id": "train-point-09-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.321967363357544,
+   "gradient_norm_before_clip": 52.958580017089844,
+   "loss": 4.015114784240723,
+   "other_id": "train-point-09-10-high",
+   "scores": [
+    43.5,
+    43.5
+   ],
+   "pair_loss": 0.6931471824645996
+  },
+  {
+   "step": 10,
+   "case_id": "train-point-05-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.5082180500030518,
+   "gradient_norm_before_clip": 25.94830322265625,
+   "loss": 2.5082180500030518
+  },
+  {
+   "step": 11,
+   "case_id": "train-point-13-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.947321891784668,
+   "gradient_norm_before_clip": 25.50694465637207,
+   "loss": 2.985363245010376,
+   "other_id": "train-point-13-10-high",
+   "scores": [
+    36.5,
+    33.25
+   ],
+   "pair_loss": 0.0380413718521595
+  },
+  {
+   "step": 12,
+   "case_id": "train-point-03-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.479548454284668,
+   "gradient_norm_before_clip": 21.11214828491211,
+   "loss": 2.4798097610473633,
+   "other_id": "train-point-03-00-low",
+   "scores": [
+    43.5,
+    35.25
+   ],
+   "pair_loss": 0.0002612244279589504
+  },
+  {
+   "step": 13,
+   "case_id": "train-point-15-00-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.437131404876709,
+   "gradient_norm_before_clip": 22.1497802734375,
+   "loss": 3.7855758666992188,
+   "other_id": "train-point-15-10-low",
+   "scores": [
+    26.625,
+    25.75
+   ],
+   "pair_loss": 0.3484445810317993
+  },
+  {
+   "step": 14,
+   "case_id": "train-point-12-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.8686630725860596,
+   "gradient_norm_before_clip": 25.607576370239258,
+   "loss": 2.8686630725860596
+  },
+  {
+   "step": 15,
+   "case_id": "train-point-12-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.5028693675994873,
+   "gradient_norm_before_clip": 50.17121887207031,
+   "loss": 3.0788087844848633,
+   "other_id": "train-point-12-00-low",
+   "scores": [
+    42.5,
+    42.25
+   ],
+   "pair_loss": 0.575939416885376
+  },
+  {
+   "step": 16,
+   "case_id": "train-point-02-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.7362735271453857,
+   "gradient_norm_before_clip": 22.73710060119629,
+   "loss": 2.7362735271453857
+  },
+  {
+   "step": 17,
+   "case_id": "train-point-07-00-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.3467624187469482,
+   "gradient_norm_before_clip": 28.78807830810547,
+   "loss": 2.3467624187469482
+  },
+  {
+   "step": 18,
+   "case_id": "train-point-13-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.9109535217285156,
+   "gradient_norm_before_clip": 44.270652770996094,
+   "loss": 6.1989946365356445,
+   "other_id": "train-point-13-00-high",
+   "scores": [
+    34.0,
+    37.25
+   ],
+   "pair_loss": 3.288041353225708
+  },
+  {
+   "step": 19,
+   "case_id": "train-point-02-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.5692028999328613,
+   "gradient_norm_before_clip": 38.668888092041016,
+   "loss": 2.9560739994049072,
+   "other_id": "train-point-02-10-high",
+   "scores": [
+    44.25,
+    43.5
+   ],
+   "pair_loss": 0.3868710398674011
+  },
+  {
+   "step": 20,
+   "case_id": "train-point-05-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.9149363040924072,
+   "gradient_norm_before_clip": 28.609439849853516,
+   "loss": 3.075160503387451,
+   "other_id": "train-point-05-00-high",
+   "scores": [
+    43.5,
+    41.75
+   ],
+   "pair_loss": 0.16022413969039917
+  },
+  {
+   "step": 21,
+   "case_id": "train-point-03-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.5592939853668213,
+   "gradient_norm_before_clip": 21.8724308013916,
+   "loss": 2.5825395584106445,
+   "other_id": "train-point-03-10-low",
+   "scores": [
+    41.25,
+    37.5
+   ],
+   "pair_loss": 0.023245465010404587
+  },
+  {
+   "step": 22,
+   "case_id": "train-point-05-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.4372470378875732,
+   "gradient_norm_before_clip": 23.414106369018555,
+   "loss": 2.4372470378875732
+  },
+  {
+   "step": 23,
+   "case_id": "train-point-09-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 3.0101430416107178,
+   "gradient_norm_before_clip": 18.309621810913086,
+   "loss": 3.0101430416107178
+  },
+  {
+   "step": 24,
+   "case_id": "train-point-07-10-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.289628744125366,
+   "gradient_norm_before_clip": 29.61223030090332,
+   "loss": 2.289628744125366
+  },
+  {
+   "step": 25,
+   "case_id": "train-point-09-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 3.004446029663086,
+   "gradient_norm_before_clip": 19.00006675720215,
+   "loss": 3.004446029663086
+  },
+  {
+   "step": 26,
+   "case_id": "train-point-15-10-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.7719357013702393,
+   "gradient_norm_before_clip": 26.753503799438477,
+   "loss": 2.7719357013702393
+  },
+  {
+   "step": 27,
+   "case_id": "train-point-07-10-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.2468161582946777,
+   "gradient_norm_before_clip": 21.395065307617188,
+   "loss": 3.4482295513153076,
+   "other_id": "train-point-07-00-low",
+   "scores": [
+    44.0,
+    42.5
+   ],
+   "pair_loss": 0.20141328871250153
+  },
+  {
+   "step": 28,
+   "case_id": "train-point-12-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.7605040073394775,
+   "gradient_norm_before_clip": 21.923614501953125,
+   "loss": 2.7605040073394775
+  },
+  {
+   "step": 29,
+   "case_id": "train-point-03-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.1366920471191406,
+   "gradient_norm_before_clip": 27.39910316467285,
+   "loss": 3.1366920471191406
+  },
+  {
+   "step": 30,
+   "case_id": "train-point-15-00-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.66774582862854,
+   "gradient_norm_before_clip": 25.95199203491211,
+   "loss": 2.66774582862854
+  },
+  {
+   "step": 31,
+   "case_id": "train-point-12-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.5237793922424316,
+   "gradient_norm_before_clip": 32.41448211669922,
+   "loss": 2.5239028930664062,
+   "other_id": "train-point-12-10-low",
+   "scores": [
+    42.0,
+    33.0
+   ],
+   "pair_loss": 0.0001234021910931915
+  },
+  {
+   "step": 32,
+   "case_id": "train-point-05-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.2596025466918945,
+   "gradient_norm_before_clip": 24.735727310180664,
+   "loss": 3.308189868927002,
+   "other_id": "train-point-05-10-high",
+   "scores": [
+    43.75,
+    40.75
+   ],
+   "pair_loss": 0.04858735203742981
+  },
+  {
+   "step": 33,
+   "case_id": "train-point-07-10-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.2088611125946045,
+   "gradient_norm_before_clip": 30.984498977661133,
+   "loss": 3.4607901573181152,
+   "other_id": "train-point-07-00-low",
+   "scores": [
+    44.0,
+    42.75
+   ],
+   "pair_loss": 0.2519291043281555
+  },
+  {
+   "step": 34,
+   "case_id": "train-point-03-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.5453073978424072,
+   "gradient_norm_before_clip": 21.478084564208984,
+   "loss": 2.624197244644165,
+   "other_id": "train-point-03-10-low",
+   "scores": [
+    41.25,
+    38.75
+   ],
+   "pair_loss": 0.07888973504304886
+  },
+  {
+   "step": 35,
+   "case_id": "train-point-12-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.484853506088257,
+   "gradient_norm_before_clip": 63.86789321899414,
+   "loss": 3.1780006885528564,
+   "other_id": "train-point-12-00-low",
+   "scores": [
+    42.0,
+    42.0
+   ],
+   "pair_loss": 0.6931471824645996
+  },
+  {
+   "step": 36,
+   "case_id": "train-point-02-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.6828954219818115,
+   "gradient_norm_before_clip": 27.682432174682617,
+   "loss": 2.6828954219818115
+  },
+  {
+   "step": 37,
+   "case_id": "train-point-05-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.438910961151123,
+   "gradient_norm_before_clip": 23.910480499267578,
+   "loss": 2.438910961151123
+  },
+  {
+   "step": 38,
+   "case_id": "train-point-03-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.6141903400421143,
+   "gradient_norm_before_clip": 19.145648956298828,
+   "loss": 2.614393711090088,
+   "other_id": "train-point-03-00-low",
+   "scores": [
+    43.0,
+    34.5
+   ],
+   "pair_loss": 0.0002034476783592254
+  },
+  {
+   "step": 39,
+   "case_id": "train-point-12-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.915971040725708,
+   "gradient_norm_before_clip": 21.67964744567871,
+   "loss": 2.915971040725708
+  },
+  {
+   "step": 40,
+   "case_id": "train-point-12-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.773167371749878,
+   "gradient_norm_before_clip": 22.349185943603516,
+   "loss": 2.773167371749878
+  },
+  {
+   "step": 41,
+   "case_id": "train-point-03-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.209564447402954,
+   "gradient_norm_before_clip": 21.298845291137695,
+   "loss": 3.209564447402954
+  },
+  {
+   "step": 42,
+   "case_id": "train-point-05-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.4749138355255127,
+   "gradient_norm_before_clip": 29.455406188964844,
+   "loss": 2.4749138355255127
+  },
+  {
+   "step": 43,
+   "case_id": "train-point-02-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.662304162979126,
+   "gradient_norm_before_clip": 26.811561584472656,
+   "loss": 2.863717555999756,
+   "other_id": "train-point-02-10-high",
+   "scores": [
+    43.75,
+    42.25
+   ],
+   "pair_loss": 0.20141328871250153
+  },
+  {
+   "step": 44,
+   "case_id": "train-point-15-10-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.7344918251037598,
+   "gradient_norm_before_clip": 21.819543838500977,
+   "loss": 2.7344918251037598
+  },
+  {
+   "step": 45,
+   "case_id": "train-point-13-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.997133493423462,
+   "gradient_norm_before_clip": 21.84197235107422,
+   "loss": 2.997133493423462
+  },
+  {
+   "step": 46,
+   "case_id": "train-point-02-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.7142269611358643,
+   "gradient_norm_before_clip": 24.242919921875,
+   "loss": 2.7142269611358643
+  },
+  {
+   "step": 47,
+   "case_id": "train-point-09-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.3336598873138428,
+   "gradient_norm_before_clip": 25.48404884338379,
+   "loss": 3.3342127799987793,
+   "other_id": "train-point-09-00-high",
+   "scores": [
+    44.25,
+    36.75
+   ],
+   "pair_loss": 0.0005529314512386918
+  },
+  {
+   "step": 48,
+   "case_id": "train-point-13-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.836061477661133,
+   "gradient_norm_before_clip": 46.435752868652344,
+   "loss": 6.124102592468262,
+   "other_id": "train-point-13-00-high",
+   "scores": [
+    34.0,
+    37.25
+   ],
+   "pair_loss": 3.288041353225708
+  },
+  {
+   "step": 49,
+   "case_id": "train-point-15-00-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.7809126377105713,
+   "gradient_norm_before_clip": 27.416719436645508,
+   "loss": 2.7809126377105713
+  },
+  {
+   "step": 50,
+   "case_id": "train-point-15-10-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.199488639831543,
+   "gradient_norm_before_clip": 27.59992218017578,
+   "loss": 4.512750148773193,
+   "other_id": "train-point-15-00-low",
+   "scores": [
+    28.25,
+    29.25
+   ],
+   "pair_loss": 1.31326162815094
+  },
+  {
+   "step": 51,
+   "case_id": "train-point-13-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.9348671436309814,
+   "gradient_norm_before_clip": 30.077190399169922,
+   "loss": 2.9646174907684326,
+   "other_id": "train-point-13-10-high",
+   "scores": [
+    37.25,
+    33.75
+   ],
+   "pair_loss": 0.029750417917966843
+  },
+  {
+   "step": 52,
+   "case_id": "train-point-05-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.861398696899414,
+   "gradient_norm_before_clip": 36.746246337890625,
+   "loss": 3.062812089920044,
+   "other_id": "train-point-05-00-high",
+   "scores": [
+    43.25,
+    41.75
+   ],
+   "pair_loss": 0.20141328871250153
+  },
+  {
+   "step": 53,
+   "case_id": "train-point-09-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.887021064758301,
+   "gradient_norm_before_clip": 21.358373641967773,
+   "loss": 2.887021064758301
+  },
+  {
+   "step": 54,
+   "case_id": "train-point-03-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.1040594577789307,
+   "gradient_norm_before_clip": 20.6544132232666,
+   "loss": 3.1040594577789307
+  },
+  {
+   "step": 55,
+   "case_id": "train-point-09-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.2898032665252686,
+   "gradient_norm_before_clip": 42.4046745300293,
+   "loss": 3.7638802528381348,
+   "other_id": "train-point-09-10-high",
+   "scores": [
+    43.75,
+    43.25
+   ],
+   "pair_loss": 0.4740769863128662
+  },
+  {
+   "step": 56,
+   "case_id": "train-point-13-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 3.099229574203491,
+   "gradient_norm_before_clip": 31.15842628479004,
+   "loss": 3.099229574203491
+  },
+  {
+   "step": 57,
+   "case_id": "train-point-12-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.4078598022460938,
+   "gradient_norm_before_clip": 29.270618438720703,
+   "loss": 2.4080183506011963,
+   "other_id": "train-point-12-10-low",
+   "scores": [
+    41.75,
+    33.0
+   ],
+   "pair_loss": 0.00015844876179471612
+  },
+  {
+   "step": 58,
+   "case_id": "train-point-07-00-low",
+   "supervised_tokens": 13,
+   "full_ce": 2.9108657836914062,
+   "gradient_norm_before_clip": 48.34923553466797,
+   "loss": 3.7368052005767822,
+   "other_id": "train-point-07-10-low",
+   "scores": [
+    44.75,
+    45.0
+   ],
+   "pair_loss": 0.8259393572807312
+  },
+  {
+   "step": 59,
+   "case_id": "train-point-15-00-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.2930543422698975,
+   "gradient_norm_before_clip": 22.013935089111328,
+   "loss": 3.6414990425109863,
+   "other_id": "train-point-15-10-low",
+   "scores": [
+    26.75,
+    25.875
+   ],
+   "pair_loss": 0.3484445810317993
+  },
+  {
+   "step": 60,
+   "case_id": "train-point-05-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.121023416519165,
+   "gradient_norm_before_clip": 31.43158531188965,
+   "loss": 3.1829910278320312,
+   "other_id": "train-point-05-10-high",
+   "scores": [
+    43.75,
+    41.0
+   ],
+   "pair_loss": 0.06196758896112442
+  },
+  {
+   "step": 61,
+   "case_id": "train-point-09-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.936532974243164,
+   "gradient_norm_before_clip": 21.532333374023438,
+   "loss": 2.936532974243164
+  },
+  {
+   "step": 62,
+   "case_id": "train-point-07-00-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.317614793777466,
+   "gradient_norm_before_clip": 21.528995513916016,
+   "loss": 2.317614793777466
+  },
+  {
+   "step": 63,
+   "case_id": "train-point-07-10-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.342768430709839,
+   "gradient_norm_before_clip": 28.24151611328125,
+   "loss": 2.342768430709839
+  },
+  {
+   "step": 64,
+   "case_id": "train-point-02-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.2642672061920166,
+   "gradient_norm_before_clip": 21.844139099121094,
+   "loss": 2.2642946243286133,
+   "other_id": "train-point-02-00-high",
+   "scores": [
+    51.25,
+    40.75
+   ],
+   "pair_loss": 2.7536072593647987e-05
+  },
+  {
+   "step": 65,
+   "case_id": "train-point-12-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.5176773071289062,
+   "gradient_norm_before_clip": 28.803722381591797,
+   "loss": 2.517835855484009,
+   "other_id": "train-point-12-10-low",
+   "scores": [
+    42.0,
+    33.25
+   ],
+   "pair_loss": 0.00015844876179471612
+  },
+  {
+   "step": 66,
+   "case_id": "train-point-07-00-low",
+   "supervised_tokens": 13,
+   "full_ce": 2.892097234725952,
+   "gradient_norm_before_clip": 50.67365264892578,
+   "loss": 3.718036651611328,
+   "other_id": "train-point-07-10-low",
+   "scores": [
+    44.25,
+    44.5
+   ],
+   "pair_loss": 0.8259393572807312
+  },
+  {
+   "step": 67,
+   "case_id": "train-point-07-00-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.2931313514709473,
+   "gradient_norm_before_clip": 20.614545822143555,
+   "loss": 2.2931313514709473
+  },
+  {
+   "step": 68,
+   "case_id": "train-point-12-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.815274953842163,
+   "gradient_norm_before_clip": 25.511920928955078,
+   "loss": 2.815274953842163
+  },
+  {
+   "step": 69,
+   "case_id": "train-point-02-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.2054483890533447,
+   "gradient_norm_before_clip": 22.47478675842285,
+   "loss": 2.2054836750030518,
+   "other_id": "train-point-02-00-high",
+   "scores": [
+    51.25,
+    41.0
+   ],
+   "pair_loss": 3.535687574185431e-05
+  },
+  {
+   "step": 70,
+   "case_id": "train-point-03-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.387092351913452,
+   "gradient_norm_before_clip": 19.768993377685547,
+   "loss": 2.3872158527374268,
+   "other_id": "train-point-03-00-low",
+   "scores": [
+    43.75,
+    34.75
+   ],
+   "pair_loss": 0.0001234021910931915
+  },
+  {
+   "step": 71,
+   "case_id": "train-point-13-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.853780746459961,
+   "gradient_norm_before_clip": 46.03459930419922,
+   "loss": 6.14182186126709,
+   "other_id": "train-point-13-00-high",
+   "scores": [
+    34.5,
+    37.75
+   ],
+   "pair_loss": 3.288041353225708
+  },
+  {
+   "step": 72,
+   "case_id": "train-point-02-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.5992279052734375,
+   "gradient_norm_before_clip": 22.05470085144043,
+   "loss": 2.5992279052734375
+  },
+  {
+   "step": 73,
+   "case_id": "train-point-07-10-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.189321994781494,
+   "gradient_norm_before_clip": 31.80726432800293,
+   "loss": 3.390735387802124,
+   "other_id": "train-point-07-00-low",
+   "scores": [
+    44.25,
+    42.75
+   ],
+   "pair_loss": 0.20141328871250153
+  },
+  {
+   "step": 74,
+   "case_id": "train-point-15-00-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.3529396057128906,
+   "gradient_norm_before_clip": 28.39954376220703,
+   "loss": 3.7013840675354004,
+   "other_id": "train-point-15-10-low",
+   "scores": [
+    26.5,
+    25.625
+   ],
+   "pair_loss": 0.3484445810317993
+  },
+  {
+   "step": 75,
+   "case_id": "train-point-09-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.355694532394409,
+   "gradient_norm_before_clip": 19.70376205444336,
+   "loss": 3.3561251163482666,
+   "other_id": "train-point-09-00-high",
+   "scores": [
+    44.25,
+    36.5
+   ],
+   "pair_loss": 0.000430649786721915
+  },
+  {
+   "step": 76,
+   "case_id": "train-point-05-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.9557788372039795,
+   "gradient_norm_before_clip": 35.16486358642578,
+   "loss": 3.1160030364990234,
+   "other_id": "train-point-05-00-high",
+   "scores": [
+    43.5,
+    41.75
+   ],
+   "pair_loss": 0.16022413969039917
+  },
+  {
+   "step": 77,
+   "case_id": "train-point-02-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.6001904010772705,
+   "gradient_norm_before_clip": 23.75855255126953,
+   "loss": 2.6001904010772705
+  },
+  {
+   "step": 78,
+   "case_id": "train-point-03-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.436760902404785,
+   "gradient_norm_before_clip": 19.27439308166504,
+   "loss": 2.4665112495422363,
+   "other_id": "train-point-03-10-low",
+   "scores": [
+    41.5,
+    38.0
+   ],
+   "pair_loss": 0.029750417917966843
+  },
+  {
+   "step": 79,
+   "case_id": "train-point-12-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.758220672607422,
+   "gradient_norm_before_clip": 28.633384704589844,
+   "loss": 2.758220672607422
+  },
+  {
+   "step": 80,
+   "case_id": "train-point-05-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.2614285945892334,
+   "gradient_norm_before_clip": 23.57421112060547,
+   "loss": 2.2614285945892334
+  },
+  {
+   "step": 81,
+   "case_id": "train-point-13-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.8635780811309814,
+   "gradient_norm_before_clip": 22.95745277404785,
+   "loss": 2.9016194343566895,
+   "other_id": "train-point-13-10-high",
+   "scores": [
+    36.0,
+    32.75
+   ],
+   "pair_loss": 0.0380413718521595
+  },
+  {
+   "step": 82,
+   "case_id": "train-point-07-10-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.288384437561035,
+   "gradient_norm_before_clip": 20.650291442871094,
+   "loss": 2.288384437561035
+  },
+  {
+   "step": 83,
+   "case_id": "train-point-03-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.0878677368164062,
+   "gradient_norm_before_clip": 20.5822696685791,
+   "loss": 3.0878677368164062
+  },
+  {
+   "step": 84,
+   "case_id": "train-point-13-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 3.014612913131714,
+   "gradient_norm_before_clip": 25.329082489013672,
+   "loss": 3.014612913131714
+  },
+  {
+   "step": 85,
+   "case_id": "train-point-09-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.857172727584839,
+   "gradient_norm_before_clip": 29.063804626464844,
+   "loss": 2.857172727584839
+  },
+  {
+   "step": 86,
+   "case_id": "train-point-09-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.878293037414551,
+   "gradient_norm_before_clip": 24.578411102294922,
+   "loss": 2.878293037414551
+  },
+  {
+   "step": 87,
+   "case_id": "train-point-03-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.1366894245147705,
+   "gradient_norm_before_clip": 27.550540924072266,
+   "loss": 3.1366894245147705
+  },
+  {
+   "step": 88,
+   "case_id": "train-point-15-10-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.7118377685546875,
+   "gradient_norm_before_clip": 27.457050323486328,
+   "loss": 2.7118377685546875
+  },
+  {
+   "step": 89,
+   "case_id": "train-point-05-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.1034247875213623,
+   "gradient_norm_before_clip": 26.360504150390625,
+   "loss": 3.1414661407470703,
+   "other_id": "train-point-05-10-high",
+   "scores": [
+    43.75,
+    40.5
+   ],
+   "pair_loss": 0.0380413718521595
+  },
+  {
+   "step": 90,
+   "case_id": "train-point-15-10-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.2332189083099365,
+   "gradient_norm_before_clip": 27.899614334106445,
+   "loss": 4.546480655670166,
+   "other_id": "train-point-15-00-low",
+   "scores": [
+    27.875,
+    28.875
+   ],
+   "pair_loss": 1.31326162815094
+  },
+  {
+   "step": 91,
+   "case_id": "train-point-15-00-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.6821322441101074,
+   "gradient_norm_before_clip": 26.76447868347168,
+   "loss": 2.6821322441101074
+  },
+  {
+   "step": 92,
+   "case_id": "train-point-13-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.920180559158325,
+   "gradient_norm_before_clip": 23.286441802978516,
+   "loss": 2.920180559158325
+  },
+  {
+   "step": 93,
+   "case_id": "train-point-09-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.3049590587615967,
+   "gradient_norm_before_clip": 50.15291213989258,
+   "loss": 3.8808984756469727,
+   "other_id": "train-point-09-10-high",
+   "scores": [
+    43.5,
+    43.25
+   ],
+   "pair_loss": 0.575939416885376
+  },
+  {
+   "step": 94,
+   "case_id": "train-point-02-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.4471683502197266,
+   "gradient_norm_before_clip": 37.06509017944336,
+   "loss": 2.6990973949432373,
+   "other_id": "train-point-02-10-high",
+   "scores": [
+    43.75,
+    42.5
+   ],
+   "pair_loss": 0.2519291043281555
+  },
+  {
+   "step": 95,
+   "case_id": "train-point-12-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.450432062149048,
+   "gradient_norm_before_clip": 64.6349105834961,
+   "loss": 3.276371479034424,
+   "other_id": "train-point-12-00-low",
+   "scores": [
+    42.0,
+    42.25
+   ],
+   "pair_loss": 0.8259393572807312
+  },
+  {
+   "step": 96,
+   "case_id": "train-point-05-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.4218127727508545,
+   "gradient_norm_before_clip": 24.904911041259766,
+   "loss": 2.4218127727508545
+  },
+  {
+   "step": 97,
+   "case_id": "train-point-09-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.9007394313812256,
+   "gradient_norm_before_clip": 23.699350357055664,
+   "loss": 2.9007394313812256
+  },
+  {
+   "step": 98,
+   "case_id": "train-point-05-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.382412910461426,
+   "gradient_norm_before_clip": 25.098800659179688,
+   "loss": 2.382412910461426
+  },
+  {
+   "step": 99,
+   "case_id": "train-point-13-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.860275983810425,
+   "gradient_norm_before_clip": 27.773807525634766,
+   "loss": 2.860275983810425
+  },
+  {
+   "step": 100,
+   "case_id": "train-point-09-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.268547773361206,
+   "gradient_norm_before_clip": 19.993642807006836,
+   "loss": 3.2692577838897705,
+   "other_id": "train-point-09-00-high",
+   "scores": [
+    44.25,
+    37.0
+   ],
+   "pair_loss": 0.0007099223439581692
+  },
+  {
+   "step": 101,
+   "case_id": "train-point-02-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.458272933959961,
+   "gradient_norm_before_clip": 32.87192153930664,
+   "loss": 2.7715346813201904,
+   "other_id": "train-point-02-10-high",
+   "scores": [
+    43.75,
+    42.75
+   ],
+   "pair_loss": 0.3132617175579071
+  },
+  {
+   "step": 102,
+   "case_id": "train-point-07-00-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.31905198097229,
+   "gradient_norm_before_clip": 26.450443267822266,
+   "loss": 2.31905198097229
+  },
+  {
+   "step": 103,
+   "case_id": "train-point-09-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.8447182178497314,
+   "gradient_norm_before_clip": 20.891225814819336,
+   "loss": 2.8447182178497314
+  },
+  {
+   "step": 104,
+   "case_id": "train-point-02-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.1562116146087646,
+   "gradient_norm_before_clip": 29.78207015991211,
+   "loss": 2.1562697887420654,
+   "other_id": "train-point-02-00-high",
+   "scores": [
+    51.0,
+    41.25
+   ],
+   "pair_loss": 5.8292964240536094e-05
+  },
+  {
+   "step": 105,
+   "case_id": "train-point-09-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.2046802043914795,
+   "gradient_norm_before_clip": 61.10255432128906,
+   "loss": 4.0306196212768555,
+   "other_id": "train-point-09-10-high",
+   "scores": [
+    43.0,
+    43.25
+   ],
+   "pair_loss": 0.8259393572807312
+  },
+  {
+   "step": 106,
+   "case_id": "train-point-12-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.73637318611145,
+   "gradient_norm_before_clip": 27.481277465820312,
+   "loss": 2.73637318611145
+  },
+  {
+   "step": 107,
+   "case_id": "train-point-02-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.5276734828948975,
+   "gradient_norm_before_clip": 32.91044235229492,
+   "loss": 2.5276734828948975
+  },
+  {
+   "step": 108,
+   "case_id": "train-point-05-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.03157114982605,
+   "gradient_norm_before_clip": 34.762935638427734,
+   "loss": 3.061321496963501,
+   "other_id": "train-point-05-10-high",
+   "scores": [
+    44.0,
+    40.5
+   ],
+   "pair_loss": 0.029750417917966843
+  },
+  {
+   "step": 109,
+   "case_id": "train-point-13-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.8526999950408936,
+   "gradient_norm_before_clip": 48.920494079589844,
+   "loss": 5.901287078857422,
+   "other_id": "train-point-13-00-high",
+   "scores": [
+    34.5,
+    37.5
+   ],
+   "pair_loss": 3.0485873222351074
+  },
+  {
+   "step": 110,
+   "case_id": "train-point-05-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.250816822052002,
+   "gradient_norm_before_clip": 25.09804344177246,
+   "loss": 2.250816822052002
+  },
+  {
+   "step": 111,
+   "case_id": "train-point-15-00-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.6335320472717285,
+   "gradient_norm_before_clip": 22.704727172851562,
+   "loss": 2.6335320472717285
+  },
+  {
+   "step": 112,
+   "case_id": "train-point-03-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.424337148666382,
+   "gradient_norm_before_clip": 20.156217575073242,
+   "loss": 2.4729244709014893,
+   "other_id": "train-point-03-10-low",
+   "scores": [
+    41.5,
+    38.5
+   ],
+   "pair_loss": 0.04858735203742981
+  },
+  {
+   "step": 113,
+   "case_id": "train-point-07-10-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.1174702644348145,
+   "gradient_norm_before_clip": 22.38440704345703,
+   "loss": 2.1174702644348145
+  },
+  {
+   "step": 114,
+   "case_id": "train-point-05-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.8405673503875732,
+   "gradient_norm_before_clip": 30.853513717651367,
+   "loss": 3.041980743408203,
+   "other_id": "train-point-05-00-high",
+   "scores": [
+    43.5,
+    42.0
+   ],
+   "pair_loss": 0.20141328871250153
+  },
+  {
+   "step": 115,
+   "case_id": "train-point-02-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.577153444290161,
+   "gradient_norm_before_clip": 29.206819534301758,
+   "loss": 2.577153444290161
+  },
+  {
+   "step": 116,
+   "case_id": "train-point-03-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.3721811771392822,
+   "gradient_norm_before_clip": 30.310510635375977,
+   "loss": 2.372304677963257,
+   "other_id": "train-point-03-00-low",
+   "scores": [
+    43.5,
+    34.5
+   ],
+   "pair_loss": 0.0001234021910931915
+  },
+  {
+   "step": 117,
+   "case_id": "train-point-15-10-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.1016156673431396,
+   "gradient_norm_before_clip": 27.57229995727539,
+   "loss": 4.414877414703369,
+   "other_id": "train-point-15-00-low",
+   "scores": [
+    28.125,
+    29.125
+   ],
+   "pair_loss": 1.31326162815094
+  },
+  {
+   "step": 118,
+   "case_id": "train-point-12-10-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.24276065826416,
+   "gradient_norm_before_clip": 61.41205978393555,
+   "loss": 2.818700075149536,
+   "other_id": "train-point-12-00-low",
+   "scores": [
+    42.0,
+    41.75
+   ],
+   "pair_loss": 0.575939416885376
+  },
+  {
+   "step": 119,
+   "case_id": "train-point-12-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.621212959289551,
+   "gradient_norm_before_clip": 22.767833709716797,
+   "loss": 2.621212959289551
+  },
+  {
+   "step": 120,
+   "case_id": "train-point-15-00-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.2107391357421875,
+   "gradient_norm_before_clip": 20.77025604248047,
+   "loss": 3.524000883102417,
+   "other_id": "train-point-15-10-low",
+   "scores": [
+    26.875,
+    25.875
+   ],
+   "pair_loss": 0.3132617175579071
+  },
+  {
+   "step": 121,
+   "case_id": "train-point-12-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.2307262420654297,
+   "gradient_norm_before_clip": 24.43474006652832,
+   "loss": 2.2308847904205322,
+   "other_id": "train-point-12-10-low",
+   "scores": [
+    41.75,
+    33.0
+   ],
+   "pair_loss": 0.00015844876179471612
+  },
+  {
+   "step": 122,
+   "case_id": "train-point-03-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.0151526927948,
+   "gradient_norm_before_clip": 21.711868286132812,
+   "loss": 3.0151526927948
+  },
+  {
+   "step": 123,
+   "case_id": "train-point-07-10-low",
+   "supervised_tokens": 13,
+   "full_ce": 3.1187307834625244,
+   "gradient_norm_before_clip": 29.751691818237305,
+   "loss": 3.3201441764831543,
+   "other_id": "train-point-07-00-low",
+   "scores": [
+    44.25,
+    42.75
+   ],
+   "pair_loss": 0.20141328871250153
+  },
+  {
+   "step": 124,
+   "case_id": "train-point-13-00-low",
+   "supervised_tokens": 12,
+   "full_ce": 2.908648729324341,
+   "gradient_norm_before_clip": 23.451627731323242,
+   "loss": 2.908648729324341
+  },
+  {
+   "step": 125,
+   "case_id": "train-point-13-00-high",
+   "supervised_tokens": 12,
+   "full_ce": 2.8731558322906494,
+   "gradient_norm_before_clip": 25.16837501525879,
+   "loss": 2.9029061794281006,
+   "other_id": "train-point-13-10-high",
+   "scores": [
+    36.25,
+    32.75
+   ],
+   "pair_loss": 0.029750417917966843
+  },
+  {
+   "step": 126,
+   "case_id": "train-point-07-00-low",
+   "supervised_tokens": 13,
+   "full_ce": 2.8151402473449707,
+   "gradient_norm_before_clip": 47.2952995300293,
+   "loss": 3.6410796642303467,
+   "other_id": "train-point-07-10-low",
+   "scores": [
+    44.75,
+    45.0
+   ],
+   "pair_loss": 0.8259393572807312
+  },
+  {
+   "step": 127,
+   "case_id": "train-point-15-10-high",
+   "supervised_tokens": 13,
+   "full_ce": 2.641845703125,
+   "gradient_norm_before_clip": 27.228435516357422,
+   "loss": 2.641845703125
+  },
+  {
+   "step": 128,
+   "case_id": "train-point-03-10-high",
+   "supervised_tokens": 12,
+   "full_ce": 3.0378129482269287,
+   "gradient_norm_before_clip": 29.494396209716797,
+   "loss": 3.0378129482269287
+  }
+ ],
+ "gpu": "NVIDIA GeForce RTX 5070",
+ "peft": "0.17.1",
+ "torch": "2.7.1+cu128",
+ "cuda_peak_allocated_bytes": 5415274496,
+ "load_train_probe_save_seconds": 40.978,
+ "checkpoints": {
+  "e4": {
+   "step": 128,
+   "parameter_sha256": "a126ece938f54ae3356a5ecdb54b6da0037d05561550717427ef673dce862488",
+   "artifact_sha256": {
+    "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+    "adapter_model.safetensors": "6118b45c339a537f0b3a064ccddd67e49082e3127bc1ba1aa7a2f8c59c2a8a9c"
+   }
+  }
+ }
+}

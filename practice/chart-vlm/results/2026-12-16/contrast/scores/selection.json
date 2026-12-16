@@ -1,0 +1,1098 @@
+{
+  "rank_fields": [
+    "formatted.axis_only_difference.strict_correct",
+    "formatted.difference.strict_correct",
+    "formatted.read.strict_correct",
+    "formatted.probes.strict_correct",
+    "formatted.all.strict_correct",
+    "raw.all.strict_correct"
+  ],
+  "checks": {
+    "uniform": {
+      "rank": [
+        2,
+        8,
+        7,
+        18,
+        18,
+        3
+      ],
+      "changes": {
+        "axis_only_difference.strict_correct": {
+          "delta": -2,
+          "minimum": 1,
+          "passed": false
+        },
+        "difference.strict_correct": {
+          "delta": -2,
+          "minimum": 1,
+          "passed": false
+        },
+        "read.strict_correct": {
+          "delta": 1,
+          "minimum": 0,
+          "passed": true
+        },
+        "read.answer_correct": {
+          "delta": 1,
+          "minimum": 0,
+          "passed": true
+        },
+        "numeric.unit_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        },
+        "probes.answer_correct": {
+          "delta": 2,
+          "minimum": 0,
+          "passed": true
+        },
+        "probes.unit_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        }
+      },
+      "eligible": false
+    },
+    "boundary": {
+      "rank": [
+        4,
+        10,
+        5,
+        16,
+        18,
+        3
+      ],
+      "changes": {
+        "axis_only_difference.strict_correct": {
+          "delta": 0,
+          "minimum": 1,
+          "passed": false
+        },
+        "difference.strict_correct": {
+          "delta": 0,
+          "minimum": 1,
+          "passed": false
+        },
+        "read.strict_correct": {
+          "delta": -1,
+          "minimum": 0,
+          "passed": false
+        },
+        "read.answer_correct": {
+          "delta": -1,
+          "minimum": 0,
+          "passed": false
+        },
+        "numeric.unit_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        },
+        "probes.answer_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        },
+        "probes.unit_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        }
+      },
+      "eligible": false
+    },
+    "below": {
+      "rank": [
+        2,
+        7,
+        5,
+        15,
+        12,
+        0
+      ],
+      "changes": {
+        "axis_only_difference.strict_correct": {
+          "delta": -2,
+          "minimum": 1,
+          "passed": false
+        },
+        "difference.strict_correct": {
+          "delta": -3,
+          "minimum": 1,
+          "passed": false
+        },
+        "read.strict_correct": {
+          "delta": -1,
+          "minimum": 0,
+          "passed": false
+        },
+        "read.answer_correct": {
+          "delta": -1,
+          "minimum": 0,
+          "passed": false
+        },
+        "numeric.unit_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        },
+        "probes.answer_correct": {
+          "delta": -1,
+          "minimum": 0,
+          "passed": false
+        },
+        "probes.unit_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        }
+      },
+      "eligible": false
+    },
+    "halves": {
+      "rank": [
+        5,
+        10,
+        5,
+        16,
+        19,
+        4
+      ],
+      "changes": {
+        "axis_only_difference.strict_correct": {
+          "delta": 1,
+          "minimum": 1,
+          "passed": true
+        },
+        "difference.strict_correct": {
+          "delta": 0,
+          "minimum": 1,
+          "passed": false
+        },
+        "read.strict_correct": {
+          "delta": -1,
+          "minimum": 0,
+          "passed": false
+        },
+        "read.answer_correct": {
+          "delta": -1,
+          "minimum": 0,
+          "passed": false
+        },
+        "numeric.unit_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        },
+        "probes.answer_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        },
+        "probes.unit_correct": {
+          "delta": 0,
+          "minimum": 0,
+          "passed": true
+        }
+      },
+      "eligible": false
+    }
+  },
+  "dev_ranking": [
+    "halves",
+    "boundary",
+    "uniform",
+    "below"
+  ],
+  "selected": null,
+  "rerun_target": "halves",
+  "protocol": "9622f09d2bb3b72be24a9d4b3615dd9bef58272696c62cd717e1ddad8880f127",
+  "training": {
+    "uniform": {
+      "adapter": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "d494e5ff31c0462c6378780630532a701329670b0e1e49ffc13f660a0b3509a5"
+      },
+      "train_sha256": "06f1ac58492cc6d1582653e6ae4908772a09e3edcd0ed98c49abfaa3609dfd9a",
+      "tokens": 533,
+      "seconds": 57.78,
+      "peak_allocated": 5224404480
+    },
+    "boundary": {
+      "adapter": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "148fb96fce921a5efb3896b2974399437461b4c15f38be478ecb7a43a810df7f"
+      },
+      "train_sha256": "60f06f0d867d92ae1987cc72711c7798cf6c9d3fcaaf9ad992129c1c67df5f61",
+      "tokens": 575,
+      "seconds": 59.014,
+      "peak_allocated": 5224404480
+    },
+    "below": {
+      "adapter": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "afb5577bccec1644e04aef0106a26d884821c3baa80d75a068da04ff68e830ef"
+      },
+      "train_sha256": "0094eb2a9a3acbb620611fbbbf59d996acd0efe5c565ee38243be315467eea67",
+      "tokens": 485,
+      "seconds": 60.766,
+      "peak_allocated": 5224404480
+    },
+    "halves": {
+      "adapter": {
+        "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+        "adapter_model.safetensors": "0648e094a356c7ec729fb0ddd2b621f0900c713ca7a62510521cbc11e66aa1c9"
+      },
+      "train_sha256": "037100a96961aa44b673fdbb72c4e030a73e9f70adcfad47f83540453aa5b642",
+      "tokens": 533,
+      "seconds": 59.676,
+      "peak_allocated": 5224404480
+    }
+  },
+  "panel": {
+    "runs": {
+      "base": {
+        "predictions_sha256": "3a2f16444793f825df8b6d5faf6655ee602b43475dd10dc17ddbbee22888425a",
+        "raw_status": {
+          "invalid_json": 20,
+          "correct": 4
+        },
+        "raw_schema_valid": 4,
+        "formatted": {
+          "all": {
+            "total": 24,
+            "strict_correct": 20,
+            "answer_correct": 20,
+            "unit_correct": 24
+          },
+          "axis_only_difference": {
+            "total": 6,
+            "strict_correct": 4,
+            "answer_correct": 4,
+            "unit_correct": 6
+          },
+          "difference": {
+            "total": 12,
+            "strict_correct": 10,
+            "answer_correct": 10,
+            "unit_correct": 12
+          },
+          "read": {
+            "total": 8,
+            "strict_correct": 6,
+            "answer_correct": 6,
+            "unit_correct": 8
+          },
+          "highest": {
+            "total": 4,
+            "strict_correct": 4,
+            "answer_correct": 4,
+            "unit_correct": 4
+          },
+          "numeric": {
+            "total": 20,
+            "strict_correct": 16,
+            "answer_correct": 16,
+            "unit_correct": 20
+          },
+          "probes": {
+            "total": 24,
+            "strict_correct": 16,
+            "answer_correct": 16,
+            "unit_correct": 24
+          },
+          "short": {
+            "total": 2,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 2
+          },
+          "regular": {
+            "total": 10,
+            "strict_correct": 10,
+            "answer_correct": 10,
+            "unit_correct": 10
+          },
+          "axis_short": {
+            "total": 2,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 2
+          },
+          "axis_regular": {
+            "total": 4,
+            "strict_correct": 4,
+            "answer_correct": 4,
+            "unit_correct": 4
+          },
+          "labelled_short": {
+            "total": 0,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 0
+          },
+          "labelled_regular": {
+            "total": 6,
+            "strict_correct": 6,
+            "answer_correct": 6,
+            "unit_correct": 6
+          }
+        },
+        "diagnostics": {
+          "difference_cases": 12,
+          "both_read_exact": 8,
+          "direct_wrong_both_read_exact": 0,
+          "program_correct": 8,
+          "cancellation": 0,
+          "unit_mismatch": 0
+        },
+        "both_read_exact_but_direct_wrong": [],
+        "cancellations": [],
+        "difference_pairs_both_correct": [
+          "v3-dev-01",
+          "v3-dev-02",
+          "v3-dev-03",
+          "v3-dev-04",
+          "v3-dev-06"
+        ],
+        "run_sha256": "e2be17331188f6af4cbd07c75dce2f54d8aaa32b164076344a4ddc53b50d806d"
+      },
+      "uniform": {
+        "predictions_sha256": "6860dc3114617ba1dc69ac157d12637175deef16428098ffab24ffae11126568",
+        "raw_status": {
+          "invalid_json": 20,
+          "wrong_unit": 1,
+          "correct": 3
+        },
+        "raw_schema_valid": 4,
+        "formatted": {
+          "all": {
+            "total": 24,
+            "strict_correct": 18,
+            "answer_correct": 19,
+            "unit_correct": 23
+          },
+          "axis_only_difference": {
+            "total": 6,
+            "strict_correct": 2,
+            "answer_correct": 2,
+            "unit_correct": 6
+          },
+          "difference": {
+            "total": 12,
+            "strict_correct": 8,
+            "answer_correct": 8,
+            "unit_correct": 12
+          },
+          "read": {
+            "total": 8,
+            "strict_correct": 7,
+            "answer_correct": 7,
+            "unit_correct": 8
+          },
+          "highest": {
+            "total": 4,
+            "strict_correct": 3,
+            "answer_correct": 4,
+            "unit_correct": 3
+          },
+          "numeric": {
+            "total": 20,
+            "strict_correct": 15,
+            "answer_correct": 15,
+            "unit_correct": 20
+          },
+          "probes": {
+            "total": 24,
+            "strict_correct": 18,
+            "answer_correct": 18,
+            "unit_correct": 24
+          },
+          "short": {
+            "total": 2,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 2
+          },
+          "regular": {
+            "total": 10,
+            "strict_correct": 8,
+            "answer_correct": 8,
+            "unit_correct": 10
+          },
+          "axis_short": {
+            "total": 2,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 2
+          },
+          "axis_regular": {
+            "total": 4,
+            "strict_correct": 2,
+            "answer_correct": 2,
+            "unit_correct": 4
+          },
+          "labelled_short": {
+            "total": 0,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 0
+          },
+          "labelled_regular": {
+            "total": 6,
+            "strict_correct": 6,
+            "answer_correct": 6,
+            "unit_correct": 6
+          }
+        },
+        "diagnostics": {
+          "difference_cases": 12,
+          "both_read_exact": 8,
+          "direct_wrong_both_read_exact": 2,
+          "program_correct": 10,
+          "cancellation": 2,
+          "unit_mismatch": 0
+        },
+        "both_read_exact_but_direct_wrong": [
+          "v3-dev-01-a",
+          "v3-dev-01-b"
+        ],
+        "cancellations": [
+          "v3-dev-03-a",
+          "v3-dev-03-b"
+        ],
+        "difference_pairs_both_correct": [
+          "v3-dev-02",
+          "v3-dev-03",
+          "v3-dev-04",
+          "v3-dev-06"
+        ],
+        "run_sha256": "9166f3e0aef042f12a2e0b58daa87ecb3f93e3bbe17ff7ad78f54575c0a5286f"
+      },
+      "boundary": {
+        "predictions_sha256": "d05b5ed52b4e7a8b4d6e1991f6e8c3b51d29c9a08a05b903631b547cd98e2169",
+        "raw_status": {
+          "invalid_json": 20,
+          "wrong_unit": 1,
+          "correct": 3
+        },
+        "raw_schema_valid": 4,
+        "formatted": {
+          "all": {
+            "total": 24,
+            "strict_correct": 18,
+            "answer_correct": 19,
+            "unit_correct": 23
+          },
+          "axis_only_difference": {
+            "total": 6,
+            "strict_correct": 4,
+            "answer_correct": 4,
+            "unit_correct": 6
+          },
+          "difference": {
+            "total": 12,
+            "strict_correct": 10,
+            "answer_correct": 10,
+            "unit_correct": 12
+          },
+          "read": {
+            "total": 8,
+            "strict_correct": 5,
+            "answer_correct": 5,
+            "unit_correct": 8
+          },
+          "highest": {
+            "total": 4,
+            "strict_correct": 3,
+            "answer_correct": 4,
+            "unit_correct": 3
+          },
+          "numeric": {
+            "total": 20,
+            "strict_correct": 15,
+            "answer_correct": 15,
+            "unit_correct": 20
+          },
+          "probes": {
+            "total": 24,
+            "strict_correct": 16,
+            "answer_correct": 16,
+            "unit_correct": 24
+          },
+          "short": {
+            "total": 2,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 2
+          },
+          "regular": {
+            "total": 10,
+            "strict_correct": 10,
+            "answer_correct": 10,
+            "unit_correct": 10
+          },
+          "axis_short": {
+            "total": 2,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 2
+          },
+          "axis_regular": {
+            "total": 4,
+            "strict_correct": 4,
+            "answer_correct": 4,
+            "unit_correct": 4
+          },
+          "labelled_short": {
+            "total": 0,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 0
+          },
+          "labelled_regular": {
+            "total": 6,
+            "strict_correct": 6,
+            "answer_correct": 6,
+            "unit_correct": 6
+          }
+        },
+        "diagnostics": {
+          "difference_cases": 12,
+          "both_read_exact": 8,
+          "direct_wrong_both_read_exact": 0,
+          "program_correct": 9,
+          "cancellation": 1,
+          "unit_mismatch": 0
+        },
+        "both_read_exact_but_direct_wrong": [],
+        "cancellations": [
+          "v3-dev-03-b"
+        ],
+        "difference_pairs_both_correct": [
+          "v3-dev-01",
+          "v3-dev-02",
+          "v3-dev-03",
+          "v3-dev-04",
+          "v3-dev-06"
+        ],
+        "run_sha256": "90181fb0add25503f5229375738f41ce86ae1689235d173c66512ee0232eda8b"
+      },
+      "below": {
+        "predictions_sha256": "820ae296e72094124e28160e60bed9a26557f5b4b0a93d7990429792b44adecf",
+        "raw_status": {
+          "invalid_json": 20,
+          "invalid_type": 4
+        },
+        "raw_schema_valid": 0,
+        "formatted": {
+          "all": {
+            "total": 24,
+            "strict_correct": 12,
+            "answer_correct": 12,
+            "unit_correct": 20
+          },
+          "axis_only_difference": {
+            "total": 6,
+            "strict_correct": 2,
+            "answer_correct": 2,
+            "unit_correct": 6
+          },
+          "difference": {
+            "total": 12,
+            "strict_correct": 7,
+            "answer_correct": 7,
+            "unit_correct": 12
+          },
+          "read": {
+            "total": 8,
+            "strict_correct": 5,
+            "answer_correct": 5,
+            "unit_correct": 8
+          },
+          "highest": {
+            "total": 4,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 0
+          },
+          "numeric": {
+            "total": 20,
+            "strict_correct": 12,
+            "answer_correct": 12,
+            "unit_correct": 20
+          },
+          "probes": {
+            "total": 24,
+            "strict_correct": 15,
+            "answer_correct": 15,
+            "unit_correct": 24
+          },
+          "short": {
+            "total": 2,
+            "strict_correct": 2,
+            "answer_correct": 2,
+            "unit_correct": 2
+          },
+          "regular": {
+            "total": 10,
+            "strict_correct": 5,
+            "answer_correct": 5,
+            "unit_correct": 10
+          },
+          "axis_short": {
+            "total": 2,
+            "strict_correct": 2,
+            "answer_correct": 2,
+            "unit_correct": 2
+          },
+          "axis_regular": {
+            "total": 4,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 4
+          },
+          "labelled_short": {
+            "total": 0,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 0
+          },
+          "labelled_regular": {
+            "total": 6,
+            "strict_correct": 5,
+            "answer_correct": 5,
+            "unit_correct": 6
+          }
+        },
+        "diagnostics": {
+          "difference_cases": 12,
+          "both_read_exact": 7,
+          "direct_wrong_both_read_exact": 2,
+          "program_correct": 9,
+          "cancellation": 2,
+          "unit_mismatch": 0
+        },
+        "both_read_exact_but_direct_wrong": [
+          "v3-dev-01-b",
+          "v3-dev-06-a"
+        ],
+        "cancellations": [
+          "v3-dev-03-a",
+          "v3-dev-03-b"
+        ],
+        "difference_pairs_both_correct": [
+          "v3-dev-02",
+          "v3-dev-04",
+          "v3-dev-05"
+        ],
+        "run_sha256": "7965357eb92f136b67e5e8fbdf2b0db602318d6688ef295c11dc570993f81131"
+      },
+      "halves": {
+        "predictions_sha256": "325c44cd702eb5c71aeeadb02b6df5d8af3801fadd8c2d0aa88babeba0231a07",
+        "raw_status": {
+          "invalid_json": 20,
+          "correct": 4
+        },
+        "raw_schema_valid": 4,
+        "formatted": {
+          "all": {
+            "total": 24,
+            "strict_correct": 19,
+            "answer_correct": 19,
+            "unit_correct": 24
+          },
+          "axis_only_difference": {
+            "total": 6,
+            "strict_correct": 5,
+            "answer_correct": 5,
+            "unit_correct": 6
+          },
+          "difference": {
+            "total": 12,
+            "strict_correct": 10,
+            "answer_correct": 10,
+            "unit_correct": 12
+          },
+          "read": {
+            "total": 8,
+            "strict_correct": 5,
+            "answer_correct": 5,
+            "unit_correct": 8
+          },
+          "highest": {
+            "total": 4,
+            "strict_correct": 4,
+            "answer_correct": 4,
+            "unit_correct": 4
+          },
+          "numeric": {
+            "total": 20,
+            "strict_correct": 15,
+            "answer_correct": 15,
+            "unit_correct": 20
+          },
+          "probes": {
+            "total": 24,
+            "strict_correct": 16,
+            "answer_correct": 16,
+            "unit_correct": 24
+          },
+          "short": {
+            "total": 2,
+            "strict_correct": 2,
+            "answer_correct": 2,
+            "unit_correct": 2
+          },
+          "regular": {
+            "total": 10,
+            "strict_correct": 8,
+            "answer_correct": 8,
+            "unit_correct": 10
+          },
+          "axis_short": {
+            "total": 2,
+            "strict_correct": 2,
+            "answer_correct": 2,
+            "unit_correct": 2
+          },
+          "axis_regular": {
+            "total": 4,
+            "strict_correct": 3,
+            "answer_correct": 3,
+            "unit_correct": 4
+          },
+          "labelled_short": {
+            "total": 0,
+            "strict_correct": 0,
+            "answer_correct": 0,
+            "unit_correct": 0
+          },
+          "labelled_regular": {
+            "total": 6,
+            "strict_correct": 5,
+            "answer_correct": 5,
+            "unit_correct": 6
+          }
+        },
+        "diagnostics": {
+          "difference_cases": 12,
+          "both_read_exact": 8,
+          "direct_wrong_both_read_exact": 2,
+          "program_correct": 8,
+          "cancellation": 0,
+          "unit_mismatch": 0
+        },
+        "both_read_exact_but_direct_wrong": [
+          "v3-dev-01-a",
+          "v3-dev-06-a"
+        ],
+        "cancellations": [],
+        "difference_pairs_both_correct": [
+          "v3-dev-02",
+          "v3-dev-03",
+          "v3-dev-04",
+          "v3-dev-05"
+        ],
+        "run_sha256": "dcf69aee9e72d5a499b9473181d5c7fa309f81e01ed269bb4440555597176761"
+      }
+    },
+    "changes": {
+      "uniform": {
+        "all": {
+          "gains": [
+            "v3-dev-09-a",
+            "v3-dev-09-b"
+          ],
+          "losses": [
+            "v3-dev-01-a",
+            "v3-dev-01-b",
+            "v3-dev-07-b",
+            "v3-dev-11-a"
+          ],
+          "affected_pairs": [
+            "v3-dev-01",
+            "v3-dev-07",
+            "v3-dev-09",
+            "v3-dev-11"
+          ]
+        },
+        "short": {
+          "gains": [],
+          "losses": [],
+          "affected_pairs": []
+        },
+        "regular": {
+          "gains": [],
+          "losses": [
+            "v3-dev-01-a",
+            "v3-dev-01-b"
+          ],
+          "affected_pairs": [
+            "v3-dev-01"
+          ]
+        },
+        "read": {
+          "gains": [
+            "v3-dev-09-a",
+            "v3-dev-09-b"
+          ],
+          "losses": [
+            "v3-dev-07-b"
+          ],
+          "affected_pairs": [
+            "v3-dev-07",
+            "v3-dev-09"
+          ]
+        },
+        "probes": {
+          "gains": [
+            "v3-dev-05-a-low",
+            "v3-dev-05-b-low"
+          ],
+          "losses": [],
+          "affected_pairs": [
+            "v3-dev-05-low"
+          ]
+        },
+        "changed_answers_or_units": [
+          "v3-dev-01-a",
+          "v3-dev-01-b",
+          "v3-dev-07-b",
+          "v3-dev-09-a",
+          "v3-dev-09-b",
+          "v3-dev-11-a",
+          "v3-dev-03-a-high",
+          "v3-dev-03-b-high",
+          "v3-dev-05-a-low",
+          "v3-dev-05-b-low"
+        ]
+      },
+      "boundary": {
+        "all": {
+          "gains": [],
+          "losses": [
+            "v3-dev-07-b",
+            "v3-dev-11-a"
+          ],
+          "affected_pairs": [
+            "v3-dev-07",
+            "v3-dev-11"
+          ]
+        },
+        "short": {
+          "gains": [],
+          "losses": [],
+          "affected_pairs": []
+        },
+        "regular": {
+          "gains": [],
+          "losses": [],
+          "affected_pairs": []
+        },
+        "read": {
+          "gains": [],
+          "losses": [
+            "v3-dev-07-b"
+          ],
+          "affected_pairs": [
+            "v3-dev-07"
+          ]
+        },
+        "probes": {
+          "gains": [],
+          "losses": [],
+          "affected_pairs": []
+        },
+        "changed_answers_or_units": [
+          "v3-dev-07-b",
+          "v3-dev-11-a",
+          "v3-dev-03-a-high",
+          "v3-dev-03-a-low",
+          "v3-dev-03-b-high",
+          "v3-dev-05-a-low",
+          "v3-dev-05-b-low"
+        ]
+      },
+      "below": {
+        "all": {
+          "gains": [
+            "v3-dev-05-a",
+            "v3-dev-05-b",
+            "v3-dev-09-a",
+            "v3-dev-09-b"
+          ],
+          "losses": [
+            "v3-dev-01-a",
+            "v3-dev-01-b",
+            "v3-dev-03-a",
+            "v3-dev-03-b",
+            "v3-dev-06-a",
+            "v3-dev-07-b",
+            "v3-dev-08-a",
+            "v3-dev-08-b",
+            "v3-dev-11-a",
+            "v3-dev-11-b",
+            "v3-dev-12-a",
+            "v3-dev-12-b"
+          ],
+          "affected_pairs": [
+            "v3-dev-01",
+            "v3-dev-03",
+            "v3-dev-05",
+            "v3-dev-06",
+            "v3-dev-07",
+            "v3-dev-08",
+            "v3-dev-09",
+            "v3-dev-11",
+            "v3-dev-12"
+          ]
+        },
+        "short": {
+          "gains": [
+            "v3-dev-05-a",
+            "v3-dev-05-b"
+          ],
+          "losses": [],
+          "affected_pairs": [
+            "v3-dev-05"
+          ]
+        },
+        "regular": {
+          "gains": [],
+          "losses": [
+            "v3-dev-01-a",
+            "v3-dev-01-b",
+            "v3-dev-03-a",
+            "v3-dev-03-b",
+            "v3-dev-06-a"
+          ],
+          "affected_pairs": [
+            "v3-dev-01",
+            "v3-dev-03",
+            "v3-dev-06"
+          ]
+        },
+        "read": {
+          "gains": [
+            "v3-dev-09-a",
+            "v3-dev-09-b"
+          ],
+          "losses": [
+            "v3-dev-07-b",
+            "v3-dev-08-a",
+            "v3-dev-08-b"
+          ],
+          "affected_pairs": [
+            "v3-dev-07",
+            "v3-dev-08",
+            "v3-dev-09"
+          ]
+        },
+        "probes": {
+          "gains": [],
+          "losses": [
+            "v3-dev-01-a-low"
+          ],
+          "affected_pairs": [
+            "v3-dev-01-low"
+          ]
+        },
+        "changed_answers_or_units": [
+          "v3-dev-01-a",
+          "v3-dev-01-b",
+          "v3-dev-03-a",
+          "v3-dev-03-b",
+          "v3-dev-05-a",
+          "v3-dev-05-b",
+          "v3-dev-06-a",
+          "v3-dev-07-b",
+          "v3-dev-08-a",
+          "v3-dev-08-b",
+          "v3-dev-09-a",
+          "v3-dev-09-b",
+          "v3-dev-11-a",
+          "v3-dev-11-b",
+          "v3-dev-12-a",
+          "v3-dev-12-b",
+          "v3-dev-01-a-low",
+          "v3-dev-03-a-high",
+          "v3-dev-03-b-high",
+          "v3-dev-05-a-low",
+          "v3-dev-05-b-low"
+        ]
+      },
+      "halves": {
+        "all": {
+          "gains": [
+            "v3-dev-05-a",
+            "v3-dev-05-b"
+          ],
+          "losses": [
+            "v3-dev-01-a",
+            "v3-dev-06-a",
+            "v3-dev-07-b"
+          ],
+          "affected_pairs": [
+            "v3-dev-01",
+            "v3-dev-05",
+            "v3-dev-06",
+            "v3-dev-07"
+          ]
+        },
+        "short": {
+          "gains": [
+            "v3-dev-05-a",
+            "v3-dev-05-b"
+          ],
+          "losses": [],
+          "affected_pairs": [
+            "v3-dev-05"
+          ]
+        },
+        "regular": {
+          "gains": [],
+          "losses": [
+            "v3-dev-01-a",
+            "v3-dev-06-a"
+          ],
+          "affected_pairs": [
+            "v3-dev-01",
+            "v3-dev-06"
+          ]
+        },
+        "read": {
+          "gains": [],
+          "losses": [
+            "v3-dev-07-b"
+          ],
+          "affected_pairs": [
+            "v3-dev-07"
+          ]
+        },
+        "probes": {
+          "gains": [],
+          "losses": [],
+          "affected_pairs": []
+        },
+        "changed_answers_or_units": [
+          "v3-dev-01-a",
+          "v3-dev-05-a",
+          "v3-dev-05-b",
+          "v3-dev-06-a",
+          "v3-dev-07-b",
+          "v3-dev-03-a-high",
+          "v3-dev-03-a-low",
+          "v3-dev-03-b-high",
+          "v3-dev-03-b-low",
+          "v3-dev-05-a-low",
+          "v3-dev-05-b-low"
+        ]
+      }
+    },
+    "paired_sha256": "f236585e7615db1c6a2d05a574cc0a5d9cf85b6a11d8b9ff33b4778e0c259e3a"
+  }
+}

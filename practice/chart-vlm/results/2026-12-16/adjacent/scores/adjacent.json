@@ -1,0 +1,1990 @@
+{
+ "training": {
+  "receipt_sha256": "dbc11711c4f408e03fd68c87dd619c9652bef8a1c75f9449faa6343dd5c0c0c8",
+  "adapter_sha256": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "6118b45c339a537f0b3a064ccddd67e49082e3127bc1ba1aa7a2f8c59c2a8a9c"
+  },
+  "steps": 128,
+  "epochs": [
+   {
+    "epoch": 1,
+    "full_ce": 2.851433150470257,
+    "pair_loss": 0.503267297638331,
+    "ranked": 16,
+    "current_higher": 12,
+    "clipped": 32
+   },
+   {
+    "epoch": 2,
+    "full_ce": 2.8242900148034096,
+    "pair_loss": 0.4855760547566206,
+    "ranked": 16,
+    "current_higher": 12,
+    "clipped": 32
+   },
+   {
+    "epoch": 3,
+    "full_ce": 2.7773697078227997,
+    "pair_loss": 0.4936070778639987,
+    "ranked": 16,
+    "current_higher": 12,
+    "clipped": 32
+   },
+   {
+    "epoch": 4,
+    "full_ce": 2.7055258974432945,
+    "pair_loss": 0.48300970928175957,
+    "ranked": 16,
+    "current_higher": 12,
+    "clipped": 32
+   }
+  ],
+  "probe": [
+   {
+    "case_id": "train-point-02-00-high",
+    "other_id": "train-point-02-10-high",
+    "supervised_tokens": 12,
+    "scores": [
+     44.25,
+     42.75
+    ],
+    "pair_loss": 0.20141328871250153,
+    "score_grad": [
+     -0.18242551386356354,
+     0.18242551386356354
+    ],
+    "lora_A": {
+     "nonzero": 0,
+     "norm": 0.0
+    },
+    "lora_B": {
+     "nonzero": 112,
+     "norm": 20.47864532470703
+    }
+   },
+   {
+    "case_id": "train-point-02-10-high",
+    "other_id": "train-point-02-00-high",
+    "supervised_tokens": 12,
+    "scores": [
+     51.25,
+     40.75
+    ],
+    "pair_loss": 2.7536072593647987e-05,
+    "score_grad": [
+     -2.7535692424862646e-05,
+     2.7535692424862646e-05
+    ],
+    "lora_A": {
+     "nonzero": 0,
+     "norm": 0.0
+    },
+    "lora_B": {
+     "nonzero": 112,
+     "norm": 0.0028111038263887167
+    }
+   }
+  ]
+ },
+ "main_run": {
+  "receipt_sha256": "cdc8d1b9a7a6f58d7b2ab1490b8da8d5e2d3f4f99f718f1e17c37e6fa7779f61",
+  "predictions_sha256": "cb718ed99062da04296bb50cd9aaff1994cafc588f8f578031ec320c29b6d09a",
+  "manifest_sha256": "2062e10e5eee9d9c7075cf72f4c4916402f87828325bc1eea14f47fe0d523180"
+ },
+ "regression_run": {
+  "receipt_sha256": "2b6e441dc5683949ecd2c06db1bcb204ab2261ecc455979f5b576b8d0d10e19f",
+  "predictions_sha256": "1eec74e99cace9a232ea7640ea2945c5f46c3a806575ee32140947c65b140fc6",
+  "manifest_sha256": "be3d1c4bc18780ee47dfaaac632e961501a648cf0e7afe9a20839261695cbc6a"
+ },
+ "main": {
+  "pairs": [
+   {
+    "scene": "train-point-02",
+    "side": "A",
+    "moving_ids": [
+     "train-point-02-00-high",
+     "train-point-02-10-high"
+    ],
+    "fixed_ids": [
+     "train-point-02-00-low",
+     "train-point-02-10-low"
+    ],
+    "expected": [
+     51,
+     52
+    ],
+    "fixed_truth": [
+     48,
+     48
+    ],
+    "previous": {
+     "observed": [
+      50,
+      52
+     ],
+     "fixed_values": [
+      48,
+      48
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": true,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      50,
+      52
+     ],
+     "fixed_values": [
+      48,
+      48
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": true,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-02",
+    "side": "B",
+    "moving_ids": [
+     "train-point-02-01-high",
+     "train-point-02-11-high"
+    ],
+    "fixed_ids": [
+     "train-point-02-01-low",
+     "train-point-02-11-low"
+    ],
+    "expected": [
+     51,
+     52
+    ],
+    "fixed_truth": [
+     48,
+     48
+    ],
+    "previous": {
+     "observed": [
+      50,
+      52
+     ],
+     "fixed_values": [
+      50,
+      50
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      50,
+      52
+     ],
+     "fixed_values": [
+      49,
+      50
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": true,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-03",
+    "side": "A",
+    "moving_ids": [
+     "train-point-03-00-low",
+     "train-point-03-10-low"
+    ],
+    "fixed_ids": [
+     "train-point-03-00-high",
+     "train-point-03-10-high"
+    ],
+    "expected": [
+     39,
+     38
+    ],
+    "fixed_truth": [
+     46,
+     46
+    ],
+    "previous": {
+     "observed": [
+      39,
+      38
+     ],
+     "fixed_values": [
+      45,
+      45
+     ],
+     "moving_both": true,
+     "moving_invalid": false,
+     "exact_delta": true,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      39,
+      38
+     ],
+     "fixed_values": [
+      45,
+      45
+     ],
+     "moving_both": true,
+     "moving_invalid": false,
+     "exact_delta": true,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-03",
+    "side": "B",
+    "moving_ids": [
+     "train-point-03-01-low",
+     "train-point-03-11-low"
+    ],
+    "fixed_ids": [
+     "train-point-03-01-high",
+     "train-point-03-11-high"
+    ],
+    "expected": [
+     39,
+     38
+    ],
+    "fixed_truth": [
+     46,
+     46
+    ],
+    "previous": {
+     "observed": [
+      39,
+      38
+     ],
+     "fixed_values": [
+      45,
+      45
+     ],
+     "moving_both": true,
+     "moving_invalid": false,
+     "exact_delta": true,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      39,
+      38
+     ],
+     "fixed_values": [
+      45,
+      45
+     ],
+     "moving_both": true,
+     "moving_invalid": false,
+     "exact_delta": true,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-05",
+    "side": "A",
+    "moving_ids": [
+     "train-point-05-00-high",
+     "train-point-05-10-high"
+    ],
+    "fixed_ids": [
+     "train-point-05-00-low",
+     "train-point-05-10-low"
+    ],
+    "expected": [
+     86,
+     87
+    ],
+    "fixed_truth": [
+     67,
+     67
+    ],
+    "previous": {
+     "observed": [
+      80,
+      80
+     ],
+     "fixed_values": [
+      65,
+      65
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      80,
+      80
+     ],
+     "fixed_values": [
+      65,
+      65
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-05",
+    "side": "B",
+    "moving_ids": [
+     "train-point-05-01-high",
+     "train-point-05-11-high"
+    ],
+    "fixed_ids": [
+     "train-point-05-01-low",
+     "train-point-05-11-low"
+    ],
+    "expected": [
+     86,
+     87
+    ],
+    "fixed_truth": [
+     67,
+     67
+    ],
+    "previous": {
+     "observed": [
+      80,
+      80
+     ],
+     "fixed_values": [
+      65,
+      65
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      80,
+      80
+     ],
+     "fixed_values": [
+      65,
+      65
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-07",
+    "side": "A",
+    "moving_ids": [
+     "train-point-07-00-low",
+     "train-point-07-10-low"
+    ],
+    "fixed_ids": [
+     "train-point-07-00-high",
+     "train-point-07-10-high"
+    ],
+    "expected": [
+     123,
+     122
+    ],
+    "fixed_truth": [
+     129,
+     129
+    ],
+    "previous": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      130,
+      130
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      130,
+      130
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-07",
+    "side": "B",
+    "moving_ids": [
+     "train-point-07-01-low",
+     "train-point-07-11-low"
+    ],
+    "fixed_ids": [
+     "train-point-07-01-high",
+     "train-point-07-11-high"
+    ],
+    "expected": [
+     123,
+     122
+    ],
+    "fixed_truth": [
+     129,
+     129
+    ],
+    "previous": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      130,
+      130
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      130,
+      130
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-09",
+    "side": "A",
+    "moving_ids": [
+     "train-point-09-00-high",
+     "train-point-09-10-high"
+    ],
+    "fixed_ids": [
+     "train-point-09-00-low",
+     "train-point-09-10-low"
+    ],
+    "expected": [
+     46,
+     47
+    ],
+    "fixed_truth": [
+     39,
+     39
+    ],
+    "previous": {
+     "observed": [
+      47,
+      47
+     ],
+     "fixed_values": [
+      40,
+      39
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": true,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      47,
+      47
+     ],
+     "fixed_values": [
+      40,
+      39
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": true,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-09",
+    "side": "B",
+    "moving_ids": [
+     "train-point-09-01-high",
+     "train-point-09-11-high"
+    ],
+    "fixed_ids": [
+     "train-point-09-01-low",
+     "train-point-09-11-low"
+    ],
+    "expected": [
+     46,
+     47
+    ],
+    "fixed_truth": [
+     39,
+     39
+    ],
+    "previous": {
+     "observed": [
+      47,
+      47
+     ],
+     "fixed_values": [
+      40,
+      40
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      47,
+      47
+     ],
+     "fixed_values": [
+      40,
+      40
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-12",
+    "side": "A",
+    "moving_ids": [
+     "train-point-12-00-low",
+     "train-point-12-10-low"
+    ],
+    "fixed_ids": [
+     "train-point-12-00-high",
+     "train-point-12-10-high"
+    ],
+    "expected": [
+     27,
+     26
+    ],
+    "fixed_truth": [
+     31,
+     31
+    ],
+    "previous": {
+     "observed": [
+      28,
+      25
+     ],
+     "fixed_values": [
+      30,
+      30
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      28,
+      25
+     ],
+     "fixed_values": [
+      30,
+      30
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-12",
+    "side": "B",
+    "moving_ids": [
+     "train-point-12-01-low",
+     "train-point-12-11-low"
+    ],
+    "fixed_ids": [
+     "train-point-12-01-high",
+     "train-point-12-11-high"
+    ],
+    "expected": [
+     27,
+     26
+    ],
+    "fixed_truth": [
+     31,
+     31
+    ],
+    "previous": {
+     "observed": [
+      28,
+      26
+     ],
+     "fixed_values": [
+      30,
+      30
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      28,
+      26
+     ],
+     "fixed_values": [
+      30,
+      30
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-13",
+    "side": "A",
+    "moving_ids": [
+     "train-point-13-00-high",
+     "train-point-13-10-high"
+    ],
+    "fixed_ids": [
+     "train-point-13-00-low",
+     "train-point-13-10-low"
+    ],
+    "expected": [
+     82,
+     83
+    ],
+    "fixed_truth": [
+     63,
+     63
+    ],
+    "previous": {
+     "observed": [
+      80,
+      80
+     ],
+     "fixed_values": [
+      60,
+      60
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      80,
+      80
+     ],
+     "fixed_values": [
+      60,
+      60
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-13",
+    "side": "B",
+    "moving_ids": [
+     "train-point-13-01-high",
+     "train-point-13-11-high"
+    ],
+    "fixed_ids": [
+     "train-point-13-01-low",
+     "train-point-13-11-low"
+    ],
+    "expected": [
+     82,
+     83
+    ],
+    "fixed_truth": [
+     63,
+     63
+    ],
+    "previous": {
+     "observed": [
+      80,
+      80
+     ],
+     "fixed_values": [
+      60,
+      60
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      80,
+      80
+     ],
+     "fixed_values": [
+      60,
+      60
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-15",
+    "side": "A",
+    "moving_ids": [
+     "train-point-15-00-low",
+     "train-point-15-10-low"
+    ],
+    "fixed_ids": [
+     "train-point-15-00-high",
+     "train-point-15-10-high"
+    ],
+    "expected": [
+     119,
+     118
+    ],
+    "fixed_truth": [
+     134,
+     134
+    ],
+    "previous": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      135,
+      135
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      135,
+      135
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-15",
+    "side": "B",
+    "moving_ids": [
+     "train-point-15-01-low",
+     "train-point-15-11-low"
+    ],
+    "fixed_ids": [
+     "train-point-15-01-high",
+     "train-point-15-11-high"
+    ],
+    "expected": [
+     119,
+     118
+    ],
+    "fixed_truth": [
+     134,
+     134
+    ],
+    "previous": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      135,
+      135
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      135,
+      135
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   }
+  ],
+  "changes": [
+   {
+    "case_id": "train-point-02-00-low",
+    "side": "A",
+    "expected": 48,
+    "unit": "瓶",
+    "previous": {
+     "raw": "invalid_json",
+     "value": 48
+    },
+    "adjacent": {
+     "raw": "invalid_type",
+     "value": 48
+    }
+   },
+   {
+    "case_id": "train-point-02-01-low",
+    "side": "B",
+    "expected": 48,
+    "unit": "瓶",
+    "previous": {
+     "raw": "invalid_json",
+     "value": 50
+    },
+    "adjacent": {
+     "raw": "invalid_type",
+     "value": 49
+    }
+   },
+   {
+    "case_id": "train-point-05-01-low",
+    "side": "B",
+    "expected": 67,
+    "unit": "件",
+    "previous": {
+     "raw": "invalid_json",
+     "value": 65
+    },
+    "adjacent": {
+     "raw": "invalid_json",
+     "value": 65
+    }
+   },
+   {
+    "case_id": "train-point-12-10-high",
+    "side": "A",
+    "expected": 31,
+    "unit": "件",
+    "previous": {
+     "raw": "invalid_json",
+     "value": 30
+    },
+    "adjacent": {
+     "raw": "invalid_json",
+     "value": 30
+    }
+   },
+   {
+    "case_id": "train-point-12-11-high",
+    "side": "B",
+    "expected": 31,
+    "unit": "件",
+    "previous": {
+     "raw": "invalid_json",
+     "value": 30
+    },
+    "adjacent": {
+     "raw": "invalid_json",
+     "value": 30
+    }
+   },
+   {
+    "case_id": "train-point-15-11-low",
+    "side": "B",
+    "expected": 118,
+    "unit": "张",
+    "previous": {
+     "raw": "invalid_json",
+     "value": 120
+    },
+    "adjacent": {
+     "raw": "invalid_type",
+     "value": 120
+    }
+   }
+  ],
+  "A": {
+   "n_pairs": 8,
+   "previous": {
+    "n": 32,
+    "correct": 7,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.53125,
+    "raw_invalid": 32,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 1,
+    "exact_delta": 1,
+    "moving_unchanged": 5,
+    "moving_invalid": 0,
+    "fixed_changed": 1,
+    "fixed_both": 1,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "adjacent": {
+    "n": 32,
+    "correct": 7,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.53125,
+    "raw_invalid": 32,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 1,
+    "exact_delta": 1,
+    "moving_unchanged": 5,
+    "moving_invalid": 0,
+    "fixed_changed": 1,
+    "fixed_both": 1,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "changed_values": 0,
+   "new_fixed_changes": [],
+   "new_invalid": []
+  },
+  "B": {
+   "n_pairs": 8,
+   "previous": {
+    "n": 32,
+    "correct": 5,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.65625,
+    "raw_invalid": 32,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 1,
+    "exact_delta": 1,
+    "moving_unchanged": 5,
+    "moving_invalid": 0,
+    "fixed_changed": 0,
+    "fixed_both": 0,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "adjacent": {
+    "n": 32,
+    "correct": 5,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.625,
+    "raw_invalid": 32,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 1,
+    "exact_delta": 1,
+    "moving_unchanged": 5,
+    "moving_invalid": 0,
+    "fixed_changed": 1,
+    "fixed_both": 0,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "changed_values": 1,
+   "new_fixed_changes": [
+    [
+     "train-point-02-01-low",
+     "train-point-02-11-low"
+    ]
+   ],
+   "new_invalid": []
+  },
+  "all": {
+   "n_pairs": 16,
+   "previous": {
+    "n": 64,
+    "correct": 12,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.59375,
+    "raw_invalid": 64,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 2,
+    "exact_delta": 2,
+    "moving_unchanged": 10,
+    "moving_invalid": 0,
+    "fixed_changed": 1,
+    "fixed_both": 1,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "adjacent": {
+    "n": 64,
+    "correct": 12,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.578125,
+    "raw_invalid": 64,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 2,
+    "exact_delta": 2,
+    "moving_unchanged": 10,
+    "moving_invalid": 0,
+    "fixed_changed": 2,
+    "fixed_both": 1,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "changed_values": 1,
+   "new_fixed_changes": [
+    [
+     "train-point-02-01-low",
+     "train-point-02-11-low"
+    ]
+   ],
+   "new_invalid": []
+  }
+ },
+ "regression": {
+  "pairs": [
+   {
+    "scene": "train-point-04",
+    "side": "A",
+    "moving_ids": [
+     "train-point-04-00-low",
+     "train-point-04-10-low"
+    ],
+    "fixed_ids": [
+     "train-point-04-00-high",
+     "train-point-04-10-high"
+    ],
+    "expected": [
+     42,
+     41
+    ],
+    "fixed_truth": [
+     44,
+     44
+    ],
+    "previous": {
+     "observed": [
+      42,
+      40
+     ],
+     "fixed_values": [
+      45,
+      45
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      42,
+      40
+     ],
+     "fixed_values": [
+      45,
+      45
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-04",
+    "side": "B",
+    "moving_ids": [
+     "train-point-04-01-low",
+     "train-point-04-11-low"
+    ],
+    "fixed_ids": [
+     "train-point-04-01-high",
+     "train-point-04-11-high"
+    ],
+    "expected": [
+     42,
+     41
+    ],
+    "fixed_truth": [
+     44,
+     44
+    ],
+    "previous": {
+     "observed": [
+      40,
+      40
+     ],
+     "fixed_values": [
+      45,
+      45
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      42,
+      40
+     ],
+     "fixed_values": [
+      45,
+      45
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-08",
+    "side": "A",
+    "moving_ids": [
+     "train-point-08-00-low",
+     "train-point-08-10-low"
+    ],
+    "fixed_ids": [
+     "train-point-08-00-high",
+     "train-point-08-10-high"
+    ],
+    "expected": [
+     125,
+     124
+    ],
+    "fixed_truth": [
+     141,
+     141
+    ],
+    "previous": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      140,
+      140
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      120,
+      120
+     ],
+     "fixed_values": [
+      140,
+      140
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-08",
+    "side": "B",
+    "moving_ids": [
+     "train-point-08-01-low",
+     "train-point-08-11-low"
+    ],
+    "fixed_ids": [
+     "train-point-08-01-high",
+     "train-point-08-11-high"
+    ],
+    "expected": [
+     125,
+     124
+    ],
+    "fixed_truth": [
+     141,
+     141
+    ],
+    "previous": {
+     "observed": [
+      125,
+      120
+     ],
+     "fixed_values": [
+      140,
+      140
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      125,
+      120
+     ],
+     "fixed_values": [
+      140,
+      140
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-10",
+    "side": "A",
+    "moving_ids": [
+     "train-point-10-00-high",
+     "train-point-10-10-high"
+    ],
+    "fixed_ids": [
+     "train-point-10-00-low",
+     "train-point-10-10-low"
+    ],
+    "expected": [
+     38,
+     39
+    ],
+    "fixed_truth": [
+     34,
+     34
+    ],
+    "previous": {
+     "observed": [
+      38,
+      40
+     ],
+     "fixed_values": [
+      35,
+      35
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      38,
+      40
+     ],
+     "fixed_values": [
+      35,
+      35
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-10",
+    "side": "B",
+    "moving_ids": [
+     "train-point-10-01-high",
+     "train-point-10-11-high"
+    ],
+    "fixed_ids": [
+     "train-point-10-01-low",
+     "train-point-10-11-low"
+    ],
+    "expected": [
+     38,
+     39
+    ],
+    "fixed_truth": [
+     34,
+     34
+    ],
+    "previous": {
+     "observed": [
+      38,
+      40
+     ],
+     "fixed_values": [
+      35,
+      35
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      38,
+      40
+     ],
+     "fixed_values": [
+      35,
+      35
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": false,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-14",
+    "side": "A",
+    "moving_ids": [
+     "train-point-14-00-high",
+     "train-point-14-10-high"
+    ],
+    "fixed_ids": [
+     "train-point-14-00-low",
+     "train-point-14-10-low"
+    ],
+    "expected": [
+     40,
+     41
+    ],
+    "fixed_truth": [
+     36,
+     36
+    ],
+    "previous": {
+     "observed": [
+      40,
+      40
+     ],
+     "fixed_values": [
+      38,
+      38
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      40,
+      40
+     ],
+     "fixed_values": [
+      38,
+      38
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   },
+   {
+    "scene": "train-point-14",
+    "side": "B",
+    "moving_ids": [
+     "train-point-14-01-high",
+     "train-point-14-11-high"
+    ],
+    "fixed_ids": [
+     "train-point-14-01-low",
+     "train-point-14-11-low"
+    ],
+    "expected": [
+     40,
+     41
+    ],
+    "fixed_truth": [
+     36,
+     36
+    ],
+    "previous": {
+     "observed": [
+      40,
+      40
+     ],
+     "fixed_values": [
+      38,
+      38
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    },
+    "adjacent": {
+     "observed": [
+      40,
+      40
+     ],
+     "fixed_values": [
+      38,
+      38
+     ],
+     "moving_both": false,
+     "moving_invalid": false,
+     "exact_delta": false,
+     "moving_unchanged": true,
+     "fixed_changed": false,
+     "fixed_invalid": false,
+     "fixed_both": false,
+     "all_four": false,
+     "invalid": false
+    }
+   }
+  ],
+  "changes": [
+   {
+    "case_id": "train-point-04-01-low",
+    "side": "B",
+    "expected": 42,
+    "unit": "盒",
+    "previous": {
+     "raw": "invalid_json",
+     "value": 40
+    },
+    "adjacent": {
+     "raw": "invalid_json",
+     "value": 42
+    }
+   }
+  ],
+  "A": {
+   "n_pairs": 4,
+   "previous": {
+    "n": 16,
+    "correct": 3,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.375,
+    "raw_invalid": 16,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 0,
+    "exact_delta": 0,
+    "moving_unchanged": 2,
+    "moving_invalid": 0,
+    "fixed_changed": 0,
+    "fixed_both": 0,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "adjacent": {
+    "n": 16,
+    "correct": 3,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.375,
+    "raw_invalid": 16,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 0,
+    "exact_delta": 0,
+    "moving_unchanged": 2,
+    "moving_invalid": 0,
+    "fixed_changed": 0,
+    "fixed_both": 0,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "changed_values": 0,
+   "new_fixed_changes": [],
+   "new_invalid": []
+  },
+  "B": {
+   "n_pairs": 4,
+   "previous": {
+    "n": 16,
+    "correct": 3,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.1875,
+    "raw_invalid": 16,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 0,
+    "exact_delta": 0,
+    "moving_unchanged": 2,
+    "moving_invalid": 0,
+    "fixed_changed": 0,
+    "fixed_both": 0,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "adjacent": {
+    "n": 16,
+    "correct": 4,
+    "raw_correct": 0,
+    "gained": 1,
+    "lost": 0,
+    "mae": 1.0625,
+    "raw_invalid": 16,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 0,
+    "exact_delta": 0,
+    "moving_unchanged": 1,
+    "moving_invalid": 0,
+    "fixed_changed": 0,
+    "fixed_both": 0,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "changed_values": 1,
+   "new_fixed_changes": [],
+   "new_invalid": []
+  },
+  "all": {
+   "n_pairs": 8,
+   "previous": {
+    "n": 32,
+    "correct": 6,
+    "raw_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "mae": 1.28125,
+    "raw_invalid": 32,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 0,
+    "exact_delta": 0,
+    "moving_unchanged": 4,
+    "moving_invalid": 0,
+    "fixed_changed": 0,
+    "fixed_both": 0,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "adjacent": {
+    "n": 32,
+    "correct": 7,
+    "raw_correct": 0,
+    "gained": 1,
+    "lost": 0,
+    "mae": 1.21875,
+    "raw_invalid": 32,
+    "new_raw_invalid": 0,
+    "formatted_invalid": 0,
+    "new_formatted_invalid": 0,
+    "moving_both": 0,
+    "exact_delta": 0,
+    "moving_unchanged": 3,
+    "moving_invalid": 0,
+    "fixed_changed": 0,
+    "fixed_both": 0,
+    "fixed_invalid": 0,
+    "all_four": 0,
+    "invalid": 0
+   },
+   "changed_values": 1,
+   "new_fixed_changes": [],
+   "new_invalid": []
+  },
+  "watch": [
+   {
+    "label": "周四",
+    "side": "A",
+    "expected": [
+     34,
+     34
+    ],
+    "case_ids": [
+     "train-point-10-00-low",
+     "train-point-10-10-low"
+    ],
+    "previous": [
+     35,
+     35
+    ],
+    "adjacent": [
+     35,
+     35
+    ]
+   },
+   {
+    "label": "周四",
+    "side": "B",
+    "expected": [
+     34,
+     34
+    ],
+    "case_ids": [
+     "train-point-10-01-low",
+     "train-point-10-11-low"
+    ],
+    "previous": [
+     35,
+     35
+    ],
+    "adjacent": [
+     35,
+     35
+    ]
+   },
+   {
+    "label": "二组",
+    "side": "A",
+    "expected": [
+     36,
+     36
+    ],
+    "case_ids": [
+     "train-point-14-00-low",
+     "train-point-14-10-low"
+    ],
+    "previous": [
+     38,
+     38
+    ],
+    "adjacent": [
+     38,
+     38
+    ]
+   },
+   {
+    "label": "二组",
+    "side": "B",
+    "expected": [
+     36,
+     36
+    ],
+    "case_ids": [
+     "train-point-14-01-low",
+     "train-point-14-11-low"
+    ],
+    "previous": [
+     38,
+     38
+    ],
+    "adjacent": [
+     38,
+     38
+    ]
+   }
+  ]
+ },
+ "checks": {
+  "moving_gain": false,
+  "fixed_preserved": true,
+  "no_new_fixed_changes": false,
+  "no_new_invalid": true
+ },
+ "b_passed": false,
+ "release_candidate": false
+}
