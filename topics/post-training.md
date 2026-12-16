@@ -68,6 +68,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 [同题标注切换](../practice/chart-vlm/views-v16.md)只改变第二次训练是否切换图上的数字标注。训练外两版都答对的场景从固定组的 3/24 增至 4/24，新增的一组沿用了训练问句。只标目标和全标注分别答对 16/24 和 14/24，逐题看是改对 1 道、改错 3 道。训练集按问句和刻度查表可命中 32/32，下一轮固定样式并移动目标点。开发 5/7。[四种标注的逐题输出](../practice/chart-vlm/results/2026-12-16/views-v16/scores/partial.jsonl)
 
+[相邻差值配对与平移](../practice/chart-vlm/step-v17.md)让同一问句和样式对应两个不同的答案。无标注时三份权重都连续 24 次答 10，虽然答对一半，却没有一组随目标移动而正确改答。平移两个数保持差值不变，全标注时配对组答对 10/16，重复组答对 8/16。开发仍为 5/7。[逐题对照](../practice/chart-vlm/results/2026-12-16/step-v17/scores/steps.svg)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
