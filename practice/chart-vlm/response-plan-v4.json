@@ -1,0 +1,43 @@
+{
+ "scope": "v4 development after v3 rejection. No v4 holdout inference during development.",
+ "trials": {
+  "pretty": [
+   "manifest.jsonl",
+   96,
+   "multiline"
+  ],
+  "compact": [
+   "manifest.jsonl",
+   96,
+   "compact"
+  ],
+  "paired": [
+   "half.jsonl",
+   192,
+   "multiline"
+  ],
+  "balanced": [
+   "manifest.jsonl",
+   288,
+   "multiline"
+  ]
+ },
+ "lr": 1.25e-05,
+ "seed": 608,
+ "original": "b23d861046a7d85f641ee10c6b9b281ae272bcaf33cacf1fbafd1880cad4c815",
+ "augmentation": "Subset or all of 32 blocks of six differences, changing only the high value in a block. Each block contains half a tick minus one, half a tick, one tick minus one, one tick, two and three ticks.",
+ "dev": "fdb5b11006eb9fbb6a9e99d4b9bc5514a132edc5d56ad5e7ec5561e5b3cfeec8",
+ "fresh": "deb1b41a9f5a429696489c972a9e2efaf33f6a85996e52be3e6ed7748cd0615b",
+ "sources": {
+  "train_response_v4.py": "8c4c95279323b717b0616778ca31cf9b5a7d55b44c9789e4000f138ea192477d",
+  "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+  "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "select_difference_v3.py": "4f8d0c154008e84cc625c2e375c69b620f1c8b9febf16030ac40d0a69760f7d0",
+  "score_short_contrast.py": "7c0d78884bb5da41c89b1d3c5ef79bc109f22dad19d1da1a6eadbbdec057e791",
+  "difference-protocol-v2.json": "f83790e6fd237e6cf0574753ab545e92c2a1da7a8bdb52233bea5533903be6f9",
+  "release-protocol-v1.json": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406"
+ },
+ "select": "Use the original development ranking among arms passing all seven checks, with at least 23/24 raw schema-valid and no formatted highest regression. Retain every arm. No selection from the new holdout.",
+ "regression": "For the chosen arm also require no drop vs the base on the previously seen v3 formatted highest, unlabelled difference or total, at least 46/48 raw valid, and a repeatable dev generation. A failed check blocks fresh testing.",
+ "release": "One frozen candidate, unchanged 9 + 7 criteria and 80 identical reloads, then require a private Hub reload before release."
+}
