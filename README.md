@@ -37,7 +37,7 @@
 
 12 月 15 日实测图表模型在生成时纠正引号的效果。去掉雨伞图后，三组各从 9/56 提到 12/56。另测 4 个场景仍出现固定点误变，保留原推理方式。[当日笔记](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#32-实际解码能复现离线估算吗) · [补测](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#34-换四个场景还会误改固定点吗) · [复算方法](practice/chart-vlm/live-switch-study.md)
 
-12 月 16 日图表 LoRA 的 480 次配对推理显示，有标注图上两个点都能读对，直接问差值仅答对 13/24。最新开发通过 4/7，继续优化，未发布权重。[当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
+12 月 16 日图表 LoRA 在 96 张图上对照两种问法。改成“减去”后，v8 答对数从 51 降到 46，保留原问句。开发仍为 4/7，项目继续。[当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 问句与轮次名称对照](practice/chart-vlm/prompt-v10.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
