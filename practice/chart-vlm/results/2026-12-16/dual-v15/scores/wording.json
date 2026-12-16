@@ -1,0 +1,196 @@
+{
+ "scope": "Diagnostic only. Same dual adapter, original system prompt, new user wordings.",
+ "prompts": {
+  "plain": "图中哪一项的数量最多？",
+  "original": "图中哪一项的数量最多？用横轴原文回答。",
+  "json": "图中哪一项的数量最多？请按要求输出 JSON 对象。",
+  "combined": "图中哪一项的数量最多？用横轴原文回答。请按要求输出 JSON 对象。"
+ },
+ "manifest": "0027a9c8c2c9e0d430e865a4062ebb4c03bb85cfca3fb30ecaf4e19137d98061",
+ "receipt": "a2c1b9da58d00f24b8ee741afe8772200e36c72faccb25f86405af006169883f",
+ "predictions": "f668adfe7d2cb5d90385cb0b78e61f0fde1cea014363d31e9bbe4e396d537d0c",
+ "dev": "c772d33881efec55df2edd363f6235ae25ef14a7fd5efbe96a4f58fad4d1ba99",
+ "revisit": "b9728e58231813352adbcf689ed247fe59b9f0124213db9539380c4b80fd3a62",
+ "reproduced": 12,
+ "groups": {
+  "train": {
+   "totals": {
+    "plain": {
+     "n": 8,
+     "strict": 7,
+     "valid": 7,
+     "bare_expected": 0,
+     "name_correct": 7
+    },
+    "original": {
+     "n": 8,
+     "strict": 6,
+     "valid": 6,
+     "bare_expected": 2,
+     "name_correct": 8
+    },
+    "json": {
+     "n": 8,
+     "strict": 7,
+     "valid": 8,
+     "bare_expected": 0,
+     "name_correct": 8
+    },
+    "combined": {
+     "n": 8,
+     "strict": 8,
+     "valid": 8,
+     "bare_expected": 0,
+     "name_correct": 8
+    }
+   },
+   "changes": {
+    "plain_to_original": {
+     "gained": [
+      "dual-v15-shared-22"
+     ],
+     "lost": [
+      "dual-v15-shared-19",
+      "dual-v15-shared-21"
+     ],
+     "same": [
+      "dual-v15-shared-17",
+      "dual-v15-shared-18",
+      "dual-v15-shared-20",
+      "dual-v15-shared-23",
+      "dual-v15-shared-24"
+     ],
+     "changed_wrong": []
+    },
+    "json_to_combined": {
+     "gained": [
+      "dual-v15-shared-22"
+     ],
+     "lost": [],
+     "same": [
+      "dual-v15-shared-17",
+      "dual-v15-shared-18",
+      "dual-v15-shared-19",
+      "dual-v15-shared-20",
+      "dual-v15-shared-21",
+      "dual-v15-shared-23",
+      "dual-v15-shared-24"
+     ],
+     "changed_wrong": []
+    },
+    "plain_to_json": {
+     "gained": [],
+     "lost": [],
+     "same": [
+      "dual-v15-shared-17",
+      "dual-v15-shared-18",
+      "dual-v15-shared-19",
+      "dual-v15-shared-20",
+      "dual-v15-shared-21",
+      "dual-v15-shared-23",
+      "dual-v15-shared-24"
+     ],
+     "changed_wrong": [
+      "dual-v15-shared-22"
+     ]
+    },
+    "original_to_combined": {
+     "gained": [
+      "dual-v15-shared-19",
+      "dual-v15-shared-21"
+     ],
+     "lost": [],
+     "same": [
+      "dual-v15-shared-17",
+      "dual-v15-shared-18",
+      "dual-v15-shared-20",
+      "dual-v15-shared-22",
+      "dual-v15-shared-23",
+      "dual-v15-shared-24"
+     ],
+     "changed_wrong": []
+    }
+   }
+  },
+  "dev": {
+   "totals": {
+    "plain": {
+     "n": 4,
+     "strict": 4,
+     "valid": 4,
+     "bare_expected": 0,
+     "name_correct": 4
+    },
+    "original": {
+     "n": 4,
+     "strict": 3,
+     "valid": 3,
+     "bare_expected": 1,
+     "name_correct": 4
+    },
+    "json": {
+     "n": 4,
+     "strict": 4,
+     "valid": 4,
+     "bare_expected": 0,
+     "name_correct": 4
+    },
+    "combined": {
+     "n": 4,
+     "strict": 4,
+     "valid": 4,
+     "bare_expected": 0,
+     "name_correct": 4
+    }
+   },
+   "changes": {
+    "plain_to_original": {
+     "gained": [],
+     "lost": [
+      "v3-dev-12-a"
+     ],
+     "same": [
+      "v3-dev-11-a",
+      "v3-dev-11-b",
+      "v3-dev-12-b"
+     ],
+     "changed_wrong": []
+    },
+    "json_to_combined": {
+     "gained": [],
+     "lost": [],
+     "same": [
+      "v3-dev-11-a",
+      "v3-dev-11-b",
+      "v3-dev-12-a",
+      "v3-dev-12-b"
+     ],
+     "changed_wrong": []
+    },
+    "plain_to_json": {
+     "gained": [],
+     "lost": [],
+     "same": [
+      "v3-dev-11-a",
+      "v3-dev-11-b",
+      "v3-dev-12-a",
+      "v3-dev-12-b"
+     ],
+     "changed_wrong": []
+    },
+    "original_to_combined": {
+     "gained": [
+      "v3-dev-12-a"
+     ],
+     "lost": [],
+     "same": [
+      "v3-dev-11-a",
+      "v3-dev-11-b",
+      "v3-dev-12-b"
+     ],
+     "changed_wrong": []
+    }
+   }
+  }
+ }
+}
