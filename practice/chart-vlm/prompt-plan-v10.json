@@ -1,0 +1,17 @@
+{
+  "scope": "Training-source diagnostic only. Do not modify the original development, regression, or release questions. No candidate selection or promotion.",
+  "design": "Two fixed batches A/B, 8 shared scenes each, 3 gaps each, 2 annotation views. Ask both questions independently on each image. Compare the original v9 question against subtraction by name, without numeric operands. Reverse request order between batches.",
+  "primary": "For v8 local, pool the two prespecified batches and compute net strict formatted correct changes (subtract minus compare) for axis-only and labelled images separately. Consider training only if neither view loses and at least one gains. Report the base independently, never use it to rescue a failed local result.",
+  "checks": "Report both batches, gains, losses, exact value, units, raw schema and raw strict accuracy. Inspect tick, chart, scene and offset slices. Report all-three-correct rates on the matched gap sequences. Also report whether the decision repeats in each batch and after omitting each scene. These checks describe stability, not extra chances to pass.",
+  "limitations": "Fixed training sources, related observations within each scene, nonrandom numeric choices. Comparisons apply to these exact wordings and pictures. No inference of causal internal mechanisms.",
+  "inputs": {
+    "results/2026-12-16/panel-v10/data/audit.json": "1d573177fad38fb63532f798a5ad7237b182371b4004410e5917eb074fd81a8b",
+    "results/2026-12-16/local-gaps-v8/train/local/train-receipt.json": "6e6c184dc045999bb1bbcf08c8fa2fa21a27cae93410f157a304dbcd4c45a839",
+    "results/2026-12-16/local-gaps-v8/scores/dev.json": "ad9d243f6234bc372c5239bff0d0685357837772aed48fc195aa7f3fa2e28506",
+    "results/2026-12-16/operand-v9/visual/base/run-receipt.json": "bf4f401d1fbe70e63a142ce034b0ab0dd0d32c62f00d3b7af20e7dae53be4354",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "score_operand_v9.py": "b3840bc18dfd7a5634060e42e1704a742f766dae61b383766d3a9146cbd48d14",
+    "score_transfer_v6.py": "47082242cfc87fe8821871882de4cf0c2265658f7414f7b5044b83be31efdae7",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e"
+  }
+}
