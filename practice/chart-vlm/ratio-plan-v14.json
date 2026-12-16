@@ -1,0 +1,31 @@
+{
+  "candidate": "balanced",
+  "design": "From original v8 local. Restart AdamW, 48 steps at 1.2e-5, seed 608, full multiline. One permutation, same PNG and prompt multiset. Swap only the lower operand on 16 of 24 unlabelled differences. Control 4 nines and 20 tens, balanced 20 nines and 4 tens, two crossings per answer in each arm. 16 reads and 8 highest shared. Balanced has 16 fewer supervised tokens.",
+  "primary": "Jointly inspect developer answers for 9 (05a/b one colour pair) and 10 (01a and 06a), schema, reads, highest and operand probes. Keep original 7/7 and protection. Only balanced may advance. No retuning or fallback.",
+  "development": "Require v3 7/7, raw schema at least 23/24, highest no worse than base. Only original direct questions. No pixel assistance or composed answers.",
+  "diagnosis": "Ask both alternate lower operands for each switched scene after training, plus the 32 fixed items. Report both correct, only 9, only 10, neither, repeated outputs. On failure also check previously seen v12 panel for strict difference and read changes against v8 local. No ranking or promotion on those data.",
+  "transfer": "Only after development passes freeze a new unseen panel of training sources. Exclude all old target pairs and series including v14. Require formatted strict counts >= base separately on 48 axis and 48 labelled differences and 96 reads. Stop at first failed stage.",
+  "regression": "Next require exact repeat on 48 development outputs, unchanged v3/v4/v5 regressions, then fresh independent evaluation before any publication or closure.",
+  "audit": "70616b740b7c34725402d0b6dae908cd83bf5c85904e2be4d71b277f9edfae10",
+  "inputs": {
+    "build_ratio_v14.py": "08272664b920c9fee11be81bd132d31f1644e72e340d0bf3e61ee2f8982afbf9",
+    "train_ratio_v14.py": "238b1cc78a074c8ebe483b4422585e6de73093f3c818f8a3f424cb1ac74502c0",
+    "contrasts_v14.py": "6fff2b413b0b1c908cd95f7c9f7ec348c4bf7d04ff0b2e4f098950af28eb739f",
+    "train_response_v4.py": "8c4c95279323b717b0616778ca31cf9b5a7d55b44c9789e4000f138ea192477d",
+    "train_mixed_v11.py": "301bb56ffa8c8a75911cbdc8e37bc67a50255a4e42b9b5ee91c17378c5f98dec",
+    "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+    "build_difference_v3.py": "3f0fb9313da02ff8eb88578a2284a94c59afdddcc9733ee5109410e05c001fd3",
+    "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+    "build_density_v12.py": "f280010dea7f238d29c64401c9794ba8720544ab1e1083666645808c67f9bcb9",
+    "build_panel_v12.py": "366df4dfb377f644f09b73a6dfd7ef9eee0fd12b9ea47b605535f5461fe60625",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "score_response_v4.py": "029f44fbf45ef9fe71bc5571950d2ff96b5a948e90ad9508c206261ab42b0f04",
+    "response-plan-v4.json": "d5f67d7f6baaa5a1322cd944d07087a52fc5c54785c173405305c4ca16b878e2",
+    "select_difference_v3.py": "4f8d0c154008e84cc625c2e375c69b620f1c8b9febf16030ac40d0a69760f7d0",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "results/2026-12-16/local-gaps-v8/train/local/train-receipt.json": "6e6c184dc045999bb1bbcf08c8fa2fa21a27cae93410f157a304dbcd4c45a839",
+    "results/2026-12-16/local-gaps-v8/dev/local/predictions.jsonl": "39b454e3acbe2adb70cb94bbb8c129057012c5dc9ba911e9e2ab5832d5a0ea37",
+    "results/2026-12-16/panel-v12/data/combined.jsonl": "205bba037010c1aca2cee806dcf44381ec85b9e7b5af5c3e1a21e09054de26b3",
+    "results/2026-12-16/origin-v13/post/local/predictions.jsonl": "e7ee01b9fd0965be152807714e57c331a06b43fc32348909ae86cc61c0d2dde2"
+  }
+}
