@@ -1,0 +1,31 @@
+{
+  "hypothesis": "Increasing labelled differences smaller than one tick from 5 to 13 per 16 will improve direct answers on new sub-tick questions. Measure both vs control overall and by annotation. Descriptive support requires a positive pooled sub-tick gain with no loss in either sub-tick view. A transfer pass remains mandatory regardless of the contrast.",
+  "design": "Same 16 unlabelled v6 reads and 16 newly rendered labelled images for all arms. Same v6 full restart, AdamW reset, seed 608, lr 4e-6, 32 steps each, full responses. Exchange two lower category names within each of four pairs. Preserve the multiset of questions, images, units and the high target. The tick-10 switch shortens four supervised responses by one digit. The tick-20 switch preserves digit length.",
+  "arms": {
+    "control": 5,
+    "ten": 9,
+    "twenty": 9,
+    "both": 13
+  },
+  "candidate": "both",
+  "development": "Use the original v3 developer gates and v4 protection. Only both is a candidate. All four arms on development first. No ranking or alternate candidate.",
+  "transfer": "Only if both passes development, run all 192 fresh panel questions for each of the four arms and the base. The three comparison arms are diagnostic only. Require both >= base separately on strict formatted direct differences (48 unlabelled and 48 labelled) and all 96 reads. Same original questions. No reader, probes as hints, resampling, or composition. Count 16 correlated scene blocks. Panel is developmental and not an independent release test.",
+  "fallback": "If both fails development, do not open the new transfer panel. Diagnose only on v11 seen charts.",
+  "regression": "If both passes all three transfer checks require identical repeated outputs on development and the unchanged v3/v4/v5 regression gates before any fresh independent evaluation. No publication or closure without independent acceptance.",
+  "inputs": {
+    "build_panel_v12.py": "366df4dfb377f644f09b73a6dfd7ef9eee0fd12b9ea47b605535f5461fe60625",
+    "build_density_v12.py": "f280010dea7f238d29c64401c9794ba8720544ab1e1083666645808c67f9bcb9",
+    "train_density_v12.py": "6bffcc829aa41516cc7dd202c2601a878375b01449efac6b4d1a5342552102d7",
+    "effects_v12.py": "40c46ed61e45e7cd4c44a205a07aac2ba6894460ba5c65fd407ca9344588d7ed",
+    "train_mixed_v11.py": "301bb56ffa8c8a75911cbdc8e37bc67a50255a4e42b9b5ee91c17378c5f98dec",
+    "score_prompt_v10.py": "2c94203d421802b5c32be1cde961f6fc2ea186a6310af392623f344920f601a6",
+    "score_response_v4.py": "029f44fbf45ef9fe71bc5571950d2ff96b5a948e90ad9508c206261ab42b0f04",
+    "score_stop_v7.py": "e4ae48fc0d65e91455a329293be310bda8c7c0292da99d04509c06c964a3f003",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+    "results/2026-12-16/panel-v12/data/audit.json": "e2570eed850d8104ed5da8423a7c2c6cd3719839b03a7b5384ddd1ea0fe3a5e1",
+    "results/2026-12-16/panel-v12/data/combined.jsonl": "205bba037010c1aca2cee806dcf44381ec85b9e7b5af5c3e1a21e09054de26b3",
+    "results/2026-12-16/density-v12/data/audit.json": "e41c73b39d103804d0e61af6277c19d0f2c1fbcac0dea8ce2ac159922e3fd43a"
+  },
+  "audit": "e41c73b39d103804d0e61af6277c19d0f2c1fbcac0dea8ce2ac159922e3fd43a"
+}
