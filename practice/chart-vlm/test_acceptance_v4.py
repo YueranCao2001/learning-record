@@ -24,6 +24,18 @@ class FrozenModelTests(unittest.TestCase):
         self.assertEqual(dev["protection"]["read"]["schema"], 24)
         self.assertTrue(load(ROOT/"reads/scores/regression.json")["may_open_fresh"])
 
+    def test_controlled_movements(self):
+        from check_neighbour_v4 import evaluate as check_moves, verify
+        folder = ROOT/"neighbour"
+        with redirect_stdout(StringIO()):
+            check_moves(folder, True)
+        totals = load(folder/"audit.json")["totals"]["all"]
+        self.assertEqual((totals["correct"], totals["correct_change"], totals["unexpected_changes"]), (23, 4, 2))
+        broken = read(folder/"manifest.jsonl")
+        broken[0]["values"][0] += 1
+        with self.assertRaises(ValueError):
+            verify(broken)
+
     def test_gap_strata(self):
         rows = read(ROOT/"independent/gaps.jsonl")
         for labelled in (False, True):
