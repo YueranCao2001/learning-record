@@ -1,0 +1,13 @@
+{
+  "scope": "Single-unit response diagnosis on training-source images. No release decision. Never select on a historical holdout.",
+  "models": {
+    "full": "0899d6d54b900955c5e1599eab4213e928416d6d3c6e2a09aa1795d935a4c03f",
+    "spread": "4250d01acda47e66e8c51e6801b3685bb6d4027a75a067ab2da2bc5d99a5be1c"
+  },
+  "panel": "44352c90061621f7bfe3a554cf7d25b049e6f8f653977acfb9388961518ab499",
+  "combined": "bcf3ede9fadd5daf1b22dff61b53f0ba5288b59612f489bf8625425c5d1f9529",
+  "protocol": "Compare base, full and spread. One template per chart type and tick step. Hold low and distractors fixed inside each triple. Report strict correct, both adjacent answers correct, unit changes including wrong levels, all three correct, high and low reads, cancellation and annotation breakdown. Each triple gives two dependent comparisons.",
+  "trigger": "If spread misses at least one full direct triple at tick step 20, test one training-only correction to the step-20 short-gap subset. No branches. Use exactly the same full-target training as spread. Verify invariant order, non-targets, unchanged token counts, unchanged means, support on either side of half a tick and balanced parity.",
+  "development": "Same original seven development criteria, schema >=23/24, no maximum regression. Stop if development fails. Only local is a candidate. If eligible use the previous matched panel-v7 as development regression against its base on axis, labels and probes separately. A half-step diagnosis alone cannot enroll any historical adapter.",
+  "release": "After all development checks require exact reload, all three regression checks and a new independently frozen 9+7 acceptance panel and reload. Never lower thresholds."
+}
