@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 16 日冻结首份通过 v3 开发筛选 7/7 的 LoRA，额外读数检查仍有退步，下一步做独立验收。[阶段报告](../practice/chart-vlm/stage-report.md) · [开发结果](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md)
+中文图表理解与视觉语言模型微调进行中。12 月 16 日完成 v3 开发筛选和独立验收。开发通过 7/7，独立集的无标注差值和最大项退步，本轮 LoRA 不发布。[阶段报告](../practice/chart-vlm/stage-report.md) · [当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [独立验收](../practice/chart-vlm/independent-v3.md)
 
 ## 已收尾的实践阶段
 

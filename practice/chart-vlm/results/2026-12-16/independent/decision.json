@@ -1,0 +1,449 @@
+{
+ "scope": "Previously frozen v3 holdout, one adapter. After this run use for regression only.",
+ "gates": {
+  "strict_schema": {
+   "observed": 0,
+   "minimum": 46,
+   "passed": false
+  },
+  "strict_correct": {
+   "observed": 0,
+   "minimum": 32,
+   "passed": false
+  },
+  "strict_gain": {
+   "observed": -2,
+   "minimum": 8,
+   "passed": false
+  },
+  "visual_correct": {
+   "observed": 35,
+   "minimum": 34,
+   "passed": true
+  },
+  "visual_total_delta": {
+   "observed": -3,
+   "minimum": -2,
+   "passed": false
+  },
+  "visual_axis_only_delta": {
+   "observed": -2,
+   "minimum": -2,
+   "passed": true
+  },
+  "strict_both_correct_pairs": {
+   "observed": 0,
+   "minimum": 12,
+   "passed": false
+  },
+  "strict_both_correct_value_change_pairs": {
+   "observed": 0,
+   "minimum": 5,
+   "passed": false
+  },
+  "strict_both_correct_palette_change_pairs": {
+   "observed": 0,
+   "minimum": 5,
+   "passed": false
+  }
+ },
+ "additional_gates": {
+  "axis_only_difference.strict_correct": {
+   "base": 3,
+   "candidate": 0,
+   "minimum_delta": 1,
+   "delta": -3,
+   "passed": false
+  },
+  "difference.strict_correct": {
+   "base": 9,
+   "candidate": 8,
+   "minimum_delta": 1,
+   "delta": -1,
+   "passed": false
+  },
+  "read.strict_correct": {
+   "base": 13,
+   "candidate": 14,
+   "minimum_delta": 0,
+   "delta": 1,
+   "passed": true
+  },
+  "read.answer_correct": {
+   "base": 13,
+   "candidate": 14,
+   "minimum_delta": 0,
+   "delta": 1,
+   "passed": true
+  },
+  "numeric.unit_correct": {
+   "base": 32,
+   "candidate": 32,
+   "minimum_delta": 0,
+   "delta": 0,
+   "passed": true
+  },
+  "probes.answer_correct": {
+   "base": 25,
+   "candidate": 26,
+   "minimum_delta": 0,
+   "delta": 1,
+   "passed": true
+  },
+  "probes.unit_correct": {
+   "base": 31,
+   "candidate": 32,
+   "minimum_delta": 0,
+   "delta": 1,
+   "passed": true
+  }
+ },
+ "decision": {
+  "passed": [
+   2,
+   5
+  ],
+  "local_pass": false,
+  "hub_verification_required": false,
+  "status": "not_eligible",
+  "failed": [
+   "strict_schema",
+   "strict_correct",
+   "strict_gain",
+   "visual_total_delta",
+   "strict_both_correct_pairs",
+   "strict_both_correct_value_change_pairs",
+   "strict_both_correct_palette_change_pairs",
+   "axis_only_difference.strict_correct",
+   "difference.strict_correct"
+  ]
+ },
+ "selected": {
+  "adapter_config.json": "f9fb9e4d5c9db2949f2563ee9a75a22b27ac874bfe075299df526baebee66856",
+  "adapter_model.safetensors": "0648e094a356c7ec729fb0ddd2b621f0900c713ca7a62510521cbc11e66aa1c9"
+ },
+ "before": "f420572162a13c9b8528b4b8f44000ce83d400c432656ae7f6f8e5feec341962",
+ "repeat": {
+  "files": {
+   "base": {
+    "receipt": "c3d4237182ee5d2508964e10b09c9d730724e5639c70108449e327c96041882f",
+    "predictions": "cfe8d066eb9d53de41f19839a29bb02cee900870dd4f9a4759937f9c96aae71a"
+   },
+   "candidate": {
+    "receipt": "4f723f744c780d578357cba0a0d3fb727bf11a2b542a77d08f84c9c71d79b45a",
+    "predictions": "80df6267275035656511b2e41ba7f82c2ab8289e4c87305c0bc29e377e6f667c"
+   },
+   "repeat": {
+    "receipt": "001148d44fae8d0215b7676f4af895929263266b4d64c240f9012c19827183f5",
+    "predictions": "2eaff45d19d7924d92e07cf2b1c76f3f865493437dc4a2e67e6de098f8312190"
+   }
+  },
+  "compared": 80,
+  "identical": 80,
+  "drift": []
+ },
+ "original_summary": "da0577600ebedf866ac9564cbddc09fd809dda00a64f2bb50a70add750ee5b03",
+ "original_rows": "ce2811be1d40db566601315fe87e4054db90b968749efae5ccbed6e6b01e39a9",
+ "formats": {
+  "base": {
+   "raw_main": {
+    "invalid_json": 46,
+    "correct": 2
+   },
+   "fenced": 46,
+   "fixed_by_format": [
+    "v3-holdout-01-b",
+    "v3-holdout-02-a",
+    "v3-holdout-02-b",
+    "v3-holdout-03-a",
+    "v3-holdout-03-b",
+    "v3-holdout-06-a",
+    "v3-holdout-06-b",
+    "v3-holdout-08-a",
+    "v3-holdout-08-b",
+    "v3-holdout-10-a",
+    "v3-holdout-10-b",
+    "v3-holdout-11-a",
+    "v3-holdout-11-b",
+    "v3-holdout-12-a",
+    "v3-holdout-12-b",
+    "v3-holdout-13-a",
+    "v3-holdout-13-b",
+    "v3-holdout-14-a",
+    "v3-holdout-14-b",
+    "v3-holdout-15-a",
+    "v3-holdout-16-a",
+    "v3-holdout-16-b",
+    "v3-holdout-17-a",
+    "v3-holdout-17-b",
+    "v3-holdout-18-a",
+    "v3-holdout-18-b",
+    "v3-holdout-19-a",
+    "v3-holdout-19-b",
+    "v3-holdout-20-a",
+    "v3-holdout-20-b",
+    "v3-holdout-21-b",
+    "v3-holdout-22-a",
+    "v3-holdout-22-b",
+    "v3-holdout-24-a",
+    "v3-holdout-24-b"
+   ],
+   "visual": {
+    "axis_only": 16,
+    "all": 38
+   }
+  },
+  "candidate": {
+   "raw_main": {
+    "invalid_json": 48
+   },
+   "fenced": 48,
+   "fixed_by_format": [
+    "v3-holdout-02-a",
+    "v3-holdout-02-b",
+    "v3-holdout-04-a",
+    "v3-holdout-04-b",
+    "v3-holdout-06-a",
+    "v3-holdout-06-b",
+    "v3-holdout-08-a",
+    "v3-holdout-08-b",
+    "v3-holdout-10-a",
+    "v3-holdout-10-b",
+    "v3-holdout-11-a",
+    "v3-holdout-11-b",
+    "v3-holdout-12-a",
+    "v3-holdout-12-b",
+    "v3-holdout-13-a",
+    "v3-holdout-13-b",
+    "v3-holdout-14-a",
+    "v3-holdout-14-b",
+    "v3-holdout-15-a",
+    "v3-holdout-15-b",
+    "v3-holdout-16-a",
+    "v3-holdout-16-b",
+    "v3-holdout-17-a",
+    "v3-holdout-17-b",
+    "v3-holdout-18-b",
+    "v3-holdout-19-a",
+    "v3-holdout-19-b",
+    "v3-holdout-20-a",
+    "v3-holdout-20-b",
+    "v3-holdout-21-b",
+    "v3-holdout-23-a",
+    "v3-holdout-23-b"
+   ],
+   "visual": {
+    "axis_only": 14,
+    "all": 35
+   }
+  }
+ },
+ "transitions": {
+  "all": {
+   "gains": [
+    "v3-holdout-04-a",
+    "v3-holdout-04-b",
+    "v3-holdout-15-b"
+   ],
+   "losses": [
+    "v3-holdout-01-b",
+    "v3-holdout-03-a",
+    "v3-holdout-03-b",
+    "v3-holdout-18-a",
+    "v3-holdout-22-a",
+    "v3-holdout-22-b",
+    "v3-holdout-24-a",
+    "v3-holdout-24-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-01",
+    "v3-holdout-03",
+    "v3-holdout-04",
+    "v3-holdout-15",
+    "v3-holdout-18",
+    "v3-holdout-22",
+    "v3-holdout-24"
+   ]
+  },
+  "probes": {
+   "gains": [
+    "v3-holdout-03-b-high",
+    "v3-holdout-05-a-low",
+    "v3-holdout-07-b-high"
+   ],
+   "losses": [
+    "v3-holdout-05-b-low"
+   ],
+   "affected_pairs": [
+    "v3-holdout-03-high",
+    "v3-holdout-05-low",
+    "v3-holdout-07-high"
+   ]
+  },
+  "read": {
+   "gains": [
+    "v3-holdout-15-b"
+   ],
+   "losses": [],
+   "affected_pairs": [
+    "v3-holdout-15"
+   ]
+  },
+  "difference": {
+   "gains": [
+    "v3-holdout-04-a",
+    "v3-holdout-04-b"
+   ],
+   "losses": [
+    "v3-holdout-01-b",
+    "v3-holdout-03-a",
+    "v3-holdout-03-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-01",
+    "v3-holdout-03",
+    "v3-holdout-04"
+   ]
+  },
+  "highest": {
+   "gains": [],
+   "losses": [
+    "v3-holdout-18-a",
+    "v3-holdout-22-a",
+    "v3-holdout-22-b",
+    "v3-holdout-24-a",
+    "v3-holdout-24-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-18",
+    "v3-holdout-22",
+    "v3-holdout-24"
+   ]
+  },
+  "numeric": {
+   "gains": [
+    "v3-holdout-04-a",
+    "v3-holdout-04-b",
+    "v3-holdout-15-b"
+   ],
+   "losses": [
+    "v3-holdout-01-b",
+    "v3-holdout-03-a",
+    "v3-holdout-03-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-01",
+    "v3-holdout-03",
+    "v3-holdout-04",
+    "v3-holdout-15"
+   ]
+  },
+  "annotated": {
+   "gains": [
+    "v3-holdout-04-a",
+    "v3-holdout-04-b"
+   ],
+   "losses": [
+    "v3-holdout-18-a",
+    "v3-holdout-22-a",
+    "v3-holdout-22-b",
+    "v3-holdout-24-a",
+    "v3-holdout-24-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-04",
+    "v3-holdout-18",
+    "v3-holdout-22",
+    "v3-holdout-24"
+   ]
+  },
+  "axis_only": {
+   "gains": [
+    "v3-holdout-15-b"
+   ],
+   "losses": [
+    "v3-holdout-01-b",
+    "v3-holdout-03-a",
+    "v3-holdout-03-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-01",
+    "v3-holdout-03",
+    "v3-holdout-15"
+   ]
+  },
+  "axis_only_difference": {
+   "gains": [],
+   "losses": [
+    "v3-holdout-01-b",
+    "v3-holdout-03-a",
+    "v3-holdout-03-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-01",
+    "v3-holdout-03"
+   ]
+  },
+  "axis_only_read": {
+   "gains": [
+    "v3-holdout-15-b"
+   ],
+   "losses": [],
+   "affected_pairs": [
+    "v3-holdout-15"
+   ]
+  },
+  "axis_only_probes": {
+   "gains": [
+    "v3-holdout-03-b-high",
+    "v3-holdout-05-a-low",
+    "v3-holdout-07-b-high"
+   ],
+   "losses": [
+    "v3-holdout-05-b-low"
+   ],
+   "affected_pairs": [
+    "v3-holdout-03-high",
+    "v3-holdout-05-low",
+    "v3-holdout-07-high"
+   ]
+  },
+  "midpoint_difference": {
+   "gains": [],
+   "losses": [
+    "v3-holdout-01-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-01"
+   ]
+  },
+  "nonmidpoint_difference": {
+   "gains": [],
+   "losses": [
+    "v3-holdout-03-a",
+    "v3-holdout-03-b"
+   ],
+   "affected_pairs": [
+    "v3-holdout-03"
+   ]
+  }
+ },
+ "remove_fence_only_not_used_for_gates": {
+  "base": {
+   "wrong_numeric": 9,
+   "correct": 37,
+   "invalid_type": 1,
+   "wrong_unit": 1
+  },
+  "candidate": {
+   "wrong_numeric": 10,
+   "correct": 32,
+   "invalid_type": 3,
+   "wrong_unit": 3
+  }
+ },
+ "gap_families": {
+  "shorter_than_tick": 0,
+  "unlabelled_shorter_than_tick": 0
+ }
+}
