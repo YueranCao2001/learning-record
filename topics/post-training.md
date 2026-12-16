@@ -38,6 +38,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 同日实测生成过程中只改一次引号。192 条回答复现了离线估算。另测 4 个场景，A 组由 6/32 提到 10/32，周四不动的点却从 35、35 变成 35、34。原 56 题里每份模型各有 44 题在五种回答中都没读对，继续从中挑选无法提高正确数。[实测](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#32-实际解码能复现离线估算吗) · [新增误变](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#34-换四个场景还会误改固定点吗) · [候选覆盖](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#35-能靠挑选已有回答继续提高吗) · [复算](../practice/chart-vlm/live-switch-study.md)
 
+12 月 16 日先验证相邻数字的成对损失，再比较四种直接差值训练分布和三种 LoRA 缩放强度。保留原低秩更新量的 87.5% 时，开发筛选通过 7/7。两个配色版本改对，另一个场景改错。额外三图检查中相邻两题都对仅 1/16，开发达标后仍需独立验证。[当日记录](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [复算](../practice/chart-vlm/strength-study.md) · [冻结指纹](../practice/chart-vlm/results/2026-12-16/candidate.json)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
@@ -50,6 +52,7 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 ## 日期笔记
 
+- 2026-12-16 [图表 LoRA 开发筛选 7/7 与相邻差值复核](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md)
 - 2026-12-15 [图表 LoRA 刻度密度与读数误差对照](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md)
 - 2026-12-14 [图表 LoRA 差值退化复盘与独立验收](../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
 - 2026-12-11 [中文图表理解阶段验收与发布复验](../daily/2026/12/2026-12-11-chart-vlm-closure.md)

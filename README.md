@@ -37,6 +37,8 @@
 
 12 月 15 日实测图表模型在生成时纠正引号的效果。去掉雨伞图后，三组各从 9/56 提到 12/56。另测 4 个场景仍出现固定点误变，保留原推理方式。[当日笔记](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#32-实际解码能复现离线估算吗) · [补测](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#34-换四个场景还会误改固定点吗) · [复算方法](practice/chart-vlm/live-switch-study.md)
 
+12 月 16 日图表 LoRA 通过开发筛选 7/7，冻结候选并复现全部 48 条回答。额外诊断仍有单点读数退步，独立验收待做。[当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [复算说明](practice/chart-vlm/strength-study.md)
+
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
 - 解释当天新增了什么、哪项理解需要修正，以及修正依据。个人经历和掌握程度只记录已确认的信息，不代替作者编造。
@@ -158,6 +160,7 @@
 - [刻度间读数与程序差值对照](daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
 - [中文图表理解阶段验收与发布复验](daily/2026/12/2026-12-11-chart-vlm-closure.md)
 - [图表 LoRA 差值退化复盘与独立验收](daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
+- [图表 LoRA 开发筛选 7/7 与相邻差值复核](daily/2026/12/2026-12-16-chart-vlm-development-gates.md)
 - [图表 LoRA 刻度密度与读数误差对照](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md)
 
 ## 提交约定
