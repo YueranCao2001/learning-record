@@ -1,0 +1,29 @@
+{
+ "scope": "Only v3 development, train-source neighbour diagnostic and v3/v4 regression. v5 initially sealed.",
+ "lr": {
+  "gentle": 1.5e-06,
+  "moderate": 5e-06
+ },
+ "steps": 240,
+ "seed": 608,
+ "supervision": "all response tokens and EOS",
+ "audit": "4d947a8929c0947f92ab25c955e12633a93e031f1694ff2da8cc1f9121f531ba",
+ "manifest": "4fba47fa9d49634a99bb83a41146fc27a96aa92b267b97b4c520052431afe3a5",
+ "parent": "2a7ff259aee81dc0a39c27cc511efcb90957c7f833c884167b0d6d0ef9d1c5c0",
+ "fresh": "e1f4b647aafe2dce911b0df416916ee2595b03edd559deeb42ecbadd3327d171",
+ "dev": "fdb5b11006eb9fbb6a9e99d4b9bc5514a132edc5d56ad5e7ec5561e5b3cfeec8",
+ "code": {
+  "build_motion_v5.py": "4f56ae2ab4360e667aec6cc5007d608e815c54eca2c4aefbf9789b656c5717cb",
+  "train_motion_v5.py": "479a96fe8180e9727897f0c2d33dd1f48faa16a0f36704dee0b5d40d309f2691",
+  "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+  "train_response_v4.py": "8c4c95279323b717b0616778ca31cf9b5a7d55b44c9789e4000f138ea192477d",
+  "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "score_response_v4.py": "029f44fbf45ef9fe71bc5571950d2ff96b5a948e90ad9508c206261ab42b0f04",
+  "difference-protocol-v2.json": "f83790e6fd237e6cf0574753ab545e92c2a1da7a8bdb52233bea5533903be6f9",
+  "release-protocol-v1.json": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406",
+  "select_difference_v3.py": "4f8d0c154008e84cc625c2e375c69b620f1c8b9febf16030ac40d0a69760f7d0"
+ },
+ "screen": "Original dev 7/7, schema >=23/24 and no highest loss vs base. Require >4/24 target pairs both correct and >23/48 correct on the fixed neighbour diagnostic. Original dev ranking with earlier arm breaking ties. Select once before regression.",
+ "veto": "Repeat dev 48/48. On seen v3 and v4 separately require raw schema >=46, formatted axis-only difference, highest and all >= corresponding base. No alternate candidate may be selected on regression.",
+ "release": "Only the frozen candidate may run on new v5. Unchanged original 9 and 7 deltas, identical 80/80 reload and fixed private Hub download verification required."
+}
