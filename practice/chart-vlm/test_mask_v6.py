@@ -35,6 +35,19 @@ class TrainingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"training setup"):
             match(copied,self.data)
 
+    def test_decision_is_independent_of_posthoc_comparison(self):
+        from audit_mask_v6 import analyze
+        from build_short_contrast import sha
+        decision = self.root/"scores/transfer.json"
+        before = sha(decision)
+        with redirect_stdout(StringIO()):
+            audit = analyze(self.root,True)
+        self.assertEqual(before,sha(decision))
+        self.assertEqual(audit["decision_sha256"],before)
+        self.assertEqual(load(decision)["transfer_checks"],dict(axis=False,labels=True,probes=True))
+        self.assertFalse(load(decision)["may_check_regression"])
+        self.assertEqual(len(read(self.root/"post/paired.jsonl")),72)
+
     def test_dev_replay(self):
         with redirect_stdout(StringIO()):
             result = score(self.root,True)

@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 16 日图表 LoRA v5 开发通过 7/7，新独立验收通过 7/9 和 2/7。主问题答对 36/48，统一格式后的基座答对 38/48。继续排查混合监督后的读数和差值损失。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v5 报告](../practice/chart-vlm/motion-v5.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+中文图表理解与视觉语言模型微调进行中。12 月 16 日图表 LoRA v6 开发通过 7/7，迁移检查通过 2/3。无标注图差值 7/12，基座 8/12。下一步验证是否应在第 200 步停止训练。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v6 对照](../practice/chart-vlm/mask-v6.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
 
 ## 已收尾的实践阶段
 
