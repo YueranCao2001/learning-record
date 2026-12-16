@@ -1,0 +1,28 @@
+{
+  "scope": "One matched change against v4 anchor/original and reads/read. Same names parent. Full response on 128 previously masked short differences, with the other 72 anchors unchanged. No search on used holdouts.",
+  "controls": {
+    "names": "2aeea9dc0c90e360dbf9c9ec4b89a6e9f56e6c07dbed96cb650ecc3634da2f48",
+    "anchor": "8eb624ef2fec09b79956fd0b1dfa045be7bed4552bdc80051fcb19d0649c16d6",
+    "read": "2a7ff259aee81dc0a39c27cc511efcb90957c7f833c884167b0d6d0ef9d1c5c0"
+  },
+  "stages": {
+    "full": {
+      "parent": "names",
+      "reference": "anchor",
+      "manifest": "1b1e7b3d9b961712bdf8b2cc93ec96995b664ccfe77bbc658dc1f9c7d89d6d44",
+      "steps": 200,
+      "lr": 0.000035
+    },
+    "rehearsed": {
+      "parent": "full",
+      "reference": "read",
+      "manifest": "dfa8a219205dd8e2862113316e5e29bd086c486752add6a4270145cec87ea054",
+      "steps": 32,
+      "lr": 0.000004
+    }
+  },
+  "seed": 608,
+  "dev": "Use original 7 checks, at least 23/24 schema and no highest regression. full is intermediate. Only rehearsed is a potential candidate. Stop on failure. Always measure transfer separately.",
+  "transfer": "Training sources only. Compare base, names, read, rehearsed on 24 difference questions and 48 probes. Report direct and probe scores, joint correctness and split by annotation. Require no loss versus base on either difference group or total probes before considering expensive new validation. This is only a diagnostic veto, not release evidence.",
+  "release": "Never tune on previous panels. No new release or project closure from these comparisons alone. Any future validation needs regression, reloading and new independently frozen 9+7 gates."
+}
