@@ -1,0 +1,21 @@
+{
+  "scope": "Three independent checks: a diagnostic on composition, a separate system-level image verifier and one direct-answer LoRA intervention. Never use assistance in model gates.",
+  "diagnostic": "Compare v8 local and base on 16 new series, each shown twice. Ask HL, HM, ML and three reads independently. Count strict all-correct, consistent but wrong, inconsistent, invalid. For each view report strict HL vs HM+ML with gains and losses. Consider decomposition for training only if neither v8 view regresses and at least one improves. The supplied middle category is privileged information.",
+  "system": "Use only RGB pixels and the original question and font for a narrow chart reader. Run once per difference question, without references. Substitute an accepted numeric value for the model value only when its unit can be retained, otherwise keep the direct answer. Report coverage, changes, and exact operands apart from model scores. Check on the new charts, the v10 charts and previously seen development differences. Not a release path.",
+  "candidate": "mixed: continue the v6 full parent for 32 steps. Reuse v6 rehearsed source images in their original order, seed 608, restarted AdamW, lr 4e-6. Retain the 16 unlabelled reads. On the other 16 replace each read by an original training-form comparison to its closest other value (index breaks ties). No decomposition, new prompts, panel examples or development answers in training.",
+  "advance": "Require original 7/7 development, raw structure >=23/24 and highest protection under the existing screen. Only if passed, use this frozen panel to check formatted strict direct differences on all 48 axis, 48 labelled, and 96 single reads separately, each >= base. All three per chart count and are correlated. Report HL separately. No reranking.",
+  "regression": "Only after all three transfer checks: require identical repeats on 48 development cases and the unchanged regression checks on v3, v4 and v5. No fresh independent attempt if any fail. Do not publish or close on diagnostics.",
+  "inputs": {
+    "results/2026-12-16/local-gaps-v8/train/local/train-receipt.json": "6e6c184dc045999bb1bbcf08c8fa2fa21a27cae93410f157a304dbcd4c45a839",
+    "results/2026-12-16/local-gaps-v8/scores/dev.json": "ad9d243f6234bc372c5239bff0d0685357837772aed48fc195aa7f3fa2e28506",
+    "results/2026-12-16/operand-v9/visual/base/run-receipt.json": "bf4f401d1fbe70e63a142ce034b0ab0dd0d32c62f00d3b7af20e7dae53be4354",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "score_operand_v9.py": "b3840bc18dfd7a5634060e42e1704a742f766dae61b383766d3a9146cbd48d14",
+    "score_transfer_v6.py": "47082242cfc87fe8821871882de4cf0c2265658f7414f7b5044b83be31efdae7",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "results/2026-12-16/panel-v11/data/audit.json": "04253098e66945709f3f2d6be46cdd70152e3f34b5907bd82643f7917eecb6e6",
+    "results/2026-12-16/mask-v6/train/full/train-receipt.json": "0899d6d54b900955c5e1599eab4213e928416d6d3c6e2a09aa1795d935a4c03f",
+    "results/2026-12-16/mask-v6/train/rehearsed/train-receipt.json": "73dca51684b4146dd5c003f9b1f2e4d451d81305398b0a0f79fc770fc32963cd",
+    "score_prompt_v10.py": "2c94203d421802b5c32be1cde961f6fc2ea186a6310af392623f344920f601a6"
+  }
+}
