@@ -1,0 +1,20 @@
+{
+  "scope": "Development replication. Two numeric realizations per training-source template. No reranking on historical marks. Results never count as release gates.",
+  "candidate": "full",
+  "control": "rehearsed",
+  "model_receipts": {
+    "full": "0899d6d54b900955c5e1599eab4213e928416d6d3c6e2a09aa1795d935a4c03f",
+    "rehearsed": "73dca51684b4146dd5c003f9b1f2e4d451d81305398b0a0f79fc770fc32963cd"
+  },
+  "development": "841762e0fc1188dc4bad1d661561e41350917d79fd98d7be7a7c84df0e1876bf",
+  "panel": "0e6fbce4bb4846b22e1d29ff30b0bdacc0b2d4b6a64adf44e14cbec6b5f67cad",
+  "combined": "70541b64388fd54ad926af444d4ac47224fb993b8f0fd30a255da7ed764c73df",
+  "transfer": [
+    "axis",
+    "labels",
+    "probes"
+  ],
+  "advance": "Use full only. Require original development 7/7 and structure >=23 and highest not lower. On new matched panel require formatted strict counts not below base separately for 24 axis, 24 labeled, 96 probes. Rehearsed is explanatory only. Report by spacing and alignment. No switching.",
+  "regression": "Only if eligible, rerun 48 development cases and require exact repeat. Reapply unchanged regression_ok on each of v3 v4 v5. No new independent attempt unless all pass.",
+  "fallback": "If stopped, allow one training-only change to short-difference distributions from names, 200 steps full targets, same learning rate, seed, optimizer and order. Do not choose from variants. First run the original development checks and stop if ineligible. No use of held-out results as training labels."
+}
