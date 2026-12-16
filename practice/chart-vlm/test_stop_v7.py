@@ -9,6 +9,43 @@ import json
 
 
 class MatchedPanel(unittest.TestCase):
+    def test_recorded_decisions_and_lineage(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from score_stop_v7 import DAY, run
+        from train_spread_v7 import score
+        from build_short_contrast import sha
+        stop = DAY/"stop-v7"
+        shifted = DAY/"spread-v7"
+        with redirect_stdout(StringIO()):
+            decision = run(stop,True)
+            result = score(shifted,stop,True)
+        self.assertFalse(decision["may_check_regression"])
+        self.assertEqual(decision["transfer_checks"],dict(axis=True,labels=False,probes=True))
+        self.assertEqual(result["design"]["previous_decision"],sha(stop/"scores/transfer.json"))
+        self.assertEqual(result["gradients"]["spread"]["steps"],128)
+        self.assertEqual(result["gradients"]["spread"]["tokens"]-result["gradients"]["full"]["tokens"],16)
+
+    def test_reject_new_panel_image_or_values_in_training(self):
+        from train_spread_v7 import disjoint
+        row = next(iter(read_cases(DATA/"manifest.jsonl").values()))
+        for field in ("values","image_sha256"):
+            with self.assertRaisesRegex(ValueError,"shared "+field):
+                disjoint([{field:row[field]}])
+
+    def test_short_gap_means_can_hide_parity_changes(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from score_stop_v7 import DAY
+        from audit_support_v7 import audit
+        with redirect_stdout(StringIO()):
+            result = audit(DAY/"spread-v7",DAY/"stop-v7",True)
+        old,new = (result["support"][arm]["20"] for arm in ("full","spread"))
+        self.assertEqual(old["mean"],new["mean"])
+        self.assertEqual((old["odd"],new["odd"]),(32,0))
+        self.assertEqual((old["images"],new["images"]),(16,16))
+        self.assertEqual(sum(r["outcome"]=="loss" and not r["probe"] for r in result["changes"]),2)
+
     def test_template_and_answers(self):
         ref,_ = templates()
         cases,probes,old = design()

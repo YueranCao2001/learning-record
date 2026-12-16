@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 16 日图表 LoRA v6 开发通过 7/7，迁移检查通过 2/3。无标注图差值 7/12，基座 8/12。下一步验证是否应在第 200 步停止训练。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v6 对照](../practice/chart-vlm/mask-v6.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+中文图表理解与视觉语言模型微调进行中。12 月 16 日换数列后未复现提前停止的优势。扩展差值范围后发现，一组短差值均值保持 9，实际取值却全为偶数。下一步检查不同刻度下的局部取值覆盖。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v7 对照](../practice/chart-vlm/stop-v7.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
 
 ## 已收尾的实践阶段
 
