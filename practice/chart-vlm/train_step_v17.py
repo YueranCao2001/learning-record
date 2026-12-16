@@ -90,7 +90,7 @@ def development(root,replay):
     adapters = dict(local=parent["artifact_sha256"])
     adapters.update({arm:r["artifact_sha256"] for arm,r in records.items()})
     report,paired = screen(paths,adapters,settings)
-    alone,_ = screen({k:paths[k] for k in ("base","paired")},dict(switch=adapters["paired"]),settings)
+    alone,_ = screen({k:paths[k] for k in ("base","paired")},dict(paired=adapters["paired"]),settings)
     report.pop("selected")
     report["original"].pop("selected",None)
     report.update(candidate="paired",plan=sha(PLAN),adapters=adapters,
