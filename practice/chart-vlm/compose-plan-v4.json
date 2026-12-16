@@ -1,0 +1,12 @@
+{
+ "scope": "Development only after all seven full-response training arms missed at least one delta. Preserve names and add the old gap update without ever editing decoded text.",
+ "code": "c4b062e8f48a31721366411129c738191b62f622af2dfcc921f2d33b27fbefd7",
+ "previous": "69b2a06b55159654e33e8305160d1539200c2d4ccc172cf2cd70c514f5498ea9",
+ "follow": "82d36414b859b02f722e6404773c2e506bed105d609840a3b7ac1a6f2456ae12",
+ "weights": {
+  "half": 0.5,
+  "three_quarters": 0.75,
+  "full": 1.0
+ },
+ "rule": "Apply the original seven checks, ranking and the response-plan-v4.json schema, category and old regression safeguards to a single rank-16 adapter. Only the chosen arm may be checked for release. No selection from regression or fresh answers. If all fail, keep the fresh panel sealed."
+}
