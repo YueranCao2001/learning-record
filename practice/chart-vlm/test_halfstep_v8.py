@@ -8,6 +8,17 @@ from train_local_gaps_v8 import match, disjoint, check_overlap, read, DATA, DAY
 
 
 class StepTests(unittest.TestCase):
+    def test_audit_from_archived_predictions(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from audit_local_gaps_v8 import audit
+        with redirect_stdout(StringIO()):
+            result = audit(DAY/"local-gaps-v8",DAY/"halfstep-v8",True)
+        self.assertEqual(result["training"]["first_training_log_difference"],18)
+        self.assertEqual(result["raw_changes"],dict(primary=[],probes=["v3-dev-01-a-low"]))
+        self.assertEqual(result["nine_support"]["new_images"],2)
+        self.assertEqual(result["metrics"]["local"]["all_three"],7)
+
     def test_relative_movement_is_not_accuracy(self):
         d = trajectory([8,9,10],[9,10,11])
         self.assertEqual((d["correct"],d["both_correct"],d["moved_one"]),(0,0,2))
