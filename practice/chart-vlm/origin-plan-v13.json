@@ -1,0 +1,36 @@
+{
+  "candidate": "restart",
+  "intervention": "Change only v12 both starting state to v8 local. Same images, full multiline supervision, ordered steps, seed 608, AdamW reset, lr 4e-6, 32 updates, 571 tokens. Compare v8 before and after as well as v12 both.",
+  "top_five": [
+    20,
+    4,
+    9,
+    40,
+    10
+  ],
+  "diagnostic": "For all 192 previously seen v12 panel requests compare restart to both. Count strict differences and probes. Count wrong numeric outputs among the five prespecified values and transitions from them, by view and truth membership. No ranking. Fewer such errors only counts as useful evidence if total strict correct also increases. Never pass a gate on the seen panel.",
+  "development": "Require v3 7/7, raw schema at least 23/24, highest no worse than base. Use only original direct questions. No pixel assistance or composed answers.",
+  "secondary": "Only on failure of restart development, if both and restart each uniquely solve at least one seen-panel difference compared with the other, test exactly one equal midpoint of trained updates with doubled rank. No coefficient search. Report separately. Require original development and protection before new data. Keep the failed result.",
+  "transfer": "If restart passes, only restart advances. Otherwise only a qualifying midpoint may advance. Use new unseen numeric series from training sources, no prior target pair or series repeats. Fix inputs before generation. Compare 48 unlabelled differences, 48 labelled differences and 96 reads separately against base, formatted strict counts, each non-decreasing. If any fail stop.",
+  "regression": "Before fresh independent evaluation require identical repeated generation on all 48 development requests and unchanged v3/v4/v5 regression checks. No publication or closure on development or diagnostic results.",
+  "inputs": {
+    "train_origin_v13.py": "32bc4afb7c5a4a7967e0f850996845426d9825de673e533e7fd42c02cf38829f",
+    "frequency_v13.py": "2ee716c18b7fc6ed534c8a364fc70cbcf446f5c0d8a61f9169b33ba379450746",
+    "train_density_v12.py": "6bffcc829aa41516cc7dd202c2601a878375b01449efac6b4d1a5342552102d7",
+    "density-plan-v12.json": "34008f8cf7990fe8ce8565db3594cb5402ddd0dd5533dc78501d20a32c0cf88d",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "score_response_v4.py": "029f44fbf45ef9fe71bc5571950d2ff96b5a948e90ad9508c206261ab42b0f04",
+    "response-plan-v4.json": "d5f67d7f6baaa5a1322cd944d07087a52fc5c54785c173405305c4ca16b878e2",
+    "score_prompt_v10.py": "2c94203d421802b5c32be1cde961f6fc2ea186a6310af392623f344920f601a6",
+    "score_stop_v7.py": "e4ae48fc0d65e91455a329293be310bda8c7c0292da99d04509c06c964a3f003",
+    "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+    "results/2026-12-16/local-gaps-v8/train/local/train-receipt.json": "6e6c184dc045999bb1bbcf08c8fa2fa21a27cae93410f157a304dbcd4c45a839",
+    "results/2026-12-16/local-gaps-v8/scores/dev.json": "ad9d243f6234bc372c5239bff0d0685357837772aed48fc195aa7f3fa2e28506",
+    "results/2026-12-16/mask-v6/train/full/train-receipt.json": "0899d6d54b900955c5e1599eab4213e928416d6d3c6e2a09aa1795d935a4c03f",
+    "results/2026-12-16/density-v12/train/both/train-receipt.json": "16825a38721e2c70255351c0883ce5b8ccc12ee837f7cc5953c5ca712b22694d",
+    "results/2026-12-16/density-v12/scores/dev.json": "5d56f95fc1621f2cbd087ba48a2b7cb1fdc5bf7e091ac4fb872414ed42a17a5e",
+    "results/2026-12-16/density-v12/scores/panel.json": "7b36ded719a22ae3950aaeff0755a6b7298c8692628bdde0b282aa26d4c04a20",
+    "results/2026-12-16/panel-v12/data/combined.jsonl": "205bba037010c1aca2cee806dcf44381ec85b9e7b5af5c3e1a21e09054de26b3",
+    "results/2026-12-16/density-v12/data/both.jsonl": "e1dd06ba5e349e748df686538034d58c0f0a57e55d32b4e0a657386e67bbe804"
+  }
+}
