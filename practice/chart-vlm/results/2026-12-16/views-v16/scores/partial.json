@@ -1,0 +1,278 @@
+{
+ "scope": "Post-decision raw generation on the same questions. No candidate selection.",
+ "views": [
+  "axis",
+  "targets",
+  "others",
+  "labels"
+ ],
+ "base": "f8bc82a346da8a4945f0370424efaa75dcce97e5dc6de49d67f83f2d974c5603",
+ "manifest": "c7470226c891b5f78b84d46f611d844d6cc53d2fc8bf0c54da206a91d0956fa3",
+ "runs": {
+  "fixed": {
+   "receipt": "7be37b5417f1483f24291ef308c9502408b8dd6655c34ef2b2fc0dd5ca29f041",
+   "predictions": "2c32de51b9733c5b3b6b34d1fb16bc7ba85cbfa1bca0866454970e1181e89a4b",
+   "n": 48
+  },
+  "switch": {
+   "receipt": "aa993545be5284ec3e0495fbeb9e63844eeadf79a75984bd0383090623bfa6ff",
+   "predictions": "eb84b9c7aa557de7f695055799756ca3d956c90a0daacc5a010a3fd3a9092250",
+   "n": 48
+  }
+ },
+ "arms": {
+  "fixed": {
+   "correct": {
+    "axis": 5,
+    "targets": 16,
+    "others": 5,
+    "labels": 14
+   },
+   "changes": {
+    "axis_to_targets": {
+     "n": 24,
+     "kept": 4,
+     "gained": 12,
+     "lost": 1,
+     "missed": 7,
+     "gained_ids": [
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ],
+     "lost_ids": [
+      13
+     ],
+     "net": 11
+    },
+    "others_to_labels": {
+     "n": 24,
+     "kept": 4,
+     "gained": 10,
+     "lost": 1,
+     "missed": 9,
+     "gained_ids": [
+      5,
+      8,
+      9,
+      10,
+      11,
+      16,
+      19,
+      22,
+      23,
+      24
+     ],
+     "lost_ids": [
+      3
+     ],
+     "net": 9
+    },
+    "axis_to_others": {
+     "n": 24,
+     "kept": 3,
+     "gained": 2,
+     "lost": 2,
+     "missed": 17,
+     "gained_ids": [
+      3,
+      6
+     ],
+     "lost_ids": [
+      4,
+      13
+     ],
+     "net": 0
+    },
+    "targets_to_labels": {
+     "n": 24,
+     "kept": 13,
+     "gained": 1,
+     "lost": 3,
+     "missed": 7,
+     "gained_ids": [
+      16
+     ],
+     "lost_ids": [
+      4,
+      20,
+      21
+     ],
+     "net": -2
+    },
+    "axis_to_labels": {
+     "n": 24,
+     "kept": 3,
+     "gained": 11,
+     "lost": 2,
+     "missed": 8,
+     "gained_ids": [
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      16,
+      19,
+      22,
+      23,
+      24
+     ],
+     "lost_ids": [
+      4,
+      13
+     ],
+     "net": 9
+    }
+   },
+   "patterns": {
+    "0000": 5,
+    "0001": 1,
+    "0010": 1,
+    "0100": 2,
+    "0101": 9,
+    "0111": 1,
+    "1000": 1,
+    "1100": 1,
+    "1111": 3
+   },
+   "interaction": -2
+  },
+  "switch": {
+   "correct": {
+    "axis": 6,
+    "targets": 16,
+    "others": 4,
+    "labels": 14
+   },
+   "changes": {
+    "axis_to_targets": {
+     "n": 24,
+     "kept": 5,
+     "gained": 11,
+     "lost": 1,
+     "missed": 7,
+     "gained_ids": [
+      6,
+      8,
+      9,
+      10,
+      11,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ],
+     "lost_ids": [
+      13
+     ],
+     "net": 10
+    },
+    "others_to_labels": {
+     "n": 24,
+     "kept": 3,
+     "gained": 11,
+     "lost": 1,
+     "missed": 9,
+     "gained_ids": [
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      16,
+      19,
+      22,
+      23,
+      24
+     ],
+     "lost_ids": [
+      3
+     ],
+     "net": 10
+    },
+    "axis_to_others": {
+     "n": 24,
+     "kept": 3,
+     "gained": 1,
+     "lost": 3,
+     "missed": 17,
+     "gained_ids": [
+      3
+     ],
+     "lost_ids": [
+      4,
+      5,
+      13
+     ],
+     "net": -2
+    },
+    "targets_to_labels": {
+     "n": 24,
+     "kept": 13,
+     "gained": 1,
+     "lost": 3,
+     "missed": 7,
+     "gained_ids": [
+      16
+     ],
+     "lost_ids": [
+      4,
+      20,
+      21
+     ],
+     "net": -2
+    },
+    "axis_to_labels": {
+     "n": 24,
+     "kept": 4,
+     "gained": 10,
+     "lost": 2,
+     "missed": 8,
+     "gained_ids": [
+      6,
+      8,
+      9,
+      10,
+      11,
+      16,
+      19,
+      22,
+      23,
+      24
+     ],
+     "lost_ids": [
+      4,
+      13
+     ],
+     "net": 8
+    }
+   },
+   "patterns": {
+    "0000": 5,
+    "0001": 1,
+    "0010": 1,
+    "0100": 2,
+    "0101": 9,
+    "1000": 1,
+    "1100": 1,
+    "1101": 1,
+    "1111": 3
+   },
+   "interaction": 0
+  }
+ }
+}
