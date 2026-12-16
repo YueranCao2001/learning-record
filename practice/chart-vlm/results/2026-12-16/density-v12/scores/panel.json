@@ -1,0 +1,582 @@
+{
+ "plan": "34008f8cf7990fe8ce8565db3594cb5402ddd0dd5533dc78501d20a32c0cf88d",
+ "development": "5d56f95fc1621f2cbd087ba48a2b7cb1fdc5bf7e091ac4fb872414ed42a17a5e",
+ "manifest": "205bba037010c1aca2cee806dcf44381ec85b9e7b5af5c3e1a21e09054de26b3",
+ "panel": "new values, v11 questions",
+ "runs": {
+  "base": {
+   "receipt": "8174277a9dcf42f88761dd8470731b26505fcc5fa325c1bfc1dc803a9c5a7f43",
+   "predictions": "1343076890f7a16c898765d35ee1fb744eb8c4a30f7cd78d6d1edb0d7a9d2bac",
+   "n": 192
+  },
+  "control": {
+   "receipt": "7af64eb4253de79ec672c3cf5674548d2a7ee3c0bacaabddc292a2a1eb54dc73",
+   "predictions": "1049f5ff34e966cd25c154596bc68517587187e6ff228f2276ff4cdefc7a03cb",
+   "n": 192
+  },
+  "ten": {
+   "receipt": "5ef1fdc703b874b62c7520120682190062d93ab099e052a364f2748dd01f2092",
+   "predictions": "9caf9fcbb9226b71a81c3fba63db6c8ec08ae6a667577fd2eb42fb763fe9ece7",
+   "n": 192
+  },
+  "twenty": {
+   "receipt": "80cc2523e660224e508bd8508718b1b0c0d3214b4b9c392408db8f65d910babe",
+   "predictions": "51db12ea31a5851e0509d4f20e506252e79a907d99cd6fb7f2e507b826a545f6",
+   "n": 192
+  },
+  "both": {
+   "receipt": "c87f1078e5ddc91c513e236f2ccd8c247f914373448a7b2985f79e908a050f5a",
+   "predictions": "59d1306bfe7eb4d587bf6c30ad8a89337e8932d12a1ed25b2f327bfa5dd3eb8f",
+   "n": 192
+  }
+ },
+ "effects": {
+  "difference": {
+   "n": 96,
+   "correct": {
+    "base": 39,
+    "control": 25,
+    "ten": 26,
+    "twenty": 27,
+    "both": 26
+   },
+   "base_to_both": {
+    "n": 96,
+    "kept": 21,
+    "gained": 5,
+    "lost": 18,
+    "missed": 52,
+    "net": -13,
+    "scenes": {
+     "won": 2,
+     "tied": 6,
+     "lost": 8
+    },
+    "value_changed": 61
+   },
+   "control_to_both": {
+    "n": 96,
+    "kept": 25,
+    "gained": 1,
+    "lost": 0,
+    "missed": 70,
+    "net": 1,
+    "scenes": {
+     "won": 1,
+     "tied": 15,
+     "lost": 0
+    },
+    "value_changed": 3
+   },
+   "factorial": {
+    "ten_minus_control": 1,
+    "both_minus_twenty": -1,
+    "twenty_minus_control": 2,
+    "both_minus_ten": 0,
+    "interaction": -2
+   }
+  },
+  "probes": {
+   "n": 96,
+   "correct": {
+    "base": 59,
+    "control": 69,
+    "ten": 67,
+    "twenty": 68,
+    "both": 69
+   },
+   "base_to_both": {
+    "n": 96,
+    "kept": 59,
+    "gained": 10,
+    "lost": 0,
+    "missed": 27,
+    "net": 10,
+    "scenes": {
+     "won": 7,
+     "tied": 9,
+     "lost": 0
+    },
+    "value_changed": 17
+   },
+   "control_to_both": {
+    "n": 96,
+    "kept": 69,
+    "gained": 0,
+    "lost": 0,
+    "missed": 27,
+    "net": 0,
+    "scenes": {
+     "won": 0,
+     "tied": 16,
+     "lost": 0
+    },
+    "value_changed": 0
+   },
+   "factorial": {
+    "ten_minus_control": -2,
+    "both_minus_twenty": 1,
+    "twenty_minus_control": -1,
+    "both_minus_ten": 2,
+    "interaction": 3
+   }
+  },
+  "short": {
+   "n": 76,
+   "correct": {
+    "base": 31,
+    "control": 17,
+    "ten": 18,
+    "twenty": 19,
+    "both": 18
+   },
+   "base_to_both": {
+    "n": 76,
+    "kept": 14,
+    "gained": 4,
+    "lost": 17,
+    "missed": 41,
+    "net": -13,
+    "scenes": {
+     "won": 1,
+     "tied": 7,
+     "lost": 8
+    },
+    "value_changed": 51
+   },
+   "control_to_both": {
+    "n": 76,
+    "kept": 17,
+    "gained": 1,
+    "lost": 0,
+    "missed": 58,
+    "net": 1,
+    "scenes": {
+     "won": 1,
+     "tied": 15,
+     "lost": 0
+    },
+    "value_changed": 3
+   },
+   "factorial": {
+    "ten_minus_control": 1,
+    "both_minus_twenty": -1,
+    "twenty_minus_control": 2,
+    "both_minus_ten": 0,
+    "interaction": -2
+   }
+  },
+  "regular": {
+   "n": 20,
+   "correct": {
+    "base": 8,
+    "control": 8,
+    "ten": 8,
+    "twenty": 8,
+    "both": 8
+   },
+   "base_to_both": {
+    "n": 20,
+    "kept": 7,
+    "gained": 1,
+    "lost": 1,
+    "missed": 11,
+    "net": 0,
+    "scenes": {
+     "won": 1,
+     "tied": 8,
+     "lost": 1
+    },
+    "value_changed": 10
+   },
+   "control_to_both": {
+    "n": 20,
+    "kept": 8,
+    "gained": 0,
+    "lost": 0,
+    "missed": 12,
+    "net": 0,
+    "scenes": {
+     "won": 0,
+     "tied": 10,
+     "lost": 0
+    },
+    "value_changed": 0
+   },
+   "factorial": {
+    "ten_minus_control": 0,
+    "both_minus_twenty": 0,
+    "twenty_minus_control": 0,
+    "both_minus_ten": 0,
+    "interaction": 0
+   }
+  },
+  "axis": {
+   "n": 48,
+   "correct": {
+    "base": 7,
+    "control": 4,
+    "ten": 4,
+    "twenty": 4,
+    "both": 4
+   },
+   "base_to_both": {
+    "n": 48,
+    "kept": 1,
+    "gained": 3,
+    "lost": 6,
+    "missed": 38,
+    "net": -3,
+    "scenes": {
+     "won": 2,
+     "tied": 9,
+     "lost": 5
+    },
+    "value_changed": 36
+   },
+   "control_to_both": {
+    "n": 48,
+    "kept": 4,
+    "gained": 0,
+    "lost": 0,
+    "missed": 44,
+    "net": 0,
+    "scenes": {
+     "won": 0,
+     "tied": 16,
+     "lost": 0
+    },
+    "value_changed": 0
+   },
+   "factorial": {
+    "ten_minus_control": 0,
+    "both_minus_twenty": 0,
+    "twenty_minus_control": 0,
+    "both_minus_ten": 0,
+    "interaction": 0
+   }
+  },
+  "labels": {
+   "n": 48,
+   "correct": {
+    "base": 32,
+    "control": 21,
+    "ten": 22,
+    "twenty": 23,
+    "both": 22
+   },
+   "base_to_both": {
+    "n": 48,
+    "kept": 20,
+    "gained": 2,
+    "lost": 12,
+    "missed": 14,
+    "net": -10,
+    "scenes": {
+     "won": 1,
+     "tied": 6,
+     "lost": 9
+    },
+    "value_changed": 25
+   },
+   "control_to_both": {
+    "n": 48,
+    "kept": 21,
+    "gained": 1,
+    "lost": 0,
+    "missed": 26,
+    "net": 1,
+    "scenes": {
+     "won": 1,
+     "tied": 15,
+     "lost": 0
+    },
+    "value_changed": 3
+   },
+   "factorial": {
+    "ten_minus_control": 1,
+    "both_minus_twenty": -1,
+    "twenty_minus_control": 2,
+    "both_minus_ten": 0,
+    "interaction": -2
+   }
+  },
+  "tick10": {
+   "n": 48,
+   "correct": {
+    "base": 23,
+    "control": 12,
+    "ten": 12,
+    "twenty": 12,
+    "both": 12
+   },
+   "base_to_both": {
+    "n": 48,
+    "kept": 10,
+    "gained": 2,
+    "lost": 13,
+    "missed": 23,
+    "net": -11,
+    "scenes": {
+     "won": 0,
+     "tied": 3,
+     "lost": 5
+    },
+    "value_changed": 35
+   },
+   "control_to_both": {
+    "n": 48,
+    "kept": 12,
+    "gained": 0,
+    "lost": 0,
+    "missed": 36,
+    "net": 0,
+    "scenes": {
+     "won": 0,
+     "tied": 8,
+     "lost": 0
+    },
+    "value_changed": 0
+   },
+   "factorial": {
+    "ten_minus_control": 0,
+    "both_minus_twenty": 0,
+    "twenty_minus_control": 0,
+    "both_minus_ten": 0,
+    "interaction": 0
+   }
+  },
+  "tick20": {
+   "n": 48,
+   "correct": {
+    "base": 16,
+    "control": 13,
+    "ten": 14,
+    "twenty": 15,
+    "both": 14
+   },
+   "base_to_both": {
+    "n": 48,
+    "kept": 11,
+    "gained": 3,
+    "lost": 5,
+    "missed": 29,
+    "net": -2,
+    "scenes": {
+     "won": 2,
+     "tied": 3,
+     "lost": 3
+    },
+    "value_changed": 26
+   },
+   "control_to_both": {
+    "n": 48,
+    "kept": 13,
+    "gained": 1,
+    "lost": 0,
+    "missed": 34,
+    "net": 1,
+    "scenes": {
+     "won": 1,
+     "tied": 7,
+     "lost": 0
+    },
+    "value_changed": 3
+   },
+   "factorial": {
+    "ten_minus_control": 1,
+    "both_minus_twenty": -1,
+    "twenty_minus_control": 2,
+    "both_minus_ten": 0,
+    "interaction": -2
+   }
+  },
+  "axis_short": {
+   "n": 38,
+   "correct": {
+    "base": 6,
+    "control": 3,
+    "ten": 3,
+    "twenty": 3,
+    "both": 3
+   },
+   "base_to_both": {
+    "n": 38,
+    "kept": 1,
+    "gained": 2,
+    "lost": 5,
+    "missed": 30,
+    "net": -3,
+    "scenes": {
+     "won": 1,
+     "tied": 11,
+     "lost": 4
+    },
+    "value_changed": 28
+   },
+   "control_to_both": {
+    "n": 38,
+    "kept": 3,
+    "gained": 0,
+    "lost": 0,
+    "missed": 35,
+    "net": 0,
+    "scenes": {
+     "won": 0,
+     "tied": 16,
+     "lost": 0
+    },
+    "value_changed": 0
+   },
+   "factorial": {
+    "ten_minus_control": 0,
+    "both_minus_twenty": 0,
+    "twenty_minus_control": 0,
+    "both_minus_ten": 0,
+    "interaction": 0
+   }
+  },
+  "labels_short": {
+   "n": 38,
+   "correct": {
+    "base": 25,
+    "control": 14,
+    "ten": 15,
+    "twenty": 16,
+    "both": 15
+   },
+   "base_to_both": {
+    "n": 38,
+    "kept": 13,
+    "gained": 2,
+    "lost": 12,
+    "missed": 11,
+    "net": -10,
+    "scenes": {
+     "won": 1,
+     "tied": 6,
+     "lost": 9
+    },
+    "value_changed": 23
+   },
+   "control_to_both": {
+    "n": 38,
+    "kept": 14,
+    "gained": 1,
+    "lost": 0,
+    "missed": 23,
+    "net": 1,
+    "scenes": {
+     "won": 1,
+     "tied": 15,
+     "lost": 0
+    },
+    "value_changed": 3
+   },
+   "factorial": {
+    "ten_minus_control": 1,
+    "both_minus_twenty": -1,
+    "twenty_minus_control": 2,
+    "both_minus_ten": 0,
+    "interaction": -2
+   }
+  },
+  "tick10_short": {
+   "n": 38,
+   "correct": {
+    "base": 18,
+    "control": 8,
+    "ten": 8,
+    "twenty": 8,
+    "both": 8
+   },
+   "base_to_both": {
+    "n": 38,
+    "kept": 6,
+    "gained": 2,
+    "lost": 12,
+    "missed": 18,
+    "net": -10,
+    "scenes": {
+     "won": 0,
+     "tied": 3,
+     "lost": 5
+    },
+    "value_changed": 29
+   },
+   "control_to_both": {
+    "n": 38,
+    "kept": 8,
+    "gained": 0,
+    "lost": 0,
+    "missed": 30,
+    "net": 0,
+    "scenes": {
+     "won": 0,
+     "tied": 8,
+     "lost": 0
+    },
+    "value_changed": 0
+   },
+   "factorial": {
+    "ten_minus_control": 0,
+    "both_minus_twenty": 0,
+    "twenty_minus_control": 0,
+    "both_minus_ten": 0,
+    "interaction": 0
+   }
+  },
+  "tick20_short": {
+   "n": 38,
+   "correct": {
+    "base": 13,
+    "control": 9,
+    "ten": 10,
+    "twenty": 11,
+    "both": 10
+   },
+   "base_to_both": {
+    "n": 38,
+    "kept": 8,
+    "gained": 2,
+    "lost": 5,
+    "missed": 23,
+    "net": -3,
+    "scenes": {
+     "won": 1,
+     "tied": 4,
+     "lost": 3
+    },
+    "value_changed": 22
+   },
+   "control_to_both": {
+    "n": 38,
+    "kept": 9,
+    "gained": 1,
+    "lost": 0,
+    "missed": 28,
+    "net": 1,
+    "scenes": {
+     "won": 1,
+     "tied": 7,
+     "lost": 0
+    },
+    "value_changed": 3
+   },
+   "factorial": {
+    "ten_minus_control": 1,
+    "both_minus_twenty": -1,
+    "twenty_minus_control": 2,
+    "both_minus_ten": 0,
+    "interaction": -2
+   }
+  }
+ },
+ "transfer": {
+  "axis": false,
+  "labels": false,
+  "probes": true
+ },
+ "descriptive_support": true,
+ "allow_regression": false
+}

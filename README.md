@@ -37,7 +37,7 @@
 
 12 月 15 日实测图表模型在生成时纠正引号的效果。去掉雨伞图后，三组各从 9/56 提到 12/56。另测 4 个场景仍出现固定点误变，保留原推理方式。[当日笔记](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#32-实际解码能复现离线估算吗) · [补测](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#34-换四个场景还会误改固定点吗) · [复算方法](practice/chart-vlm/live-switch-study.md)
 
-12 月 16 日图表 LoRA 通过开发 7/7，迁移只通过单点读数 1/3。限定合成图样式下，独立像素核验将 v8 差值题从 49/96 提升到 96/96。模型继续优化。[v11 实验与复算](practice/chart-vlm/triangle-v11.md) · [当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 问句与轮次名称对照](practice/chart-vlm/prompt-v10.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
+12 月 16 日图表 LoRA 对照四种训练比例。小于一格的训练题从 5 道增至 13 道，同类迁移题只多答对 1 道。开发 7/7，迁移 1/3，项目继续。[v12 实验与逐题核对](practice/chart-vlm/density-v12.md) · [v11 实验与复算](practice/chart-vlm/triangle-v11.md) · [当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 问句与轮次名称对照](practice/chart-vlm/prompt-v10.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。

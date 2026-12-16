@@ -58,6 +58,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 [图表差值的三点对照与混合任务微调](../practice/chart-vlm/triangle-v11.md)中，v8 有 12 张图的两个短差相加等于长差，其中 7 张仍含错答。对合成图独立读像素，差值题从 49/96 提升至 96/96。另训的 LoRA 通过开发 7/7，换图后单点从 61/96 提至 72/96，直接差值却从 37/96 降至 28/96。先用父模型和同预算纯读数复习对照，再按相邻刻度间距分组，小于一格的差值占净损失的 8/9。[逐题复核](../practice/chart-vlm/results/2026-12-16/triangle-v11/post/scores/paired.jsonl)
 
+[四组小差值训练对照](../practice/chart-vlm/density-v12.md)固定图像、问题出现次数和更新顺序，只交换部分题目指向的低点类别。四组的开发答案均与父模型相同。对照和候选换图后仅 3 条生成文本不同，改对 1 题。候选迁移 1/3。复核发现新图没有一道正确差值为 4，候选却在有标注图上答了 9 次 4。下一轮固定清单与步数，只更换起始权重。[逐题得失](../practice/chart-vlm/results/2026-12-16/density-v12/scores/differences.svg)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)

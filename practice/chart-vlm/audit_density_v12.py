@@ -99,6 +99,100 @@ def stability(rows):
     return summary,data
 
 
+def coverage(root, rows):
+    """Separate supervised pairs from co-occurrence of two numbers anywhere on a chart."""
+    from train_mask_v6 import inputs
+    from train_density_v12 import V3
+
+    parent = inputs()[2]["full"]
+    training = {k:read(root/"data"/(k+".jsonl")) for k in ARMS}
+    all_new = [r for group in training.values() for r in group if r["task"]=="difference"]
+    dev = [r for r in read(V3/"data/dev/manifest.jsonl") if r["task"]=="difference"]
+    new = [r for r in read(PANEL/panel.MANIFEST) if r["task"]=="difference"]
+
+    def targets(records):
+        return {tuple(r["operands"]) for r in records if r["task"]=="difference"}
+
+    def together(pair, charts):
+        return any(set(pair).issubset(r["values"]) for r in charts)
+
+    prior = targets(parent)
+    check(not prior.intersection(targets(new)), "parent target on transfer panel")
+    check(not any(together(x,all_new) for x in targets(dev+new)), "two evaluation values on a new rehearsal chart")
+    check(not {r["image_sha256"] for r in parent+all_new}.intersection(r["image_sha256"] for r in dev+new),
+          "same evaluation and training image")
+    repeated = {r["case_id"]:r["operands"] for r in dev if tuple(r["operands"]) in prior}
+    remaining = [r for r in read(root/"scores/dev.jsonl") if r["task"]=="difference" and r["case_id"] not in repeated]
+    after = {k:sum(r["outputs"][k]["strict"]=="correct" for r in remaining) for k in ("base",*ARMS)}
+    shared = {r["case_id"]:r["operands"] for r in new if together(r["operands"],parent)}
+    scenes = {r["scene"] for r in new if r["case_id"] in shared}
+    subset = [r for r in rows if r["scene"] not in scenes]
+    sensitivity = {}
+    for k in ("axis","labels","probes"):
+        filtered = [r for r in subset if (r["task"]=="read" if k=="probes" else
+                    r["task"]=="difference" and r["value_labels"]==(k=="labels"))]
+        sensitivity[k] = transition((r["outputs"]["base"],r["outputs"]["both"]) for r in filtered)
+    gaps = {k:{r["expected"] for r in items if r["task"]=="difference"} for k,items in training.items()}
+    short = [r for r in rows if r["task"]=="difference" and r["expected"]<r["tick_step"]]
+    strata = {}
+    for k,flags in (("common",(True,True)),("control_only",(True,False)),
+                    ("both_only",(False,True)),("neither",(False,False))):
+        group = [r for r in short if tuple(r["expected"] in gaps[m] for m in ("control","both"))==flags]
+        strata[k] = transition((r["outputs"]["control"],r["outputs"]["both"]) for r in group)
+    adjacent = {}
+    for k in ARMS:
+        changed = [r for a,r,b in zip(training["control"],training[k],training["both"],strict=True) if a!=b]
+        adjacent[k] = sum(not any(r["operands"][1]<v<r["operands"][0] for v in r["values"]) for r in changed)
+    return dict(distinct_transfer_questions=len({r["question"] for r in new}),
+                parent_dev_target_overlap=repeated, dev_remaining=dict(n=len(remaining),correct=after),
+                parent_panel_cooccurrences=shared, removed_scenes=sorted(scenes), sensitivity=sensitivity,
+                adjacent_among_eight=adjacent, answers={k:sorted(v) for k,v in gaps.items()},
+                short_answer_coverage={k:sum(r["expected"] in values for r in short) for k,values in gaps.items()},
+                short_strata=strata)
+
+
+def frequent_answers(rows):
+    """Post-hoc error concentration. Keep historical comparisons on the same v11 images."""
+    from train_mask_v6 import inputs
+    from collections import Counter
+    parent = inputs()[2]["full"]
+    old = DAY/"local-gaps-v8"
+    local = read(old/"data/manifest.jsonl")
+    known = load(old/"train/local/train-receipt.json")
+    check(known["manifest_sha256"]==sha(old/"data/manifest.jsonl"),"v8 training drift")
+    hist = {k:Counter(r["expected"] for r in items if r["task"]=="difference")
+            for k,items in (("full",parent),("local",local))}
+    frequent = [x for x,n in hist["full"].most_common(5)]
+    check(len(frequent)==5 and hist["full"].most_common()[5][1]<hist["full"][frequent[-1]], "tie at cutoff")
+
+    def counts(items):
+        wrong = Counter(r["observed"] for r in items if not r["correct"])
+        return dict(n=len(items), wrong=sum(wrong.values()), in_top_five=sum(wrong[x] for x in frequent),
+                    wrong_four=wrong[4],wrong_nine=wrong[9])
+
+    manifest = DAY/"panel-v11/data/combined.jsonl"
+    cases = read_cases(manifest)
+    ref = load(DAY/"operand-v9/visual/base/run-receipt.json")
+    full = load(DAY/"mask-v6/train/full/train-receipt.json")
+    check(full["parameter_sha256_before"]==known["parameter_sha256_before"],"different starting weights")
+    folder = DAY/"triangle-v11"
+    old_results = {}
+    for model,path,adapter in (("base","runs/base",None),("full","post/full",full["artifact_sha256"]),
+                               ("local","runs/local",known["artifact_sha256"])):
+        scores,_,run = read_run(folder/path,cases,ref,adapter,manifest)
+        old_results[model] = dict(run=run)
+        for name,flag in (("axis",False),("labels",True)):
+            old_results[model][name] = counts([compact(scores[k]) for k,r in cases.items()
+                                               if r["task"]=="difference" and r["value_labels"]==flag])
+    current = {}
+    for flag,name in ((False,"axis"),(True,"labels")):
+        subset = [r for r in rows if r["task"]=="difference" and r["value_labels"]==flag]
+        current[name] = {arm:counts([r["outputs"][arm] for r in subset]) for arm in ("base",*ARMS)}
+    target = Counter(r["expected"] for r in rows if r["task"]=="difference")
+    check(target==Counter(r["expected"] for r in cases.values() if r["task"]=="difference"),"different gaps")
+    return dict(source=hist,top_five=frequent,targets=target,previous=old_results,current=current)
+
+
 def audit(root,replay):
     decision = score(root,True)
     rows = read(root/"scores/panel.jsonl")
@@ -106,6 +200,8 @@ def audit(root,replay):
                   training=exposure(root),endpoints=endpoints(rows))
     files = {}
     if decision["transfer"] is not None:
+        report["coverage"] = coverage(root,rows)
+        report["frequent_answers"] = frequent_answers(rows)
         report["base_same_gap"],pairs = stability(rows)
         files["base-same-gap.jsonl"] = lines(pairs)
     files["audit.json"] = encode(report)
