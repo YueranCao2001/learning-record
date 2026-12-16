@@ -48,6 +48,10 @@ class TriangleTest(unittest.TestCase):
     def test_no_inferred_fallback(self):
         model = dict(observed=9,observed_unit="盒")
         self.assertEqual(select_answer(model,dict(answer=None)),(9,"盒",False))
+        for n in (0,-3):
+            self.assertEqual(select_answer(model,dict(answer=n,unit="盒")),(9,"盒",False))
+        empty = dict(observed=None,observed_unit="盒")
+        self.assertEqual(select_answer(empty,dict(answer=4,unit="盒")),(None,"盒",False))
         self.assertEqual(select_answer(model,dict(answer=10,unit="件")),(9,"盒",False))
         self.assertEqual(select_answer(model,dict(answer=10,unit="盒")),(10,"盒",True))
 

@@ -1,0 +1,357 @@
+{
+ "plan": "3d2d8533eb64f682c14d7840eba8823cf0711531aef0c9d77c1eabf6b20531e6",
+ "dev": "0fd4257e000498a45b1c69b54d4cbbc9319dc864fb82db1eb02aec717097ddae",
+ "runs": {
+  "base": {
+   "receipt": "45ab306f95d6305634a44f5841ad6158cd344ce14ee9140422766ce70e6767da",
+   "predictions": "ad43cfd770df59e29df0405ab4f95489781ba160474002de933f1371d54279f2",
+   "n": 192
+  },
+  "mixed": {
+   "receipt": "40c7839c93f9b078e529085f5782ec68fd0976a821a20dbfe8f35f932263e16e",
+   "predictions": "2dd0b4db41f43c8d81881f291c75ff2bbeb2c8b02646aa9f751960d518cfd32f",
+   "n": 192
+  }
+ },
+ "checks": {
+  "axis": {
+   "n": 48,
+   "kept": 0,
+   "gained": 5,
+   "lost": 8,
+   "missed": 35,
+   "passed": false
+  },
+  "labels": {
+   "n": 48,
+   "kept": 19,
+   "gained": 4,
+   "lost": 10,
+   "missed": 15,
+   "passed": false
+  },
+  "probes": {
+   "n": 96,
+   "kept": 60,
+   "gained": 12,
+   "lost": 1,
+   "missed": 23,
+   "passed": true
+  }
+ },
+ "arms": {
+  "base": {
+   "all": {
+    "n": 32,
+    "states": {
+     "inconsistent": 21,
+     "all_correct": 5,
+     "consistent_wrong": 6
+    },
+    "reads_exact": 16,
+    "sum_cancellation": 1,
+    "read_cancellation": 0,
+    "sum": {
+     "n": 32,
+     "kept": 6,
+     "gained": 1,
+     "lost": 7,
+     "missed": 18,
+     "net": -6
+    },
+    "program": {
+     "n": 32,
+     "kept": 12,
+     "gained": 5,
+     "lost": 1,
+     "missed": 14,
+     "net": 4
+    },
+    "differences": {
+     "n": 96,
+     "correct": 37,
+     "value_exact": 37,
+     "unit_exact": 96,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "probes": {
+     "n": 96,
+     "correct": 61,
+     "value_exact": 61,
+     "unit_exact": 96,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "long": {
+     "n": 32,
+     "correct": 13,
+     "value_exact": 13,
+     "unit_exact": 32,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "wrong_long_given_exact_reads": 5
+   },
+   "axis": {
+    "n": 16,
+    "states": {
+     "inconsistent": 10,
+     "consistent_wrong": 6
+    },
+    "reads_exact": 0,
+    "sum_cancellation": 1,
+    "read_cancellation": 0,
+    "sum": {
+     "n": 16,
+     "kept": 1,
+     "gained": 0,
+     "lost": 1,
+     "missed": 14,
+     "net": -1
+    },
+    "program": {
+     "n": 16,
+     "kept": 1,
+     "gained": 0,
+     "lost": 1,
+     "missed": 14,
+     "net": -1
+    },
+    "differences": {
+     "n": 48,
+     "correct": 8,
+     "value_exact": 8,
+     "unit_exact": 48,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "probes": {
+     "n": 48,
+     "correct": 13,
+     "value_exact": 13,
+     "unit_exact": 48,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "long": {
+     "n": 16,
+     "correct": 2,
+     "value_exact": 2,
+     "unit_exact": 16,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "wrong_long_given_exact_reads": 0
+   },
+   "labels": {
+    "n": 16,
+    "states": {
+     "inconsistent": 11,
+     "all_correct": 5
+    },
+    "reads_exact": 16,
+    "sum_cancellation": 0,
+    "read_cancellation": 0,
+    "sum": {
+     "n": 16,
+     "kept": 5,
+     "gained": 1,
+     "lost": 6,
+     "missed": 4,
+     "net": -5
+    },
+    "program": {
+     "n": 16,
+     "kept": 11,
+     "gained": 5,
+     "lost": 0,
+     "missed": 0,
+     "net": 5
+    },
+    "differences": {
+     "n": 48,
+     "correct": 29,
+     "value_exact": 29,
+     "unit_exact": 48,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "probes": {
+     "n": 48,
+     "correct": 48,
+     "value_exact": 48,
+     "unit_exact": 48,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "long": {
+     "n": 16,
+     "correct": 11,
+     "value_exact": 11,
+     "unit_exact": 16,
+     "raw_valid": 0,
+     "raw_correct": 0
+    },
+    "wrong_long_given_exact_reads": 5
+   }
+  },
+  "mixed": {
+   "all": {
+    "n": 32,
+    "states": {
+     "inconsistent": 30,
+     "all_correct": 1,
+     "consistent_wrong": 1
+    },
+    "reads_exact": 18,
+    "sum_cancellation": 0,
+    "read_cancellation": 0,
+    "sum": {
+     "n": 32,
+     "kept": 1,
+     "gained": 2,
+     "lost": 12,
+     "missed": 17,
+     "net": -10
+    },
+    "program": {
+     "n": 32,
+     "kept": 11,
+     "gained": 9,
+     "lost": 2,
+     "missed": 10,
+     "net": 7
+    },
+    "differences": {
+     "n": 96,
+     "correct": 28,
+     "value_exact": 28,
+     "unit_exact": 96,
+     "raw_valid": 96,
+     "raw_correct": 28
+    },
+    "probes": {
+     "n": 96,
+     "correct": 72,
+     "value_exact": 72,
+     "unit_exact": 96,
+     "raw_valid": 96,
+     "raw_correct": 72
+    },
+    "long": {
+     "n": 32,
+     "correct": 13,
+     "value_exact": 13,
+     "unit_exact": 32,
+     "raw_valid": 32,
+     "raw_correct": 13
+    },
+    "wrong_long_given_exact_reads": 7
+   },
+   "axis": {
+    "n": 16,
+    "states": {
+     "inconsistent": 15,
+     "consistent_wrong": 1
+    },
+    "reads_exact": 2,
+    "sum_cancellation": 0,
+    "read_cancellation": 0,
+    "sum": {
+     "n": 16,
+     "kept": 0,
+     "gained": 0,
+     "lost": 3,
+     "missed": 13,
+     "net": -3
+    },
+    "program": {
+     "n": 16,
+     "kept": 1,
+     "gained": 3,
+     "lost": 2,
+     "missed": 10,
+     "net": 1
+    },
+    "differences": {
+     "n": 48,
+     "correct": 5,
+     "value_exact": 5,
+     "unit_exact": 48,
+     "raw_valid": 48,
+     "raw_correct": 5
+    },
+    "probes": {
+     "n": 48,
+     "correct": 24,
+     "value_exact": 24,
+     "unit_exact": 48,
+     "raw_valid": 48,
+     "raw_correct": 24
+    },
+    "long": {
+     "n": 16,
+     "correct": 3,
+     "value_exact": 3,
+     "unit_exact": 16,
+     "raw_valid": 16,
+     "raw_correct": 3
+    },
+    "wrong_long_given_exact_reads": 1
+   },
+   "labels": {
+    "n": 16,
+    "states": {
+     "inconsistent": 15,
+     "all_correct": 1
+    },
+    "reads_exact": 16,
+    "sum_cancellation": 0,
+    "read_cancellation": 0,
+    "sum": {
+     "n": 16,
+     "kept": 1,
+     "gained": 2,
+     "lost": 9,
+     "missed": 4,
+     "net": -7
+    },
+    "program": {
+     "n": 16,
+     "kept": 10,
+     "gained": 6,
+     "lost": 0,
+     "missed": 0,
+     "net": 6
+    },
+    "differences": {
+     "n": 48,
+     "correct": 23,
+     "value_exact": 23,
+     "unit_exact": 48,
+     "raw_valid": 48,
+     "raw_correct": 23
+    },
+    "probes": {
+     "n": 48,
+     "correct": 48,
+     "value_exact": 48,
+     "unit_exact": 48,
+     "raw_valid": 48,
+     "raw_correct": 48
+    },
+    "long": {
+     "n": 16,
+     "correct": 10,
+     "value_exact": 10,
+     "unit_exact": 16,
+     "raw_valid": 16,
+     "raw_correct": 10
+    },
+    "wrong_long_given_exact_reads": 6
+   }
+  }
+ },
+ "allow_regression": false
+}

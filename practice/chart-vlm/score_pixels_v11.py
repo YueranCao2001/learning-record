@@ -61,7 +61,8 @@ def extract(root, folders, font):
 
 def select_answer(model, reader):
     """Use an accepted value if the model supplied the same nonempty unit. No reference input."""
-    if (type(reader["answer"]) is int and model["observed_unit"]
+    if (type(reader["answer"]) is int and reader["answer"]>0 and type(model["observed"]) is int
+            and model["observed_unit"]
             and model["observed_unit"]==reader["unit"]):
         return reader["answer"],model["observed_unit"],True
     return model["observed"],model["observed_unit"],False

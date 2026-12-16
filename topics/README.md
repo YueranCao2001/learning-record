@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 16 日用 96 张图验证差值问句。v8 改用减法指令，无标注少对 2 题，有标注少对 3 题。保留原问句，最新开发为 4/7。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 提问对照](../practice/chart-vlm/prompt-v10.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+中文图表理解与视觉语言模型微调进行中。12 月 16 日混合任务 LoRA 通过开发 7/7，迁移 1/3。对同一批合成图另做像素复核，辅助成绩与模型成绩分别记录。[三点对照、像素核验与混合训练](../practice/chart-vlm/triangle-v11.md) · [当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 提问对照](../practice/chart-vlm/prompt-v10.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
 
 ## 已收尾的实践阶段
 
