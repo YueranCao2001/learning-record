@@ -1,0 +1,165 @@
+{
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "manifest_sha256": "4728b986eddf58c3a8ac28c605a78dc6d612979584af37b84e3aece5a912b0ee",
+ "trainer_sha256": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+ "seed": 608,
+ "training_cases": 16,
+ "steps": 16,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 8e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "supervised_tokens": 285,
+ "parameter_sha256_before": "b4a53e5b0fac7c49f91920f9f80a2ca9404e83c5dc5b38e5fb083fb5ca202245",
+ "parameter_sha256_after": "9a1e5d362b84c157a575cff674bb309265c3d186c10c25a2d88c60206ba73b3d",
+ "cuda_peak_allocated_bytes": 5231346176,
+ "cuda_peak_reserved_bytes": 5475663872,
+ "load_and_train_seconds": 8.761,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "9afa4b0f810b989af8c75ee227f6a578b7edf6561c58654b84be97e61305bde1"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "case_id": "point-v18-review-14",
+   "loss": 4.602282933774404e-05,
+   "gradient_norm_before_clip": 0.002913104835897684,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 2,
+   "case_id": "point-v18-review-16",
+   "loss": 0.009527800604701042,
+   "gradient_norm_before_clip": 0.37416744232177734,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 3,
+   "case_id": "point-v18-train-01-0",
+   "loss": 0.043349672108888626,
+   "gradient_norm_before_clip": 1.903791904449463,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 4,
+   "case_id": "point-v18-train-02-0",
+   "loss": 0.02641412429511547,
+   "gradient_norm_before_clip": 0.8708444237709045,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 5,
+   "case_id": "point-v18-train-01-1",
+   "loss": 0.01966148614883423,
+   "gradient_norm_before_clip": 0.5436722040176392,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 6,
+   "case_id": "point-v18-review-09",
+   "loss": 5.951522325631231e-05,
+   "gradient_norm_before_clip": 0.005102351773530245,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 7,
+   "case_id": "point-v18-train-18-0",
+   "loss": 0.07189582288265228,
+   "gradient_norm_before_clip": 2.618992328643799,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 8,
+   "case_id": "point-v18-train-16-1",
+   "loss": 0.07854697108268738,
+   "gradient_norm_before_clip": 2.8671271800994873,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 9,
+   "case_id": "point-v18-review-13",
+   "loss": 5.3414962167153135e-05,
+   "gradient_norm_before_clip": 0.005116060376167297,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 10,
+   "case_id": "point-v18-review-10",
+   "loss": 0.00023704531486146152,
+   "gradient_norm_before_clip": 0.037540968507528305,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 11,
+   "case_id": "point-v18-review-15",
+   "loss": 6.738406955264509e-05,
+   "gradient_norm_before_clip": 0.003815702861174941,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 12,
+   "case_id": "point-v18-train-18-1",
+   "loss": 0.044016025960445404,
+   "gradient_norm_before_clip": 1.9753572940826416,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 13,
+   "case_id": "point-v18-review-12",
+   "loss": 3.627801197580993e-05,
+   "gradient_norm_before_clip": 0.0016621217364445329,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 14,
+   "case_id": "point-v18-train-02-1",
+   "loss": 0.023385949432849884,
+   "gradient_norm_before_clip": 0.5386101007461548,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 15,
+   "case_id": "point-v18-review-11",
+   "loss": 5.181043525226414e-05,
+   "gradient_norm_before_clip": 0.006105213891714811,
+   "supervised_tokens": 17
+  },
+  {
+   "step": 16,
+   "case_id": "point-v18-train-16-0",
+   "loss": 0.05919790267944336,
+   "gradient_norm_before_clip": 1.512128233909607,
+   "supervised_tokens": 18
+  }
+ ],
+ "arm": "readback",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "b1de7fc1f60c377f35b8f3e65bb0b60c29a7002673a56bdb233583cea5397f7d"
+ },
+ "optimizer_restarted": true,
+ "plan": "7eccf870c04260124a67e7c11e6c9799340713be02ca6cc2bbed4cfe195f5933",
+ "wrapper": "ab913d89aa6f187f285b059f477d78e603a97cdaa314df03712b44535a887794",
+ "response": "multiline",
+ "target": "8c4c95279323b717b0616778ca31cf9b5a7d55b44c9789e4000f138ea192477d"
+}

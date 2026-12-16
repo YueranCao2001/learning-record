@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 16 日完成相邻差值配对训练、平移与条件分数复核。开发 5/7，未进入新迁移。[差值 9 和 10](../practice/chart-vlm/step-v17.md) · [标注与求差](../practice/chart-vlm/views-v16.md) · [双问与重复训练](../practice/chart-vlm/dual-v15.md) · [差 9 与差 10 的对照](../practice/chart-vlm/ratio-v14.md) · [训练起点与等权合并](../practice/chart-vlm/origin-v13.md) · [小差值训练比例对照](../practice/chart-vlm/density-v12.md) · [三点对照、像素核验与混合训练](../practice/chart-vlm/triangle-v11.md) · [当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 提问对照](../practice/chart-vlm/prompt-v10.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+中文图表理解与视觉语言模型微调进行中。12 月 16 日完成单点读数训练、整图平移与两组短训复查。开发 5/7，未进入新迁移。[单点读数与位置稳定性](../practice/chart-vlm/point-v18.md) · [差值 9 和 10](../practice/chart-vlm/step-v17.md) · [标注与求差](../practice/chart-vlm/views-v16.md) · [双问与重复训练](../practice/chart-vlm/dual-v15.md) · [差 9 与差 10 的对照](../practice/chart-vlm/ratio-v14.md) · [训练起点与等权合并](../practice/chart-vlm/origin-v13.md) · [小差值训练比例对照](../practice/chart-vlm/density-v12.md) · [三点对照、像素核验与混合训练](../practice/chart-vlm/triangle-v11.md) · [当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 提问对照](../practice/chart-vlm/prompt-v10.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
 
 ## 已收尾的实践阶段
 

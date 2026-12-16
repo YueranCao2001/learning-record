@@ -70,6 +70,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 [相邻差值配对与平移](../practice/chart-vlm/step-v17.md)让同一问句和样式对应两个不同的答案。无标注时三份权重都连续 24 次答 10，虽然答对一半，却没有一组随目标移动而正确改答。平移两个数保持差值不变，全标注时配对组答对 10/16，重复组答对 8/16。开发仍为 5/7。[逐题对照](../practice/chart-vlm/results/2026-12-16/step-v17/scores/steps.svg)
 
+[单点读数与位置稳定性](../practice/chart-vlm/point-v18.md)分别测试了两种变化。移动目标 1 个单位，单点训练比直接求差多 2 组把前后两个数都读准。保持数据不动，把整张图下移 8 像素，48 次读数有 28 次改答。新图中两点都读对的 5 张图里，3 张直接求差仍然出错。开发 5/7，补练未恢复格式。[逐题读数图](../practice/chart-vlm/results/2026-12-16/point-v18/scores/points.svg)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
