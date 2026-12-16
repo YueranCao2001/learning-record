@@ -13,7 +13,7 @@
 
 ## 当前实践主线
 
-中文图表理解与视觉语言模型微调进行中。12 月 16 日对照高点每次加一时的单点读数与直接差值。修正短差值样本后，24 条主回答不变，探针少对一道。开发通过 4/7。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+中文图表理解与视觉语言模型微调进行中。12 月 16 日分开复核读数与求差。给出真值后，v8 看图答对 38/48，去图保留同一题干答对 24/24。开发仍为 4/7。[当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
 
 ## 已收尾的实践阶段
 

@@ -52,6 +52,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 同日完成[半格相邻数值对照](../practice/chart-vlm/halfstep-v8.md)。正确序列为 9、10、11，模型若回答 8、9、10，两次变化方向和幅度都正确，却一题都没有答对。评估连续数值时应分别报告单题正确、变化幅度正确和整组正确。用两次单点读数做减法，还要单列误差抵消的情况。
 
+同日追加[看图、给真值与无图对照](../practice/chart-vlm/operand-v9.md)。v8 有 31 道题分开问时能读对两个点，直接问差值仍错 16 道。改成两次读数后用程序相减，有标注图多对 11 道，无标注图少对 2 道。比较两种调用方式时，记录各组改对和改错的题，并明确测量额外请求的代价。[逐题矩阵](../practice/chart-vlm/results/2026-12-16/operand-v9/scores/matrix.svg)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
