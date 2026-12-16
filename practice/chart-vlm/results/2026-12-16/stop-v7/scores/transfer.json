@@ -1,0 +1,3464 @@
+{
+ "scope": "Development replication only. Do not use as release evidence.",
+ "plan": "12e0af810adb59e1c0fd43378b9bfa64eee5c8ebbca47b9f21564eeabedbb467",
+ "manifest": "70541b64388fd54ad926af444d4ac47224fb993b8f0fd30a255da7ed764c73df",
+ "candidate": "full",
+ "adapters": {
+  "full": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "f3229d4bb6be74f4828986d8d00b177fc23da843fb163f18b01398070f3c52ed"
+  },
+  "rehearsed": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "b2405ff1b970495f1dd629d94a1a861d11c0d6a610cf0578964cfb5fa3eb22a9"
+  }
+ },
+ "dev_pass": true,
+ "evidence": {
+  "base": {
+   "predictions": "0b78e17191ec564582f81be77c94636b0dd0d5a5b003b647452c718ad2c7b668",
+   "receipt": "b2029660e56c0b280c8e1370e9e39ab1295fa29d46027584b8056307ae5bb27c"
+  },
+  "full": {
+   "predictions": "3986da3723b1db3532d5b036e84e4a0fffde197c980b517ec6451f63e218bac3",
+   "receipt": "bf551d38d129b84c7eae2a0a16cd622ea1180535854864ee5c1f4a5022418693"
+  },
+  "rehearsed": {
+   "predictions": "a8bce695c4a055f4f986a509f0c1b2673fdd1dd8212d9056758f3ab735ea1ef1",
+   "receipt": "056f3160b33822dac2c58333256606afa198e7f9b62d738519b0f01dfaa7a93c"
+  }
+ },
+ "metrics": {
+  "base": {
+   "all": {
+    "difference": {
+     "total": 48,
+     "strict": 26,
+     "answer": 26,
+     "unit": 48,
+     "raw": 0,
+     "both_read_exact": 33,
+     "direct_wrong_both_read_exact": 13,
+     "program_correct": 37,
+     "cancellation": 4,
+     "joint": 20
+    },
+    "probes": {
+     "total": 96,
+     "strict": 73,
+     "answer": 73,
+     "unit": 96,
+     "raw": 0
+    },
+    "axis": {
+     "total": 24,
+     "strict": 11,
+     "answer": 11,
+     "unit": 24,
+     "raw": 0,
+     "both_read_exact": 9,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 13,
+     "cancellation": 4,
+     "joint": 5
+    },
+    "axis_probes": {
+     "total": 48,
+     "strict": 25,
+     "answer": 25,
+     "unit": 48,
+     "raw": 0
+    },
+    "axis_short": {
+     "total": 8,
+     "strict": 0,
+     "answer": 0,
+     "unit": 8,
+     "raw": 0,
+     "both_read_exact": 0,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 0,
+     "cancellation": 0,
+     "joint": 0
+    },
+    "axis_equal": {
+     "total": 8,
+     "strict": 6,
+     "answer": 6,
+     "unit": 8,
+     "raw": 0,
+     "both_read_exact": 5,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 7,
+     "cancellation": 2,
+     "joint": 4
+    },
+    "axis_long": {
+     "total": 8,
+     "strict": 5,
+     "answer": 5,
+     "unit": 8,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 6,
+     "cancellation": 2,
+     "joint": 1
+    },
+    "axis_bar": {
+     "total": 12,
+     "strict": 5,
+     "answer": 5,
+     "unit": 12,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 6,
+     "cancellation": 2,
+     "joint": 2
+    },
+    "axis_line": {
+     "total": 12,
+     "strict": 6,
+     "answer": 6,
+     "unit": 12,
+     "raw": 0,
+     "both_read_exact": 5,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 7,
+     "cancellation": 2,
+     "joint": 3
+    },
+    "labels": {
+     "total": 24,
+     "strict": 15,
+     "answer": 15,
+     "unit": 24,
+     "raw": 0,
+     "both_read_exact": 24,
+     "direct_wrong_both_read_exact": 9,
+     "program_correct": 24,
+     "cancellation": 0,
+     "joint": 15
+    },
+    "labels_probes": {
+     "total": 48,
+     "strict": 48,
+     "answer": 48,
+     "unit": 48,
+     "raw": 0
+    },
+    "labels_short": {
+     "total": 8,
+     "strict": 3,
+     "answer": 3,
+     "unit": 8,
+     "raw": 0,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 5,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels_equal": {
+     "total": 8,
+     "strict": 6,
+     "answer": 6,
+     "unit": 8,
+     "raw": 0,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "labels_long": {
+     "total": 8,
+     "strict": 6,
+     "answer": 6,
+     "unit": 8,
+     "raw": 0,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "labels_bar": {
+     "total": 12,
+     "strict": 9,
+     "answer": 9,
+     "unit": 12,
+     "raw": 0,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 9
+    },
+    "labels_line": {
+     "total": 12,
+     "strict": 6,
+     "answer": 6,
+     "unit": 12,
+     "raw": 0,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 6,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "annotation_pairs": {
+     "total": 24,
+     "both_correct": 7
+    }
+   },
+   "on": {
+    "difference": {
+     "total": 24,
+     "strict": 13,
+     "answer": 13,
+     "unit": 24,
+     "raw": 0,
+     "both_read_exact": 19,
+     "direct_wrong_both_read_exact": 7,
+     "program_correct": 19,
+     "cancellation": 0,
+     "joint": 12
+    },
+    "probes": {
+     "total": 48,
+     "strict": 43,
+     "answer": 43,
+     "unit": 48,
+     "raw": 0
+    },
+    "axis": {
+     "total": 12,
+     "strict": 5,
+     "answer": 5,
+     "unit": 12,
+     "raw": 0,
+     "both_read_exact": 7,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 7,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "axis_probes": {
+     "total": 24,
+     "strict": 19,
+     "answer": 19,
+     "unit": 24,
+     "raw": 0
+    },
+    "axis_short": {
+     "total": 4,
+     "strict": 0,
+     "answer": 0,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 0,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 0,
+     "cancellation": 0,
+     "joint": 0
+    },
+    "axis_equal": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "axis_long": {
+     "total": 4,
+     "strict": 2,
+     "answer": 2,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 3,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 3,
+     "cancellation": 0,
+     "joint": 1
+    },
+    "axis_bar": {
+     "total": 6,
+     "strict": 2,
+     "answer": 2,
+     "unit": 6,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "axis_line": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 0,
+     "both_read_exact": 3,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 3,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "labels": {
+     "total": 12,
+     "strict": 8,
+     "answer": 8,
+     "unit": 12,
+     "raw": 0,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 8
+    },
+    "labels_probes": {
+     "total": 24,
+     "strict": 24,
+     "answer": 24,
+     "unit": 24,
+     "raw": 0
+    },
+    "labels_short": {
+     "total": 4,
+     "strict": 2,
+     "answer": 2,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "labels_equal": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels_long": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels_bar": {
+     "total": 6,
+     "strict": 5,
+     "answer": 5,
+     "unit": 6,
+     "raw": 0,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 5
+    },
+    "labels_line": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 0,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "annotation_pairs": {
+     "total": 12,
+     "both_correct": 3
+    }
+   },
+   "off": {
+    "difference": {
+     "total": 24,
+     "strict": 13,
+     "answer": 13,
+     "unit": 24,
+     "raw": 0,
+     "both_read_exact": 14,
+     "direct_wrong_both_read_exact": 6,
+     "program_correct": 18,
+     "cancellation": 4,
+     "joint": 8
+    },
+    "probes": {
+     "total": 48,
+     "strict": 30,
+     "answer": 30,
+     "unit": 48,
+     "raw": 0
+    },
+    "axis": {
+     "total": 12,
+     "strict": 6,
+     "answer": 6,
+     "unit": 12,
+     "raw": 0,
+     "both_read_exact": 2,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 6,
+     "cancellation": 4,
+     "joint": 1
+    },
+    "axis_probes": {
+     "total": 24,
+     "strict": 6,
+     "answer": 6,
+     "unit": 24,
+     "raw": 0
+    },
+    "axis_short": {
+     "total": 4,
+     "strict": 0,
+     "answer": 0,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 0,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 0,
+     "cancellation": 0,
+     "joint": 0
+    },
+    "axis_equal": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 1,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 3,
+     "cancellation": 2,
+     "joint": 1
+    },
+    "axis_long": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 1,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 3,
+     "cancellation": 2,
+     "joint": 0
+    },
+    "axis_bar": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 0,
+     "both_read_exact": 0,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 2,
+     "cancellation": 2,
+     "joint": 0
+    },
+    "axis_line": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 0,
+     "both_read_exact": 2,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 2,
+     "joint": 1
+    },
+    "labels": {
+     "total": 12,
+     "strict": 7,
+     "answer": 7,
+     "unit": 12,
+     "raw": 0,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 5,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 7
+    },
+    "labels_probes": {
+     "total": 24,
+     "strict": 24,
+     "answer": 24,
+     "unit": 24,
+     "raw": 0
+    },
+    "labels_short": {
+     "total": 4,
+     "strict": 1,
+     "answer": 1,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 1
+    },
+    "labels_equal": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels_long": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels_bar": {
+     "total": 6,
+     "strict": 4,
+     "answer": 4,
+     "unit": 6,
+     "raw": 0,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "labels_line": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 0,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "annotation_pairs": {
+     "total": 12,
+     "both_correct": 4
+    }
+   }
+  },
+  "full": {
+   "all": {
+    "difference": {
+     "total": 48,
+     "strict": 26,
+     "answer": 26,
+     "unit": 48,
+     "raw": 26,
+     "both_read_exact": 38,
+     "direct_wrong_both_read_exact": 17,
+     "program_correct": 42,
+     "cancellation": 4,
+     "joint": 21
+    },
+    "probes": {
+     "total": 96,
+     "strict": 80,
+     "answer": 80,
+     "unit": 96,
+     "raw": 80
+    },
+    "axis": {
+     "total": 24,
+     "strict": 13,
+     "answer": 13,
+     "unit": 24,
+     "raw": 13,
+     "both_read_exact": 14,
+     "direct_wrong_both_read_exact": 6,
+     "program_correct": 18,
+     "cancellation": 4,
+     "joint": 8
+    },
+    "axis_probes": {
+     "total": 48,
+     "strict": 32,
+     "answer": 32,
+     "unit": 48,
+     "raw": 32
+    },
+    "axis_short": {
+     "total": 8,
+     "strict": 1,
+     "answer": 1,
+     "unit": 8,
+     "raw": 1,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 5,
+     "cancellation": 1,
+     "joint": 1
+    },
+    "axis_equal": {
+     "total": 8,
+     "strict": 6,
+     "answer": 6,
+     "unit": 8,
+     "raw": 6,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 8,
+     "cancellation": 2,
+     "joint": 4
+    },
+    "axis_long": {
+     "total": 8,
+     "strict": 6,
+     "answer": 6,
+     "unit": 8,
+     "raw": 6,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 5,
+     "cancellation": 1,
+     "joint": 3
+    },
+    "axis_bar": {
+     "total": 12,
+     "strict": 6,
+     "answer": 6,
+     "unit": 12,
+     "raw": 6,
+     "both_read_exact": 7,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 9,
+     "cancellation": 2,
+     "joint": 3
+    },
+    "axis_line": {
+     "total": 12,
+     "strict": 7,
+     "answer": 7,
+     "unit": 12,
+     "raw": 7,
+     "both_read_exact": 7,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 9,
+     "cancellation": 2,
+     "joint": 5
+    },
+    "labels": {
+     "total": 24,
+     "strict": 13,
+     "answer": 13,
+     "unit": 24,
+     "raw": 13,
+     "both_read_exact": 24,
+     "direct_wrong_both_read_exact": 11,
+     "program_correct": 24,
+     "cancellation": 0,
+     "joint": 13
+    },
+    "labels_probes": {
+     "total": 48,
+     "strict": 48,
+     "answer": 48,
+     "unit": 48,
+     "raw": 48
+    },
+    "labels_short": {
+     "total": 8,
+     "strict": 1,
+     "answer": 1,
+     "unit": 8,
+     "raw": 1,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 7,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 1
+    },
+    "labels_equal": {
+     "total": 8,
+     "strict": 5,
+     "answer": 5,
+     "unit": 8,
+     "raw": 5,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 5
+    },
+    "labels_long": {
+     "total": 8,
+     "strict": 7,
+     "answer": 7,
+     "unit": 8,
+     "raw": 7,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 7
+    },
+    "labels_bar": {
+     "total": 12,
+     "strict": 7,
+     "answer": 7,
+     "unit": 12,
+     "raw": 7,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 5,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 7
+    },
+    "labels_line": {
+     "total": 12,
+     "strict": 6,
+     "answer": 6,
+     "unit": 12,
+     "raw": 6,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 6,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "annotation_pairs": {
+     "total": 24,
+     "both_correct": 9
+    }
+   },
+   "on": {
+    "difference": {
+     "total": 24,
+     "strict": 14,
+     "answer": 14,
+     "unit": 24,
+     "raw": 14,
+     "both_read_exact": 23,
+     "direct_wrong_both_read_exact": 10,
+     "program_correct": 23,
+     "cancellation": 0,
+     "joint": 13
+    },
+    "probes": {
+     "total": 48,
+     "strict": 47,
+     "answer": 47,
+     "unit": 48,
+     "raw": 47
+    },
+    "axis": {
+     "total": 12,
+     "strict": 7,
+     "answer": 7,
+     "unit": 12,
+     "raw": 7,
+     "both_read_exact": 11,
+     "direct_wrong_both_read_exact": 5,
+     "program_correct": 11,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "axis_probes": {
+     "total": 24,
+     "strict": 23,
+     "answer": 23,
+     "unit": 24,
+     "raw": 23
+    },
+    "axis_short": {
+     "total": 4,
+     "strict": 1,
+     "answer": 1,
+     "unit": 4,
+     "raw": 1,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 1
+    },
+    "axis_equal": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "axis_long": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 3,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 3,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "axis_bar": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 3,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "axis_line": {
+     "total": 6,
+     "strict": 4,
+     "answer": 4,
+     "unit": 6,
+     "raw": 4,
+     "both_read_exact": 5,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 5,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels": {
+     "total": 12,
+     "strict": 7,
+     "answer": 7,
+     "unit": 12,
+     "raw": 7,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 5,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 7
+    },
+    "labels_probes": {
+     "total": 24,
+     "strict": 24,
+     "answer": 24,
+     "unit": 24,
+     "raw": 24
+    },
+    "labels_short": {
+     "total": 4,
+     "strict": 1,
+     "answer": 1,
+     "unit": 4,
+     "raw": 1,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 1
+    },
+    "labels_equal": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels_long": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels_bar": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 3,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels_line": {
+     "total": 6,
+     "strict": 4,
+     "answer": 4,
+     "unit": 6,
+     "raw": 4,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "annotation_pairs": {
+     "total": 12,
+     "both_correct": 5
+    }
+   },
+   "off": {
+    "difference": {
+     "total": 24,
+     "strict": 12,
+     "answer": 12,
+     "unit": 24,
+     "raw": 12,
+     "both_read_exact": 15,
+     "direct_wrong_both_read_exact": 7,
+     "program_correct": 19,
+     "cancellation": 4,
+     "joint": 8
+    },
+    "probes": {
+     "total": 48,
+     "strict": 33,
+     "answer": 33,
+     "unit": 48,
+     "raw": 33
+    },
+    "axis": {
+     "total": 12,
+     "strict": 6,
+     "answer": 6,
+     "unit": 12,
+     "raw": 6,
+     "both_read_exact": 3,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 7,
+     "cancellation": 4,
+     "joint": 2
+    },
+    "axis_probes": {
+     "total": 24,
+     "strict": 9,
+     "answer": 9,
+     "unit": 24,
+     "raw": 9
+    },
+    "axis_short": {
+     "total": 4,
+     "strict": 0,
+     "answer": 0,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 0,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 1,
+     "cancellation": 1,
+     "joint": 0
+    },
+    "axis_equal": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 2,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 2,
+     "joint": 1
+    },
+    "axis_long": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 1,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 2,
+     "cancellation": 1,
+     "joint": 1
+    },
+    "axis_bar": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 3,
+     "both_read_exact": 1,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 3,
+     "cancellation": 2,
+     "joint": 0
+    },
+    "axis_line": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 3,
+     "both_read_exact": 2,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 4,
+     "cancellation": 2,
+     "joint": 2
+    },
+    "labels": {
+     "total": 12,
+     "strict": 6,
+     "answer": 6,
+     "unit": 12,
+     "raw": 6,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 6,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "labels_probes": {
+     "total": 24,
+     "strict": 24,
+     "answer": 24,
+     "unit": 24,
+     "raw": 24
+    },
+    "labels_short": {
+     "total": 4,
+     "strict": 0,
+     "answer": 0,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 0
+    },
+    "labels_equal": {
+     "total": 4,
+     "strict": 2,
+     "answer": 2,
+     "unit": 4,
+     "raw": 2,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "labels_long": {
+     "total": 4,
+     "strict": 4,
+     "answer": 4,
+     "unit": 4,
+     "raw": 4,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "labels_bar": {
+     "total": 6,
+     "strict": 4,
+     "answer": 4,
+     "unit": 6,
+     "raw": 4,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "labels_line": {
+     "total": 6,
+     "strict": 2,
+     "answer": 2,
+     "unit": 6,
+     "raw": 2,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "annotation_pairs": {
+     "total": 12,
+     "both_correct": 4
+    }
+   }
+  },
+  "rehearsed": {
+   "all": {
+    "difference": {
+     "total": 48,
+     "strict": 30,
+     "answer": 30,
+     "unit": 48,
+     "raw": 30,
+     "both_read_exact": 39,
+     "direct_wrong_both_read_exact": 15,
+     "program_correct": 42,
+     "cancellation": 3,
+     "joint": 24
+    },
+    "probes": {
+     "total": 96,
+     "strict": 82,
+     "answer": 82,
+     "unit": 96,
+     "raw": 82
+    },
+    "axis": {
+     "total": 24,
+     "strict": 15,
+     "answer": 15,
+     "unit": 24,
+     "raw": 15,
+     "both_read_exact": 15,
+     "direct_wrong_both_read_exact": 6,
+     "program_correct": 18,
+     "cancellation": 3,
+     "joint": 9
+    },
+    "axis_probes": {
+     "total": 48,
+     "strict": 34,
+     "answer": 34,
+     "unit": 48,
+     "raw": 34
+    },
+    "axis_short": {
+     "total": 8,
+     "strict": 2,
+     "answer": 2,
+     "unit": 8,
+     "raw": 2,
+     "both_read_exact": 5,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 6,
+     "cancellation": 1,
+     "joint": 1
+    },
+    "axis_equal": {
+     "total": 8,
+     "strict": 7,
+     "answer": 7,
+     "unit": 8,
+     "raw": 7,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 7,
+     "cancellation": 1,
+     "joint": 5
+    },
+    "axis_long": {
+     "total": 8,
+     "strict": 6,
+     "answer": 6,
+     "unit": 8,
+     "raw": 6,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 5,
+     "cancellation": 1,
+     "joint": 3
+    },
+    "axis_bar": {
+     "total": 12,
+     "strict": 8,
+     "answer": 8,
+     "unit": 12,
+     "raw": 8,
+     "both_read_exact": 7,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 9,
+     "cancellation": 2,
+     "joint": 4
+    },
+    "axis_line": {
+     "total": 12,
+     "strict": 7,
+     "answer": 7,
+     "unit": 12,
+     "raw": 7,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 9,
+     "cancellation": 1,
+     "joint": 5
+    },
+    "labels": {
+     "total": 24,
+     "strict": 15,
+     "answer": 15,
+     "unit": 24,
+     "raw": 15,
+     "both_read_exact": 24,
+     "direct_wrong_both_read_exact": 9,
+     "program_correct": 24,
+     "cancellation": 0,
+     "joint": 15
+    },
+    "labels_probes": {
+     "total": 48,
+     "strict": 48,
+     "answer": 48,
+     "unit": 48,
+     "raw": 48
+    },
+    "labels_short": {
+     "total": 8,
+     "strict": 1,
+     "answer": 1,
+     "unit": 8,
+     "raw": 1,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 7,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 1
+    },
+    "labels_equal": {
+     "total": 8,
+     "strict": 6,
+     "answer": 6,
+     "unit": 8,
+     "raw": 6,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "labels_long": {
+     "total": 8,
+     "strict": 8,
+     "answer": 8,
+     "unit": 8,
+     "raw": 8,
+     "both_read_exact": 8,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 8,
+     "cancellation": 0,
+     "joint": 8
+    },
+    "labels_bar": {
+     "total": 12,
+     "strict": 8,
+     "answer": 8,
+     "unit": 12,
+     "raw": 8,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 8
+    },
+    "labels_line": {
+     "total": 12,
+     "strict": 7,
+     "answer": 7,
+     "unit": 12,
+     "raw": 7,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 5,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 7
+    },
+    "annotation_pairs": {
+     "total": 24,
+     "both_correct": 12
+    }
+   },
+   "on": {
+    "difference": {
+     "total": 24,
+     "strict": 16,
+     "answer": 16,
+     "unit": 24,
+     "raw": 16,
+     "both_read_exact": 23,
+     "direct_wrong_both_read_exact": 8,
+     "program_correct": 23,
+     "cancellation": 0,
+     "joint": 15
+    },
+    "probes": {
+     "total": 48,
+     "strict": 47,
+     "answer": 47,
+     "unit": 48,
+     "raw": 47
+    },
+    "axis": {
+     "total": 12,
+     "strict": 7,
+     "answer": 7,
+     "unit": 12,
+     "raw": 7,
+     "both_read_exact": 11,
+     "direct_wrong_both_read_exact": 5,
+     "program_correct": 11,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "axis_probes": {
+     "total": 24,
+     "strict": 23,
+     "answer": 23,
+     "unit": 24,
+     "raw": 23
+    },
+    "axis_short": {
+     "total": 4,
+     "strict": 1,
+     "answer": 1,
+     "unit": 4,
+     "raw": 1,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 1
+    },
+    "axis_equal": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "axis_long": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 3,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 3,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "axis_bar": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 3,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "axis_line": {
+     "total": 6,
+     "strict": 4,
+     "answer": 4,
+     "unit": 6,
+     "raw": 4,
+     "both_read_exact": 5,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 5,
+     "cancellation": 0,
+     "joint": 3
+    },
+    "labels": {
+     "total": 12,
+     "strict": 9,
+     "answer": 9,
+     "unit": 12,
+     "raw": 9,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 9
+    },
+    "labels_probes": {
+     "total": 24,
+     "strict": 24,
+     "answer": 24,
+     "unit": 24,
+     "raw": 24
+    },
+    "labels_short": {
+     "total": 4,
+     "strict": 1,
+     "answer": 1,
+     "unit": 4,
+     "raw": 1,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 3,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 1
+    },
+    "labels_equal": {
+     "total": 4,
+     "strict": 4,
+     "answer": 4,
+     "unit": 4,
+     "raw": 4,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "labels_long": {
+     "total": 4,
+     "strict": 4,
+     "answer": 4,
+     "unit": 4,
+     "raw": 4,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "labels_bar": {
+     "total": 6,
+     "strict": 4,
+     "answer": 4,
+     "unit": 6,
+     "raw": 4,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "labels_line": {
+     "total": 6,
+     "strict": 5,
+     "answer": 5,
+     "unit": 6,
+     "raw": 5,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 5
+    },
+    "annotation_pairs": {
+     "total": 12,
+     "both_correct": 7
+    }
+   },
+   "off": {
+    "difference": {
+     "total": 24,
+     "strict": 14,
+     "answer": 14,
+     "unit": 24,
+     "raw": 14,
+     "both_read_exact": 16,
+     "direct_wrong_both_read_exact": 7,
+     "program_correct": 19,
+     "cancellation": 3,
+     "joint": 9
+    },
+    "probes": {
+     "total": 48,
+     "strict": 35,
+     "answer": 35,
+     "unit": 48,
+     "raw": 35
+    },
+    "axis": {
+     "total": 12,
+     "strict": 8,
+     "answer": 8,
+     "unit": 12,
+     "raw": 8,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 7,
+     "cancellation": 3,
+     "joint": 3
+    },
+    "axis_probes": {
+     "total": 24,
+     "strict": 11,
+     "answer": 11,
+     "unit": 24,
+     "raw": 11
+    },
+    "axis_short": {
+     "total": 4,
+     "strict": 1,
+     "answer": 1,
+     "unit": 4,
+     "raw": 1,
+     "both_read_exact": 1,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 2,
+     "cancellation": 1,
+     "joint": 0
+    },
+    "axis_equal": {
+     "total": 4,
+     "strict": 4,
+     "answer": 4,
+     "unit": 4,
+     "raw": 4,
+     "both_read_exact": 2,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 3,
+     "cancellation": 1,
+     "joint": 2
+    },
+    "axis_long": {
+     "total": 4,
+     "strict": 3,
+     "answer": 3,
+     "unit": 4,
+     "raw": 3,
+     "both_read_exact": 1,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 2,
+     "cancellation": 1,
+     "joint": 1
+    },
+    "axis_bar": {
+     "total": 6,
+     "strict": 5,
+     "answer": 5,
+     "unit": 6,
+     "raw": 5,
+     "both_read_exact": 1,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 3,
+     "cancellation": 2,
+     "joint": 1
+    },
+    "axis_line": {
+     "total": 6,
+     "strict": 3,
+     "answer": 3,
+     "unit": 6,
+     "raw": 3,
+     "both_read_exact": 3,
+     "direct_wrong_both_read_exact": 1,
+     "program_correct": 4,
+     "cancellation": 1,
+     "joint": 2
+    },
+    "labels": {
+     "total": 12,
+     "strict": 6,
+     "answer": 6,
+     "unit": 12,
+     "raw": 6,
+     "both_read_exact": 12,
+     "direct_wrong_both_read_exact": 6,
+     "program_correct": 12,
+     "cancellation": 0,
+     "joint": 6
+    },
+    "labels_probes": {
+     "total": 24,
+     "strict": 24,
+     "answer": 24,
+     "unit": 24,
+     "raw": 24
+    },
+    "labels_short": {
+     "total": 4,
+     "strict": 0,
+     "answer": 0,
+     "unit": 4,
+     "raw": 0,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 0
+    },
+    "labels_equal": {
+     "total": 4,
+     "strict": 2,
+     "answer": 2,
+     "unit": 4,
+     "raw": 2,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "labels_long": {
+     "total": 4,
+     "strict": 4,
+     "answer": 4,
+     "unit": 4,
+     "raw": 4,
+     "both_read_exact": 4,
+     "direct_wrong_both_read_exact": 0,
+     "program_correct": 4,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "labels_bar": {
+     "total": 6,
+     "strict": 4,
+     "answer": 4,
+     "unit": 6,
+     "raw": 4,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 2,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 4
+    },
+    "labels_line": {
+     "total": 6,
+     "strict": 2,
+     "answer": 2,
+     "unit": 6,
+     "raw": 2,
+     "both_read_exact": 6,
+     "direct_wrong_both_read_exact": 4,
+     "program_correct": 6,
+     "cancellation": 0,
+     "joint": 2
+    },
+    "annotation_pairs": {
+     "total": 12,
+     "both_correct": 5
+    }
+   }
+  }
+ },
+ "changes": {
+  "base_to_full": {
+   "difference": {
+    "gains": 7,
+    "losses": 7,
+    "changes": [
+     {
+      "case_id": "stop-v7-on-01-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 7,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-01-b",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 6,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-03-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 25,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 30,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-03-b",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 30,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 29,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-04-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-04-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 45,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-05-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 8,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 10,
+       "observed_unit": "张",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-06-a",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 80,
+       "observed_unit": "张",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 90,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-07-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 18,
+       "observed_unit": "人",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 20,
+       "observed_unit": "人",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-08-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-08-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-09-a",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 10,
+       "observed_unit": "件",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-11-b",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 62,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 60,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-12-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 9,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 3,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-b",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 2,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-03-b",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 38,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 40,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-04-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-04-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 23,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-05-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 7,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-07-a",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 20,
+       "observed_unit": "人",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 23,
+       "observed_unit": "人",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-08-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-08-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-09-b",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 10,
+       "observed_unit": "件",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-11-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 30,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 40,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-12-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-12-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 28,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     }
+    ],
+    "unchanged": 21,
+    "by_gap": {
+     "short": {
+      "gain": 1,
+      "loss": 2,
+      "other": 12
+     },
+     "equal": {
+      "gain": 1,
+      "loss": 2,
+      "other": 1
+     },
+     "long": {
+      "gain": 5,
+      "loss": 3,
+      "other": 0
+     }
+    }
+   },
+   "probes": {
+    "gains": 7,
+    "losses": 0,
+    "changes": [
+     {
+      "case_id": "stop-v7-on-01-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 35,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 36,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-04-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 48,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 45,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-08-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 25,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 23,
+       "observed_unit": "件",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-11-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 43,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 42,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-12-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 60,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 59,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 21,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 20,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 20,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 19,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-03-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 55,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 54,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-04-a-high",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 95,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 93,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-05-a-low",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 27,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 26,
+       "observed_unit": "张",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-06-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 97,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 96,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-08-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 77,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 75,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     }
+    ],
+    "unchanged": 84,
+    "by_gap": {
+     "short": {
+      "gain": 5,
+      "loss": 0,
+      "other": 3
+     },
+     "equal": {
+      "gain": 1,
+      "loss": 0,
+      "other": 0
+     },
+     "long": {
+      "gain": 1,
+      "loss": 0,
+      "other": 2
+     }
+    }
+   }
+  },
+  "base_to_rehearsed": {
+   "difference": {
+    "gains": 10,
+    "losses": 6,
+    "changes": [
+     {
+      "case_id": "stop-v7-on-01-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 7,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-01-b",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 6,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-03-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 25,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 30,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-04-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-04-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 45,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-05-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 8,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 10,
+       "observed_unit": "张",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-06-a",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 80,
+       "observed_unit": "张",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 90,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-07-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 18,
+       "observed_unit": "人",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 20,
+       "observed_unit": "人",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-08-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-08-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-09-a",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 10,
+       "observed_unit": "件",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-10-b",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 29,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 20,
+       "observed_unit": "件",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-11-b",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 62,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 60,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-12-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 9,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 3,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 2,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-b",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 2,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-03-b",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 38,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 40,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-04-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-04-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 23,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-05-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 7,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 10,
+       "observed_unit": "张",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-07-a",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 20,
+       "observed_unit": "人",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 23,
+       "observed_unit": "人",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-08-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-08-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 5,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-09-b",
+      "kind": "loss",
+      "before": {
+       "status": "correct",
+       "observed": 10,
+       "observed_unit": "件",
+       "answer_correct": true,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-11-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 30,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 40,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-12-a",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 10,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-12-b",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 28,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     }
+    ],
+    "unchanged": 21,
+    "by_gap": {
+     "short": {
+      "gain": 2,
+      "loss": 2,
+      "other": 11
+     },
+     "equal": {
+      "gain": 3,
+      "loss": 2,
+      "other": 0
+     },
+     "long": {
+      "gain": 5,
+      "loss": 2,
+      "other": 0
+     }
+    }
+   },
+   "probes": {
+    "gains": 9,
+    "losses": 0,
+    "changes": [
+     {
+      "case_id": "stop-v7-on-01-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 35,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 36,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-04-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 48,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 45,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-08-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 25,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 23,
+       "observed_unit": "件",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-11-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 43,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 42,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-12-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 60,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 59,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 21,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 20,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 20,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 19,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-03-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 55,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 54,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-04-a-high",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 95,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 93,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-05-a-low",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 27,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 26,
+       "observed_unit": "张",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-06-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 97,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 96,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-08-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 77,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 75,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-10-a-high",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 150,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 148,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-10-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 130,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 135,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-12-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 70,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 72,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-12-a-low",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 65,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 64,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     }
+    ],
+    "unchanged": 80,
+    "by_gap": {
+     "short": {
+      "gain": 7,
+      "loss": 0,
+      "other": 3
+     },
+     "equal": {
+      "gain": 1,
+      "loss": 0,
+      "other": 2
+     },
+     "long": {
+      "gain": 1,
+      "loss": 0,
+      "other": 2
+     }
+    }
+   }
+  },
+  "full_to_rehearsed": {
+   "difference": {
+    "gains": 4,
+    "losses": 0,
+    "changes": [
+     {
+      "case_id": "stop-v7-on-03-b",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 29,
+       "observed_unit": "份",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 30,
+       "observed_unit": "份",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-on-10-b",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 29,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 20,
+       "observed_unit": "件",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-01-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 4,
+       "observed_unit": "个",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 2,
+       "observed_unit": "个",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-05-a",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 9,
+       "observed_unit": "张",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 10,
+       "observed_unit": "张",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     }
+    ],
+    "unchanged": 44,
+    "by_gap": {
+     "short": {
+      "gain": 1,
+      "loss": 0,
+      "other": 0
+     },
+     "equal": {
+      "gain": 2,
+      "loss": 0,
+      "other": 0
+     },
+     "long": {
+      "gain": 1,
+      "loss": 0,
+      "other": 0
+     }
+    }
+   },
+   "probes": {
+    "gains": 2,
+    "losses": 0,
+    "changes": [
+     {
+      "case_id": "stop-v7-off-10-a-high",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 150,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 148,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-10-a-low",
+      "kind": "other",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 130,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "wrong_numeric",
+       "observed": 135,
+       "observed_unit": "件",
+       "answer_correct": false,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-12-a-high",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 70,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 72,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     },
+     {
+      "case_id": "stop-v7-off-12-a-low",
+      "kind": "gain",
+      "before": {
+       "status": "wrong_numeric",
+       "observed": 65,
+       "observed_unit": "盒",
+       "answer_correct": false,
+       "unit_correct": true
+      },
+      "after": {
+       "status": "correct",
+       "observed": 64,
+       "observed_unit": "盒",
+       "answer_correct": true,
+       "unit_correct": true
+      }
+     }
+    ],
+    "unchanged": 92,
+    "by_gap": {
+     "short": {
+      "gain": 2,
+      "loss": 0,
+      "other": 0
+     },
+     "equal": {
+      "gain": 0,
+      "loss": 0,
+      "other": 2
+     },
+     "long": {
+      "gain": 0,
+      "loss": 0,
+      "other": 0
+     }
+    }
+   }
+  }
+ },
+ "transfer_checks": {
+  "axis": true,
+  "labels": false,
+  "probes": true
+ },
+ "may_check_regression": false
+}
