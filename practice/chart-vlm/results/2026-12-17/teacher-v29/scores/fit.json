@@ -1,0 +1,262 @@
+{
+ "scope": "Training set only. No selection or release decision.",
+ "definitions": "Fixed: formatted direct integer and unit. Error is observed minus expected. First digit includes a sign mismatch. Later includes length changes with the same first digit. Online: pre-update step means, gradients before clipping at 1. Cosine distance is measured only on eligible examples. Paired delta is align minus plain on the same step.",
+ "script": "faf6efe196dcef0114fb9fc669d64114a1441d95b643c92ba1ceb727e951f7b2",
+ "manifest": "e5b9acf1b77375405403657195a0af1812c787b6a8bb2394b2c45749b49760bc",
+ "dev": "5a505a8f5aac853aa545ec80232b984db0ba41f580b704516a16fb2cdb973379",
+ "screen": "0c4de773f5d0a389c4119a1439fcdc04491cb0b58cbdda75c0498d91e336486e",
+ "receipts": {
+  "plain": "1c0d8f67b6603a93e9fe8c2fe8f9f476c44f881586d83372fa12196ed4a5bef6",
+  "align": "d597bc6c6fb538e0b38b8f811adc76fe985a5839b0f7164c69eb9fa6cee1ffde"
+ },
+ "runs": {
+  "parent": {
+   "receipt": "3e2c06c2e92de3ab2a5a3d3c4d29d81892fc74bf3962a20518e1c4aee7c8ce2d",
+   "predictions": "21e79100fd7086b7bfd4e9598838edd2ffc3717b916812ed9a61343dff4231e8",
+   "n": 48
+  },
+  "plain": {
+   "receipt": "9e70d31bf0ee2dcb72f4e82a59ba702d9a30d8b486c540a5098830af9dfd402c",
+   "predictions": "13c6a655a456aa5fe0e2510221957d1226f29581d950ef8577df410525e42620",
+   "n": 48
+  },
+  "align": {
+   "receipt": "09db40f8c26c6cc7475c4974529d9bf1987a2c6185b34bec82a2feac1156e3df",
+   "predictions": "114ab8fbc9c668a54ec53c82546ac4a8ed0cde81ec01ab48c28fcc5f7aba1b88",
+   "n": 48
+  }
+ },
+ "fixed": {
+  "n": 48,
+  "models": {
+   "parent": {
+    "correct": 27,
+    "first_digit": 12,
+    "later_digit": 9,
+    "invalid_or_wrong_unit": 0,
+    "signed_error": {
+     "-20": 12,
+     "-10": 9,
+     "0": 27
+    }
+   },
+   "plain": {
+    "correct": 31,
+    "first_digit": 11,
+    "later_digit": 6,
+    "invalid_or_wrong_unit": 0,
+    "signed_error": {
+     "-20": 9,
+     "-10": 7,
+     "0": 31,
+     "20": 1
+    }
+   },
+   "align": {
+    "correct": 31,
+    "first_digit": 11,
+    "later_digit": 6,
+    "invalid_or_wrong_unit": 0,
+    "signed_error": {
+     "-20": 9,
+     "-10": 6,
+     "-2": 1,
+     "0": 31,
+     "20": 1
+    }
+   }
+  },
+  "comparisons": {
+   "parent_to_plain": {
+    "n": 48,
+    "kept": 26,
+    "gained": 5,
+    "lost": 1,
+    "missed": 16,
+    "gained_ids": [
+     "palette-v28-train-07-1",
+     "palette-v28-train-15-1",
+     "palette-v28-train-36-1",
+     "palette-v28-train-43-1",
+     "palette-v28-train-44-1"
+    ],
+    "lost_ids": [
+     "palette-v28-train-22-1"
+    ],
+    "net": 4
+   },
+   "parent_to_align": {
+    "n": 48,
+    "kept": 26,
+    "gained": 5,
+    "lost": 1,
+    "missed": 16,
+    "gained_ids": [
+     "palette-v28-train-07-1",
+     "palette-v28-train-15-1",
+     "palette-v28-train-36-1",
+     "palette-v28-train-43-1",
+     "palette-v28-train-44-1"
+    ],
+    "lost_ids": [
+     "palette-v28-train-22-1"
+    ],
+    "net": 4
+   },
+   "plain_to_align": {
+    "n": 48,
+    "kept": 31,
+    "gained": 0,
+    "lost": 0,
+    "missed": 17,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0
+   }
+  }
+ },
+ "online": {
+  "epoch": {
+   "first": 1,
+   "last": 48,
+   "n": 48,
+   "models": {
+    "plain": {
+     "mean_ce": 0.09717192207805662,
+     "mean_distance": 0.32449497158328694,
+     "mean_gradient": 3.4477252138700956,
+     "max_gradient": 17.605119705200195,
+     "above_clip": 31
+    },
+    "align": {
+     "mean_ce": 0.09885704549575773,
+     "mean_distance": 0.3197225295007229,
+     "mean_gradient": 3.858764953290423,
+     "max_gradient": 17.111623764038086,
+     "above_clip": 36
+    }
+   },
+   "paired_distance": {
+    "n": 48,
+    "mean_delta": -0.004772442082564036,
+    "lower": 38,
+    "same": 1,
+    "higher": 9
+   }
+  },
+  "blocks": [
+   {
+    "first": 1,
+    "last": 12,
+    "n": 12,
+    "models": {
+     "plain": {
+      "mean_ce": 0.25271240657699917,
+      "mean_distance": 0.34871896107991535,
+      "mean_gradient": 5.19319904052342,
+      "max_gradient": 10.009469985961914,
+      "above_clip": 10
+     },
+     "align": {
+      "mean_ce": 0.25821266507409746,
+      "mean_distance": 0.34695527454217273,
+      "mean_gradient": 5.517968932787578,
+      "max_gradient": 10.546014785766602,
+      "above_clip": 10
+     }
+    },
+    "paired_distance": {
+     "n": 12,
+     "mean_delta": -0.0017636865377426147,
+     "lower": 7,
+     "same": 1,
+     "higher": 4
+    }
+   },
+   {
+    "first": 13,
+    "last": 24,
+    "n": 12,
+    "models": {
+     "plain": {
+      "mean_ce": 0.07532217557309195,
+      "mean_distance": 0.323404257496198,
+      "mean_gradient": 3.7922886945307255,
+      "max_gradient": 17.605119705200195,
+      "above_clip": 8
+     },
+     "align": {
+      "mean_ce": 0.07542196915407355,
+      "mean_distance": 0.3206351548433304,
+      "mean_gradient": 4.176676993568738,
+      "max_gradient": 16.945446014404297,
+      "above_clip": 9
+     }
+    },
+    "paired_distance": {
+     "n": 12,
+     "mean_delta": -0.0027691026528676352,
+     "lower": 9,
+     "same": 0,
+     "higher": 3
+    }
+   },
+   {
+    "first": 25,
+    "last": 36,
+    "n": 12,
+    "models": {
+     "plain": {
+      "mean_ce": 0.023453140134127654,
+      "mean_distance": 0.3286344955364863,
+      "mean_gradient": 1.2751417291195442,
+      "max_gradient": 3.01802396774292,
+      "above_clip": 6
+     },
+     "align": {
+      "mean_ce": 0.023660587864772726,
+      "mean_distance": 0.3231941709915797,
+      "mean_gradient": 1.8084088017543156,
+      "max_gradient": 3.288423776626587,
+      "above_clip": 8
+     }
+    },
+    "paired_distance": {
+     "n": 12,
+     "mean_delta": -0.005440324544906616,
+     "lower": 11,
+     "same": 0,
+     "higher": 1
+    }
+   },
+   {
+    "first": 37,
+    "last": 48,
+    "n": 12,
+    "models": {
+     "plain": {
+      "mean_ce": 0.037199966028007715,
+      "mean_distance": 0.297222172220548,
+      "mean_gradient": 3.530271391306693,
+      "max_gradient": 16.22050666809082,
+      "above_clip": 7
+     },
+     "align": {
+      "mean_ce": 0.03813295989008717,
+      "mean_distance": 0.2881055176258087,
+      "mean_gradient": 3.9320050850510597,
+      "max_gradient": 17.111623764038086,
+      "above_clip": 9
+     }
+    },
+    "paired_distance": {
+     "n": 12,
+     "mean_delta": -0.009116654594739279,
+     "lower": 11,
+     "same": 0,
+     "higher": 1
+    }
+   }
+  ]
+ }
+}
