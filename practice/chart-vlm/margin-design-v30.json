@@ -1,0 +1,33 @@
+{
+ "candidate": "margin",
+ "arms": [
+  "plain",
+  "margin"
+ ],
+ "steps": 48,
+ "seed": 608,
+ "lr": 1.25e-06,
+ "weight": 0.05,
+ "margin": 1.0,
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "e7c17b6db2cc4490049361d76f6514bb122c2825c6e33d436a91fdfaf1fc94b4"
+ },
+ "parent_parameters": "05f9dba565e4df4b2422b81e96ee9371fa2b050249abfe208cfddbefe4d35950",
+ "design": "Start both arms from v29 align. Reserve 16 triplets, 4 per step x grid (10/20 x 12/19). Fix source, label order, question, colour, low operand and all three distractors within each triplet. Change only high value. Gaps 2..step-1, step, step+2..3*step. Keep the target ranks fixed. Include tick and off-tick endpoint pairs. Report coverage before training.",
+ "exclusions": "No prior target or protected training co-occurrence in any new chart. Never reuse a target pair. Prefer new co-occurrences and mark earlier incidental appearances separately. No prior image or series. No shared pair across training triplets. Prefer multiple distinct sub-tick gaps.",
+ "training": "One pass of full multiline JSON plus EOS CE with identical seed, order, fixed 48 examples and restarted AdamW. Only margin adds 0.05 times the per-answer mean hinge max(0,1+highest rival logit - correct logit), competing over ten digits and comma at each answer digit and the comma that terminates the number. Use the preceding causal position. Same visual inputs at inference without added numbers.",
+ "diagnosis": "Verify training and v29 diagnostic panel separately. Compare strict direct hits, complete triplets, sub-tick vs one-or-more and own reads. Never select a model using these or v5 answers.",
+ "development": "Only margin proceeds on 7 original gates plus schema >=23/24 and highest >=base. No fallback.",
+ "transfer": "After development only. Freeze v29 16 templates and ranks with original gap bins. Exclude all historical targets and training co-occurrences, including v30. First feasible intervals 10/12/14. No formatted strict loss vs matched base in 48 axis differences, 48 labelled differences, 96 reads separately.",
+ "regression": "Require exact 48/48 development reload then v3, v4, v5 in order with original protections. Stop at first veto. Closure and publication require fresh independent gates and pinned Hub download verification.",
+ "prior": {
+  "scores/dev.json": "5a505a8f5aac853aa545ec80232b984db0ba41f580b704516a16fb2cdb973379",
+  "scores/regression.json": "d1fa72a0ce340a71778094e74e69b693d6c64d80d9e37ae135b416480d29cf0d",
+  "scores/transfer.json": "14aff83b471e85db0e16e8618566b0711d64cfd5b1a662923a660250f89da16a",
+  "scores/scale.json": "eebf6400a6281f662b3d5ee26082f830ed510a55f73911a2aa66a318638818a6",
+  "train/align/train-receipt.json": "d597bc6c6fb538e0b38b8f811adc76fe985a5839b0f7164c69eb9fa6cee1ffde",
+  "data/manifest.jsonl": "e5b9acf1b77375405403657195a0af1812c787b6a8bb2394b2c45749b49760bc",
+  "transfer/data/combined.jsonl": "41fd6a9fef78d53f002b744226d24f6bb9b431950372ce98c106818b385de14e"
+ }
+}
