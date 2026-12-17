@@ -1,0 +1,107 @@
+{
+ "scope": "Post-hoc only. No weights or selection changed. All hits use generated outputs. Margin = first answer digit logit minus best of other nine digits at a fixed prefix.",
+ "input": "541391659da74c813f62a2622db2a2841d2c2a93cb706c47917bbdb0835ff99e",
+ "extra_pilot_text_forwards": 24,
+ "visual_forwards": 288,
+ "pilot_teacher_disagreements": [],
+ "training": {
+  "n": 48,
+  "models": {
+   "parent": {
+    "mean_distance": 0.3239451664758286,
+    "mean_digit_margin": 2.7786458333333335,
+    "hits": 27,
+    "disagreements": []
+   },
+   "plain": {
+    "mean_distance": 0.32365424214590394,
+    "mean_digit_margin": 3.1432291666666665,
+    "hits": 31,
+    "disagreements": []
+   },
+   "align": {
+    "mean_distance": 0.31106854755368096,
+    "mean_digit_margin": 3.1770833333333335,
+    "hits": 31,
+    "disagreements": []
+   }
+  },
+  "align_vs": {
+   "parent": {
+    "closer": 47,
+    "closer_and_larger_margin": 29,
+    "closer_and_smaller_margin": 9,
+    "closer_and_gained": [
+     "palette-v28-train-07-1",
+     "palette-v28-train-36-1",
+     "palette-v28-train-43-1",
+     "palette-v28-train-44-1"
+    ],
+    "closer_and_lost": [
+     "palette-v28-train-22-1"
+    ]
+   },
+   "plain": {
+    "closer": 46,
+    "closer_and_larger_margin": 18,
+    "closer_and_smaller_margin": 13,
+    "closer_and_gained": [],
+    "closer_and_lost": []
+   }
+  }
+ },
+ "pilot": {
+  "n": 48,
+  "models": {
+   "parent": {
+    "mean_distance": 0.34122281203573446,
+    "mean_digit_margin": 1.3645833333333333,
+    "hits": 20,
+    "disagreements": [
+     "palette-v28-pilot-02-b-diff",
+     "palette-v28-pilot-06-b-diff"
+    ]
+   },
+   "plain": {
+    "mean_distance": 0.340211463227236,
+    "mean_digit_margin": 1.6197916666666667,
+    "hits": 26,
+    "disagreements": [
+     "palette-v28-pilot-20-b-diff"
+    ]
+   },
+   "align": {
+    "mean_distance": 0.32729707324489893,
+    "mean_digit_margin": 1.5963541666666667,
+    "hits": 24,
+    "disagreements": [
+     "palette-v28-pilot-20-b-diff"
+    ]
+   }
+  },
+  "align_vs": {
+   "parent": {
+    "closer": 48,
+    "closer_and_larger_margin": 32,
+    "closer_and_smaller_margin": 8,
+    "closer_and_gained": [
+     "palette-v28-pilot-02-a-diff",
+     "palette-v28-pilot-02-b-diff",
+     "palette-v28-pilot-06-a-diff",
+     "palette-v28-pilot-06-b-diff"
+    ],
+    "closer_and_lost": []
+   },
+   "plain": {
+    "closer": 48,
+    "closer_and_larger_margin": 15,
+    "closer_and_smaller_margin": 17,
+    "closer_and_gained": [],
+    "closer_and_lost": [
+     "palette-v28-pilot-07-a-diff",
+     "palette-v28-pilot-07-b-diff"
+    ]
+   }
+  }
+ }
+}
