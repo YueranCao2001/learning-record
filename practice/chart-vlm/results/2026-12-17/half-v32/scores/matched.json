@@ -1,0 +1,622 @@
+{
+ "scope": "Retrospective only. The frozen transfer decision uses direct responses. The two-read alternative uses the v31 parser and only the model's own read predictions.",
+ "sources": {
+  "matched_half_v32.py": "59d47bf2a25e2f26120e2a7c169fa5ff597a4cd7c0ba23280f6e042132a119cd",
+  "route_shift_v31.py": "733a82825d969381695ab43afccdb2de33046c1e97ee4c89af876602f35fa619",
+  "transfer.json": "2ec06271b9b4aa5347cd1ffe2d9e1785f9ffc3274430576c7d988a3faebe4dd5",
+  "combined.jsonl": "9bdd44c036a1aa53be8107407bdaf9497d456939bd568ff007c642f603e7239c"
+ },
+ "runs": {
+  "base": {
+   "receipt": "d3d95d3fbad52fdba14d1bcd86e7bc2214e89699c14d7ce1542c59c33b530ebe",
+   "predictions": "fe548a3728878a746337d22a4d19e52468d3e3de9c47109a4111f61f81df3db6",
+   "n": 192
+  },
+  "parent": {
+   "receipt": "f292265e539ef18c364ed802869bdcccbbdfc2ee5696a0a33abc9a2e66b48655",
+   "predictions": "fb4175c6b999a83c7457503f594ace128f974b506b9b1ce5cf1f845a3604594c",
+   "n": 192
+  },
+  "previous": {
+   "receipt": "08159566f432dccbd4fabf0573eb347430f9bdd0c14b99d4c162d2653314157c",
+   "predictions": "7df9dc7cc3bde4438009f97798e971a7e60cf0c46b88e9a40a5e5167bcd632ac",
+   "n": 192
+  },
+  "contrast": {
+   "receipt": "65ec07c1e5b390af584449518e8084a4b113c42ae93ebcc7187d3fc3abad59da",
+   "predictions": "145814ffb521dfc05a42cb295ace31b78c0609ce832ed7cbbfd830c96a98a976",
+   "n": 192
+  }
+ },
+ "models": {
+  "base": {
+   "cost": {
+    "direct": {
+     "calls": 96,
+     "input_tokens": 43668,
+     "generated_tokens": 2096
+    },
+    "uncached_reads": {
+     "calls": 192,
+     "input_tokens": 86952,
+     "generated_tokens": 3836
+    },
+    "unique_reads": {
+     "calls": 96,
+     "input_tokens": 43476,
+     "generated_tokens": 1918
+    }
+   },
+   "matched": 96,
+   "raw": {
+    "n": 96,
+    "direct": 0,
+    "direct_rate": 0.0,
+    "correct": 0,
+    "strict_rate": 0.0,
+    "refused": 95,
+    "reasons": {
+     "invalid_output": 95
+    },
+    "gained": 0,
+    "lost": 0
+   },
+   "formatted": {
+    "n": 96,
+    "direct": 17,
+    "direct_rate": 0.17708333333333334,
+    "correct": 53,
+    "strict_rate": 0.5520833333333334,
+    "refused": 0,
+    "reasons": {},
+    "gained": 36,
+    "lost": 0
+   },
+   "format_effect": {
+    "newly_accepted": 95,
+    "gained": 53,
+    "lost": 0
+   }
+  },
+  "parent": {
+   "cost": {
+    "direct": {
+     "calls": 96,
+     "input_tokens": 43668,
+     "generated_tokens": 1696
+    },
+    "uncached_reads": {
+     "calls": 192,
+     "input_tokens": 86952,
+     "generated_tokens": 3628
+    },
+    "unique_reads": {
+     "calls": 96,
+     "input_tokens": 43476,
+     "generated_tokens": 1814
+    }
+   },
+   "matched": 96,
+   "raw": {
+    "n": 96,
+    "direct": 16,
+    "direct_rate": 0.16666666666666666,
+    "correct": 56,
+    "strict_rate": 0.5833333333333334,
+    "refused": 0,
+    "reasons": {},
+    "gained": 40,
+    "lost": 0
+   },
+   "formatted": {
+    "n": 96,
+    "direct": 16,
+    "direct_rate": 0.16666666666666666,
+    "correct": 56,
+    "strict_rate": 0.5833333333333334,
+    "refused": 0,
+    "reasons": {},
+    "gained": 40,
+    "lost": 0
+   },
+   "format_effect": {
+    "newly_accepted": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  },
+  "previous": {
+   "cost": {
+    "direct": {
+     "calls": 96,
+     "input_tokens": 43668,
+     "generated_tokens": 1694
+    },
+    "uncached_reads": {
+     "calls": 192,
+     "input_tokens": 86952,
+     "generated_tokens": 3628
+    },
+    "unique_reads": {
+     "calls": 96,
+     "input_tokens": 43476,
+     "generated_tokens": 1814
+    }
+   },
+   "matched": 96,
+   "raw": {
+    "n": 96,
+    "direct": 16,
+    "direct_rate": 0.16666666666666666,
+    "correct": 56,
+    "strict_rate": 0.5833333333333334,
+    "refused": 0,
+    "reasons": {},
+    "gained": 40,
+    "lost": 0
+   },
+   "formatted": {
+    "n": 96,
+    "direct": 16,
+    "direct_rate": 0.16666666666666666,
+    "correct": 56,
+    "strict_rate": 0.5833333333333334,
+    "refused": 0,
+    "reasons": {},
+    "gained": 40,
+    "lost": 0
+   },
+   "format_effect": {
+    "newly_accepted": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  },
+  "contrast": {
+   "cost": {
+    "direct": {
+     "calls": 96,
+     "input_tokens": 43668,
+     "generated_tokens": 1688
+    },
+    "uncached_reads": {
+     "calls": 192,
+     "input_tokens": 86952,
+     "generated_tokens": 3628
+    },
+    "unique_reads": {
+     "calls": 96,
+     "input_tokens": 43476,
+     "generated_tokens": 1814
+    }
+   },
+   "matched": 96,
+   "raw": {
+    "n": 96,
+    "direct": 15,
+    "direct_rate": 0.15625,
+    "correct": 55,
+    "strict_rate": 0.5729166666666666,
+    "refused": 0,
+    "reasons": {},
+    "gained": 41,
+    "lost": 1
+   },
+   "formatted": {
+    "n": 96,
+    "direct": 15,
+    "direct_rate": 0.15625,
+    "correct": 55,
+    "strict_rate": 0.5729166666666666,
+    "refused": 0,
+    "reasons": {},
+    "gained": 41,
+    "lost": 1
+   },
+   "format_effect": {
+    "newly_accepted": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  }
+ },
+ "groups": {
+  "axis": {
+   "n": 48,
+   "correct": {
+    "base": 1,
+    "parent": 3,
+    "previous": 3,
+    "contrast": 3
+   },
+   "contrast_vs": {
+    "base": {
+     "kept": 1,
+     "gained": [
+      "triangle-v32-02-a-hm",
+      "triangle-v32-03-a-ml"
+     ],
+     "lost": [],
+     "net": 2
+    },
+    "parent": {
+     "kept": 3,
+     "gained": [],
+     "lost": [],
+     "net": 0
+    },
+    "previous": {
+     "kept": 3,
+     "gained": [],
+     "lost": [],
+     "net": 0
+    }
+   }
+  },
+  "labels": {
+   "n": 48,
+   "correct": {
+    "base": 16,
+    "parent": 13,
+    "previous": 13,
+    "contrast": 12
+   },
+   "contrast_vs": {
+    "base": {
+     "kept": 9,
+     "gained": [
+      "triangle-v32-06-b-hm",
+      "triangle-v32-10-b-hm",
+      "triangle-v32-16-b-hl"
+     ],
+     "lost": [
+      "triangle-v32-01-b-hl",
+      "triangle-v32-03-b-hm",
+      "triangle-v32-05-b-hl",
+      "triangle-v32-05-b-hm",
+      "triangle-v32-06-b-ml",
+      "triangle-v32-07-b-hm",
+      "triangle-v32-13-b-hm"
+     ],
+     "net": -4
+    },
+    "parent": {
+     "kept": 12,
+     "gained": [],
+     "lost": [
+      "triangle-v32-06-b-ml"
+     ],
+     "net": -1
+    },
+    "previous": {
+     "kept": 12,
+     "gained": [],
+     "lost": [
+      "triangle-v32-06-b-ml"
+     ],
+     "net": -1
+    }
+   }
+  },
+  "probes": {
+   "n": 96,
+   "correct": {
+    "base": 55,
+    "parent": 57,
+    "previous": 57,
+    "contrast": 59
+   },
+   "contrast_vs": {
+    "base": {
+     "kept": 54,
+     "gained": [
+      "triangle-v32-01-a-m",
+      "triangle-v32-03-a-m",
+      "triangle-v32-04-a-m",
+      "triangle-v32-05-a-m",
+      "triangle-v32-05-a-l"
+     ],
+     "lost": [
+      "triangle-v32-15-a-h"
+     ],
+     "net": 4
+    },
+    "parent": {
+     "kept": 57,
+     "gained": [
+      "triangle-v32-01-a-m",
+      "triangle-v32-03-a-m"
+     ],
+     "lost": [],
+     "net": 2
+    },
+    "previous": {
+     "kept": 57,
+     "gained": [
+      "triangle-v32-01-a-m",
+      "triangle-v32-03-a-m"
+     ],
+     "lost": [],
+     "net": 2
+    }
+   }
+  }
+ },
+ "routing": {
+  "axis": {
+   "base": {
+    "n": 48,
+    "direct": 1,
+    "calculated": 5,
+    "both": 1,
+    "cancelled": 4,
+    "change": {
+     "kept": 1,
+     "gained": [
+      "triangle-v32-01-a-ml",
+      "triangle-v32-02-a-hm",
+      "triangle-v32-03-a-ml",
+      "triangle-v32-06-a-ml"
+     ],
+     "lost": [],
+     "net": 4
+    }
+   },
+   "parent": {
+    "n": 48,
+    "direct": 3,
+    "calculated": 8,
+    "both": 3,
+    "cancelled": 5,
+    "change": {
+     "kept": 3,
+     "gained": [
+      "triangle-v32-01-a-ml",
+      "triangle-v32-04-a-hm",
+      "triangle-v32-05-a-ml",
+      "triangle-v32-06-a-ml",
+      "triangle-v32-16-a-hm"
+     ],
+     "lost": [],
+     "net": 5
+    }
+   },
+   "previous": {
+    "n": 48,
+    "direct": 3,
+    "calculated": 8,
+    "both": 3,
+    "cancelled": 5,
+    "change": {
+     "kept": 3,
+     "gained": [
+      "triangle-v32-01-a-ml",
+      "triangle-v32-04-a-hm",
+      "triangle-v32-05-a-ml",
+      "triangle-v32-06-a-ml",
+      "triangle-v32-16-a-hm"
+     ],
+     "lost": [],
+     "net": 5
+    }
+   },
+   "contrast": {
+    "n": 48,
+    "direct": 3,
+    "calculated": 7,
+    "both": 4,
+    "cancelled": 3,
+    "change": {
+     "kept": 2,
+     "gained": [
+      "triangle-v32-03-a-hm",
+      "triangle-v32-04-a-hm",
+      "triangle-v32-05-a-ml",
+      "triangle-v32-06-a-ml",
+      "triangle-v32-16-a-hm"
+     ],
+     "lost": [
+      "triangle-v32-03-a-ml"
+     ],
+     "net": 4
+    }
+   }
+  },
+  "labels": {
+   "base": {
+    "n": 48,
+    "direct": 16,
+    "calculated": 48,
+    "both": 48,
+    "cancelled": 0,
+    "change": {
+     "kept": 16,
+     "gained": [
+      "triangle-v32-01-b-hm",
+      "triangle-v32-01-b-ml",
+      "triangle-v32-02-b-hm",
+      "triangle-v32-02-b-ml",
+      "triangle-v32-03-b-ml",
+      "triangle-v32-04-b-hl",
+      "triangle-v32-04-b-hm",
+      "triangle-v32-04-b-ml",
+      "triangle-v32-06-b-hl",
+      "triangle-v32-06-b-hm",
+      "triangle-v32-07-b-ml",
+      "triangle-v32-08-b-hm",
+      "triangle-v32-08-b-ml",
+      "triangle-v32-09-b-hl",
+      "triangle-v32-09-b-hm",
+      "triangle-v32-10-b-hm",
+      "triangle-v32-11-b-hl",
+      "triangle-v32-11-b-hm",
+      "triangle-v32-11-b-ml",
+      "triangle-v32-12-b-hl",
+      "triangle-v32-12-b-hm",
+      "triangle-v32-12-b-ml",
+      "triangle-v32-13-b-hl",
+      "triangle-v32-13-b-ml",
+      "triangle-v32-14-b-hl",
+      "triangle-v32-14-b-hm",
+      "triangle-v32-14-b-ml",
+      "triangle-v32-15-b-hl",
+      "triangle-v32-15-b-hm",
+      "triangle-v32-15-b-ml",
+      "triangle-v32-16-b-hl",
+      "triangle-v32-16-b-ml"
+     ],
+     "lost": [],
+     "net": 32
+    }
+   },
+   "parent": {
+    "n": 48,
+    "direct": 13,
+    "calculated": 48,
+    "both": 48,
+    "cancelled": 0,
+    "change": {
+     "kept": 13,
+     "gained": [
+      "triangle-v32-01-b-hl",
+      "triangle-v32-01-b-hm",
+      "triangle-v32-01-b-ml",
+      "triangle-v32-02-b-hm",
+      "triangle-v32-02-b-ml",
+      "triangle-v32-03-b-hm",
+      "triangle-v32-03-b-ml",
+      "triangle-v32-04-b-hl",
+      "triangle-v32-04-b-hm",
+      "triangle-v32-04-b-ml",
+      "triangle-v32-05-b-hl",
+      "triangle-v32-05-b-hm",
+      "triangle-v32-06-b-hl",
+      "triangle-v32-07-b-hm",
+      "triangle-v32-07-b-ml",
+      "triangle-v32-08-b-hm",
+      "triangle-v32-08-b-ml",
+      "triangle-v32-09-b-hl",
+      "triangle-v32-09-b-hm",
+      "triangle-v32-11-b-hl",
+      "triangle-v32-11-b-hm",
+      "triangle-v32-11-b-ml",
+      "triangle-v32-12-b-hl",
+      "triangle-v32-12-b-hm",
+      "triangle-v32-12-b-ml",
+      "triangle-v32-13-b-hl",
+      "triangle-v32-13-b-hm",
+      "triangle-v32-13-b-ml",
+      "triangle-v32-14-b-hl",
+      "triangle-v32-14-b-hm",
+      "triangle-v32-14-b-ml",
+      "triangle-v32-15-b-hl",
+      "triangle-v32-15-b-hm",
+      "triangle-v32-15-b-ml",
+      "triangle-v32-16-b-ml"
+     ],
+     "lost": [],
+     "net": 35
+    }
+   },
+   "previous": {
+    "n": 48,
+    "direct": 13,
+    "calculated": 48,
+    "both": 48,
+    "cancelled": 0,
+    "change": {
+     "kept": 13,
+     "gained": [
+      "triangle-v32-01-b-hl",
+      "triangle-v32-01-b-hm",
+      "triangle-v32-01-b-ml",
+      "triangle-v32-02-b-hm",
+      "triangle-v32-02-b-ml",
+      "triangle-v32-03-b-hm",
+      "triangle-v32-03-b-ml",
+      "triangle-v32-04-b-hl",
+      "triangle-v32-04-b-hm",
+      "triangle-v32-04-b-ml",
+      "triangle-v32-05-b-hl",
+      "triangle-v32-05-b-hm",
+      "triangle-v32-06-b-hl",
+      "triangle-v32-07-b-hm",
+      "triangle-v32-07-b-ml",
+      "triangle-v32-08-b-hm",
+      "triangle-v32-08-b-ml",
+      "triangle-v32-09-b-hl",
+      "triangle-v32-09-b-hm",
+      "triangle-v32-11-b-hl",
+      "triangle-v32-11-b-hm",
+      "triangle-v32-11-b-ml",
+      "triangle-v32-12-b-hl",
+      "triangle-v32-12-b-hm",
+      "triangle-v32-12-b-ml",
+      "triangle-v32-13-b-hl",
+      "triangle-v32-13-b-hm",
+      "triangle-v32-13-b-ml",
+      "triangle-v32-14-b-hl",
+      "triangle-v32-14-b-hm",
+      "triangle-v32-14-b-ml",
+      "triangle-v32-15-b-hl",
+      "triangle-v32-15-b-hm",
+      "triangle-v32-15-b-ml",
+      "triangle-v32-16-b-ml"
+     ],
+     "lost": [],
+     "net": 35
+    }
+   },
+   "contrast": {
+    "n": 48,
+    "direct": 12,
+    "calculated": 48,
+    "both": 48,
+    "cancelled": 0,
+    "change": {
+     "kept": 12,
+     "gained": [
+      "triangle-v32-01-b-hl",
+      "triangle-v32-01-b-hm",
+      "triangle-v32-01-b-ml",
+      "triangle-v32-02-b-hm",
+      "triangle-v32-02-b-ml",
+      "triangle-v32-03-b-hm",
+      "triangle-v32-03-b-ml",
+      "triangle-v32-04-b-hl",
+      "triangle-v32-04-b-hm",
+      "triangle-v32-04-b-ml",
+      "triangle-v32-05-b-hl",
+      "triangle-v32-05-b-hm",
+      "triangle-v32-06-b-hl",
+      "triangle-v32-06-b-ml",
+      "triangle-v32-07-b-hm",
+      "triangle-v32-07-b-ml",
+      "triangle-v32-08-b-hm",
+      "triangle-v32-08-b-ml",
+      "triangle-v32-09-b-hl",
+      "triangle-v32-09-b-hm",
+      "triangle-v32-11-b-hl",
+      "triangle-v32-11-b-hm",
+      "triangle-v32-11-b-ml",
+      "triangle-v32-12-b-hl",
+      "triangle-v32-12-b-hm",
+      "triangle-v32-12-b-ml",
+      "triangle-v32-13-b-hl",
+      "triangle-v32-13-b-hm",
+      "triangle-v32-13-b-ml",
+      "triangle-v32-14-b-hl",
+      "triangle-v32-14-b-hm",
+      "triangle-v32-14-b-ml",
+      "triangle-v32-15-b-hl",
+      "triangle-v32-15-b-hm",
+      "triangle-v32-15-b-ml",
+      "triangle-v32-16-b-ml"
+     ],
+     "lost": [],
+     "net": 36
+    }
+   }
+  }
+ }
+}
