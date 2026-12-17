@@ -3,6 +3,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
+from build_triad_v23 import history, parent_pools
 from transfer_layout_v19 import RULES, summarize
 import transfer_triad_v23 as t
 
@@ -77,6 +78,39 @@ class TransferTests(unittest.TestCase):
         self.assertTrue(results)
         self.assertEqual(results, options(blocked, seen))
         self.assertTrue(all(tuple(v) not in seen and not p & blocked for _,v,p in results))
+
+    def test_rank_change_is_limited_to_two_opposing_spares(self):
+        refs = t.read(t.TEMPLATES)[::12]
+        self.assertEqual(len(refs), 16)
+        for ref in refs:
+            k = ref["scene"]
+            before = ref["values"].copy()
+            template = t.rank_template(ref)
+            self.assertEqual(ref["values"], before)
+            moved = [i for i,v in enumerate(template["values"]) if v != before[i]]
+            self.assertEqual(moved, {2:[4], 3:[2]}.get(k, []))
+            targets = t.SCENES[k-1][1]
+            self.assertEqual([template["values"][i] for i in targets], ref["triplet"])
+            if k in (2,3):
+                below = sum(v < ref["triplet"][2] for v in template["values"])
+                self.assertEqual(below, 0 if k==2 else 2)
+
+    def test_frozen_panel_has_disjoint_targets_and_preserves_gap_bins(self):
+        prior = [q for f in history() for q in t.read(f)]
+        data = t.V21.parent / "triad-v23/data"
+        trained = [q for name in ("triad","cross") for q in t.read(data/(name+".jsonl"))]
+        parents = [q for f in parent_pools() for q in t.read(f)]
+        rows, audit = t.design(prior+trained, parents+trained)
+        self.assertEqual([x["scene"] for x in audit["changed_ranks"]], [2,3])
+        self.assertEqual(len(rows), 192)
+        pairs = {tuple(q["operands"]) for q in rows if q["task"]=="difference"}
+        self.assertEqual(len(pairs), 48)
+        self.assertFalse(pairs & (t.historical_pairs(prior) | t.cooccurrences(parents+trained)))
+        for ref,q in zip(t.read(t.TEMPLATES), rows, strict=True):
+            self.assertEqual(ref["question"], q["question"])
+            if q["task"]=="difference":
+                self.assertEqual(t.relation(ref["expected"],ref["tick_step"]),
+                                 t.relation(q["expected"],q["tick_step"]))
 
     def test_all_transfer_sections_independently_veto_reload(self):
         def output(ok):

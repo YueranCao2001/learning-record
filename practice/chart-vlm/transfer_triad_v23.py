@@ -1,6 +1,6 @@
 """v23 transfer: lock a new triad panel only after direct-answer eligibility.
 
-The v21 chart templates supply labels, rank, scale and gap strata.  No model
+The v21 chart templates supply labels, target order, scale and gap strata. No model
 output is passed into the layout search. The registered transfer decision uses
 only the original three checks; joint-answer diagnostics cannot change it.
 """
@@ -64,13 +64,37 @@ def inputs(root):
     return prior, train, sources
 
 
+def rank_template(ref):
+    """Two opposite distractor moves, fixed before generating any predictions.
+
+    The five long step-10 scenes previously required one spare on each
+    side. After exclusion only three mutually disjoint triples fit there.
+    Give the first two slots two upper / two lower spares respectively.
+    The surrogate values set the ordering only, never the rendered data.
+    """
+    if ref["scene"] not in (2, 3):
+        return ref
+    positions = SCENES[ref["scene"]-1][1]
+    spare = [k for k in rank_order(ref) if k not in positions]
+    values = ref["values"][:]
+    high, _, low = ref["triplet"]
+    check(values[spare[0]] < low < high < values[spare[1]], "unexpected spare ranks")
+    if ref["scene"] == 2:
+        values[spare[0]] = high + 1
+    else:
+        values[spare[1]] = low - 1
+    check(values[spare[0]] < values[spare[1]], "spare order changed")
+    return dict(ref, values=values)
+
+
 def substitute(ref, values):
     """Change only data-dependent fields, keeping each named comparison intact."""
     step = ref["tick_step"]
     hml = [values[k] for k in SCENES[ref["scene"]-1][1]]
     q = dict(ref, values=values, triplet=hml)
     q.pop("image_sha256")
-    check(rank_order(q) == rank_order(ref) and len(set(values)) == 5 and
+    check(rank_order(q) == rank_order(rank_template(ref)) and len(set(values)) == 5 and
+          all(a != b for a,b in zip(values, ref["values"], strict=True)) and
           0 < min(values) < max(values) < 8*step and all(x % step for x in hml),
           "rank, scale or tick drift")
     for field in ("case_id", "image_id", "pair_id", "image_path"):
@@ -93,8 +117,14 @@ def design(prior, train):
     blocked = historical_pairs(prior) | cooccurrences(train)
     avoid = cooccurrences(prior)
     rng = Random(SEED)
-    choices = {r["scene"]: options(r, SCENES[r["scene"]-1][1], blocked, seen, avoid, rng)
-               for r in reference[::12]}
+    choices, adjusted = {}, []
+    for ref in reference[::12]:
+        k, template = ref["scene"], rank_template(ref)
+        if rank_order(template) != rank_order(ref):
+            adjusted.append(dict(scene=k, before=rank_order(ref), after=rank_order(template)))
+        pool = options(template, SCENES[k-1][1], blocked, seen, avoid, rng)
+        choices[k] = [item for item in pool if all(x != y for x,y in
+                      zip(ref["values"], item[1], strict=True))]
     check(len(choices) == 16 and all(choices.values()), "no admissible scene")
     series = assign(choices)
     check(series is not None, "could not isolate all scenes")
@@ -109,7 +139,7 @@ def design(prior, train):
     changes = [dict(scene=r["scene"], role=r["role"], before=r["expected"], after=q["expected"])
                for r,q in zip(reference, rows, strict=True) if q["task"] == "difference"
                and not q["value_labels"] and q["expected"] != r["expected"]]
-    return rows, dict(seed=SEED, changed_gaps=changes, training_cooccurrences=0,
+    return rows, dict(seed=SEED, changed_gaps=changes, changed_ranks=adjusted, training_cooccurrences=0,
                       previous_chart_cooccurrences=sorted(map(list, targets & avoid)))
 
 
