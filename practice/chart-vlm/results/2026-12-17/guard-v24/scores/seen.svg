@@ -1,0 +1,497 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="896" viewBox="0 0 1180 896" role="img">
+<title>v24 在 v23 全标注旧图上的求差表现</title>
+<desc>上表回看底模答对而 v23 triad 答错的五题。下图展示 guard 相对底模、起点的逐题得失。</desc>
+<g font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1180" height="896" rx="0" fill="#ffffff"/>
+<text x="30" y="46" font-size="30" font-weight="700" text-anchor="start" fill="#112f45">全标注求差，旧错修复了几道？</text>
+<text x="1150" y="44" font-size="17" font-weight="500" text-anchor="end" fill="#446178">v24   /   v23 已见图表复查   ·   仅作回归诊断</text>
+<rect x="30" y="70" width="1120" height="60" rx="5" fill="#153752"/>
+<text x="60" y="107" font-size="18" font-weight="500" text-anchor="start" fill="#eff6ff">底模</text>
+<text x="140" y="108" font-size="22" font-weight="700" text-anchor="start" fill="#ffffff">29 / 48</text>
+<text x="278" y="107" font-size="18" font-weight="500" text-anchor="start" fill="#eff6ff">起点</text>
+<text x="358" y="108" font-size="22" font-weight="700" text-anchor="start" fill="#ffffff">27 / 48</text>
+<text x="496" y="107" font-size="18" font-weight="500" text-anchor="start" fill="#eff6ff">plain</text>
+<text x="576" y="108" font-size="22" font-weight="700" text-anchor="start" fill="#ffffff">29 / 48</text>
+<text x="714" y="107" font-size="18" font-weight="500" text-anchor="start" fill="#eff6ff">guard</text>
+<text x="794" y="108" font-size="22" font-weight="700" text-anchor="start" fill="#ffffff">29 / 48</text>
+<text x="1126" y="107" font-size="18" font-weight="700" text-anchor="end" fill="#95f4d3">guard 修复旧错  2 / 5</text>
+<text x="30" y="172" font-size="21" font-weight="700" text-anchor="start" fill="#112f45">底模答对、v23 triad 答错的 5 题（刻度 10）</text>
+<text x="1150" y="171" font-size="16" font-weight="500" text-anchor="end" fill="#446178">绿色为答对，红色为答错。横线表示无有效整数或单位不符。</text>
+<rect x="30" y="190" width="1120" height="38" rx="5" fill="#eaf1f8"/>
+<text x="88" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">场景</text>
+<text x="204" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">比较</text>
+<text x="367" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">正确算式</text>
+<text x="553" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">底模</text>
+<text x="686" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">v23 triad</text>
+<text x="814" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">起点</text>
+<text x="942" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">plain</text>
+<text x="1075" y="215" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">guard</text>
+<text x="88" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#112f45">01</text>
+<text x="204" y="254" font-size="17" font-weight="500" text-anchor="middle" fill="#112f45">中−低</text>
+<text x="367" y="254" font-size="18" font-weight="500" text-anchor="middle" fill="#112f45">29 − 23 = 6 个</text>
+<text x="553" y="255" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">6</text>
+<text x="686" y="255" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<text x="814" y="255" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<text x="942" y="255" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">6</text>
+<rect x="1031" y="232" width="88" height="32" rx="5" fill="#c3f1e0"/>
+<text x="1075" y="255" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">6</text>
+<rect x="30" y="268" width="1120" height="38" rx="5" fill="#f6f8fb"/>
+<text x="88" y="293" font-size="18" font-weight="700" text-anchor="middle" fill="#112f45">03</text>
+<text x="204" y="293" font-size="17" font-weight="500" text-anchor="middle" fill="#112f45">中−低</text>
+<text x="367" y="293" font-size="18" font-weight="500" text-anchor="middle" fill="#112f45">71 − 66 = 5 人</text>
+<text x="553" y="294" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">5</text>
+<text x="686" y="294" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<text x="814" y="294" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<text x="942" y="294" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<rect x="1031" y="271" width="88" height="32" rx="5" fill="#ffd8dc"/>
+<text x="1075" y="294" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<text x="88" y="332" font-size="18" font-weight="700" text-anchor="middle" fill="#112f45">04</text>
+<text x="204" y="332" font-size="17" font-weight="500" text-anchor="middle" fill="#112f45">中−低</text>
+<text x="367" y="332" font-size="18" font-weight="500" text-anchor="middle" fill="#112f45">52 − 44 = 8 盒</text>
+<text x="553" y="333" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">8</text>
+<text x="686" y="333" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">7</text>
+<text x="814" y="333" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">7</text>
+<text x="942" y="333" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">7</text>
+<rect x="1031" y="310" width="88" height="32" rx="5" fill="#ffd8dc"/>
+<text x="1075" y="333" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">7</text>
+<rect x="30" y="346" width="1120" height="38" rx="5" fill="#f6f8fb"/>
+<text x="88" y="371" font-size="18" font-weight="700" text-anchor="middle" fill="#112f45">05</text>
+<text x="204" y="371" font-size="17" font-weight="500" text-anchor="middle" fill="#112f45">高−低</text>
+<text x="367" y="371" font-size="18" font-weight="500" text-anchor="middle" fill="#112f45">59 − 53 = 6 张</text>
+<text x="553" y="372" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">6</text>
+<text x="686" y="372" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">2</text>
+<text x="814" y="372" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">2</text>
+<text x="942" y="372" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">6</text>
+<rect x="1031" y="349" width="88" height="32" rx="5" fill="#c3f1e0"/>
+<text x="1075" y="372" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">6</text>
+<text x="88" y="410" font-size="18" font-weight="700" text-anchor="middle" fill="#112f45">06</text>
+<text x="204" y="410" font-size="17" font-weight="500" text-anchor="middle" fill="#112f45">高−中</text>
+<text x="367" y="410" font-size="18" font-weight="500" text-anchor="middle" fill="#112f45">63 − 62 = 1 个</text>
+<text x="553" y="411" font-size="20" font-weight="700" text-anchor="middle" fill="#006457">1</text>
+<text x="686" y="411" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<text x="814" y="411" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<text x="942" y="411" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<rect x="1031" y="388" width="88" height="32" rx="5" fill="#ffd8dc"/>
+<text x="1075" y="411" font-size="20" font-weight="700" text-anchor="middle" fill="#9b2537">4</text>
+<text x="30" y="471" font-size="22" font-weight="700" text-anchor="start" fill="#112f45">guard 在全部 48 题上的变化</text>
+<text x="1150" y="470" font-size="16" font-weight="500" text-anchor="end" fill="#446178">每列一张图，每格一道直接求差题。两组使用相同题目。</text>
+<rect x="242" y="493" width="448" height="35" rx="5" fill="#eaf1f8"/>
+<text x="466" y="517" font-size="17" font-weight="700" text-anchor="middle" fill="#112f45">刻度 10   ·   24 题</text>
+<rect x="702" y="493" width="448" height="35" rx="5" fill="#eaf1f8"/>
+<text x="926" y="517" font-size="17" font-weight="700" text-anchor="middle" fill="#112f45">刻度 20   ·   24 题</text>
+<text x="268" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">01</text>
+<text x="324" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">02</text>
+<text x="380" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">03</text>
+<text x="436" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">04</text>
+<text x="492" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">05</text>
+<text x="548" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">06</text>
+<text x="604" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">07</text>
+<text x="660" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">08</text>
+<text x="728" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">09</text>
+<text x="784" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">10</text>
+<text x="840" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">11</text>
+<text x="896" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">12</text>
+<text x="952" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">13</text>
+<text x="1008" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">14</text>
+<text x="1064" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">15</text>
+<text x="1120" y="555" font-size="17" font-weight="700" text-anchor="middle" fill="#446178">16</text>
+<text x="194" y="555" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">场景</text>
+<text x="30" y="591" font-size="19" font-weight="700" text-anchor="start" fill="#112f45">对比底模</text>
+<text x="30" y="624" font-size="16" font-weight="500" text-anchor="start" fill="#446178">保住 26   救回 3</text>
+<text x="30" y="655" font-size="16" font-weight="500" text-anchor="start" fill="#446178">新错 3   仍错 16</text>
+<text x="194" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">高−低</text>
+<g><title>triangle-v23-01-b-hl · 对比底模 · 救回</title>
+<rect x="242" y="566" width="52" height="33" rx="5" fill="#c3f1e0"/>
+<text x="268" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#006457">救回</text>
+</g>
+<g><title>triangle-v23-02-b-hl · 对比底模 · 保住</title>
+<rect x="298" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="324" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-03-b-hl · 对比底模 · 保住</title>
+<rect x="354" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="380" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-04-b-hl · 对比底模 · 仍错</title>
+<rect x="410" y="566" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="436" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-05-b-hl · 对比底模 · 保住</title>
+<rect x="466" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="492" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-06-b-hl · 对比底模 · 仍错</title>
+<rect x="522" y="566" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="548" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-07-b-hl · 对比底模 · 保住</title>
+<rect x="578" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="604" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-08-b-hl · 对比底模 · 保住</title>
+<rect x="634" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="660" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-09-b-hl · 对比底模 · 保住</title>
+<rect x="702" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="728" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-10-b-hl · 对比底模 · 保住</title>
+<rect x="758" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="784" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-11-b-hl · 对比底模 · 救回</title>
+<rect x="814" y="566" width="52" height="33" rx="5" fill="#c3f1e0"/>
+<text x="840" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#006457">救回</text>
+</g>
+<g><title>triangle-v23-12-b-hl · 对比底模 · 仍错</title>
+<rect x="870" y="566" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="896" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-13-b-hl · 对比底模 · 保住</title>
+<rect x="926" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="952" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-14-b-hl · 对比底模 · 保住</title>
+<rect x="982" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1008" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-15-b-hl · 对比底模 · 保住</title>
+<rect x="1038" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1064" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-16-b-hl · 对比底模 · 保住</title>
+<rect x="1094" y="566" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1120" y="588" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<text x="194" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">高−中</text>
+<g><title>triangle-v23-01-b-hm · 对比底模 · 仍错</title>
+<rect x="242" y="603" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="268" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-02-b-hm · 对比底模 · 保住</title>
+<rect x="298" y="603" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="324" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-03-b-hm · 对比底模 · 仍错</title>
+<rect x="354" y="603" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="380" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-04-b-hm · 对比底模 · 保住</title>
+<rect x="410" y="603" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="436" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-05-b-hm · 对比底模 · 保住</title>
+<rect x="466" y="603" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="492" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-06-b-hm · 对比底模 · 新错</title>
+<rect x="522" y="603" width="52" height="33" rx="5" fill="#ffd8dc"/>
+<text x="548" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#9b2537">新错</text>
+</g>
+<g><title>triangle-v23-07-b-hm · 对比底模 · 仍错</title>
+<rect x="578" y="603" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="604" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-08-b-hm · 对比底模 · 仍错</title>
+<rect x="634" y="603" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="660" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-09-b-hm · 对比底模 · 仍错</title>
+<rect x="702" y="603" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="728" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-10-b-hm · 对比底模 · 仍错</title>
+<rect x="758" y="603" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="784" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-11-b-hm · 对比底模 · 仍错</title>
+<rect x="814" y="603" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="840" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-12-b-hm · 对比底模 · 保住</title>
+<rect x="870" y="603" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="896" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-13-b-hm · 对比底模 · 保住</title>
+<rect x="926" y="603" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="952" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-14-b-hm · 对比底模 · 保住</title>
+<rect x="982" y="603" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1008" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-15-b-hm · 对比底模 · 仍错</title>
+<rect x="1038" y="603" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="1064" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-16-b-hm · 对比底模 · 保住</title>
+<rect x="1094" y="603" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1120" y="625" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<text x="194" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">中−低</text>
+<g><title>triangle-v23-01-b-ml · 对比底模 · 保住</title>
+<rect x="242" y="640" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="268" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-02-b-ml · 对比底模 · 保住</title>
+<rect x="298" y="640" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="324" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-03-b-ml · 对比底模 · 新错</title>
+<rect x="354" y="640" width="52" height="33" rx="5" fill="#ffd8dc"/>
+<text x="380" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#9b2537">新错</text>
+</g>
+<g><title>triangle-v23-04-b-ml · 对比底模 · 新错</title>
+<rect x="410" y="640" width="52" height="33" rx="5" fill="#ffd8dc"/>
+<text x="436" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#9b2537">新错</text>
+</g>
+<g><title>triangle-v23-05-b-ml · 对比底模 · 保住</title>
+<rect x="466" y="640" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="492" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-06-b-ml · 对比底模 · 保住</title>
+<rect x="522" y="640" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="548" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-07-b-ml · 对比底模 · 仍错</title>
+<rect x="578" y="640" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="604" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-08-b-ml · 对比底模 · 仍错</title>
+<rect x="634" y="640" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="660" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-09-b-ml · 对比底模 · 仍错</title>
+<rect x="702" y="640" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="728" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-10-b-ml · 对比底模 · 保住</title>
+<rect x="758" y="640" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="784" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-11-b-ml · 对比底模 · 救回</title>
+<rect x="814" y="640" width="52" height="33" rx="5" fill="#c3f1e0"/>
+<text x="840" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#006457">救回</text>
+</g>
+<g><title>triangle-v23-12-b-ml · 对比底模 · 保住</title>
+<rect x="870" y="640" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="896" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-13-b-ml · 对比底模 · 仍错</title>
+<rect x="926" y="640" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="952" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-14-b-ml · 对比底模 · 仍错</title>
+<rect x="982" y="640" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="1008" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-15-b-ml · 对比底模 · 保住</title>
+<rect x="1038" y="640" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1064" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-16-b-ml · 对比底模 · 保住</title>
+<rect x="1094" y="640" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1120" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<text x="30" y="724" font-size="19" font-weight="700" text-anchor="start" fill="#112f45">对比起点</text>
+<text x="30" y="757" font-size="16" font-weight="500" text-anchor="start" fill="#446178">保住 27   救回 2</text>
+<text x="30" y="788" font-size="16" font-weight="500" text-anchor="start" fill="#446178">新错 0   仍错 19</text>
+<text x="194" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">高−低</text>
+<g><title>triangle-v23-01-b-hl · 对比起点 · 保住</title>
+<rect x="242" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="268" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-02-b-hl · 对比起点 · 保住</title>
+<rect x="298" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="324" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-03-b-hl · 对比起点 · 保住</title>
+<rect x="354" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="380" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-04-b-hl · 对比起点 · 仍错</title>
+<rect x="410" y="699" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="436" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-05-b-hl · 对比起点 · 救回</title>
+<rect x="466" y="699" width="52" height="33" rx="5" fill="#c3f1e0"/>
+<text x="492" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#006457">救回</text>
+</g>
+<g><title>triangle-v23-06-b-hl · 对比起点 · 仍错</title>
+<rect x="522" y="699" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="548" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-07-b-hl · 对比起点 · 保住</title>
+<rect x="578" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="604" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-08-b-hl · 对比起点 · 保住</title>
+<rect x="634" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="660" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-09-b-hl · 对比起点 · 保住</title>
+<rect x="702" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="728" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-10-b-hl · 对比起点 · 保住</title>
+<rect x="758" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="784" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-11-b-hl · 对比起点 · 保住</title>
+<rect x="814" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="840" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-12-b-hl · 对比起点 · 仍错</title>
+<rect x="870" y="699" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="896" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-13-b-hl · 对比起点 · 保住</title>
+<rect x="926" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="952" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-14-b-hl · 对比起点 · 保住</title>
+<rect x="982" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1008" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-15-b-hl · 对比起点 · 保住</title>
+<rect x="1038" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1064" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-16-b-hl · 对比起点 · 保住</title>
+<rect x="1094" y="699" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1120" y="721" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<text x="194" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">高−中</text>
+<g><title>triangle-v23-01-b-hm · 对比起点 · 仍错</title>
+<rect x="242" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="268" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-02-b-hm · 对比起点 · 保住</title>
+<rect x="298" y="736" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="324" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-03-b-hm · 对比起点 · 仍错</title>
+<rect x="354" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="380" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-04-b-hm · 对比起点 · 保住</title>
+<rect x="410" y="736" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="436" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-05-b-hm · 对比起点 · 保住</title>
+<rect x="466" y="736" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="492" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-06-b-hm · 对比起点 · 仍错</title>
+<rect x="522" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="548" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-07-b-hm · 对比起点 · 仍错</title>
+<rect x="578" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="604" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-08-b-hm · 对比起点 · 仍错</title>
+<rect x="634" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="660" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-09-b-hm · 对比起点 · 仍错</title>
+<rect x="702" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="728" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-10-b-hm · 对比起点 · 仍错</title>
+<rect x="758" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="784" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-11-b-hm · 对比起点 · 仍错</title>
+<rect x="814" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="840" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-12-b-hm · 对比起点 · 保住</title>
+<rect x="870" y="736" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="896" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-13-b-hm · 对比起点 · 保住</title>
+<rect x="926" y="736" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="952" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-14-b-hm · 对比起点 · 保住</title>
+<rect x="982" y="736" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1008" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-15-b-hm · 对比起点 · 仍错</title>
+<rect x="1038" y="736" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="1064" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-16-b-hm · 对比起点 · 保住</title>
+<rect x="1094" y="736" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1120" y="758" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<text x="194" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">中−低</text>
+<g><title>triangle-v23-01-b-ml · 对比起点 · 救回</title>
+<rect x="242" y="773" width="52" height="33" rx="5" fill="#c3f1e0"/>
+<text x="268" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#006457">救回</text>
+</g>
+<g><title>triangle-v23-02-b-ml · 对比起点 · 保住</title>
+<rect x="298" y="773" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="324" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-03-b-ml · 对比起点 · 仍错</title>
+<rect x="354" y="773" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="380" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-04-b-ml · 对比起点 · 仍错</title>
+<rect x="410" y="773" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="436" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-05-b-ml · 对比起点 · 保住</title>
+<rect x="466" y="773" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="492" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-06-b-ml · 对比起点 · 保住</title>
+<rect x="522" y="773" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="548" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-07-b-ml · 对比起点 · 仍错</title>
+<rect x="578" y="773" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="604" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-08-b-ml · 对比起点 · 仍错</title>
+<rect x="634" y="773" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="660" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-09-b-ml · 对比起点 · 仍错</title>
+<rect x="702" y="773" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="728" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-10-b-ml · 对比起点 · 保住</title>
+<rect x="758" y="773" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="784" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-11-b-ml · 对比起点 · 保住</title>
+<rect x="814" y="773" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="840" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-12-b-ml · 对比起点 · 保住</title>
+<rect x="870" y="773" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="896" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-13-b-ml · 对比起点 · 仍错</title>
+<rect x="926" y="773" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="952" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-14-b-ml · 对比起点 · 仍错</title>
+<rect x="982" y="773" width="52" height="33" rx="5" fill="#edf0f4"/>
+<text x="1008" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#446178">仍错</text>
+</g>
+<g><title>triangle-v23-15-b-ml · 对比起点 · 保住</title>
+<rect x="1038" y="773" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1064" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<g><title>triangle-v23-16-b-ml · 对比起点 · 保住</title>
+<rect x="1094" y="773" width="52" height="33" rx="5" fill="#dfeafb"/>
+<text x="1120" y="795" font-size="16" font-weight="700" text-anchor="middle" fill="#154eb1">保住</text>
+</g>
+<rect x="30" y="831" width="1120" height="42" rx="5" fill="#f0f5fa"/>
+<text x="47" y="858" font-size="16" font-weight="500" text-anchor="start" fill="#446178">起点为 v21 late。按格式化后的答案和单位严格计分，未用读数重算答案。旧题结果不参与选型或发布判定。</text>
+</g></svg>

@@ -1,0 +1,358 @@
+{
+ "scope": "Training data only. Never a development or transfer result.",
+ "script": "f10cc42850fdbd0a05a4ea718722f7a055dd0c0e4f54ce08e560d95c693f0436",
+ "development": "cfe3a5180c9a845f2d126bdd23e9db6e124c0dd4961d87050bfd258690424b91",
+ "runs": {
+  "base": {
+   "receipt": "726e11307d6b6b1413f3f47b74ead5b5f07d05703d7e5e897ee4010347a7f81e",
+   "predictions": "527daf16b9e2c0bbbe3f429fe77205c66b58cab7c977f5690a76cb1a35461f17",
+   "n": 96
+  },
+  "plain": {
+   "receipt": "3b4f5bfb65c2924094b3bc3a8dbc9a118cd74049f637488756542d4459f0d462",
+   "predictions": "188ddcb102694de73a6f660d8ef83b400b545648911443b4b2014073a2dfaefe",
+   "n": 96
+  },
+  "guard": {
+   "receipt": "f4e24fb03fca9183b17a26d5c04f60466149eaca397f619e8c7f2b0eac2991ec",
+   "predictions": "517cf8d43ffb6c6ff3c9088b16bf0eb2ea201b5f41cced1bf1350f13325db3a4",
+   "n": 96
+  }
+ },
+ "groups": {
+  "all": {
+   "n": 96,
+   "correct": {
+    "base": 45,
+    "plain": 45,
+    "guard": 47
+   },
+   "changes": {
+    "base_to_plain": {
+     "n": 96,
+     "kept": 39,
+     "gained": 6,
+     "lost": 6,
+     "missed": 45,
+     "gained_ids": [
+      "guard-v24-19",
+      "guard-v24-29",
+      "guard-v24-36",
+      "guard-v24-65",
+      "guard-v24-67",
+      "guard-v24-95"
+     ],
+     "lost_ids": [
+      "guard-v24-03",
+      "guard-v24-05",
+      "guard-v24-14",
+      "guard-v24-34",
+      "guard-v24-66",
+      "guard-v24-86"
+     ]
+    },
+    "base_to_guard": {
+     "n": 96,
+     "kept": 40,
+     "gained": 7,
+     "lost": 5,
+     "missed": 44,
+     "gained_ids": [
+      "guard-v24-10",
+      "guard-v24-19",
+      "guard-v24-29",
+      "guard-v24-36",
+      "guard-v24-65",
+      "guard-v24-67",
+      "guard-v24-95"
+     ],
+     "lost_ids": [
+      "guard-v24-03",
+      "guard-v24-05",
+      "guard-v24-34",
+      "guard-v24-66",
+      "guard-v24-86"
+     ]
+    },
+    "plain_to_guard": {
+     "n": 96,
+     "kept": 45,
+     "gained": 2,
+     "lost": 0,
+     "missed": 49,
+     "gained_ids": [
+      "guard-v24-10",
+      "guard-v24-14"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "protected": {
+   "n": 45,
+   "correct": {
+    "base": 45,
+    "plain": 39,
+    "guard": 40
+   },
+   "changes": {
+    "base_to_plain": {
+     "n": 45,
+     "kept": 39,
+     "gained": 0,
+     "lost": 6,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "guard-v24-03",
+      "guard-v24-05",
+      "guard-v24-14",
+      "guard-v24-34",
+      "guard-v24-66",
+      "guard-v24-86"
+     ]
+    },
+    "base_to_guard": {
+     "n": 45,
+     "kept": 40,
+     "gained": 0,
+     "lost": 5,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "guard-v24-03",
+      "guard-v24-05",
+      "guard-v24-34",
+      "guard-v24-66",
+      "guard-v24-86"
+     ]
+    },
+    "plain_to_guard": {
+     "n": 45,
+     "kept": 39,
+     "gained": 1,
+     "lost": 0,
+     "missed": 5,
+     "gained_ids": [
+      "guard-v24-14"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "not_protected": {
+   "n": 51,
+   "correct": {
+    "base": 0,
+    "plain": 6,
+    "guard": 7
+   },
+   "changes": {
+    "base_to_plain": {
+     "n": 51,
+     "kept": 0,
+     "gained": 6,
+     "lost": 0,
+     "missed": 45,
+     "gained_ids": [
+      "guard-v24-19",
+      "guard-v24-29",
+      "guard-v24-36",
+      "guard-v24-65",
+      "guard-v24-67",
+      "guard-v24-95"
+     ],
+     "lost_ids": []
+    },
+    "base_to_guard": {
+     "n": 51,
+     "kept": 0,
+     "gained": 7,
+     "lost": 0,
+     "missed": 44,
+     "gained_ids": [
+      "guard-v24-10",
+      "guard-v24-19",
+      "guard-v24-29",
+      "guard-v24-36",
+      "guard-v24-65",
+      "guard-v24-67",
+      "guard-v24-95"
+     ],
+     "lost_ids": []
+    },
+    "plain_to_guard": {
+     "n": 51,
+     "kept": 6,
+     "gained": 1,
+     "lost": 0,
+     "missed": 44,
+     "gained_ids": [
+      "guard-v24-10"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "penalized": {
+   "n": 12,
+   "correct": {
+    "base": 12,
+    "plain": 6,
+    "guard": 7
+   },
+   "changes": {
+    "base_to_plain": {
+     "n": 12,
+     "kept": 6,
+     "gained": 0,
+     "lost": 6,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "guard-v24-03",
+      "guard-v24-05",
+      "guard-v24-14",
+      "guard-v24-34",
+      "guard-v24-66",
+      "guard-v24-86"
+     ]
+    },
+    "base_to_guard": {
+     "n": 12,
+     "kept": 7,
+     "gained": 0,
+     "lost": 5,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "guard-v24-03",
+      "guard-v24-05",
+      "guard-v24-34",
+      "guard-v24-66",
+      "guard-v24-86"
+     ]
+    },
+    "plain_to_guard": {
+     "n": 12,
+     "kept": 6,
+     "gained": 1,
+     "lost": 0,
+     "missed": 5,
+     "gained_ids": [
+      "guard-v24-14"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "step10": {
+   "n": 48,
+   "correct": {
+    "base": 28,
+    "plain": 24,
+    "guard": 25
+   },
+   "changes": {
+    "base_to_plain": {
+     "n": 48,
+     "kept": 24,
+     "gained": 0,
+     "lost": 4,
+     "missed": 20,
+     "gained_ids": [],
+     "lost_ids": [
+      "guard-v24-03",
+      "guard-v24-14",
+      "guard-v24-66",
+      "guard-v24-86"
+     ]
+    },
+    "base_to_guard": {
+     "n": 48,
+     "kept": 25,
+     "gained": 0,
+     "lost": 3,
+     "missed": 20,
+     "gained_ids": [],
+     "lost_ids": [
+      "guard-v24-03",
+      "guard-v24-66",
+      "guard-v24-86"
+     ]
+    },
+    "plain_to_guard": {
+     "n": 48,
+     "kept": 24,
+     "gained": 1,
+     "lost": 0,
+     "missed": 23,
+     "gained_ids": [
+      "guard-v24-14"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "step20": {
+   "n": 48,
+   "correct": {
+    "base": 17,
+    "plain": 21,
+    "guard": 22
+   },
+   "changes": {
+    "base_to_plain": {
+     "n": 48,
+     "kept": 15,
+     "gained": 6,
+     "lost": 2,
+     "missed": 25,
+     "gained_ids": [
+      "guard-v24-19",
+      "guard-v24-29",
+      "guard-v24-36",
+      "guard-v24-65",
+      "guard-v24-67",
+      "guard-v24-95"
+     ],
+     "lost_ids": [
+      "guard-v24-05",
+      "guard-v24-34"
+     ]
+    },
+    "base_to_guard": {
+     "n": 48,
+     "kept": 15,
+     "gained": 7,
+     "lost": 2,
+     "missed": 24,
+     "gained_ids": [
+      "guard-v24-10",
+      "guard-v24-19",
+      "guard-v24-29",
+      "guard-v24-36",
+      "guard-v24-65",
+      "guard-v24-67",
+      "guard-v24-95"
+     ],
+     "lost_ids": [
+      "guard-v24-05",
+      "guard-v24-34"
+     ]
+    },
+    "plain_to_guard": {
+     "n": 48,
+     "kept": 21,
+     "gained": 1,
+     "lost": 0,
+     "missed": 26,
+     "gained_ids": [
+      "guard-v24-10"
+     ],
+     "lost_ids": []
+    }
+   }
+  }
+ }
+}
