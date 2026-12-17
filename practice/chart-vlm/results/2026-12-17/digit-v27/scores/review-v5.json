@@ -1,0 +1,502 @@
+{
+ "scope": "Retrospective v5 diagnosis. Endpoints come from separate prompts. No selection or revision of regression outcomes.",
+ "script": "cd9d55f8b7fe532c3c2c09a0a315e84a964d310a39f21047ed56ba2a42c0f2d0",
+ "regression": "c8e4d489fdbbe889db178e3f5d3bb1819d68f19b96dd30bec1573205a0ddd35a",
+ "inputs": {
+  "digit": {
+   "receipt": "db9892ff3c7bf15d506ded8f3c65f35e1efa1e737cce2bc433173278f2aacdc7",
+   "answers": "fc1f35acb059686d92c47609900b543d1dcbcb496ddfc098a88e5a81fc62d67b"
+  },
+  "parent": {
+   "receipt": "189f3d81f27e92618cfd4fb05bd51d64f59ebd1be784ded60101a09174341998",
+   "answers": "2ded72495d48ef93ea4875c7c5b0c38bb83cc52a92e8aaa9b9acaa64a6a31cd8"
+  },
+  "plain": {
+   "receipt": "d24cd4c78d93f44f1a3620c878ff67de017e5db9682e7dd8145dafaa46ed4b4d",
+   "answers": "fcf1f1c188f3400b08fb601fdbe960a46ab6333df2cd03e28b22b7aee4515946"
+  }
+ },
+ "n": 8,
+ "correct": {
+  "base": 5,
+  "parent": 4,
+  "plain": 3,
+  "digit": 3
+ },
+ "changes": {
+  "base_to_digit": {
+   "n": 8,
+   "kept": 3,
+   "gained": 0,
+   "lost": 2,
+   "missed": 3,
+   "gained_ids": [],
+   "lost_ids": [
+    "v5-holdout-01-a",
+    "v5-holdout-07-a"
+   ]
+  },
+  "parent_to_digit": {
+   "n": 8,
+   "kept": 3,
+   "gained": 0,
+   "lost": 1,
+   "missed": 4,
+   "gained_ids": [],
+   "lost_ids": [
+    "v5-holdout-07-a"
+   ]
+  },
+  "plain_to_digit": {
+   "n": 8,
+   "kept": 3,
+   "gained": 0,
+   "lost": 0,
+   "missed": 5,
+   "gained_ids": [],
+   "lost_ids": []
+  }
+ },
+ "cases": {
+  "v5-holdout-01-a": {
+   "operands": [
+    55,
+    45
+   ],
+   "expected": 10,
+   "pair_kind": "value_change",
+   "color": "#206855",
+   "answers": {
+    "base": {
+     "answer": 10,
+     "correct": true,
+     "reads": [
+      55,
+      45
+     ],
+     "both_correct": true,
+     "subtraction": 10,
+     "self_consistent": true
+    },
+    "parent": {
+     "answer": 9,
+     "correct": false,
+     "reads": [
+      55,
+      45
+     ],
+     "both_correct": true,
+     "subtraction": 10,
+     "self_consistent": false
+    },
+    "plain": {
+     "answer": 9,
+     "correct": false,
+     "reads": [
+      56,
+      45
+     ],
+     "both_correct": false,
+     "subtraction": 11,
+     "self_consistent": false
+    },
+    "digit": {
+     "answer": 9,
+     "correct": false,
+     "reads": [
+      56,
+      45
+     ],
+     "both_correct": false,
+     "subtraction": 11,
+     "self_consistent": false
+    }
+   }
+  },
+  "v5-holdout-01-b": {
+   "operands": [
+    35,
+    15
+   ],
+   "expected": 20,
+   "pair_kind": "value_change",
+   "color": "#206855",
+   "answers": {
+    "base": {
+     "answer": 20,
+     "correct": true,
+     "reads": [
+      35,
+      15
+     ],
+     "both_correct": true,
+     "subtraction": 20,
+     "self_consistent": true
+    },
+    "parent": {
+     "answer": 20,
+     "correct": true,
+     "reads": [
+      35,
+      15
+     ],
+     "both_correct": true,
+     "subtraction": 20,
+     "self_consistent": true
+    },
+    "plain": {
+     "answer": 20,
+     "correct": true,
+     "reads": [
+      35,
+      15
+     ],
+     "both_correct": true,
+     "subtraction": 20,
+     "self_consistent": true
+    },
+    "digit": {
+     "answer": 20,
+     "correct": true,
+     "reads": [
+      35,
+      15
+     ],
+     "both_correct": true,
+     "subtraction": 20,
+     "self_consistent": true
+    }
+   }
+  },
+  "v5-holdout-03-a": {
+   "operands": [
+    41,
+    39
+   ],
+   "expected": 2,
+   "pair_kind": "palette_change",
+   "color": "#206855",
+   "answers": {
+    "base": {
+     "answer": 10,
+     "correct": false,
+     "reads": [
+      40,
+      39
+     ],
+     "both_correct": false,
+     "subtraction": 1,
+     "self_consistent": false
+    },
+    "parent": {
+     "answer": 4,
+     "correct": false,
+     "reads": [
+      40,
+      39
+     ],
+     "both_correct": false,
+     "subtraction": 1,
+     "self_consistent": false
+    },
+    "plain": {
+     "answer": 4,
+     "correct": false,
+     "reads": [
+      41,
+      39
+     ],
+     "both_correct": true,
+     "subtraction": 2,
+     "self_consistent": false
+    },
+    "digit": {
+     "answer": 4,
+     "correct": false,
+     "reads": [
+      40,
+      39
+     ],
+     "both_correct": false,
+     "subtraction": 1,
+     "self_consistent": false
+    }
+   }
+  },
+  "v5-holdout-03-b": {
+   "operands": [
+    41,
+    39
+   ],
+   "expected": 2,
+   "pair_kind": "palette_change",
+   "color": "#71428D",
+   "answers": {
+    "base": {
+     "answer": 10,
+     "correct": false,
+     "reads": [
+      40,
+      39
+     ],
+     "both_correct": false,
+     "subtraction": 1,
+     "self_consistent": false
+    },
+    "parent": {
+     "answer": 4,
+     "correct": false,
+     "reads": [
+      40,
+      39
+     ],
+     "both_correct": false,
+     "subtraction": 1,
+     "self_consistent": false
+    },
+    "plain": {
+     "answer": 4,
+     "correct": false,
+     "reads": [
+      40,
+      39
+     ],
+     "both_correct": false,
+     "subtraction": 1,
+     "self_consistent": false
+    },
+    "digit": {
+     "answer": 4,
+     "correct": false,
+     "reads": [
+      40,
+      39
+     ],
+     "both_correct": false,
+     "subtraction": 1,
+     "self_consistent": false
+    }
+   }
+  },
+  "v5-holdout-05-a": {
+   "operands": [
+    105,
+    87
+   ],
+   "expected": 18,
+   "pair_kind": "value_change",
+   "color": "#206855",
+   "answers": {
+    "base": {
+     "answer": 20,
+     "correct": false,
+     "reads": [
+      105,
+      85
+     ],
+     "both_correct": false,
+     "subtraction": 20,
+     "self_consistent": true
+    },
+    "parent": {
+     "answer": 20,
+     "correct": false,
+     "reads": [
+      105,
+      85
+     ],
+     "both_correct": false,
+     "subtraction": 20,
+     "self_consistent": true
+    },
+    "plain": {
+     "answer": 20,
+     "correct": false,
+     "reads": [
+      105,
+      85
+     ],
+     "both_correct": false,
+     "subtraction": 20,
+     "self_consistent": true
+    },
+    "digit": {
+     "answer": 20,
+     "correct": false,
+     "reads": [
+      105,
+      85
+     ],
+     "both_correct": false,
+     "subtraction": 20,
+     "self_consistent": true
+    }
+   }
+  },
+  "v5-holdout-05-b": {
+   "operands": [
+    63,
+    43
+   ],
+   "expected": 20,
+   "pair_kind": "value_change",
+   "color": "#206855",
+   "answers": {
+    "base": {
+     "answer": 20,
+     "correct": true,
+     "reads": [
+      62,
+      45
+     ],
+     "both_correct": false,
+     "subtraction": 17,
+     "self_consistent": false
+    },
+    "parent": {
+     "answer": 20,
+     "correct": true,
+     "reads": [
+      60,
+      45
+     ],
+     "both_correct": false,
+     "subtraction": 15,
+     "self_consistent": false
+    },
+    "plain": {
+     "answer": 20,
+     "correct": true,
+     "reads": [
+      62,
+      45
+     ],
+     "both_correct": false,
+     "subtraction": 17,
+     "self_consistent": false
+    },
+    "digit": {
+     "answer": 20,
+     "correct": true,
+     "reads": [
+      62,
+      45
+     ],
+     "both_correct": false,
+     "subtraction": 17,
+     "self_consistent": false
+    }
+   }
+  },
+  "v5-holdout-07-a": {
+   "operands": [
+    90,
+    30
+   ],
+   "expected": 60,
+   "pair_kind": "palette_change",
+   "color": "#206855",
+   "answers": {
+    "base": {
+     "answer": 60,
+     "correct": true,
+     "reads": [
+      90,
+      30
+     ],
+     "both_correct": true,
+     "subtraction": 60,
+     "self_consistent": true
+    },
+    "parent": {
+     "answer": 60,
+     "correct": true,
+     "reads": [
+      88,
+      30
+     ],
+     "both_correct": false,
+     "subtraction": 58,
+     "self_consistent": false
+    },
+    "plain": {
+     "answer": 70,
+     "correct": false,
+     "reads": [
+      90,
+      30
+     ],
+     "both_correct": true,
+     "subtraction": 60,
+     "self_consistent": false
+    },
+    "digit": {
+     "answer": 70,
+     "correct": false,
+     "reads": [
+      88,
+      30
+     ],
+     "both_correct": false,
+     "subtraction": 58,
+     "self_consistent": false
+    }
+   }
+  },
+  "v5-holdout-07-b": {
+   "operands": [
+    90,
+    30
+   ],
+   "expected": 60,
+   "pair_kind": "palette_change",
+   "color": "#71428D",
+   "answers": {
+    "base": {
+     "answer": 60,
+     "correct": true,
+     "reads": [
+      90,
+      30
+     ],
+     "both_correct": true,
+     "subtraction": 60,
+     "self_consistent": true
+    },
+    "parent": {
+     "answer": 60,
+     "correct": true,
+     "reads": [
+      88,
+      30
+     ],
+     "both_correct": false,
+     "subtraction": 58,
+     "self_consistent": false
+    },
+    "plain": {
+     "answer": 60,
+     "correct": true,
+     "reads": [
+      90,
+      30
+     ],
+     "both_correct": true,
+     "subtraction": 60,
+     "self_consistent": true
+    },
+    "digit": {
+     "answer": 60,
+     "correct": true,
+     "reads": [
+      90,
+      30
+     ],
+     "both_correct": true,
+     "subtraction": 60,
+     "self_consistent": true
+    }
+   }
+  }
+ }
+}
