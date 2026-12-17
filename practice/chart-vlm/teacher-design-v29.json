@@ -1,0 +1,45 @@
+{
+ "candidate": "align",
+ "arms": [
+  "plain",
+  "align"
+ ],
+ "steps": 48,
+ "seed": 608,
+ "lr": 1.25e-06,
+ "weight": 0.5,
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "a16ab340c311fa24b660b5238b7382040a52cddd18d5321a2008bcf7272ba0f7"
+ },
+ "parent_parameters": "daf4bc881af6d242e8dd09843dea58e1e59b955c64a29bf3237d03f0d62979f1",
+ "screen": "Use the 48 reserved v28 plain first views once only. No alternate-colour augmentation. Compare the fixed v27 digit adapter on raw chart questions, the same questions with true operands in text only, and text-only subtraction. Train only if formatted strict arithmetic hits exceed direct visual hits. The extra text condition cannot authorize training.",
+ "teacher": "Frozen v27, no image, arithmetic question with operands, no reference difference. Train alignment only on strict arithmetic hits with native multiline answer prefix. Last decoder normalized state just before the first answer digit. Use a prefix-only teacher and the equivalent causal position in the student. No operand cue for student.",
+ "training": "Both arms restart AdamW on identical unmodified images and original questions, one epoch, same order, seed and full multiline answer plus EOS. Plain CE against CE + 0.5 * (1 - cosine) on eligible examples. Only align can advance. No retuning or fallback on scores.",
+ "diagnosis": "Frozen v28 original blue/red pairs. Condition gains and losses on v27 correct high and low before training. Repeat on training questions only to measure fit, not selection. Report paired direct hits versus parent and plain, never substitute subtraction or prompts.",
+ "development": "Use original 7 checks plus raw schema >=23/24 and highest >= base. Only the align arm can trigger fresh transfer.",
+ "transfer": "Keep v27 16-scene template, rank, gaps and historical exclusion including all v28 charts. First feasible interval count 10/12/14. No loss to matched base within each of 48 axis, 48 labelled differences and 96 reads.",
+ "regression": "After transfer, require exact 48/48 reload, then v3, v4, v5 with original vetoes. Stop at first failure. Do not close or release before independent gates and pinned Hub verification.",
+ "source": {
+  "data/plain.jsonl": "e1d2581a767889650250de7bb726dad55671eb179d21137010d00de525347269",
+  "data/audit.json": "fefec571c06bd2cc417d6d804c7d29901f5cad3ea3603c70d6ac58b473efc337",
+  "pilot/combined.jsonl": "6b36e878c85b5e2d922ed48375388dcf91681b74892909d49cdba1e4487bdac5",
+  "scores/pilot.json": "d0296f8872712efd6b08ae5e7d3cb209eb58452e061e7f9a44e2b502356e8af7",
+  "scores/controls.json": "ac98877ae803f822e9691e894c127656b09d2c44c6720482a93f2a4575618c87",
+  "scores/review.json": "c8431de0562c359558dab71222d4e48e412440eb5f2c138ac0adf4eeaf36e63a"
+ },
+ "protocol": {
+  "build_palette_v28.py": "6bbfd5fbd636460c1fdece5228568b8e1e9ae85becc8002667ea716cd62439e7",
+  "audit_palette_v28.py": "bef8edb28c42f4524f24209ba72e5557e5515440dcaaa432d4de426488849c75",
+  "controls_palette_v28.py": "adab91c9b75d103850b59f594fadd655cbbf4492227695dff213a3ecd7c0cbea",
+  "score_controls_v28.py": "f1b8260824ca88b25d1462b790b299165f4d4d670c041ec6e281755a5924d242",
+  "run_text_v9.py": "8a678b526e75f814cdb2aca59efdb6f696843051767bb8f91d591ced6172ec1b",
+  "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "build_operand_v9.py": "fc80fd0264a7d6c4d86b7fb11aa151cf07cc02ac417c306eb0cdaca68bf03601",
+  "check_operand_text.py": "84482b67c71766d4ad9c99859cbe15a752b52fc4edbd73d01b45a682fa9c8897",
+  "score_transfer_v6.py": "47082242cfc87fe8821871882de4cf0c2265658f7414f7b5044b83be31efdae7",
+  "score_response_v4.py": "029f44fbf45ef9fe71bc5571950d2ff96b5a948e90ad9508c206261ab42b0f04",
+  "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+  "train_response_v4.py": "8c4c95279323b717b0616778ca31cf9b5a7d55b44c9789e4000f138ea192477d"
+ }
+}

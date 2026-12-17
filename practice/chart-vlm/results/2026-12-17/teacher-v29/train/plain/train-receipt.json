@@ -1,0 +1,869 @@
+{
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "manifest_sha256": "e5b9acf1b77375405403657195a0af1812c787b6a8bb2394b2c45749b49760bc",
+ "trainer_sha256": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+ "seed": 608,
+ "training_cases": 48,
+ "steps": 48,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 1.25e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "supervised_tokens": 887,
+ "parameter_sha256_before": "daf4bc881af6d242e8dd09843dea58e1e59b955c64a29bf3237d03f0d62979f1",
+ "parameter_sha256_after": "464942f59142afc873af6bbebfe504fde05252f85ddac907012d559b1c0012a9",
+ "cuda_peak_allocated_bytes": 5237506560,
+ "cuda_peak_reserved_bytes": 5475663872,
+ "load_and_train_seconds": 17.647,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "3413141a3edc638cd28e1993bdc9f4da697ed4100fb78c55bc79d7e72236ed3e"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "case_id": "palette-v28-train-10-1",
+   "loss": 0.1654832661151886,
+   "gradient_norm_before_clip": 3.7071282863616943,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 2,
+   "case_id": "palette-v28-train-04-1",
+   "loss": 0.1318134069442749,
+   "gradient_norm_before_clip": 5.024765491485596,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 3,
+   "case_id": "palette-v28-train-42-1",
+   "loss": 0.2837357819080353,
+   "gradient_norm_before_clip": 9.448354721069336,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 4,
+   "case_id": "palette-v28-train-37-1",
+   "loss": 0.6327522993087769,
+   "gradient_norm_before_clip": 5.174830913543701,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 5,
+   "case_id": "palette-v28-train-18-1",
+   "loss": 0.4950062036514282,
+   "gradient_norm_before_clip": 5.919096946716309,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 6,
+   "case_id": "palette-v28-train-34-1",
+   "loss": 0.5135611295700073,
+   "gradient_norm_before_clip": 9.074209213256836,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 7,
+   "case_id": "palette-v28-train-27-1",
+   "loss": 0.00026725465431809425,
+   "gradient_norm_before_clip": 0.019128376618027687,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 8,
+   "case_id": "palette-v28-train-03-1",
+   "loss": 0.4873015880584717,
+   "gradient_norm_before_clip": 6.4969635009765625,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 9,
+   "case_id": "palette-v28-train-17-1",
+   "loss": 0.1009349599480629,
+   "gradient_norm_before_clip": 4.921146392822266,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 10,
+   "case_id": "palette-v28-train-47-1",
+   "loss": 0.001887071062810719,
+   "gradient_norm_before_clip": 0.1343970000743866,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 11,
+   "case_id": "palette-v28-train-11-1",
+   "loss": 0.20852524042129517,
+   "gradient_norm_before_clip": 10.009469985961914,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 12,
+   "case_id": "palette-v28-train-16-1",
+   "loss": 0.011280677281320095,
+   "gradient_norm_before_clip": 2.388897657394409,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 13,
+   "case_id": "palette-v28-train-07-1",
+   "loss": 0.041900768876075745,
+   "gradient_norm_before_clip": 2.0103836059570312,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 14,
+   "case_id": "palette-v28-train-05-1",
+   "loss": 0.2247529774904251,
+   "gradient_norm_before_clip": 4.301212787628174,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 15,
+   "case_id": "palette-v28-train-22-1",
+   "loss": 0.048187848180532455,
+   "gradient_norm_before_clip": 2.5547070503234863,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 16,
+   "case_id": "palette-v28-train-19-1",
+   "loss": 0.037761859595775604,
+   "gradient_norm_before_clip": 2.428032636642456,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 17,
+   "case_id": "palette-v28-train-23-1",
+   "loss": 0.0014612487284466624,
+   "gradient_norm_before_clip": 0.18181249499320984,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 18,
+   "case_id": "palette-v28-train-02-1",
+   "loss": 0.0035642068833112717,
+   "gradient_norm_before_clip": 0.3740081787109375,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 19,
+   "case_id": "palette-v28-train-35-1",
+   "loss": 0.0014810197753831744,
+   "gradient_norm_before_clip": 0.1628400832414627,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 20,
+   "case_id": "palette-v28-train-13-1",
+   "loss": 0.2253219485282898,
+   "gradient_norm_before_clip": 7.5989460945129395,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 21,
+   "case_id": "palette-v28-train-33-1",
+   "loss": 0.002122660633176565,
+   "gradient_norm_before_clip": 0.19873225688934326,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 22,
+   "case_id": "palette-v28-train-48-1",
+   "loss": 0.11215057969093323,
+   "gradient_norm_before_clip": 6.8832573890686035,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 23,
+   "case_id": "palette-v28-train-31-1",
+   "loss": 0.1827681064605713,
+   "gradient_norm_before_clip": 17.605119705200195,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 24,
+   "case_id": "palette-v28-train-06-1",
+   "loss": 0.02239288203418255,
+   "gradient_norm_before_clip": 1.2084120512008667,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 25,
+   "case_id": "palette-v28-train-41-1",
+   "loss": 0.021578360348939896,
+   "gradient_norm_before_clip": 1.4166724681854248,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 26,
+   "case_id": "palette-v28-train-28-1",
+   "loss": 0.00015352803166024387,
+   "gradient_norm_before_clip": 0.010312222875654697,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 27,
+   "case_id": "palette-v28-train-46-1",
+   "loss": 0.03302837908267975,
+   "gradient_norm_before_clip": 2.4478838443756104,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 28,
+   "case_id": "palette-v28-train-20-1",
+   "loss": 0.0021919149439781904,
+   "gradient_norm_before_clip": 0.41326195001602173,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 29,
+   "case_id": "palette-v28-train-30-1",
+   "loss": 0.00884266197681427,
+   "gradient_norm_before_clip": 0.4117407500743866,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 30,
+   "case_id": "palette-v28-train-38-1",
+   "loss": 0.011499006301164627,
+   "gradient_norm_before_clip": 1.1920403242111206,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 31,
+   "case_id": "palette-v28-train-15-1",
+   "loss": 0.04985158145427704,
+   "gradient_norm_before_clip": 2.9790375232696533,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 32,
+   "case_id": "palette-v28-train-26-1",
+   "loss": 0.006802072282880545,
+   "gradient_norm_before_clip": 0.5245971083641052,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 33,
+   "case_id": "palette-v28-train-40-1",
+   "loss": 0.09851938486099243,
+   "gradient_norm_before_clip": 3.01802396774292,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 34,
+   "case_id": "palette-v28-train-08-1",
+   "loss": 0.03989439085125923,
+   "gradient_norm_before_clip": 2.0388855934143066,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 35,
+   "case_id": "palette-v28-train-25-1",
+   "loss": 0.001520128338597715,
+   "gradient_norm_before_clip": 0.08731697499752045,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 36,
+   "case_id": "palette-v28-train-45-1",
+   "loss": 0.007556273136287928,
+   "gradient_norm_before_clip": 0.7619280219078064,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 37,
+   "case_id": "palette-v28-train-01-1",
+   "loss": 0.26443907618522644,
+   "gradient_norm_before_clip": 16.22050666809082,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 38,
+   "case_id": "palette-v28-train-21-1",
+   "loss": 0.016734855249524117,
+   "gradient_norm_before_clip": 1.2607282400131226,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 39,
+   "case_id": "palette-v28-train-12-1",
+   "loss": 9.248697460861877e-05,
+   "gradient_norm_before_clip": 0.006837131455540657,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 40,
+   "case_id": "palette-v28-train-24-1",
+   "loss": 0.012800335884094238,
+   "gradient_norm_before_clip": 1.1642217636108398,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 41,
+   "case_id": "palette-v28-train-36-1",
+   "loss": 0.05441993102431297,
+   "gradient_norm_before_clip": 12.50037956237793,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 42,
+   "case_id": "palette-v28-train-29-1",
+   "loss": 0.006601070053875446,
+   "gradient_norm_before_clip": 0.6699298620223999,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 43,
+   "case_id": "palette-v28-train-39-1",
+   "loss": 0.00011648886720649898,
+   "gradient_norm_before_clip": 0.009206925518810749,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 44,
+   "case_id": "palette-v28-train-44-1",
+   "loss": 0.03967934846878052,
+   "gradient_norm_before_clip": 3.7541890144348145,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 45,
+   "case_id": "palette-v28-train-32-1",
+   "loss": 0.00035638632834888995,
+   "gradient_norm_before_clip": 0.02982565388083458,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 46,
+   "case_id": "palette-v28-train-14-1",
+   "loss": 0.026648668572306633,
+   "gradient_norm_before_clip": 3.291435718536377,
+   "supervised_tokens": 18
+  },
+  {
+   "step": 47,
+   "case_id": "palette-v28-train-43-1",
+   "loss": 0.01803155057132244,
+   "gradient_norm_before_clip": 2.8055524826049805,
+   "supervised_tokens": 19
+  },
+  {
+   "step": 48,
+   "case_id": "palette-v28-train-09-1",
+   "loss": 0.006479394156485796,
+   "gradient_norm_before_clip": 0.6504436731338501,
+   "supervised_tokens": 18
+  }
+ ],
+ "arm": "plain",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "a16ab340c311fa24b660b5238b7382040a52cddd18d5321a2008bcf7272ba0f7"
+ },
+ "optimizer_restarted": true,
+ "plan": "a0c3cee25fc9c884181a5f0c50b5f92a2f5329508ecadd04400cebe957e9bd19",
+ "alignment": [
+  {
+   "case_id": "palette-v28-train-10-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.1654832661151886,
+   "dot": 6675.01171875,
+   "student_norm": 84.86502075195312,
+   "teacher_norm": 107.23371124267578,
+   "distance": 0.26651376485824585
+  },
+  {
+   "case_id": "palette-v28-train-04-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.1318134069442749,
+   "dot": 6325.3740234375,
+   "student_norm": 95.2139892578125,
+   "teacher_norm": 114.21902465820312,
+   "distance": 0.41836971044540405
+  },
+  {
+   "case_id": "palette-v28-train-42-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.2837357819080353,
+   "dot": 6273.06494140625,
+   "student_norm": 96.58905029296875,
+   "teacher_norm": 111.62477111816406,
+   "distance": 0.41817641258239746
+  },
+  {
+   "case_id": "palette-v28-train-37-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.6327522993087769,
+   "dot": 6290.224609375,
+   "student_norm": 111.44425964355469,
+   "teacher_norm": 108.16846466064453,
+   "distance": 0.47819554805755615
+  },
+  {
+   "case_id": "palette-v28-train-18-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.4950062036514282,
+   "dot": 7274.8447265625,
+   "student_norm": 107.66558837890625,
+   "teacher_norm": 111.57881927490234,
+   "distance": 0.3944290280342102
+  },
+  {
+   "case_id": "palette-v28-train-34-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.5135611295700073,
+   "dot": 8291.376953125,
+   "student_norm": 109.01155853271484,
+   "teacher_norm": 109.48531341552734,
+   "distance": 0.30529850721359253
+  },
+  {
+   "case_id": "palette-v28-train-27-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.00026725465431809425,
+   "dot": 7477.392578125,
+   "student_norm": 112.82122802734375,
+   "teacher_norm": 111.06202697753906,
+   "distance": 0.4032481908798218
+  },
+  {
+   "case_id": "palette-v28-train-03-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.4873015880584717,
+   "dot": 7771.86279296875,
+   "student_norm": 91.97776794433594,
+   "teacher_norm": 107.91392517089844,
+   "distance": 0.2169945240020752
+  },
+  {
+   "case_id": "palette-v28-train-17-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.1009349599480629,
+   "dot": 8668.580078125,
+   "student_norm": 103.34823608398438,
+   "teacher_norm": 109.74988555908203,
+   "distance": 0.2357405424118042
+  },
+  {
+   "case_id": "palette-v28-train-47-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.001887071062810719,
+   "dot": 8395.4716796875,
+   "student_norm": 103.57066345214844,
+   "teacher_norm": 115.10992431640625,
+   "distance": 0.29580074548721313
+  },
+  {
+   "case_id": "palette-v28-train-11-1",
+   "position": 454,
+   "active": false,
+   "ce": 0.20852524042129517,
+   "dot": 8096.06884765625,
+   "student_norm": 104.02498626708984,
+   "teacher_norm": 111.26530456542969,
+   "distance": 0.3005176782608032
+  },
+  {
+   "case_id": "palette-v28-train-16-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.011280677281320095,
+   "dot": 7149.76708984375,
+   "student_norm": 118.42386627197266,
+   "teacher_norm": 110.0402603149414,
+   "distance": 0.4513428807258606
+  },
+  {
+   "case_id": "palette-v28-train-07-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.041900768876075745,
+   "dot": 8107.35205078125,
+   "student_norm": 95.59876251220703,
+   "teacher_norm": 112.82383728027344,
+   "distance": 0.24833232164382935
+  },
+  {
+   "case_id": "palette-v28-train-05-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.2247529774904251,
+   "dot": 6299.11328125,
+   "student_norm": 88.61693572998047,
+   "teacher_norm": 115.26364135742188,
+   "distance": 0.38330507278442383
+  },
+  {
+   "case_id": "palette-v28-train-22-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.048187848180532455,
+   "dot": 6619.931640625,
+   "student_norm": 91.82754516601562,
+   "teacher_norm": 113.48876953125,
+   "distance": 0.3647749423980713
+  },
+  {
+   "case_id": "palette-v28-train-19-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.037761859595775604,
+   "dot": 6470.21875,
+   "student_norm": 86.3906021118164,
+   "teacher_norm": 112.6335678100586,
+   "distance": 0.3350566625595093
+  },
+  {
+   "case_id": "palette-v28-train-23-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.0014612487284466624,
+   "dot": 7941.04150390625,
+   "student_norm": 105.96217346191406,
+   "teacher_norm": 113.56145477294922,
+   "distance": 0.3400733470916748
+  },
+  {
+   "case_id": "palette-v28-train-02-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.0035642068833112717,
+   "dot": 9027.388671875,
+   "student_norm": 106.1679458618164,
+   "teacher_norm": 112.64618682861328,
+   "distance": 0.2451646327972412
+  },
+  {
+   "case_id": "palette-v28-train-35-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.0014810197753831744,
+   "dot": 7525.06787109375,
+   "student_norm": 105.79157257080078,
+   "teacher_norm": 113.12178802490234,
+   "distance": 0.37119919061660767
+  },
+  {
+   "case_id": "palette-v28-train-13-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.2253219485282898,
+   "dot": 7152.73291015625,
+   "student_norm": 94.01544189453125,
+   "teacher_norm": 114.10739135742188,
+   "distance": 0.3332560658454895
+  },
+  {
+   "case_id": "palette-v28-train-33-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.002122660633176565,
+   "dot": 8210.4736328125,
+   "student_norm": 97.14918518066406,
+   "teacher_norm": 115.80998992919922,
+   "distance": 0.27023500204086304
+  },
+  {
+   "case_id": "palette-v28-train-48-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.11215057969093323,
+   "dot": 7410.33203125,
+   "student_norm": 93.90377044677734,
+   "teacher_norm": 114.60269165039062,
+   "distance": 0.31141144037246704
+  },
+  {
+   "case_id": "palette-v28-train-31-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.1827681064605713,
+   "dot": 7413.8134765625,
+   "student_norm": 114.08903503417969,
+   "teacher_norm": 115.49481201171875,
+   "distance": 0.4373539686203003
+  },
+  {
+   "case_id": "palette-v28-train-06-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.02239288203418255,
+   "dot": 7638.9560546875,
+   "student_norm": 89.88117980957031,
+   "teacher_norm": 111.92967224121094,
+   "distance": 0.24068844318389893
+  },
+  {
+   "case_id": "palette-v28-train-41-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.021578360348939896,
+   "dot": 7695.16748046875,
+   "student_norm": 91.21141815185547,
+   "teacher_norm": 108.14200592041016,
+   "distance": 0.2198566198348999
+  },
+  {
+   "case_id": "palette-v28-train-28-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.00015352803166024387,
+   "dot": 6195.69921875,
+   "student_norm": 92.78451538085938,
+   "teacher_norm": 114.15404510498047,
+   "distance": 0.41504353284835815
+  },
+  {
+   "case_id": "palette-v28-train-46-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.03302837908267975,
+   "dot": 7098.1181640625,
+   "student_norm": 98.32075500488281,
+   "teacher_norm": 107.5517578125,
+   "distance": 0.32875585556030273
+  },
+  {
+   "case_id": "palette-v28-train-20-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.0021919149439781904,
+   "dot": 8426.810546875,
+   "student_norm": 109.0103988647461,
+   "teacher_norm": 105.25946044921875,
+   "distance": 0.26559746265411377
+  },
+  {
+   "case_id": "palette-v28-train-30-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.00884266197681427,
+   "dot": 7089.0439453125,
+   "student_norm": 88.63119506835938,
+   "teacher_norm": 113.268310546875,
+   "distance": 0.29385703802108765
+  },
+  {
+   "case_id": "palette-v28-train-38-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.011499006301164627,
+   "dot": 5320.43798828125,
+   "student_norm": 91.61544036865234,
+   "teacher_norm": 118.1122817993164,
+   "distance": 0.5083187818527222
+  },
+  {
+   "case_id": "palette-v28-train-15-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.04985158145427704,
+   "dot": 7005.44482421875,
+   "student_norm": 99.08126831054688,
+   "teacher_norm": 97.216796875,
+   "distance": 0.2727179527282715
+  },
+  {
+   "case_id": "palette-v28-train-26-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.006802072282880545,
+   "dot": 7316.49169921875,
+   "student_norm": 97.31463623046875,
+   "teacher_norm": 109.01545715332031,
+   "distance": 0.31033748388290405
+  },
+  {
+   "case_id": "palette-v28-train-40-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.09851938486099243,
+   "dot": 6760.92333984375,
+   "student_norm": 88.032958984375,
+   "teacher_norm": 109.74205017089844,
+   "distance": 0.3001778721809387
+  },
+  {
+   "case_id": "palette-v28-train-08-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.03989439085125923,
+   "dot": 7271.70263671875,
+   "student_norm": 89.93279266357422,
+   "teacher_norm": 115.56441497802734,
+   "distance": 0.30032891035079956
+  },
+  {
+   "case_id": "palette-v28-train-25-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.001520128338597715,
+   "dot": 6661.849609375,
+   "student_norm": 96.03990173339844,
+   "teacher_norm": 114.04902648925781,
+   "distance": 0.39179283380508423
+  },
+  {
+   "case_id": "palette-v28-train-45-1",
+   "position": 454,
+   "active": false,
+   "ce": 0.007556273136287928,
+   "dot": 7603.1572265625,
+   "student_norm": 100.3192367553711,
+   "teacher_norm": 114.2837905883789,
+   "distance": 0.33682960271835327
+  },
+  {
+   "case_id": "palette-v28-train-01-1",
+   "position": 454,
+   "active": false,
+   "ce": 0.26443907618522644,
+   "dot": 8312.2265625,
+   "student_norm": 117.89778137207031,
+   "teacher_norm": 112.7984848022461,
+   "distance": 0.3749590516090393
+  },
+  {
+   "case_id": "palette-v28-train-21-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.016734855249524117,
+   "dot": 7507.5283203125,
+   "student_norm": 100.67740631103516,
+   "teacher_norm": 111.788818359375,
+   "distance": 0.33293741941452026
+  },
+  {
+   "case_id": "palette-v28-train-12-1",
+   "position": 453,
+   "active": false,
+   "ce": 9.248697460861877e-05,
+   "dot": 8869.56640625,
+   "student_norm": 105.4839859008789,
+   "teacher_norm": 111.09281158447266,
+   "distance": 0.24311500787734985
+  },
+  {
+   "case_id": "palette-v28-train-24-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.012800335884094238,
+   "dot": 6963.2802734375,
+   "student_norm": 87.49854278564453,
+   "teacher_norm": 96.83806610107422,
+   "distance": 0.1781984567642212
+  },
+  {
+   "case_id": "palette-v28-train-36-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.05441993102431297,
+   "dot": 6534.96484375,
+   "student_norm": 96.60746002197266,
+   "teacher_norm": 109.66500091552734,
+   "distance": 0.38317131996154785
+  },
+  {
+   "case_id": "palette-v28-train-29-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.006601070053875446,
+   "dot": 6124.3388671875,
+   "student_norm": 92.35600280761719,
+   "teacher_norm": 111.58393096923828,
+   "distance": 0.40571820735931396
+  },
+  {
+   "case_id": "palette-v28-train-39-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.00011648886720649898,
+   "dot": 9061.55078125,
+   "student_norm": 107.83316040039062,
+   "teacher_norm": 114.3134994506836,
+   "distance": 0.2648894190788269
+  },
+  {
+   "case_id": "palette-v28-train-44-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.03967934846878052,
+   "dot": 6857.92626953125,
+   "student_norm": 85.4697494506836,
+   "teacher_norm": 104.4871597290039,
+   "distance": 0.23207736015319824
+  },
+  {
+   "case_id": "palette-v28-train-32-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.00035638632834888995,
+   "dot": 8725.287109375,
+   "student_norm": 104.08585357666016,
+   "teacher_norm": 113.57343292236328,
+   "distance": 0.2619066834449768
+  },
+  {
+   "case_id": "palette-v28-train-14-1",
+   "position": 452,
+   "active": false,
+   "ce": 0.026648668572306633,
+   "dot": 7930.48193359375,
+   "student_norm": 103.09083557128906,
+   "teacher_norm": 113.26943969726562,
+   "distance": 0.32084834575653076
+  },
+  {
+   "case_id": "palette-v28-train-43-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.01803155057132244,
+   "dot": 7651.6201171875,
+   "student_norm": 95.18647766113281,
+   "teacher_norm": 105.9384765625,
+   "distance": 0.24120503664016724
+  },
+  {
+   "case_id": "palette-v28-train-09-1",
+   "position": 453,
+   "active": false,
+   "ce": 0.006479394156485796,
+   "dot": 6892.181640625,
+   "student_norm": 90.84973907470703,
+   "teacher_norm": 112.8316650390625,
+   "distance": 0.32763975858688354
+  }
+ ],
+ "wrapper": "f2ae401a0b0243838d19db1d902761b4acbae4a3cc4d6f573ec5198165abe961"
+}

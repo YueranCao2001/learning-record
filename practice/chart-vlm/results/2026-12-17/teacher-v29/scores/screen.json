@@ -1,0 +1,1550 @@
+{
+ "scope": "Training side only. Compare frozen v27 on the same 48 comparisons.",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "a16ab340c311fa24b660b5238b7382040a52cddd18d5321a2008bcf7272ba0f7"
+ },
+ "design": "c6c09dc86613ae071ee9ecbd3a61bfabe85e987a3e0bd03df496b3d00977ae87",
+ "script": "2a60aeee3c1f39e288db10a6f6990cabab913ce5977d8fd3bb6694ffec242496",
+ "audit": "450a746653291e22535428d17d1e5da05afa4a34b0f5687042b69e7dcd06e4cf",
+ "manifest": "e5b9acf1b77375405403657195a0af1812c787b6a8bb2394b2c45749b49760bc",
+ "runs": {
+  "visual": {
+   "receipt": "3e2c06c2e92de3ab2a5a3d3c4d29d81892fc74bf3962a20518e1c4aee7c8ce2d",
+   "predictions": "21e79100fd7086b7bfd4e9598838edd2ffc3717b916812ed9a61343dff4231e8",
+   "n": 48
+  },
+  "first": {
+   "receipt": "4459f6a210b6a2c7ebd578d97eee5cc25bff1d2f38576209923bece26c62df16",
+   "predictions": "1c447a1e0294bd7a27629d6689c233a734cecc944a9c7971a64b28b40cfd5628",
+   "n": 48
+  },
+  "second": {
+   "receipt": "5da5cdf7d800760d7d7aebe422b54eb1cbdfa0779cbbc0b8b8d5c0d3eab858b1",
+   "predictions": "291adb82ebd9dd20824383e006e959ae159fb8829233537644b6abe26991efc2",
+   "n": 48
+  }
+ },
+ "totals": {
+  "direct": 27,
+  "arithmetic": 48,
+  "given_text": 48
+ },
+ "eligible": [
+  "palette-v28-train-01-1",
+  "palette-v28-train-02-1",
+  "palette-v28-train-03-1",
+  "palette-v28-train-04-1",
+  "palette-v28-train-05-1",
+  "palette-v28-train-06-1",
+  "palette-v28-train-07-1",
+  "palette-v28-train-08-1",
+  "palette-v28-train-09-1",
+  "palette-v28-train-10-1",
+  "palette-v28-train-11-1",
+  "palette-v28-train-12-1",
+  "palette-v28-train-13-1",
+  "palette-v28-train-14-1",
+  "palette-v28-train-15-1",
+  "palette-v28-train-16-1",
+  "palette-v28-train-17-1",
+  "palette-v28-train-18-1",
+  "palette-v28-train-19-1",
+  "palette-v28-train-20-1",
+  "palette-v28-train-21-1",
+  "palette-v28-train-22-1",
+  "palette-v28-train-23-1",
+  "palette-v28-train-24-1",
+  "palette-v28-train-25-1",
+  "palette-v28-train-26-1",
+  "palette-v28-train-27-1",
+  "palette-v28-train-28-1",
+  "palette-v28-train-29-1",
+  "palette-v28-train-30-1",
+  "palette-v28-train-31-1",
+  "palette-v28-train-32-1",
+  "palette-v28-train-33-1",
+  "palette-v28-train-34-1",
+  "palette-v28-train-35-1",
+  "palette-v28-train-36-1",
+  "palette-v28-train-37-1",
+  "palette-v28-train-38-1",
+  "palette-v28-train-39-1",
+  "palette-v28-train-40-1",
+  "palette-v28-train-41-1",
+  "palette-v28-train-42-1",
+  "palette-v28-train-43-1",
+  "palette-v28-train-44-1",
+  "palette-v28-train-45-1",
+  "palette-v28-train-46-1",
+  "palette-v28-train-47-1",
+  "palette-v28-train-48-1"
+ ],
+ "gains": [
+  "palette-v28-train-01-1",
+  "palette-v28-train-03-1",
+  "palette-v28-train-04-1",
+  "palette-v28-train-05-1",
+  "palette-v28-train-07-1",
+  "palette-v28-train-10-1",
+  "palette-v28-train-11-1",
+  "palette-v28-train-13-1",
+  "palette-v28-train-14-1",
+  "palette-v28-train-15-1",
+  "palette-v28-train-17-1",
+  "palette-v28-train-18-1",
+  "palette-v28-train-31-1",
+  "palette-v28-train-34-1",
+  "palette-v28-train-36-1",
+  "palette-v28-train-37-1",
+  "palette-v28-train-40-1",
+  "palette-v28-train-42-1",
+  "palette-v28-train-43-1",
+  "palette-v28-train-44-1",
+  "palette-v28-train-48-1"
+ ],
+ "losses": [],
+ "may_train": true,
+ "detail": [
+  {
+   "case_id": "palette-v28-train-01-1",
+   "question": "请计算 90 减去 40 的结果，单位为个。",
+   "expected": 50,
+   "unit": "个",
+   "output": "{\n  \"answer\": 50,\n  \"unit\": \"个\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 449,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 40,
+    "observed_unit": "个",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-02-1",
+   "question": "请计算 145 减去 5 的结果，单位为个。",
+   "expected": 140,
+   "unit": "个",
+   "output": "{\n  \"answer\": 140,\n  \"unit\": \"个\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 140,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 140,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 140,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-03-1",
+   "question": "请计算 290 减去 70 的结果，单位为盒。",
+   "expected": 220,
+   "unit": "盒",
+   "output": "{\n  \"answer\": 220,\n  \"unit\": \"盒\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 200,
+    "observed_unit": "盒",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 220,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 220,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-04-1",
+   "question": "请计算 260 减去 160 的结果，单位为份。",
+   "expected": 100,
+   "unit": "份",
+   "output": "{\n  \"answer\": 100,\n  \"unit\": \"份\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 90,
+    "observed_unit": "份",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 100,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 100,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-05-1",
+   "question": "请计算 140 减去 40 的结果，单位为件。",
+   "expected": 100,
+   "unit": "件",
+   "output": "{\n  \"answer\": 100,\n  \"unit\": \"件\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 90,
+    "observed_unit": "件",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 100,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 100,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-06-1",
+   "question": "请计算 280 减去 100 的结果，单位为件。",
+   "expected": 180,
+   "unit": "件",
+   "output": "{\n  \"answer\": 180,\n  \"unit\": \"件\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "correct",
+    "observed": 180,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 180,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 180,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-07-1",
+   "question": "请计算 140 减去 30 的结果，单位为盒。",
+   "expected": 110,
+   "unit": "盒",
+   "output": "{\n  \"answer\": 110,\n  \"unit\": \"盒\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 100,
+    "observed_unit": "盒",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-08-1",
+   "question": "请计算 125 减去 95 的结果，单位为件。",
+   "expected": 30,
+   "unit": "件",
+   "output": "{\n  \"answer\": 30,\n  \"unit\": \"件\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "correct",
+    "observed": 30,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 30,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 30,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-09-1",
+   "question": "请计算 100 减去 10 的结果，单位为张。",
+   "expected": 90,
+   "unit": "张",
+   "output": "{\n  \"answer\": 90,\n  \"unit\": \"张\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-10-1",
+   "question": "请计算 220 减去 160 的结果，单位为人。",
+   "expected": 60,
+   "unit": "人",
+   "output": "{\n  \"answer\": 60,\n  \"unit\": \"人\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 40,
+    "observed_unit": "人",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-11-1",
+   "question": "请计算 290 减去 170 的结果，单位为个。",
+   "expected": 120,
+   "unit": "个",
+   "output": "{\n  \"answer\": 120,\n  \"unit\": \"个\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 449,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 100,
+    "observed_unit": "个",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 120,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 120,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-12-1",
+   "question": "请计算 130 减去 40 的结果，单位为人。",
+   "expected": 90,
+   "unit": "人",
+   "output": "{\n  \"answer\": 90,\n  \"unit\": \"人\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-13-1",
+   "question": "请计算 290 减去 90 的结果，单位为份。",
+   "expected": 200,
+   "unit": "份",
+   "output": "{\n  \"answer\": 200,\n  \"unit\": \"份\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 180,
+    "observed_unit": "份",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 200,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 200,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-14-1",
+   "question": "请计算 110 减去 40 的结果，单位为件。",
+   "expected": 70,
+   "unit": "件",
+   "output": "{\n  \"answer\": 70,\n  \"unit\": \"件\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 60,
+    "observed_unit": "件",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-15-1",
+   "question": "请计算 270 减去 10 的结果，单位为人。",
+   "expected": 260,
+   "unit": "人",
+   "output": "{\n  \"answer\": 260,\n  \"unit\": \"人\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 240,
+    "observed_unit": "人",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 260,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 260,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-16-1",
+   "question": "请计算 100 减去 50 的结果，单位为个。",
+   "expected": 50,
+   "unit": "个",
+   "output": "{\n  \"answer\": 50,\n  \"unit\": \"个\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-17-1",
+   "question": "请计算 145 减去 15 的结果，单位为人。",
+   "expected": 130,
+   "unit": "人",
+   "output": "{\n  \"answer\": 130,\n  \"unit\": \"人\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 120,
+    "observed_unit": "人",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 130,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 130,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-18-1",
+   "question": "请计算 280 减去 200 的结果，单位为张。",
+   "expected": 80,
+   "unit": "张",
+   "output": "{\n  \"answer\": 80,\n  \"unit\": \"张\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 60,
+    "observed_unit": "张",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 80,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 80,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-19-1",
+   "question": "请计算 190 减去 170 的结果，单位为件。",
+   "expected": 20,
+   "unit": "件",
+   "output": "{\n  \"answer\": 20,\n  \"unit\": \"件\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-20-1",
+   "question": "请计算 280 减去 120 的结果，单位为个。",
+   "expected": 160,
+   "unit": "个",
+   "output": "{\n  \"answer\": 160,\n  \"unit\": \"个\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 160,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 160,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 160,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-21-1",
+   "question": "请计算 250 减去 210 的结果，单位为张。",
+   "expected": 40,
+   "unit": "张",
+   "output": "{\n  \"answer\": 40,\n  \"unit\": \"张\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 40,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 40,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 40,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-22-1",
+   "question": "请计算 270 减去 170 的结果，单位为盒。",
+   "expected": 100,
+   "unit": "盒",
+   "output": "{\n  \"answer\": 100,\n  \"unit\": \"盒\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 100,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 100,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 100,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-23-1",
+   "question": "请计算 125 减去 55 的结果，单位为份。",
+   "expected": 70,
+   "unit": "份",
+   "output": "{\n  \"answer\": 70,\n  \"unit\": \"份\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-24-1",
+   "question": "请计算 280 减去 20 的结果，单位为盒。",
+   "expected": 260,
+   "unit": "盒",
+   "output": "{\n  \"answer\": 260,\n  \"unit\": \"盒\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 260,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 260,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 260,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-25-1",
+   "question": "请计算 95 减去 75 的结果，单位为盒。",
+   "expected": 20,
+   "unit": "盒",
+   "output": "{\n  \"answer\": 20,\n  \"unit\": \"盒\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-26-1",
+   "question": "请计算 125 减去 65 的结果，单位为盒。",
+   "expected": 60,
+   "unit": "盒",
+   "output": "{\n  \"answer\": 60,\n  \"unit\": \"盒\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-27-1",
+   "question": "请计算 100 减去 30 的结果，单位为份。",
+   "expected": 70,
+   "unit": "份",
+   "output": "{\n  \"answer\": 70,\n  \"unit\": \"份\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-28-1",
+   "question": "请计算 85 减去 5 的结果，单位为个。",
+   "expected": 80,
+   "unit": "个",
+   "output": "{\n  \"answer\": 80,\n  \"unit\": \"个\"\n}",
+   "input_tokens": 90,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 80,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 80,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 80,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-29-1",
+   "question": "请计算 90 减去 20 的结果，单位为张。",
+   "expected": 70,
+   "unit": "张",
+   "output": "{\n  \"answer\": 70,\n  \"unit\": \"张\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-30-1",
+   "question": "请计算 240 减去 100 的结果，单位为盒。",
+   "expected": 140,
+   "unit": "盒",
+   "output": "{\n  \"answer\": 140,\n  \"unit\": \"盒\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 140,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 140,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 140,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-31-1",
+   "question": "请计算 85 减去 35 的结果，单位为张。",
+   "expected": 50,
+   "unit": "张",
+   "output": "{\n  \"answer\": 50,\n  \"unit\": \"张\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 40,
+    "observed_unit": "张",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-32-1",
+   "question": "请计算 135 减去 25 的结果，单位为张。",
+   "expected": 110,
+   "unit": "张",
+   "output": "{\n  \"answer\": 110,\n  \"unit\": \"张\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-33-1",
+   "question": "请计算 115 减去 5 的结果，单位为份。",
+   "expected": 110,
+   "unit": "份",
+   "output": "{\n  \"answer\": 110,\n  \"unit\": \"份\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-34-1",
+   "question": "请计算 290 减去 150 的结果，单位为张。",
+   "expected": 140,
+   "unit": "张",
+   "output": "{\n  \"answer\": 140,\n  \"unit\": \"张\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 120,
+    "observed_unit": "张",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 140,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 140,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-35-1",
+   "question": "请计算 105 减去 55 的结果，单位为人。",
+   "expected": 50,
+   "unit": "人",
+   "output": "{\n  \"answer\": 50,\n  \"unit\": \"人\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 50,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-36-1",
+   "question": "请计算 70 减去 10 的结果，单位为份。",
+   "expected": 60,
+   "unit": "份",
+   "output": "{\n  \"answer\": 60,\n  \"unit\": \"份\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 50,
+    "observed_unit": "份",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-37-1",
+   "question": "请计算 210 减去 150 的结果，单位为个。",
+   "expected": 60,
+   "unit": "个",
+   "output": "{\n  \"answer\": 60,\n  \"unit\": \"个\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 40,
+    "observed_unit": "个",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 60,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-38-1",
+   "question": "请计算 85 减去 15 的结果，单位为件。",
+   "expected": 70,
+   "unit": "件",
+   "output": "{\n  \"answer\": 70,\n  \"unit\": \"件\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 70,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-39-1",
+   "question": "请计算 120 减去 30 的结果，单位为人。",
+   "expected": 90,
+   "unit": "人",
+   "output": "{\n  \"answer\": 90,\n  \"unit\": \"人\"\n}",
+   "input_tokens": 91,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 90,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-40-1",
+   "question": "请计算 170 减去 10 的结果，单位为件。",
+   "expected": 160,
+   "unit": "件",
+   "output": "{\n  \"answer\": 160,\n  \"unit\": \"件\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 140,
+    "observed_unit": "件",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 160,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 160,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-41-1",
+   "question": "请计算 130 减去 20 的结果，单位为盒。",
+   "expected": 110,
+   "unit": "盒",
+   "output": "{\n  \"answer\": 110,\n  \"unit\": \"盒\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 110,
+    "observed_unit": "盒",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-42-1",
+   "question": "请计算 230 减去 150 的结果，单位为份。",
+   "expected": 80,
+   "unit": "份",
+   "output": "{\n  \"answer\": 80,\n  \"unit\": \"份\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 60,
+    "observed_unit": "份",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 80,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 80,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-43-1",
+   "question": "请计算 290 减去 110 的结果，单位为人。",
+   "expected": 180,
+   "unit": "人",
+   "output": "{\n  \"answer\": 180,\n  \"unit\": \"人\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 160,
+    "observed_unit": "人",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 180,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 180,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-44-1",
+   "question": "请计算 280 减去 40 的结果，单位为张。",
+   "expected": 240,
+   "unit": "张",
+   "output": "{\n  \"answer\": 240,\n  \"unit\": \"张\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 220,
+    "observed_unit": "张",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 240,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 240,
+    "observed_unit": "张",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-45-1",
+   "question": "请计算 200 减去 80 的结果，单位为个。",
+   "expected": 120,
+   "unit": "个",
+   "output": "{\n  \"answer\": 120,\n  \"unit\": \"个\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 449,
+   "direct": {
+    "status": "correct",
+    "observed": 120,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 120,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 120,
+    "observed_unit": "个",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-46-1",
+   "question": "请计算 160 减去 120 的结果，单位为人。",
+   "expected": 40,
+   "unit": "人",
+   "output": "{\n  \"answer\": 40,\n  \"unit\": \"人\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "correct",
+    "observed": 40,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 40,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 40,
+    "observed_unit": "人",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-47-1",
+   "question": "请计算 260 减去 240 的结果，单位为件。",
+   "expected": 20,
+   "unit": "件",
+   "output": "{\n  \"answer\": 20,\n  \"unit\": \"件\"\n}",
+   "input_tokens": 93,
+   "visual_tokens": 447,
+   "direct": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 20,
+    "observed_unit": "件",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  },
+  {
+   "case_id": "palette-v28-train-48-1",
+   "question": "请计算 280 减去 80 的结果，单位为份。",
+   "expected": 200,
+   "unit": "份",
+   "output": "{\n  \"answer\": 200,\n  \"unit\": \"份\"\n}",
+   "input_tokens": 92,
+   "visual_tokens": 448,
+   "direct": {
+    "status": "wrong_numeric",
+    "observed": 190,
+    "observed_unit": "份",
+    "answer_correct": false,
+    "unit_correct": true
+   },
+   "arithmetic": {
+    "status": "correct",
+    "observed": 200,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   },
+   "given_text": {
+    "status": "correct",
+    "observed": 200,
+    "observed_unit": "份",
+    "answer_correct": true,
+    "unit_correct": true
+   }
+  }
+ ]
+}
