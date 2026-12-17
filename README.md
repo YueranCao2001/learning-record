@@ -39,7 +39,7 @@
 
 12 月 16 日完成图表 LoRA 单点读数与整图平移实验。开发 5/7，移动点读数改善，直接求差未达标。[v18 完整报告](practice/chart-vlm/point-v18.md) · [v17 完整报告](practice/chart-vlm/step-v17.md) · [v16 实验报告](practice/chart-vlm/views-v16.md) · [v15 实验报告](practice/chart-vlm/dual-v15.md) · [v14 同图换问与换图复测](practice/chart-vlm/ratio-v14.md) · [v13 报告](practice/chart-vlm/origin-v13.md) · [v12 实验与逐题核对](practice/chart-vlm/density-v12.md) · [v11 实验与复算](practice/chart-vlm/triangle-v11.md) · [当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 问句与轮次名称对照](practice/chart-vlm/prompt-v10.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
 
-12 月 17 日图表 LoRA v29 开发 7/7、迁移 3/3、重载 48/48，历史回归通过 2/3。文字教师没有提高新图求差正确数，v5 无标注求差仍低于底模，项目继续。[当日笔记](daily/2026/12/2026-12-17-chart-vlm-transfer.md) · [文字教师与看图求差](practice/chart-vlm/teacher-v29.md) · [末位保护与回归定位](practice/chart-vlm/digit-v27.md) · [四色复测与读数对照](practice/chart-vlm/palette-v28.md)
+12 月 17 日图表 LoRA v30 开发 7/7，新图迁移 1/3。两类求差各比底模少对一题，项目继续，未发布权重。[当日笔记](daily/2026/12/2026-12-17-chart-vlm-transfer.md) · [配对差值训练与读数误差](practice/chart-vlm/margin-v30.md) · [文字教师与看图求差](practice/chart-vlm/teacher-v29.md) · [末位保护与回归定位](practice/chart-vlm/digit-v27.md) · [四色复测与读数对照](practice/chart-vlm/palette-v28.md)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
