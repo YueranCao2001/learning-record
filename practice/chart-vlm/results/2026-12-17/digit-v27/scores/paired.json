@@ -1,0 +1,907 @@
+{
+ "scope": "Post-decision read diagnostics only. No selection or release decision.",
+ "definitions": "Strict formatted hits. Numeric = integer with correct unit. Last-digit-only errors preserve the decimal prefix. Heights are strictly above the stated tick count. Exposure is numeric value in this training round, ignoring source and label. Repetition counts one view per scene and role.",
+ "decision": "e71f392bcfae8e127aa360a0ee97c73eae2dd7aab34636e269f925b64847cfb8",
+ "script": "1adf348393db6e342157b931eb8f4bbc384e88cdfb56d5d3f697fefef661503b",
+ "subset": "87b56e7f47fad067ae4a4772ba31e70f21737ff0cde360f65e4b2baa790cec82",
+ "training": "9e138f0e2ae0cd1c0e4d0b5337a85369303fdc9d060ce298a9dae8527688cf5e",
+ "runs": {
+  "base": {
+   "receipt": "793c1cc687a4a278d8ba41bef42f2b1d66ae7c1c69e50aa0cd96d67bad2e8df3",
+   "predictions": "da7d09699555c0f07828167a1fae1c14ed7cad65abaac1f045011834523d0bbe",
+   "n": 192
+  },
+  "digit": {
+   "receipt": "9956eac58b7ab0ff20b4f19a06d643ea26b7bfa3f841a0230c8a947354fb4d2d",
+   "predictions": "e7e39953e01e138894d1f9abe639a9ab3b49dc905b593f46081e33e3d6ff8268",
+   "n": 192
+  },
+  "parent": {
+   "receipt": "af9aabc51a6f762c0c60ffe15eeb03e59edacdacd0804e6745081632f1b29041",
+   "predictions": "a3fa8c8c35642ca628c0307a4cd8d0a8def9ccc65c0227d037cdbd84d7174e81",
+   "n": 96
+  },
+  "plain": {
+   "receipt": "05c2c66de8e0c8ab87f2c859748c5a62fb1a74a2534aaa0861c1d13cf293efac",
+   "predictions": "01fec3683619c14dc8c49cbf8dce8215543a095ddf3e6b404d46ec8f0dc11ef3",
+   "n": 96
+  }
+ },
+ "groups": {
+  "read_total": {
+   "n": 96,
+   "correct": {
+    "base": 54,
+    "parent": 57,
+    "plain": 57,
+    "digit": 57
+   },
+   "plain_to_digit": {
+    "n": 96,
+    "kept": 57,
+    "gained": 0,
+    "lost": 0,
+    "missed": 39,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0
+   },
+   "parent_correct": {
+    "n": 57,
+    "correct": {
+     "base": 54,
+     "parent": 57,
+     "plain": 57,
+     "digit": 57
+    },
+    "plain_to_digit": {
+     "n": 57,
+     "kept": 57,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "parent_wrong": {
+    "n": 39,
+    "correct": {
+     "base": 0,
+     "parent": 0,
+     "plain": 0,
+     "digit": 0
+    },
+    "plain_to_digit": {
+     "n": 39,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 39,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "errors": {
+    "base": {
+     "n": 96,
+     "valid_integer_and_unit": 96,
+     "invalid_or_wrong_unit": 0,
+     "correct": 54,
+     "last_digit_correct": 54,
+     "last_digit_only_wrong": 34,
+     "other_numeric_wrong": 8,
+     "off_by_one": 22
+    },
+    "parent": {
+     "n": 96,
+     "valid_integer_and_unit": 96,
+     "invalid_or_wrong_unit": 0,
+     "correct": 57,
+     "last_digit_correct": 57,
+     "last_digit_only_wrong": 35,
+     "other_numeric_wrong": 4,
+     "off_by_one": 19
+    },
+    "plain": {
+     "n": 96,
+     "valid_integer_and_unit": 96,
+     "invalid_or_wrong_unit": 0,
+     "correct": 57,
+     "last_digit_correct": 57,
+     "last_digit_only_wrong": 35,
+     "other_numeric_wrong": 4,
+     "off_by_one": 20
+    },
+    "digit": {
+     "n": 96,
+     "valid_integer_and_unit": 96,
+     "invalid_or_wrong_unit": 0,
+     "correct": 57,
+     "last_digit_correct": 57,
+     "last_digit_only_wrong": 36,
+     "other_numeric_wrong": 3,
+     "off_by_one": 21
+    }
+   },
+   "versus_digit": {
+    "base": {
+     "n": 96,
+     "kept": 54,
+     "gained": 3,
+     "lost": 0,
+     "missed": 39,
+     "gained_ids": [
+      "triangle-v27-05-a-h",
+      "triangle-v27-09-a-m",
+      "triangle-v27-09-a-l"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "parent": {
+     "n": 96,
+     "kept": 57,
+     "gained": 0,
+     "lost": 0,
+     "missed": 39,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "by_band": {
+    "through_8": {
+     "n": 6,
+     "correct": {
+      "base": 3,
+      "parent": 5,
+      "plain": 5,
+      "digit": 5
+     }
+    },
+    "above_8_to_10": {
+     "n": 38,
+     "correct": {
+      "base": 22,
+      "parent": 22,
+      "plain": 22,
+      "digit": 22
+     }
+    },
+    "above_10": {
+     "n": 52,
+     "correct": {
+      "base": 29,
+      "parent": 30,
+      "plain": 30,
+      "digit": 30
+     }
+    }
+   },
+   "above_eight": {
+    "n": 90,
+    "correct": {
+     "base": 51,
+     "parent": 52,
+     "plain": 52,
+     "digit": 52
+    }
+   },
+   "by_training": {
+    "target": {
+     "n": 32,
+     "correct": {
+      "base": 18,
+      "parent": 19,
+      "plain": 19,
+      "digit": 19
+     }
+    },
+    "background_only": {
+     "n": 20,
+     "correct": {
+      "base": 11,
+      "parent": 12,
+      "plain": 12,
+      "digit": 12
+     }
+    },
+    "absent": {
+     "n": 44,
+     "correct": {
+      "base": 25,
+      "parent": 26,
+      "plain": 26,
+      "digit": 26
+     }
+    }
+   },
+   "repeated_value": {
+    "n": 28,
+    "correct": {
+     "base": 16,
+     "parent": 16,
+     "plain": 16,
+     "digit": 16
+    }
+   },
+   "by_last_digit": {
+    "0": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    },
+    "1": {
+     "n": 14,
+     "correct": {
+      "base": 7,
+      "parent": 7,
+      "plain": 7,
+      "digit": 7
+     }
+    },
+    "2": {
+     "n": 4,
+     "correct": {
+      "base": 2,
+      "parent": 2,
+      "plain": 2,
+      "digit": 2
+     }
+    },
+    "3": {
+     "n": 16,
+     "correct": {
+      "base": 8,
+      "parent": 8,
+      "plain": 8,
+      "digit": 8
+     }
+    },
+    "4": {
+     "n": 4,
+     "correct": {
+      "base": 2,
+      "parent": 2,
+      "plain": 2,
+      "digit": 2
+     }
+    },
+    "5": {
+     "n": 14,
+     "correct": {
+      "base": 13,
+      "parent": 14,
+      "plain": 14,
+      "digit": 14
+     }
+    },
+    "6": {
+     "n": 12,
+     "correct": {
+      "base": 6,
+      "parent": 6,
+      "plain": 6,
+      "digit": 6
+     }
+    },
+    "7": {
+     "n": 12,
+     "correct": {
+      "base": 6,
+      "parent": 7,
+      "plain": 7,
+      "digit": 7
+     }
+    },
+    "8": {
+     "n": 8,
+     "correct": {
+      "base": 4,
+      "parent": 5,
+      "plain": 5,
+      "digit": 5
+     }
+    },
+    "9": {
+     "n": 12,
+     "correct": {
+      "base": 6,
+      "parent": 6,
+      "plain": 6,
+      "digit": 6
+     }
+    }
+   }
+  },
+  "read_axis": {
+   "n": 48,
+   "correct": {
+    "base": 6,
+    "parent": 9,
+    "plain": 9,
+    "digit": 9
+   },
+   "plain_to_digit": {
+    "n": 48,
+    "kept": 9,
+    "gained": 0,
+    "lost": 0,
+    "missed": 39,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0
+   },
+   "parent_correct": {
+    "n": 9,
+    "correct": {
+     "base": 6,
+     "parent": 9,
+     "plain": 9,
+     "digit": 9
+    },
+    "plain_to_digit": {
+     "n": 9,
+     "kept": 9,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "parent_wrong": {
+    "n": 39,
+    "correct": {
+     "base": 0,
+     "parent": 0,
+     "plain": 0,
+     "digit": 0
+    },
+    "plain_to_digit": {
+     "n": 39,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 39,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "errors": {
+    "base": {
+     "n": 48,
+     "valid_integer_and_unit": 48,
+     "invalid_or_wrong_unit": 0,
+     "correct": 6,
+     "last_digit_correct": 6,
+     "last_digit_only_wrong": 34,
+     "other_numeric_wrong": 8,
+     "off_by_one": 22
+    },
+    "parent": {
+     "n": 48,
+     "valid_integer_and_unit": 48,
+     "invalid_or_wrong_unit": 0,
+     "correct": 9,
+     "last_digit_correct": 9,
+     "last_digit_only_wrong": 35,
+     "other_numeric_wrong": 4,
+     "off_by_one": 19
+    },
+    "plain": {
+     "n": 48,
+     "valid_integer_and_unit": 48,
+     "invalid_or_wrong_unit": 0,
+     "correct": 9,
+     "last_digit_correct": 9,
+     "last_digit_only_wrong": 35,
+     "other_numeric_wrong": 4,
+     "off_by_one": 20
+    },
+    "digit": {
+     "n": 48,
+     "valid_integer_and_unit": 48,
+     "invalid_or_wrong_unit": 0,
+     "correct": 9,
+     "last_digit_correct": 9,
+     "last_digit_only_wrong": 36,
+     "other_numeric_wrong": 3,
+     "off_by_one": 21
+    }
+   },
+   "versus_digit": {
+    "base": {
+     "n": 48,
+     "kept": 6,
+     "gained": 3,
+     "lost": 0,
+     "missed": 39,
+     "gained_ids": [
+      "triangle-v27-05-a-h",
+      "triangle-v27-09-a-m",
+      "triangle-v27-09-a-l"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "parent": {
+     "n": 48,
+     "kept": 9,
+     "gained": 0,
+     "lost": 0,
+     "missed": 39,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "by_band": {
+    "through_8": {
+     "n": 3,
+     "correct": {
+      "base": 0,
+      "parent": 2,
+      "plain": 2,
+      "digit": 2
+     }
+    },
+    "above_8_to_10": {
+     "n": 19,
+     "correct": {
+      "base": 3,
+      "parent": 3,
+      "plain": 3,
+      "digit": 3
+     }
+    },
+    "above_10": {
+     "n": 26,
+     "correct": {
+      "base": 3,
+      "parent": 4,
+      "plain": 4,
+      "digit": 4
+     }
+    }
+   },
+   "above_eight": {
+    "n": 45,
+    "correct": {
+     "base": 6,
+     "parent": 7,
+     "plain": 7,
+     "digit": 7
+    }
+   },
+   "by_training": {
+    "target": {
+     "n": 16,
+     "correct": {
+      "base": 2,
+      "parent": 3,
+      "plain": 3,
+      "digit": 3
+     }
+    },
+    "background_only": {
+     "n": 10,
+     "correct": {
+      "base": 1,
+      "parent": 2,
+      "plain": 2,
+      "digit": 2
+     }
+    },
+    "absent": {
+     "n": 22,
+     "correct": {
+      "base": 3,
+      "parent": 4,
+      "plain": 4,
+      "digit": 4
+     }
+    }
+   },
+   "repeated_value": {
+    "n": 14,
+    "correct": {
+     "base": 2,
+     "parent": 2,
+     "plain": 2,
+     "digit": 2
+    }
+   },
+   "by_last_digit": {
+    "0": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    },
+    "1": {
+     "n": 7,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    },
+    "2": {
+     "n": 2,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    },
+    "3": {
+     "n": 8,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    },
+    "4": {
+     "n": 2,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    },
+    "5": {
+     "n": 7,
+     "correct": {
+      "base": 6,
+      "parent": 7,
+      "plain": 7,
+      "digit": 7
+     }
+    },
+    "6": {
+     "n": 6,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    },
+    "7": {
+     "n": 6,
+     "correct": {
+      "base": 0,
+      "parent": 1,
+      "plain": 1,
+      "digit": 1
+     }
+    },
+    "8": {
+     "n": 4,
+     "correct": {
+      "base": 0,
+      "parent": 1,
+      "plain": 1,
+      "digit": 1
+     }
+    },
+    "9": {
+     "n": 6,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    }
+   }
+  },
+  "read_labels": {
+   "n": 48,
+   "correct": {
+    "base": 48,
+    "parent": 48,
+    "plain": 48,
+    "digit": 48
+   },
+   "plain_to_digit": {
+    "n": 48,
+    "kept": 48,
+    "gained": 0,
+    "lost": 0,
+    "missed": 0,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0
+   },
+   "parent_correct": {
+    "n": 48,
+    "correct": {
+     "base": 48,
+     "parent": 48,
+     "plain": 48,
+     "digit": 48
+    },
+    "plain_to_digit": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "parent_wrong": {
+    "n": 0,
+    "correct": {
+     "base": 0,
+     "parent": 0,
+     "plain": 0,
+     "digit": 0
+    },
+    "plain_to_digit": {
+     "n": 0,
+     "kept": 0,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "errors": {
+    "base": {
+     "n": 48,
+     "valid_integer_and_unit": 48,
+     "invalid_or_wrong_unit": 0,
+     "correct": 48,
+     "last_digit_correct": 48,
+     "last_digit_only_wrong": 0,
+     "other_numeric_wrong": 0,
+     "off_by_one": 0
+    },
+    "parent": {
+     "n": 48,
+     "valid_integer_and_unit": 48,
+     "invalid_or_wrong_unit": 0,
+     "correct": 48,
+     "last_digit_correct": 48,
+     "last_digit_only_wrong": 0,
+     "other_numeric_wrong": 0,
+     "off_by_one": 0
+    },
+    "plain": {
+     "n": 48,
+     "valid_integer_and_unit": 48,
+     "invalid_or_wrong_unit": 0,
+     "correct": 48,
+     "last_digit_correct": 48,
+     "last_digit_only_wrong": 0,
+     "other_numeric_wrong": 0,
+     "off_by_one": 0
+    },
+    "digit": {
+     "n": 48,
+     "valid_integer_and_unit": 48,
+     "invalid_or_wrong_unit": 0,
+     "correct": 48,
+     "last_digit_correct": 48,
+     "last_digit_only_wrong": 0,
+     "other_numeric_wrong": 0,
+     "off_by_one": 0
+    }
+   },
+   "versus_digit": {
+    "base": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    },
+    "parent": {
+     "n": 48,
+     "kept": 48,
+     "gained": 0,
+     "lost": 0,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [],
+     "net": 0
+    }
+   },
+   "by_band": {
+    "through_8": {
+     "n": 3,
+     "correct": {
+      "base": 3,
+      "parent": 3,
+      "plain": 3,
+      "digit": 3
+     }
+    },
+    "above_8_to_10": {
+     "n": 19,
+     "correct": {
+      "base": 19,
+      "parent": 19,
+      "plain": 19,
+      "digit": 19
+     }
+    },
+    "above_10": {
+     "n": 26,
+     "correct": {
+      "base": 26,
+      "parent": 26,
+      "plain": 26,
+      "digit": 26
+     }
+    }
+   },
+   "above_eight": {
+    "n": 45,
+    "correct": {
+     "base": 45,
+     "parent": 45,
+     "plain": 45,
+     "digit": 45
+    }
+   },
+   "by_training": {
+    "target": {
+     "n": 16,
+     "correct": {
+      "base": 16,
+      "parent": 16,
+      "plain": 16,
+      "digit": 16
+     }
+    },
+    "background_only": {
+     "n": 10,
+     "correct": {
+      "base": 10,
+      "parent": 10,
+      "plain": 10,
+      "digit": 10
+     }
+    },
+    "absent": {
+     "n": 22,
+     "correct": {
+      "base": 22,
+      "parent": 22,
+      "plain": 22,
+      "digit": 22
+     }
+    }
+   },
+   "repeated_value": {
+    "n": 14,
+    "correct": {
+     "base": 14,
+     "parent": 14,
+     "plain": 14,
+     "digit": 14
+    }
+   },
+   "by_last_digit": {
+    "0": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "digit": 0
+     }
+    },
+    "1": {
+     "n": 7,
+     "correct": {
+      "base": 7,
+      "parent": 7,
+      "plain": 7,
+      "digit": 7
+     }
+    },
+    "2": {
+     "n": 2,
+     "correct": {
+      "base": 2,
+      "parent": 2,
+      "plain": 2,
+      "digit": 2
+     }
+    },
+    "3": {
+     "n": 8,
+     "correct": {
+      "base": 8,
+      "parent": 8,
+      "plain": 8,
+      "digit": 8
+     }
+    },
+    "4": {
+     "n": 2,
+     "correct": {
+      "base": 2,
+      "parent": 2,
+      "plain": 2,
+      "digit": 2
+     }
+    },
+    "5": {
+     "n": 7,
+     "correct": {
+      "base": 7,
+      "parent": 7,
+      "plain": 7,
+      "digit": 7
+     }
+    },
+    "6": {
+     "n": 6,
+     "correct": {
+      "base": 6,
+      "parent": 6,
+      "plain": 6,
+      "digit": 6
+     }
+    },
+    "7": {
+     "n": 6,
+     "correct": {
+      "base": 6,
+      "parent": 6,
+      "plain": 6,
+      "digit": 6
+     }
+    },
+    "8": {
+     "n": 4,
+     "correct": {
+      "base": 4,
+      "parent": 4,
+      "plain": 4,
+      "digit": 4
+     }
+    },
+    "9": {
+     "n": 6,
+     "correct": {
+      "base": 6,
+      "parent": 6,
+      "plain": 6,
+      "digit": 6
+     }
+    }
+   }
+  }
+ }
+}
