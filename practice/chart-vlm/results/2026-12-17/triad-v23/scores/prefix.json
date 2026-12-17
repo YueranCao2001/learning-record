@@ -1,0 +1,4502 @@
+{
+ "meta": {
+  "scope": "Exploratory first token only. No generation, selection or rescoring.",
+  "script": "32848c9d7c9af203d141081dde884bc65690554d8a68e9d0ce34480dbf2da233",
+  "helper": "9888f6f9867273eaf7d292cdf4cfa6891b072f0199bd8b47ebeb7e6d8731837e",
+  "trace": "2bfa11fffbb2612f6f0850936fb8b6ac58d7a5dcff71b28bcf761875b00b6716",
+  "transfer": "f8aa09346d1f66eb8d1ed4d44882141ece4ed36f9f4c6715fbfc66454c18369b",
+  "adapter": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "833ff7ba1053a55735edcbc3e1c5b4989025d04e7136740b55ac7cf22ad1ef45"
+  },
+  "manifest": "98fb3e5bb5f92625fa120c4c0c4e93d949e6451019dbb6fa7c210e8b249e7f12",
+  "prefixes": {
+   "plain": "{\n  \"answer\": ",
+   "fenced": "```json\n{\n  \"answer\": "
+  },
+  "native": {
+   "base": "fenced",
+   "triad": "plain"
+  }
+ },
+ "digit_ids": [
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "tasks": [
+  {
+   "case_id": "triangle-v23-01-b-hl",
+   "image": "ba84db2b293ed095799040195d4474a01104a0f959b62069c6ff90ad11968d78",
+   "input_tokens": 456,
+   "expected": 8,
+   "observed": {
+    "base": 10,
+    "triad": 8
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-01-b-hm",
+   "image": "ba84db2b293ed095799040195d4474a01104a0f959b62069c6ff90ad11968d78",
+   "input_tokens": 455,
+   "expected": 2,
+   "observed": {
+    "base": 4,
+    "triad": 4
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-01-b-ml",
+   "image": "ba84db2b293ed095799040195d4474a01104a0f959b62069c6ff90ad11968d78",
+   "input_tokens": 456,
+   "expected": 6,
+   "observed": {
+    "base": 6,
+    "triad": 4
+   },
+   "lost": true
+  },
+  {
+   "case_id": "triangle-v23-02-b-hl",
+   "image": "9fa369a1f0a6202382615474454a1791928e131b024c006035af262c02b8dfa4",
+   "input_tokens": 455,
+   "expected": 13,
+   "observed": {
+    "base": 13,
+    "triad": 13
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-02-b-hm",
+   "image": "9fa369a1f0a6202382615474454a1791928e131b024c006035af262c02b8dfa4",
+   "input_tokens": 455,
+   "expected": 8,
+   "observed": {
+    "base": 8,
+    "triad": 8
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-02-b-ml",
+   "image": "9fa369a1f0a6202382615474454a1791928e131b024c006035af262c02b8dfa4",
+   "input_tokens": 455,
+   "expected": 5,
+   "observed": {
+    "base": 5,
+    "triad": 5
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-03-b-hl",
+   "image": "de9c16bd5b0b225de9a2cebbd448a3d5b5e9992487cfdf69047c46b957ef530b",
+   "input_tokens": 454,
+   "expected": 13,
+   "observed": {
+    "base": 13,
+    "triad": 13
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-03-b-hm",
+   "image": "de9c16bd5b0b225de9a2cebbd448a3d5b5e9992487cfdf69047c46b957ef530b",
+   "input_tokens": 454,
+   "expected": 8,
+   "observed": {
+    "base": 7,
+    "triad": 4
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-03-b-ml",
+   "image": "de9c16bd5b0b225de9a2cebbd448a3d5b5e9992487cfdf69047c46b957ef530b",
+   "input_tokens": 454,
+   "expected": 5,
+   "observed": {
+    "base": 5,
+    "triad": 4
+   },
+   "lost": true
+  },
+  {
+   "case_id": "triangle-v23-04-b-hl",
+   "image": "1b282b213aeb4820feb2b82d8285a915b213eafe90671ee2c33f3937d2544e8c",
+   "input_tokens": 455,
+   "expected": 15,
+   "observed": {
+    "base": 22,
+    "triad": 22
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-04-b-hm",
+   "image": "1b282b213aeb4820feb2b82d8285a915b213eafe90671ee2c33f3937d2544e8c",
+   "input_tokens": 454,
+   "expected": 7,
+   "observed": {
+    "base": 7,
+    "triad": 7
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-04-b-ml",
+   "image": "1b282b213aeb4820feb2b82d8285a915b213eafe90671ee2c33f3937d2544e8c",
+   "input_tokens": 454,
+   "expected": 8,
+   "observed": {
+    "base": 8,
+    "triad": 7
+   },
+   "lost": true
+  },
+  {
+   "case_id": "triangle-v23-05-b-hl",
+   "image": "92bd42238996a876ea59f204060b5dc98401558fbc3542fc50b4c67f02a3b3ce",
+   "input_tokens": 455,
+   "expected": 6,
+   "observed": {
+    "base": 6,
+    "triad": 2
+   },
+   "lost": true
+  },
+  {
+   "case_id": "triangle-v23-05-b-hm",
+   "image": "92bd42238996a876ea59f204060b5dc98401558fbc3542fc50b4c67f02a3b3ce",
+   "input_tokens": 455,
+   "expected": 3,
+   "observed": {
+    "base": 3,
+    "triad": 3
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-05-b-ml",
+   "image": "92bd42238996a876ea59f204060b5dc98401558fbc3542fc50b4c67f02a3b3ce",
+   "input_tokens": 455,
+   "expected": 3,
+   "observed": {
+    "base": 3,
+    "triad": 3
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-06-b-hl",
+   "image": "50225bbb50246ec7b20c54d910c67e429cfd4040c65ab2567741cb081ef4628f",
+   "input_tokens": 456,
+   "expected": 7,
+   "observed": {
+    "base": 5,
+    "triad": 5
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-06-b-hm",
+   "image": "50225bbb50246ec7b20c54d910c67e429cfd4040c65ab2567741cb081ef4628f",
+   "input_tokens": 456,
+   "expected": 1,
+   "observed": {
+    "base": 1,
+    "triad": 4
+   },
+   "lost": true
+  },
+  {
+   "case_id": "triangle-v23-06-b-ml",
+   "image": "50225bbb50246ec7b20c54d910c67e429cfd4040c65ab2567741cb081ef4628f",
+   "input_tokens": 455,
+   "expected": 6,
+   "observed": {
+    "base": 6,
+    "triad": 6
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-07-b-hl",
+   "image": "450e74e2a2bd5a6c380ce19a1499f6e252db9b34bbe89976ceb08eab0863457d",
+   "input_tokens": 455,
+   "expected": 12,
+   "observed": {
+    "base": 12,
+    "triad": 12
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-07-b-hm",
+   "image": "450e74e2a2bd5a6c380ce19a1499f6e252db9b34bbe89976ceb08eab0863457d",
+   "input_tokens": 455,
+   "expected": 6,
+   "observed": {
+    "base": 5,
+    "triad": 5
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-07-b-ml",
+   "image": "450e74e2a2bd5a6c380ce19a1499f6e252db9b34bbe89976ceb08eab0863457d",
+   "input_tokens": 455,
+   "expected": 6,
+   "observed": {
+    "base": 5,
+    "triad": 5
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-08-b-hl",
+   "image": "b00547a0257f9e553c2b66778d21421537cf944c67f10677e14a67fd7aae685a",
+   "input_tokens": 454,
+   "expected": 11,
+   "observed": {
+    "base": 11,
+    "triad": 11
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-08-b-hm",
+   "image": "b00547a0257f9e553c2b66778d21421537cf944c67f10677e14a67fd7aae685a",
+   "input_tokens": 454,
+   "expected": 8,
+   "observed": {
+    "base": 4,
+    "triad": 4
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-08-b-ml",
+   "image": "b00547a0257f9e553c2b66778d21421537cf944c67f10677e14a67fd7aae685a",
+   "input_tokens": 454,
+   "expected": 3,
+   "observed": {
+    "base": 7,
+    "triad": 4
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-09-b-hl",
+   "image": "eabe9586e6099d52fd8139576521ee2167720151d8577b5e1dccddd2c89b7ee7",
+   "input_tokens": 455,
+   "expected": 16,
+   "observed": {
+    "base": 16,
+    "triad": 16
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-09-b-hm",
+   "image": "eabe9586e6099d52fd8139576521ee2167720151d8577b5e1dccddd2c89b7ee7",
+   "input_tokens": 456,
+   "expected": 13,
+   "observed": {
+    "base": 17,
+    "triad": 17
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-09-b-ml",
+   "image": "eabe9586e6099d52fd8139576521ee2167720151d8577b5e1dccddd2c89b7ee7",
+   "input_tokens": 456,
+   "expected": 3,
+   "observed": {
+    "base": 13,
+    "triad": 2
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-10-b-hl",
+   "image": "07e274f68366ba5402add340839b68307e1ffc5bb7b7c544dfc9fca20119a436",
+   "input_tokens": 455,
+   "expected": 22,
+   "observed": {
+    "base": 22,
+    "triad": 22
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-10-b-hm",
+   "image": "07e274f68366ba5402add340839b68307e1ffc5bb7b7c544dfc9fca20119a436",
+   "input_tokens": 455,
+   "expected": 3,
+   "observed": {
+    "base": 27,
+    "triad": 2
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-10-b-ml",
+   "image": "07e274f68366ba5402add340839b68307e1ffc5bb7b7c544dfc9fca20119a436",
+   "input_tokens": 455,
+   "expected": 19,
+   "observed": {
+    "base": 19,
+    "triad": 19
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-11-b-hl",
+   "image": "4da4000cbc2c34092e7fec072b75bfef069d896930df297375fbf14bd57678dd",
+   "input_tokens": 455,
+   "expected": 26,
+   "observed": {
+    "base": 24,
+    "triad": 26
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-11-b-hm",
+   "image": "4da4000cbc2c34092e7fec072b75bfef069d896930df297375fbf14bd57678dd",
+   "input_tokens": 455,
+   "expected": 16,
+   "observed": {
+    "base": 14,
+    "triad": 14
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-11-b-ml",
+   "image": "4da4000cbc2c34092e7fec072b75bfef069d896930df297375fbf14bd57678dd",
+   "input_tokens": 455,
+   "expected": 10,
+   "observed": {
+    "base": 13,
+    "triad": 10
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-12-b-hl",
+   "image": "84578d164883a3bcc516d50751ed667307e18e24098377931821e8e2e3b599ec",
+   "input_tokens": 455,
+   "expected": 30,
+   "observed": {
+    "base": 31,
+    "triad": 27
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-12-b-hm",
+   "image": "84578d164883a3bcc516d50751ed667307e18e24098377931821e8e2e3b599ec",
+   "input_tokens": 454,
+   "expected": 17,
+   "observed": {
+    "base": 17,
+    "triad": 17
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-12-b-ml",
+   "image": "84578d164883a3bcc516d50751ed667307e18e24098377931821e8e2e3b599ec",
+   "input_tokens": 454,
+   "expected": 13,
+   "observed": {
+    "base": 13,
+    "triad": 13
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-13-b-hl",
+   "image": "6f513d4527c07c5886ca42dd5057a44c4f47aa3182e91ed580e7892779d18e6a",
+   "input_tokens": 455,
+   "expected": 14,
+   "observed": {
+    "base": 14,
+    "triad": 14
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-13-b-hm",
+   "image": "6f513d4527c07c5886ca42dd5057a44c4f47aa3182e91ed580e7892779d18e6a",
+   "input_tokens": 455,
+   "expected": 8,
+   "observed": {
+    "base": 8,
+    "triad": 8
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-13-b-ml",
+   "image": "6f513d4527c07c5886ca42dd5057a44c4f47aa3182e91ed580e7892779d18e6a",
+   "input_tokens": 455,
+   "expected": 6,
+   "observed": {
+    "base": 4,
+    "triad": 4
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-14-b-hl",
+   "image": "235f1544881406252e5fde3354004376c266e6265a6499c2851e909d56178449",
+   "input_tokens": 455,
+   "expected": 18,
+   "observed": {
+    "base": 18,
+    "triad": 18
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-14-b-hm",
+   "image": "235f1544881406252e5fde3354004376c266e6265a6499c2851e909d56178449",
+   "input_tokens": 455,
+   "expected": 15,
+   "observed": {
+    "base": 15,
+    "triad": 15
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-14-b-ml",
+   "image": "235f1544881406252e5fde3354004376c266e6265a6499c2851e909d56178449",
+   "input_tokens": 455,
+   "expected": 3,
+   "observed": {
+    "base": 29,
+    "triad": 29
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-15-b-hl",
+   "image": "2c04f1e11e9191dc7f3aad6b93dbdf166f643669498c4c0a82175bf0e9ae2153",
+   "input_tokens": 455,
+   "expected": 24,
+   "observed": {
+    "base": 24,
+    "triad": 24
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-15-b-hm",
+   "image": "2c04f1e11e9191dc7f3aad6b93dbdf166f643669498c4c0a82175bf0e9ae2153",
+   "input_tokens": 455,
+   "expected": 11,
+   "observed": {
+    "base": 157,
+    "triad": 12
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-15-b-ml",
+   "image": "2c04f1e11e9191dc7f3aad6b93dbdf166f643669498c4c0a82175bf0e9ae2153",
+   "input_tokens": 455,
+   "expected": 13,
+   "observed": {
+    "base": 13,
+    "triad": 13
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-16-b-hl",
+   "image": "7e099baee50b6eec13043ff66bacca52f5973d2d8940562391f39f529eb840a2",
+   "input_tokens": 455,
+   "expected": 32,
+   "observed": {
+    "base": 32,
+    "triad": 32
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-16-b-hm",
+   "image": "7e099baee50b6eec13043ff66bacca52f5973d2d8940562391f39f529eb840a2",
+   "input_tokens": 454,
+   "expected": 15,
+   "observed": {
+    "base": 15,
+    "triad": 15
+   },
+   "lost": false
+  },
+  {
+   "case_id": "triangle-v23-16-b-ml",
+   "image": "7e099baee50b6eec13043ff66bacca52f5973d2d8940562391f39f529eb840a2",
+   "input_tokens": 454,
+   "expected": 17,
+   "observed": {
+    "base": 17,
+    "triad": 17
+   },
+   "lost": false
+  }
+ ],
+ "records": {
+  "triangle-v23-01-b-hl": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 37.75,
+     "digits": [
+      30.125,
+      37.75,
+      34.0,
+      33.75,
+      35.0,
+      35.0,
+      33.5,
+      32.5,
+      34.5,
+      31.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 39.5,
+     "digits": [
+      29.75,
+      39.5,
+      33.75,
+      33.5,
+      34.25,
+      34.25,
+      32.75,
+      32.25,
+      34.75,
+      31.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 23,
+     "maximum": 39.0,
+     "digits": [
+      29.75,
+      34.25,
+      33.5,
+      34.0,
+      37.25,
+      35.25,
+      35.25,
+      34.75,
+      39.0,
+      31.625
+     ]
+    },
+    "fenced": {
+     "top": 23,
+     "maximum": 39.25,
+     "digits": [
+      29.375,
+      34.5,
+      33.25,
+      34.0,
+      36.5,
+      34.75,
+      34.75,
+      34.5,
+      39.25,
+      32.0
+     ]
+    }
+   }
+  },
+  "triangle-v23-01-b-hm": {
+   "base": {
+    "plain": {
+     "top": 19,
+     "maximum": 40.75,
+     "digits": [
+      28.75,
+      36.0,
+      34.5,
+      35.75,
+      40.75,
+      33.0,
+      32.25,
+      31.875,
+      30.875,
+      30.25
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 40.25,
+     "digits": [
+      28.75,
+      36.5,
+      35.0,
+      36.25,
+      40.25,
+      33.25,
+      32.5,
+      32.5,
+      31.375,
+      30.625
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 19,
+     "maximum": 39.0,
+     "digits": [
+      28.875,
+      33.5,
+      33.75,
+      35.0,
+      39.0,
+      31.625,
+      30.625,
+      30.125,
+      29.625,
+      29.625
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 38.5,
+     "digits": [
+      28.25,
+      33.25,
+      33.75,
+      35.0,
+      38.5,
+      31.5,
+      30.625,
+      30.25,
+      29.625,
+      29.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-01-b-ml": {
+   "base": {
+    "plain": {
+     "top": 21,
+     "maximum": 40.75,
+     "digits": [
+      27.625,
+      35.5,
+      34.0,
+      34.75,
+      36.5,
+      38.0,
+      40.75,
+      39.0,
+      34.25,
+      34.25
+     ]
+    },
+    "fenced": {
+     "top": 21,
+     "maximum": 40.75,
+     "digits": [
+      27.75,
+      35.75,
+      34.5,
+      35.0,
+      36.25,
+      37.5,
+      40.75,
+      38.5,
+      34.5,
+      34.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 21,
+     "maximum": 38.5,
+     "digits": [
+      28.5,
+      34.25,
+      35.0,
+      35.25,
+      38.25,
+      36.5,
+      38.5,
+      35.75,
+      32.5,
+      33.0
+     ]
+    },
+    "fenced": {
+     "top": 21,
+     "maximum": 38.75,
+     "digits": [
+      28.125,
+      34.25,
+      34.75,
+      34.75,
+      37.5,
+      35.75,
+      38.75,
+      35.0,
+      32.25,
+      32.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-02-b-hl": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 46.25,
+     "digits": [
+      26.625,
+      46.25,
+      30.5,
+      28.125,
+      27.375,
+      26.625,
+      25.25,
+      25.375,
+      25.75,
+      26.125
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 47.25,
+     "digits": [
+      27.125,
+      47.25,
+      31.25,
+      28.75,
+      28.0,
+      27.375,
+      25.625,
+      25.875,
+      26.375,
+      26.875
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 46.5,
+     "digits": [
+      28.125,
+      46.5,
+      32.5,
+      30.25,
+      30.5,
+      29.25,
+      28.125,
+      28.25,
+      28.875,
+      29.75
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 47.25,
+     "digits": [
+      28.625,
+      47.25,
+      33.0,
+      30.625,
+      30.75,
+      29.625,
+      28.375,
+      28.5,
+      29.25,
+      30.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-02-b-hm": {
+   "base": {
+    "plain": {
+     "top": 23,
+     "maximum": 47.75,
+     "digits": [
+      23.5,
+      31.75,
+      28.625,
+      27.625,
+      27.875,
+      28.125,
+      27.125,
+      29.25,
+      47.75,
+      30.875
+     ]
+    },
+    "fenced": {
+     "top": 23,
+     "maximum": 48.0,
+     "digits": [
+      23.5,
+      32.0,
+      28.625,
+      27.625,
+      28.0,
+      28.25,
+      27.25,
+      29.375,
+      48.0,
+      31.125
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 23,
+     "maximum": 48.75,
+     "digits": [
+      25.5,
+      33.5,
+      31.125,
+      30.125,
+      31.25,
+      30.25,
+      29.75,
+      31.625,
+      48.75,
+      32.75
+     ]
+    },
+    "fenced": {
+     "top": 23,
+     "maximum": 48.75,
+     "digits": [
+      25.125,
+      33.5,
+      31.0,
+      29.875,
+      31.125,
+      30.125,
+      29.625,
+      31.5,
+      48.75,
+      32.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-02-b-ml": {
+   "base": {
+    "plain": {
+     "top": 20,
+     "maximum": 47.75,
+     "digits": [
+      28.0,
+      31.5,
+      31.5,
+      29.875,
+      31.875,
+      47.75,
+      32.0,
+      33.5,
+      29.5,
+      30.25
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 48.25,
+     "digits": [
+      28.75,
+      32.0,
+      32.25,
+      30.5,
+      32.5,
+      48.25,
+      32.75,
+      34.25,
+      30.125,
+      30.875
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 20,
+     "maximum": 46.25,
+     "digits": [
+      28.375,
+      32.75,
+      32.25,
+      30.75,
+      33.25,
+      46.25,
+      32.5,
+      34.0,
+      31.125,
+      32.25
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 46.75,
+     "digits": [
+      28.75,
+      33.0,
+      32.75,
+      31.0,
+      33.5,
+      46.75,
+      33.0,
+      34.5,
+      31.375,
+      32.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-03-b-hl": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 47.25,
+     "digits": [
+      27.875,
+      47.25,
+      33.5,
+      31.125,
+      30.0,
+      29.25,
+      28.875,
+      29.625,
+      30.375,
+      31.5
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 47.75,
+     "digits": [
+      28.0,
+      47.75,
+      33.75,
+      31.375,
+      30.25,
+      29.5,
+      29.125,
+      29.875,
+      30.625,
+      31.875
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 44.5,
+     "digits": [
+      28.0,
+      44.5,
+      33.25,
+      31.125,
+      31.0,
+      29.75,
+      29.625,
+      30.75,
+      31.375,
+      33.75
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 44.5,
+     "digits": [
+      27.75,
+      44.5,
+      33.25,
+      31.125,
+      30.875,
+      29.75,
+      29.5,
+      30.625,
+      31.375,
+      34.0
+     ]
+    }
+   }
+  },
+  "triangle-v23-03-b-hm": {
+   "base": {
+    "plain": {
+     "top": 22,
+     "maximum": 37.25,
+     "digits": [
+      26.375,
+      34.75,
+      35.75,
+      35.0,
+      35.5,
+      35.0,
+      36.0,
+      37.25,
+      35.0,
+      35.0
+     ]
+    },
+    "fenced": {
+     "top": 22,
+     "maximum": 37.75,
+     "digits": [
+      25.75,
+      34.75,
+      35.25,
+      34.5,
+      34.75,
+      34.75,
+      36.0,
+      37.75,
+      36.0,
+      36.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 19,
+     "maximum": 36.75,
+     "digits": [
+      28.0,
+      34.75,
+      36.25,
+      34.25,
+      36.75,
+      33.5,
+      34.75,
+      36.5,
+      34.75,
+      36.75
+     ]
+    },
+    "fenced": {
+     "top": 24,
+     "maximum": 37.25,
+     "digits": [
+      27.125,
+      34.25,
+      35.5,
+      33.75,
+      35.75,
+      33.25,
+      34.75,
+      37.0,
+      35.0,
+      37.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-03-b-ml": {
+   "base": {
+    "plain": {
+     "top": 20,
+     "maximum": 39.75,
+     "digits": [
+      24.625,
+      30.5,
+      31.125,
+      35.25,
+      38.5,
+      39.75,
+      37.0,
+      34.0,
+      24.5,
+      23.125
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 40.0,
+     "digits": [
+      25.5,
+      32.0,
+      32.5,
+      36.25,
+      39.25,
+      40.0,
+      38.0,
+      35.0,
+      26.5,
+      24.875
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 19,
+     "maximum": 40.75,
+     "digits": [
+      26.625,
+      31.25,
+      32.75,
+      37.25,
+      40.75,
+      38.75,
+      35.75,
+      32.75,
+      25.125,
+      24.5
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 41.5,
+     "digits": [
+      27.875,
+      33.25,
+      34.5,
+      38.25,
+      41.5,
+      39.75,
+      37.75,
+      35.25,
+      28.125,
+      27.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-04-b-hl": {
+   "base": {
+    "plain": {
+     "top": 17,
+     "maximum": 39.25,
+     "digits": [
+      25.625,
+      34.5,
+      39.25,
+      33.25,
+      30.625,
+      30.125,
+      28.625,
+      29.5,
+      29.375,
+      29.25
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 39.0,
+     "digits": [
+      25.375,
+      34.0,
+      39.0,
+      33.5,
+      30.375,
+      29.875,
+      28.375,
+      29.25,
+      29.0,
+      29.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 36.0,
+     "digits": [
+      24.375,
+      34.5,
+      36.0,
+      31.25,
+      30.5,
+      29.375,
+      28.5,
+      29.25,
+      29.375,
+      30.25
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 35.75,
+     "digits": [
+      24.25,
+      34.0,
+      35.75,
+      31.375,
+      30.25,
+      29.25,
+      28.25,
+      28.875,
+      29.0,
+      29.875
+     ]
+    }
+   }
+  },
+  "triangle-v23-04-b-hm": {
+   "base": {
+    "plain": {
+     "top": 22,
+     "maximum": 40.5,
+     "digits": [
+      23.625,
+      30.375,
+      28.375,
+      30.375,
+      32.5,
+      36.5,
+      39.25,
+      40.5,
+      37.25,
+      32.0
+     ]
+    },
+    "fenced": {
+     "top": 22,
+     "maximum": 40.5,
+     "digits": [
+      23.125,
+      29.875,
+      27.875,
+      29.875,
+      31.75,
+      36.25,
+      39.0,
+      40.5,
+      37.5,
+      32.25
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 22,
+     "maximum": 39.5,
+     "digits": [
+      25.375,
+      31.125,
+      30.5,
+      32.5,
+      36.5,
+      38.0,
+      39.25,
+      39.5,
+      35.5,
+      33.0
+     ]
+    },
+    "fenced": {
+     "top": 22,
+     "maximum": 39.75,
+     "digits": [
+      25.0,
+      31.0,
+      30.25,
+      32.0,
+      35.5,
+      37.75,
+      39.25,
+      39.75,
+      36.25,
+      33.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-04-b-ml": {
+   "base": {
+    "plain": {
+     "top": 23,
+     "maximum": 37.75,
+     "digits": [
+      20.625,
+      28.625,
+      25.125,
+      24.125,
+      23.75,
+      25.375,
+      34.25,
+      37.25,
+      37.75,
+      28.125
+     ]
+    },
+    "fenced": {
+     "top": 23,
+     "maximum": 38.75,
+     "digits": [
+      20.5,
+      29.5,
+      26.375,
+      25.125,
+      24.125,
+      25.5,
+      34.0,
+      37.25,
+      38.75,
+      29.875
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 22,
+     "maximum": 39.25,
+     "digits": [
+      22.625,
+      28.375,
+      25.75,
+      25.375,
+      27.875,
+      30.25,
+      38.5,
+      39.25,
+      36.75,
+      28.125
+     ]
+    },
+    "fenced": {
+     "top": 22,
+     "maximum": 39.25,
+     "digits": [
+      22.375,
+      29.375,
+      26.375,
+      25.75,
+      27.25,
+      29.375,
+      37.75,
+      39.25,
+      38.5,
+      30.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-05-b-hl": {
+   "base": {
+    "plain": {
+     "top": 21,
+     "maximum": 44.0,
+     "digits": [
+      31.625,
+      35.25,
+      40.5,
+      35.5,
+      35.25,
+      34.5,
+      44.0,
+      32.5,
+      32.25,
+      30.625
+     ]
+    },
+    "fenced": {
+     "top": 21,
+     "maximum": 44.0,
+     "digits": [
+      31.375,
+      35.5,
+      41.0,
+      35.75,
+      35.5,
+      34.75,
+      44.0,
+      32.75,
+      33.0,
+      31.125
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 40.0,
+     "digits": [
+      31.5,
+      35.0,
+      40.0,
+      35.5,
+      36.75,
+      35.25,
+      39.25,
+      32.75,
+      32.5,
+      31.875
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 40.25,
+     "digits": [
+      31.25,
+      35.25,
+      40.25,
+      35.75,
+      37.0,
+      35.75,
+      39.75,
+      33.25,
+      32.75,
+      32.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-05-b-hm": {
+   "base": {
+    "plain": {
+     "top": 18,
+     "maximum": 42.0,
+     "digits": [
+      32.75,
+      38.0,
+      41.75,
+      42.0,
+      38.5,
+      37.5,
+      36.5,
+      35.5,
+      34.75,
+      34.0
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 41.75,
+     "digits": [
+      33.0,
+      38.25,
+      41.75,
+      41.75,
+      39.5,
+      38.25,
+      37.25,
+      36.0,
+      34.75,
+      34.25
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 18,
+     "maximum": 41.0,
+     "digits": [
+      31.125,
+      35.5,
+      39.75,
+      41.0,
+      35.25,
+      34.5,
+      33.25,
+      33.0,
+      32.5,
+      33.25
+     ]
+    },
+    "fenced": {
+     "top": 18,
+     "maximum": 39.75,
+     "digits": [
+      30.25,
+      35.25,
+      39.5,
+      39.75,
+      35.5,
+      34.75,
+      33.25,
+      33.0,
+      32.75,
+      33.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-05-b-ml": {
+   "base": {
+    "plain": {
+     "top": 18,
+     "maximum": 45.0,
+     "digits": [
+      31.25,
+      36.25,
+      36.25,
+      45.0,
+      34.0,
+      34.25,
+      32.75,
+      33.25,
+      31.125,
+      32.0
+     ]
+    },
+    "fenced": {
+     "top": 18,
+     "maximum": 44.75,
+     "digits": [
+      32.0,
+      37.0,
+      37.5,
+      44.75,
+      34.75,
+      35.0,
+      33.5,
+      34.25,
+      31.625,
+      32.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 18,
+     "maximum": 42.5,
+     "digits": [
+      31.5,
+      35.75,
+      37.0,
+      42.5,
+      34.75,
+      34.25,
+      32.75,
+      33.5,
+      31.625,
+      33.25
+     ]
+    },
+    "fenced": {
+     "top": 18,
+     "maximum": 42.5,
+     "digits": [
+      31.5,
+      35.75,
+      37.5,
+      42.5,
+      35.0,
+      34.5,
+      33.0,
+      33.75,
+      31.75,
+      33.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-06-b-hl": {
+   "base": {
+    "plain": {
+     "top": 20,
+     "maximum": 40.0,
+     "digits": [
+      26.125,
+      34.0,
+      32.5,
+      36.75,
+      36.5,
+      40.0,
+      36.75,
+      35.25,
+      29.5,
+      28.25
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 40.25,
+     "digits": [
+      27.0,
+      36.0,
+      34.75,
+      39.25,
+      37.5,
+      40.25,
+      37.75,
+      37.5,
+      31.75,
+      30.625
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 20,
+     "maximum": 39.5,
+     "digits": [
+      26.25,
+      31.5,
+      31.125,
+      34.25,
+      37.5,
+      39.5,
+      35.75,
+      33.5,
+      28.25,
+      27.125
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 39.25,
+     "digits": [
+      26.875,
+      33.0,
+      32.75,
+      36.25,
+      38.25,
+      39.25,
+      37.0,
+      35.25,
+      29.875,
+      29.0
+     ]
+    }
+   }
+  },
+  "triangle-v23-06-b-hm": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 38.0,
+     "digits": [
+      29.75,
+      38.0,
+      35.25,
+      36.5,
+      37.0,
+      37.25,
+      33.0,
+      35.5,
+      31.375,
+      31.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 40.5,
+     "digits": [
+      30.375,
+      40.5,
+      36.0,
+      36.75,
+      36.5,
+      37.5,
+      33.5,
+      35.25,
+      32.25,
+      31.875
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 19,
+     "maximum": 41.25,
+     "digits": [
+      32.25,
+      37.0,
+      36.75,
+      36.25,
+      41.25,
+      36.25,
+      33.75,
+      33.5,
+      33.0,
+      32.5
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 40.25,
+     "digits": [
+      31.875,
+      37.25,
+      36.75,
+      36.25,
+      40.25,
+      36.0,
+      34.0,
+      33.5,
+      33.0,
+      32.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-06-b-ml": {
+   "base": {
+    "plain": {
+     "top": 21,
+     "maximum": 43.0,
+     "digits": [
+      28.875,
+      35.0,
+      35.75,
+      34.0,
+      35.0,
+      35.25,
+      43.0,
+      32.75,
+      32.25,
+      30.125
+     ]
+    },
+    "fenced": {
+     "top": 21,
+     "maximum": 42.25,
+     "digits": [
+      29.25,
+      35.5,
+      36.75,
+      35.0,
+      36.0,
+      36.0,
+      42.25,
+      33.0,
+      32.5,
+      30.375
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 21,
+     "maximum": 40.5,
+     "digits": [
+      28.75,
+      34.0,
+      35.0,
+      34.5,
+      36.5,
+      35.25,
+      40.5,
+      32.5,
+      32.0,
+      31.25
+     ]
+    },
+    "fenced": {
+     "top": 21,
+     "maximum": 40.25,
+     "digits": [
+      28.375,
+      34.0,
+      34.75,
+      34.75,
+      36.25,
+      35.25,
+      40.25,
+      32.75,
+      32.0,
+      31.375
+     ]
+    }
+   }
+  },
+  "triangle-v23-07-b-hl": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 41.0,
+     "digits": [
+      25.5,
+      41.0,
+      32.75,
+      31.0,
+      30.375,
+      30.375,
+      30.0,
+      30.5,
+      29.375,
+      29.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 41.25,
+     "digits": [
+      25.625,
+      41.25,
+      33.0,
+      31.25,
+      30.5,
+      30.5,
+      30.125,
+      30.75,
+      29.625,
+      29.25
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 40.0,
+     "digits": [
+      25.625,
+      40.0,
+      31.875,
+      30.5,
+      30.625,
+      29.75,
+      29.5,
+      31.0,
+      30.0,
+      30.5
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 39.25,
+     "digits": [
+      25.375,
+      39.25,
+      31.75,
+      30.25,
+      30.25,
+      29.5,
+      29.125,
+      30.5,
+      29.625,
+      30.125
+     ]
+    }
+   }
+  },
+  "triangle-v23-07-b-hm": {
+   "base": {
+    "plain": {
+     "top": 20,
+     "maximum": 39.25,
+     "digits": [
+      20.25,
+      29.0,
+      26.875,
+      29.75,
+      34.25,
+      39.25,
+      35.75,
+      33.75,
+      24.25,
+      22.375
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 39.25,
+     "digits": [
+      20.375,
+      29.75,
+      27.875,
+      30.75,
+      35.0,
+      39.25,
+      36.25,
+      34.25,
+      25.625,
+      23.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 20,
+     "maximum": 38.5,
+     "digits": [
+      21.625,
+      28.875,
+      27.0,
+      29.25,
+      35.25,
+      38.5,
+      35.5,
+      34.0,
+      24.875,
+      23.75
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 37.75,
+     "digits": [
+      21.625,
+      29.5,
+      27.625,
+      29.875,
+      35.0,
+      37.75,
+      35.5,
+      34.25,
+      26.25,
+      25.0
+     ]
+    }
+   }
+  },
+  "triangle-v23-07-b-ml": {
+   "base": {
+    "plain": {
+     "top": 20,
+     "maximum": 37.0,
+     "digits": [
+      24.5,
+      29.5,
+      28.0,
+      29.625,
+      33.0,
+      37.0,
+      36.5,
+      34.25,
+      26.625,
+      25.0
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 37.0,
+     "digits": [
+      24.625,
+      30.625,
+      28.875,
+      30.5,
+      33.5,
+      37.0,
+      37.0,
+      35.0,
+      28.125,
+      26.125
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 20,
+     "maximum": 36.75,
+     "digits": [
+      25.25,
+      28.625,
+      28.0,
+      30.25,
+      36.0,
+      36.75,
+      35.25,
+      31.75,
+      25.125,
+      23.875
+     ]
+    },
+    "fenced": {
+     "top": 20,
+     "maximum": 36.75,
+     "digits": [
+      25.25,
+      29.25,
+      28.625,
+      30.625,
+      35.75,
+      36.75,
+      35.75,
+      32.75,
+      26.125,
+      24.875
+     ]
+    }
+   }
+  },
+  "triangle-v23-08-b-hl": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 45.0,
+     "digits": [
+      27.625,
+      45.0,
+      32.0,
+      30.75,
+      30.25,
+      29.375,
+      28.75,
+      29.125,
+      28.75,
+      29.625
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 45.75,
+     "digits": [
+      28.0,
+      45.75,
+      32.75,
+      31.5,
+      30.875,
+      29.875,
+      29.25,
+      29.5,
+      29.25,
+      30.125
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 43.75,
+     "digits": [
+      28.375,
+      43.75,
+      32.25,
+      31.25,
+      31.375,
+      29.5,
+      29.375,
+      29.5,
+      29.5,
+      30.875
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 44.25,
+     "digits": [
+      28.125,
+      44.25,
+      32.5,
+      31.625,
+      31.375,
+      29.625,
+      29.375,
+      29.5,
+      29.5,
+      30.875
+     ]
+    }
+   }
+  },
+  "triangle-v23-08-b-hm": {
+   "base": {
+    "plain": {
+     "top": 19,
+     "maximum": 42.75,
+     "digits": [
+      31.5,
+      38.75,
+      38.75,
+      38.75,
+      42.75,
+      38.75,
+      36.5,
+      38.0,
+      40.5,
+      34.0
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 42.75,
+     "digits": [
+      31.375,
+      39.25,
+      39.0,
+      39.0,
+      42.75,
+      39.0,
+      37.0,
+      38.5,
+      40.5,
+      34.75
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 19,
+     "maximum": 37.75,
+     "digits": [
+      25.375,
+      29.0,
+      29.25,
+      31.25,
+      37.75,
+      36.0,
+      35.75,
+      34.0,
+      27.0,
+      24.625
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 39.0,
+     "digits": [
+      26.5,
+      30.625,
+      31.0,
+      33.0,
+      39.0,
+      36.5,
+      36.25,
+      35.0,
+      29.25,
+      26.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-08-b-ml": {
+   "base": {
+    "plain": {
+     "top": 23,
+     "maximum": 40.5,
+     "digits": [
+      30.25,
+      38.5,
+      37.0,
+      37.75,
+      36.75,
+      38.0,
+      35.5,
+      40.25,
+      40.5,
+      33.75
+     ]
+    },
+    "fenced": {
+     "top": 22,
+     "maximum": 41.25,
+     "digits": [
+      30.0,
+      39.0,
+      37.0,
+      37.5,
+      36.75,
+      37.75,
+      35.75,
+      41.25,
+      40.75,
+      35.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 19,
+     "maximum": 38.5,
+     "digits": [
+      30.5,
+      36.75,
+      37.0,
+      36.75,
+      38.5,
+      38.25,
+      35.0,
+      37.5,
+      36.5,
+      33.5
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 38.5,
+     "digits": [
+      30.5,
+      37.5,
+      38.0,
+      37.0,
+      38.5,
+      37.25,
+      35.5,
+      38.5,
+      37.5,
+      34.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-09-b-hl": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 48.75,
+     "digits": [
+      26.25,
+      48.75,
+      34.5,
+      33.25,
+      32.0,
+      31.0,
+      30.0,
+      30.125,
+      29.625,
+      29.875
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 48.5,
+     "digits": [
+      26.0,
+      48.5,
+      34.5,
+      33.25,
+      32.0,
+      31.0,
+      29.875,
+      30.0,
+      29.625,
+      29.75
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 47.25,
+     "digits": [
+      28.125,
+      47.25,
+      34.75,
+      33.25,
+      32.75,
+      31.375,
+      30.875,
+      31.375,
+      31.375,
+      32.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 46.25,
+     "digits": [
+      27.25,
+      46.25,
+      34.5,
+      33.0,
+      32.25,
+      30.875,
+      30.25,
+      30.75,
+      30.75,
+      31.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-09-b-hm": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 42.5,
+     "digits": [
+      25.625,
+      42.5,
+      36.5,
+      34.5,
+      33.75,
+      32.5,
+      31.875,
+      32.0,
+      31.5,
+      30.75
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 43.0,
+     "digits": [
+      25.625,
+      43.0,
+      36.25,
+      34.75,
+      34.0,
+      32.5,
+      31.875,
+      31.875,
+      31.375,
+      31.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 42.75,
+     "digits": [
+      25.875,
+      42.75,
+      34.25,
+      33.0,
+      33.0,
+      31.25,
+      31.25,
+      31.25,
+      31.5,
+      33.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 41.5,
+     "digits": [
+      25.125,
+      41.5,
+      34.0,
+      32.5,
+      32.5,
+      30.625,
+      30.625,
+      30.5,
+      30.625,
+      32.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-09-b-ml": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 40.25,
+     "digits": [
+      28.75,
+      40.25,
+      39.25,
+      36.75,
+      33.25,
+      33.5,
+      31.0,
+      30.5,
+      29.75,
+      30.5
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 41.75,
+     "digits": [
+      29.125,
+      41.75,
+      39.25,
+      36.5,
+      33.0,
+      33.0,
+      31.0,
+      30.75,
+      30.0,
+      31.25
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 39.25,
+     "digits": [
+      29.875,
+      37.75,
+      39.25,
+      35.25,
+      33.5,
+      32.5,
+      30.875,
+      30.5,
+      30.25,
+      32.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 39.0,
+     "digits": [
+      30.0,
+      39.0,
+      38.25,
+      35.25,
+      33.5,
+      32.5,
+      31.125,
+      30.625,
+      30.5,
+      32.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-10-b-hl": {
+   "base": {
+    "plain": {
+     "top": 17,
+     "maximum": 46.5,
+     "digits": [
+      28.125,
+      38.0,
+      46.5,
+      34.5,
+      33.5,
+      33.5,
+      32.75,
+      31.5,
+      32.25,
+      32.75
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 45.25,
+     "digits": [
+      27.625,
+      38.0,
+      45.25,
+      34.25,
+      33.25,
+      33.25,
+      32.5,
+      31.25,
+      32.0,
+      32.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 45.0,
+     "digits": [
+      28.75,
+      37.25,
+      45.0,
+      34.0,
+      33.75,
+      33.0,
+      32.25,
+      31.25,
+      32.5,
+      33.75
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 43.0,
+     "digits": [
+      27.5,
+      36.0,
+      43.0,
+      33.0,
+      32.75,
+      31.875,
+      31.375,
+      30.25,
+      31.25,
+      32.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-10-b-hm": {
+   "base": {
+    "plain": {
+     "top": 17,
+     "maximum": 40.75,
+     "digits": [
+      29.75,
+      40.0,
+      40.75,
+      37.0,
+      35.5,
+      35.0,
+      34.0,
+      34.75,
+      34.0,
+      34.0
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 40.25,
+     "digits": [
+      30.0,
+      39.75,
+      40.25,
+      37.25,
+      35.5,
+      35.25,
+      34.0,
+      34.5,
+      33.25,
+      33.25
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 40.5,
+     "digits": [
+      32.25,
+      39.25,
+      40.5,
+      38.0,
+      37.75,
+      36.0,
+      34.75,
+      35.0,
+      33.75,
+      34.0
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 39.25,
+     "digits": [
+      31.5,
+      38.0,
+      39.25,
+      37.0,
+      36.5,
+      35.0,
+      33.75,
+      34.0,
+      32.5,
+      32.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-10-b-ml": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 46.75,
+     "digits": [
+      23.0,
+      46.75,
+      29.875,
+      29.5,
+      28.75,
+      27.875,
+      27.125,
+      27.25,
+      26.625,
+      27.625
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 47.25,
+     "digits": [
+      23.375,
+      47.25,
+      30.375,
+      29.875,
+      29.125,
+      28.125,
+      27.5,
+      27.625,
+      27.125,
+      28.125
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 46.75,
+     "digits": [
+      25.25,
+      46.75,
+      31.625,
+      31.0,
+      30.75,
+      29.125,
+      28.75,
+      28.875,
+      28.75,
+      30.375
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 46.25,
+     "digits": [
+      24.875,
+      46.25,
+      31.5,
+      30.75,
+      30.5,
+      28.75,
+      28.375,
+      28.5,
+      28.375,
+      30.125
+     ]
+    }
+   }
+  },
+  "triangle-v23-11-b-hl": {
+   "base": {
+    "plain": {
+     "top": 17,
+     "maximum": 47.5,
+     "digits": [
+      31.0,
+      39.5,
+      47.5,
+      37.25,
+      35.0,
+      34.5,
+      33.5,
+      33.25,
+      33.5,
+      33.5
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 47.0,
+     "digits": [
+      30.5,
+      39.5,
+      47.0,
+      37.0,
+      35.0,
+      34.25,
+      33.5,
+      33.25,
+      33.5,
+      33.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 45.5,
+     "digits": [
+      31.375,
+      38.5,
+      45.5,
+      35.5,
+      34.0,
+      32.5,
+      32.25,
+      32.25,
+      32.75,
+      33.5
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 45.75,
+     "digits": [
+      31.0,
+      38.25,
+      45.75,
+      35.75,
+      34.0,
+      32.75,
+      32.25,
+      32.25,
+      32.5,
+      33.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-11-b-hm": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 44.25,
+     "digits": [
+      30.25,
+      44.25,
+      34.0,
+      32.5,
+      31.75,
+      32.5,
+      31.25,
+      31.875,
+      31.625,
+      32.25
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 44.5,
+     "digits": [
+      30.0,
+      44.5,
+      34.25,
+      32.75,
+      31.875,
+      32.5,
+      31.25,
+      32.0,
+      31.75,
+      32.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 43.0,
+     "digits": [
+      30.0,
+      43.0,
+      33.25,
+      31.625,
+      31.875,
+      31.625,
+      30.875,
+      31.5,
+      31.875,
+      33.5
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 42.5,
+     "digits": [
+      29.5,
+      42.5,
+      33.25,
+      31.375,
+      31.5,
+      31.375,
+      30.5,
+      31.125,
+      31.5,
+      33.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-11-b-ml": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 39.0,
+     "digits": [
+      26.625,
+      39.0,
+      36.75,
+      35.5,
+      33.75,
+      33.75,
+      32.5,
+      33.5,
+      32.5,
+      32.75
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 38.75,
+     "digits": [
+      25.875,
+      38.75,
+      36.5,
+      35.0,
+      33.25,
+      33.0,
+      31.75,
+      33.0,
+      32.0,
+      32.25
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 37.25,
+     "digits": [
+      27.75,
+      37.25,
+      36.0,
+      34.25,
+      34.75,
+      32.75,
+      32.25,
+      33.0,
+      33.25,
+      34.75
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 36.5,
+     "digits": [
+      26.75,
+      36.5,
+      35.5,
+      33.25,
+      33.5,
+      32.0,
+      31.5,
+      32.0,
+      32.25,
+      33.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-12-b-hl": {
+   "base": {
+    "plain": {
+     "top": 17,
+     "maximum": 40.25,
+     "digits": [
+      24.875,
+      33.75,
+      40.25,
+      39.25,
+      33.0,
+      31.375,
+      30.75,
+      30.375,
+      30.25,
+      30.375
+     ]
+    },
+    "fenced": {
+     "top": 18,
+     "maximum": 40.5,
+     "digits": [
+      24.625,
+      34.25,
+      39.0,
+      40.5,
+      33.5,
+      31.625,
+      31.25,
+      30.625,
+      30.25,
+      30.625
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 41.5,
+     "digits": [
+      25.5,
+      32.75,
+      41.5,
+      34.75,
+      32.5,
+      30.75,
+      30.125,
+      30.125,
+      30.75,
+      31.125
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 40.0,
+     "digits": [
+      24.625,
+      32.25,
+      40.0,
+      34.25,
+      31.875,
+      30.125,
+      29.5,
+      29.5,
+      30.125,
+      30.625
+     ]
+    }
+   }
+  },
+  "triangle-v23-12-b-hm": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 43.75,
+     "digits": [
+      24.75,
+      43.75,
+      32.5,
+      33.0,
+      32.25,
+      33.0,
+      31.75,
+      31.25,
+      30.125,
+      29.875
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 42.5,
+     "digits": [
+      24.5,
+      42.5,
+      33.0,
+      33.25,
+      33.5,
+      37.25,
+      33.5,
+      32.5,
+      30.75,
+      30.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 43.25,
+     "digits": [
+      26.25,
+      43.25,
+      32.75,
+      32.5,
+      32.0,
+      31.25,
+      30.5,
+      30.75,
+      30.375,
+      30.875
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 41.25,
+     "digits": [
+      24.75,
+      41.25,
+      31.75,
+      31.625,
+      31.625,
+      31.125,
+      30.5,
+      30.25,
+      29.625,
+      30.125
+     ]
+    }
+   }
+  },
+  "triangle-v23-12-b-ml": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 45.5,
+     "digits": [
+      27.875,
+      45.5,
+      34.0,
+      33.5,
+      33.0,
+      33.0,
+      32.0,
+      31.875,
+      32.25,
+      32.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 45.25,
+     "digits": [
+      27.5,
+      45.25,
+      34.25,
+      34.0,
+      33.25,
+      33.0,
+      32.0,
+      32.0,
+      32.25,
+      32.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 43.25,
+     "digits": [
+      28.75,
+      43.25,
+      34.5,
+      34.0,
+      34.25,
+      33.25,
+      33.25,
+      32.5,
+      33.5,
+      35.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 42.75,
+     "digits": [
+      27.875,
+      42.75,
+      34.0,
+      33.25,
+      33.5,
+      32.5,
+      32.0,
+      31.625,
+      32.75,
+      34.0
+     ]
+    }
+   }
+  },
+  "triangle-v23-13-b-hl": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 44.0,
+     "digits": [
+      24.25,
+      44.0,
+      31.875,
+      31.25,
+      30.625,
+      29.875,
+      29.25,
+      29.75,
+      30.75,
+      29.125
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 43.5,
+     "digits": [
+      24.0,
+      43.5,
+      32.0,
+      31.25,
+      30.75,
+      30.0,
+      29.375,
+      29.75,
+      30.875,
+      29.125
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 42.0,
+     "digits": [
+      24.75,
+      42.0,
+      31.5,
+      30.5,
+      30.875,
+      29.625,
+      29.5,
+      30.0,
+      31.375,
+      30.875
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 41.0,
+     "digits": [
+      24.125,
+      41.0,
+      31.125,
+      30.0,
+      30.375,
+      29.125,
+      29.0,
+      29.375,
+      30.75,
+      30.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-13-b-hm": {
+   "base": {
+    "plain": {
+     "top": 23,
+     "maximum": 39.25,
+     "digits": [
+      25.25,
+      38.25,
+      35.75,
+      33.75,
+      34.25,
+      34.25,
+      36.75,
+      38.5,
+      39.25,
+      36.0
+     ]
+    },
+    "fenced": {
+     "top": 23,
+     "maximum": 39.25,
+     "digits": [
+      24.875,
+      37.5,
+      36.0,
+      33.75,
+      34.25,
+      34.25,
+      36.75,
+      38.75,
+      39.25,
+      36.5
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 23,
+     "maximum": 38.0,
+     "digits": [
+      25.875,
+      35.5,
+      33.75,
+      33.0,
+      35.5,
+      34.0,
+      36.25,
+      37.5,
+      38.0,
+      37.0
+     ]
+    },
+    "fenced": {
+     "top": 23,
+     "maximum": 37.5,
+     "digits": [
+      25.25,
+      35.5,
+      33.5,
+      32.5,
+      34.5,
+      33.5,
+      35.5,
+      36.5,
+      37.5,
+      36.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-13-b-ml": {
+   "base": {
+    "plain": {
+     "top": 19,
+     "maximum": 39.0,
+     "digits": [
+      25.5,
+      35.75,
+      36.25,
+      36.25,
+      39.0,
+      37.5,
+      37.75,
+      37.25,
+      33.25,
+      31.625
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 38.25,
+     "digits": [
+      25.25,
+      35.75,
+      36.5,
+      36.0,
+      38.25,
+      36.5,
+      37.0,
+      36.5,
+      32.75,
+      31.375
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 19,
+     "maximum": 39.5,
+     "digits": [
+      26.75,
+      34.0,
+      34.75,
+      34.5,
+      39.5,
+      36.5,
+      38.0,
+      37.75,
+      34.0,
+      32.0
+     ]
+    },
+    "fenced": {
+     "top": 19,
+     "maximum": 38.25,
+     "digits": [
+      26.375,
+      33.75,
+      34.75,
+      34.0,
+      38.25,
+      35.25,
+      37.0,
+      36.5,
+      33.75,
+      32.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-14-b-hl": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 48.0,
+     "digits": [
+      25.875,
+      48.0,
+      30.5,
+      27.375,
+      26.375,
+      25.75,
+      25.5,
+      27.125,
+      27.25,
+      28.875
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 48.0,
+     "digits": [
+      25.75,
+      48.0,
+      30.5,
+      27.5,
+      26.25,
+      25.5,
+      25.125,
+      26.875,
+      27.0,
+      28.75
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 46.5,
+     "digits": [
+      27.625,
+      46.5,
+      31.5,
+      29.0,
+      29.0,
+      27.625,
+      27.625,
+      29.0,
+      29.625,
+      31.875
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 46.5,
+     "digits": [
+      27.5,
+      46.5,
+      31.75,
+      29.0,
+      28.875,
+      27.5,
+      27.5,
+      28.875,
+      29.5,
+      31.875
+     ]
+    }
+   }
+  },
+  "triangle-v23-14-b-hm": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 47.75,
+     "digits": [
+      28.875,
+      47.75,
+      34.25,
+      32.25,
+      31.75,
+      31.5,
+      31.375,
+      33.25,
+      34.0,
+      37.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 47.5,
+     "digits": [
+      29.0,
+      47.5,
+      35.0,
+      32.75,
+      32.5,
+      32.25,
+      32.0,
+      34.0,
+      34.75,
+      37.75
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 45.25,
+     "digits": [
+      29.375,
+      45.25,
+      34.0,
+      32.25,
+      32.75,
+      31.625,
+      31.875,
+      33.5,
+      35.25,
+      39.75
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 44.5,
+     "digits": [
+      29.125,
+      44.5,
+      34.25,
+      32.25,
+      32.75,
+      31.625,
+      32.0,
+      34.0,
+      36.0,
+      40.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-14-b-ml": {
+   "base": {
+    "plain": {
+     "top": 17,
+     "maximum": 40.0,
+     "digits": [
+      28.75,
+      39.75,
+      40.0,
+      39.75,
+      35.75,
+      36.25,
+      34.5,
+      35.25,
+      33.25,
+      33.25
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 40.25,
+     "digits": [
+      29.0,
+      39.75,
+      40.25,
+      39.5,
+      36.0,
+      36.25,
+      34.5,
+      35.25,
+      33.25,
+      33.25
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 40.0,
+     "digits": [
+      29.5,
+      38.25,
+      40.0,
+      38.0,
+      37.25,
+      36.25,
+      35.5,
+      36.0,
+      35.5,
+      36.75
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 39.0,
+     "digits": [
+      29.0,
+      37.75,
+      39.0,
+      37.0,
+      36.25,
+      35.5,
+      35.0,
+      35.25,
+      34.5,
+      35.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-15-b-hl": {
+   "base": {
+    "plain": {
+     "top": 17,
+     "maximum": 43.75,
+     "digits": [
+      29.875,
+      37.5,
+      43.75,
+      35.75,
+      35.0,
+      35.0,
+      34.75,
+      34.25,
+      41.75,
+      33.0
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 43.5,
+     "digits": [
+      29.625,
+      37.5,
+      43.5,
+      35.75,
+      35.0,
+      35.0,
+      35.0,
+      34.25,
+      42.0,
+      33.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 17,
+     "maximum": 43.25,
+     "digits": [
+      30.25,
+      37.75,
+      43.25,
+      35.75,
+      35.5,
+      34.25,
+      33.75,
+      34.25,
+      40.75,
+      33.75
+     ]
+    },
+    "fenced": {
+     "top": 17,
+     "maximum": 42.75,
+     "digits": [
+      29.875,
+      37.25,
+      42.75,
+      35.25,
+      35.0,
+      34.0,
+      33.5,
+      33.75,
+      40.5,
+      33.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-15-b-hm": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 46.25,
+     "digits": [
+      27.75,
+      46.25,
+      36.25,
+      34.5,
+      33.75,
+      34.0,
+      32.25,
+      32.25,
+      32.0,
+      32.25
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 46.5,
+     "digits": [
+      27.75,
+      46.5,
+      35.75,
+      34.0,
+      33.25,
+      33.5,
+      31.75,
+      31.625,
+      31.625,
+      32.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 44.25,
+     "digits": [
+      27.75,
+      44.25,
+      36.5,
+      34.25,
+      34.75,
+      34.0,
+      32.5,
+      32.75,
+      33.0,
+      34.25
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 44.0,
+     "digits": [
+      27.375,
+      44.0,
+      35.75,
+      33.5,
+      33.75,
+      33.25,
+      32.0,
+      32.0,
+      32.25,
+      33.5
+     ]
+    }
+   }
+  },
+  "triangle-v23-15-b-ml": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 41.75,
+     "digits": [
+      28.125,
+      41.75,
+      37.5,
+      37.25,
+      36.5,
+      39.5,
+      34.5,
+      33.75,
+      32.5,
+      32.25
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 41.5,
+     "digits": [
+      28.0,
+      41.5,
+      37.75,
+      37.5,
+      36.5,
+      40.0,
+      34.25,
+      33.5,
+      32.25,
+      32.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 42.5,
+     "digits": [
+      28.375,
+      42.5,
+      37.25,
+      35.25,
+      35.75,
+      35.5,
+      33.75,
+      33.75,
+      33.0,
+      33.25
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 41.25,
+     "digits": [
+      27.75,
+      41.25,
+      37.0,
+      35.0,
+      35.0,
+      35.0,
+      33.0,
+      32.75,
+      32.25,
+      32.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-16-b-hl": {
+   "base": {
+    "plain": {
+     "top": 18,
+     "maximum": 39.75,
+     "digits": [
+      28.5,
+      37.5,
+      36.75,
+      39.75,
+      38.75,
+      35.5,
+      34.25,
+      34.25,
+      33.75,
+      33.25
+     ]
+    },
+    "fenced": {
+     "top": 18,
+     "maximum": 38.25,
+     "digits": [
+      28.625,
+      36.75,
+      36.25,
+      38.25,
+      38.25,
+      34.75,
+      33.5,
+      33.5,
+      33.0,
+      32.75
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 18,
+     "maximum": 41.0,
+     "digits": [
+      27.75,
+      35.5,
+      36.25,
+      41.0,
+      35.0,
+      33.25,
+      32.75,
+      33.0,
+      33.0,
+      33.25
+     ]
+    },
+    "fenced": {
+     "top": 18,
+     "maximum": 40.25,
+     "digits": [
+      27.375,
+      35.25,
+      36.0,
+      40.25,
+      34.25,
+      32.75,
+      32.25,
+      32.5,
+      32.5,
+      32.75
+     ]
+    }
+   }
+  },
+  "triangle-v23-16-b-hm": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 47.5,
+     "digits": [
+      30.375,
+      47.5,
+      33.75,
+      31.375,
+      30.5,
+      30.5,
+      30.125,
+      30.625,
+      30.625,
+      31.875
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 47.25,
+     "digits": [
+      30.375,
+      47.25,
+      33.75,
+      31.625,
+      30.75,
+      30.75,
+      30.375,
+      31.0,
+      31.125,
+      32.0
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 46.25,
+     "digits": [
+      31.875,
+      46.25,
+      35.75,
+      34.25,
+      34.5,
+      35.0,
+      33.5,
+      33.75,
+      34.0,
+      37.75
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 45.25,
+     "digits": [
+      30.625,
+      45.25,
+      34.5,
+      32.75,
+      32.75,
+      32.5,
+      32.25,
+      32.75,
+      33.0,
+      36.25
+     ]
+    }
+   }
+  },
+  "triangle-v23-16-b-ml": {
+   "base": {
+    "plain": {
+     "top": 16,
+     "maximum": 44.75,
+     "digits": [
+      28.75,
+      44.75,
+      38.25,
+      37.25,
+      36.5,
+      38.5,
+      36.25,
+      36.0,
+      34.75,
+      34.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 44.5,
+     "digits": [
+      28.375,
+      44.5,
+      38.25,
+      37.25,
+      36.5,
+      38.5,
+      36.5,
+      36.0,
+      35.0,
+      34.25
+     ]
+    }
+   },
+   "triad": {
+    "plain": {
+     "top": 16,
+     "maximum": 42.75,
+     "digits": [
+      29.25,
+      42.75,
+      38.0,
+      36.5,
+      37.0,
+      37.25,
+      35.75,
+      35.75,
+      35.0,
+      35.0
+     ]
+    },
+    "fenced": {
+     "top": 16,
+     "maximum": 42.0,
+     "digits": [
+      28.375,
+      42.0,
+      37.0,
+      35.25,
+      35.5,
+      35.75,
+      34.5,
+      34.5,
+      33.75,
+      34.0
+     ]
+    }
+   }
+  }
+ },
+ "summary": {
+  "all": {
+   "n": 48,
+   "first_digit": {
+    "base": {
+     "plain": 34,
+     "fenced": 34
+    },
+    "triad": {
+     "plain": 31,
+     "fenced": 31
+    }
+   },
+   "native_mismatch": {
+    "base": [
+     "triangle-v23-05-b-hm"
+    ],
+    "triad": [
+     "triangle-v23-01-b-ml"
+    ]
+   },
+   "tops": {
+    "triangle-v23-01-b-hl": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 8,
+      "fenced": 8
+     }
+    },
+    "triangle-v23-01-b-hm": {
+     "base": {
+      "plain": 4,
+      "fenced": 4
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 4
+     }
+    },
+    "triangle-v23-01-b-ml": {
+     "base": {
+      "plain": 6,
+      "fenced": 6
+     },
+     "triad": {
+      "plain": 6,
+      "fenced": 6
+     }
+    },
+    "triangle-v23-02-b-hl": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-02-b-hm": {
+     "base": {
+      "plain": 8,
+      "fenced": 8
+     },
+     "triad": {
+      "plain": 8,
+      "fenced": 8
+     }
+    },
+    "triangle-v23-02-b-ml": {
+     "base": {
+      "plain": 5,
+      "fenced": 5
+     },
+     "triad": {
+      "plain": 5,
+      "fenced": 5
+     }
+    },
+    "triangle-v23-03-b-hl": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-03-b-hm": {
+     "base": {
+      "plain": 7,
+      "fenced": 7
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 9
+     }
+    },
+    "triangle-v23-03-b-ml": {
+     "base": {
+      "plain": 5,
+      "fenced": 5
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 4
+     }
+    },
+    "triangle-v23-04-b-hl": {
+     "base": {
+      "plain": 2,
+      "fenced": 2
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-04-b-hm": {
+     "base": {
+      "plain": 7,
+      "fenced": 7
+     },
+     "triad": {
+      "plain": 7,
+      "fenced": 7
+     }
+    },
+    "triangle-v23-04-b-ml": {
+     "base": {
+      "plain": 8,
+      "fenced": 8
+     },
+     "triad": {
+      "plain": 7,
+      "fenced": 7
+     }
+    },
+    "triangle-v23-05-b-hl": {
+     "base": {
+      "plain": 6,
+      "fenced": 6
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-05-b-hm": {
+     "base": {
+      "plain": 3,
+      "fenced": 2
+     },
+     "triad": {
+      "plain": 3,
+      "fenced": 3
+     }
+    },
+    "triangle-v23-05-b-ml": {
+     "base": {
+      "plain": 3,
+      "fenced": 3
+     },
+     "triad": {
+      "plain": 3,
+      "fenced": 3
+     }
+    },
+    "triangle-v23-06-b-hl": {
+     "base": {
+      "plain": 5,
+      "fenced": 5
+     },
+     "triad": {
+      "plain": 5,
+      "fenced": 5
+     }
+    },
+    "triangle-v23-06-b-hm": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 4
+     }
+    },
+    "triangle-v23-06-b-ml": {
+     "base": {
+      "plain": 6,
+      "fenced": 6
+     },
+     "triad": {
+      "plain": 6,
+      "fenced": 6
+     }
+    },
+    "triangle-v23-07-b-hl": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-07-b-hm": {
+     "base": {
+      "plain": 5,
+      "fenced": 5
+     },
+     "triad": {
+      "plain": 5,
+      "fenced": 5
+     }
+    },
+    "triangle-v23-07-b-ml": {
+     "base": {
+      "plain": 5,
+      "fenced": 5
+     },
+     "triad": {
+      "plain": 5,
+      "fenced": 5
+     }
+    },
+    "triangle-v23-08-b-hl": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-08-b-hm": {
+     "base": {
+      "plain": 4,
+      "fenced": 4
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 4
+     }
+    },
+    "triangle-v23-08-b-ml": {
+     "base": {
+      "plain": 8,
+      "fenced": 7
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 4
+     }
+    },
+    "triangle-v23-09-b-hl": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-09-b-hm": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-09-b-ml": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-10-b-hl": {
+     "base": {
+      "plain": 2,
+      "fenced": 2
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-10-b-hm": {
+     "base": {
+      "plain": 2,
+      "fenced": 2
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-10-b-ml": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-11-b-hl": {
+     "base": {
+      "plain": 2,
+      "fenced": 2
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-11-b-hm": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-11-b-ml": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-12-b-hl": {
+     "base": {
+      "plain": 2,
+      "fenced": 3
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-12-b-hm": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-12-b-ml": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-13-b-hl": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-13-b-hm": {
+     "base": {
+      "plain": 8,
+      "fenced": 8
+     },
+     "triad": {
+      "plain": 8,
+      "fenced": 8
+     }
+    },
+    "triangle-v23-13-b-ml": {
+     "base": {
+      "plain": 4,
+      "fenced": 4
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 4
+     }
+    },
+    "triangle-v23-14-b-hl": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-14-b-hm": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-14-b-ml": {
+     "base": {
+      "plain": 2,
+      "fenced": 2
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-15-b-hl": {
+     "base": {
+      "plain": 2,
+      "fenced": 2
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-15-b-hm": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-15-b-ml": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-16-b-hl": {
+     "base": {
+      "plain": 3,
+      "fenced": 3
+     },
+     "triad": {
+      "plain": 3,
+      "fenced": 3
+     }
+    },
+    "triangle-v23-16-b-hm": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    },
+    "triangle-v23-16-b-ml": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 1,
+      "fenced": 1
+     }
+    }
+   }
+  },
+  "lost": {
+   "n": 5,
+   "first_digit": {
+    "base": {
+     "plain": 5,
+     "fenced": 5
+    },
+    "triad": {
+     "plain": 1,
+     "fenced": 1
+    }
+   },
+   "native_mismatch": {
+    "base": [],
+    "triad": [
+     "triangle-v23-01-b-ml"
+    ]
+   },
+   "tops": {
+    "triangle-v23-01-b-ml": {
+     "base": {
+      "plain": 6,
+      "fenced": 6
+     },
+     "triad": {
+      "plain": 6,
+      "fenced": 6
+     }
+    },
+    "triangle-v23-03-b-ml": {
+     "base": {
+      "plain": 5,
+      "fenced": 5
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 4
+     }
+    },
+    "triangle-v23-04-b-ml": {
+     "base": {
+      "plain": 8,
+      "fenced": 8
+     },
+     "triad": {
+      "plain": 7,
+      "fenced": 7
+     }
+    },
+    "triangle-v23-05-b-hl": {
+     "base": {
+      "plain": 6,
+      "fenced": 6
+     },
+     "triad": {
+      "plain": 2,
+      "fenced": 2
+     }
+    },
+    "triangle-v23-06-b-hm": {
+     "base": {
+      "plain": 1,
+      "fenced": 1
+     },
+     "triad": {
+      "plain": 4,
+      "fenced": 4
+     }
+    }
+   }
+  }
+ }
+}
