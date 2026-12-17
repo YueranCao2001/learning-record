@@ -1,0 +1,4597 @@
+{
+ "scope": "Training and unseen diagnostics separately. No model selection or replacement. No transfer, regression, or release authorization.",
+ "definitions": "Strict formatted integer and unit. Order below, half, above. Always half means three valid predictions equal to half the tick step. Non-center excludes half. Invalid includes wrong units. Each scene contains three distinct images. Changed values include transitions between valid and invalid answers.",
+ "script": "947c118438bad8df3a2b257ec72f9d5dd156f3c5a2224677aca126af33811308",
+ "parent": "14aff83b471e85db0e16e8618566b0711d64cfd5b1a662923a660250f89da16a",
+ "reference": "bf4f401d1fbe70e63a142ce034b0ab0dd0d32c62f00d3b7af20e7dae53be4354",
+ "audit": "dbbdbe5cecfc1aecfba1ed98d4cab358b16ddc4b8b732c9de4fcaa4c7de51266",
+ "dev": "28e3c7ec4ecd667c91b7f892c9924649cb7d5c484a02808fbba4326b2d4f3526",
+ "receipts": {
+  "plain": "7c04e9626268832ae65dcb18e573ea57d7dbea978c856a028595e1633ff19836",
+  "contrast": "20216aba5a5800dbe4724066286f6ac8878b0e6384fda1eb043d6334710ea27f"
+ },
+ "adapters": {
+  "parent": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "e7c17b6db2cc4490049361d76f6514bb122c2825c6e33d436a91fdfaf1fc94b4"
+  },
+  "plain": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "98f74b62f7acf6b515c8e3fa065b5fbfcf766c7caf6c7238a5fdca4b8929b3ea"
+  },
+  "contrast": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "c882edaf4b230765ae3ac79ea048a35b738d3be9608800e684781fdd7a204437"
+  }
+ },
+ "runs": {
+  "fit": {
+   "parent": {
+    "receipt": "321453b174c4f5cff0490a21790a19d1387e582710424a6f4d03a81b44bb15b1",
+    "predictions": "792b964961ddbc14c3d78ce5fb52e4ed5c25f51faa0a3378446631bf5c2fffd7",
+    "n": 48
+   },
+   "plain": {
+    "receipt": "abee0d3631782a78de8ae3a60d1088ca49dd138f4590e40281f3b20a81ba3a9b",
+    "predictions": "209689c5843e6f559dbbc45e1be1d48e6f2a0a38640563a6b4198a7713673510",
+    "n": 48
+   },
+   "contrast": {
+    "receipt": "763f64512a4784e700adc1c912b4913d32b1446fc502a3da3cb33d7bd5ad6951",
+    "predictions": "86d76beefa33fa128c36e006d79443315e51c67441b3c8751ddd991b1156cb3e",
+    "n": 48
+   }
+  },
+  "probe": {
+   "parent": {
+    "receipt": "fb1648cb11dc2a200b79bc7c1813f734853672d01b6e56a28fea44518129aa40",
+    "predictions": "1b2aa4309f119c2fd90c05f786c3cb72e088a330f1aad9935424d16a92bac532",
+    "n": 48
+   },
+   "plain": {
+    "receipt": "653073e5efe8d869ae2d1e434f4d6aed0ec420d09479c243baf0a2c0e6746ef9",
+    "predictions": "c119133d9b7391e1d9b0df521809b5c46d12eb422acffebb84ad07ed41601e3d",
+    "n": 48
+   },
+   "contrast": {
+    "receipt": "3d30b314e8a6a8447b9a9edac9d7656750d9b9391339d9f6b50a41a2bbdcfaa6",
+    "predictions": "e09b9cda517ac5e0d3147ae443a1170003f179dd6401625610d20d247646a471",
+    "n": 48
+   }
+  }
+ },
+ "manifests": {
+  "fit": "5294e02bea1f53c2d1bc139f898dbb2ed019f3b2430fab4563ccb96956c4620f",
+  "probe": "29faff714a6445096a104b7f798ed13d5237c91ae4e84414cedd0ff38be938d6"
+ },
+ "panels": {
+  "fit": {
+   "groups": {
+    "all": {
+     "n": 48,
+     "models": {
+      "parent": {
+       "correct": 12,
+       "under": 11,
+       "over": 25,
+       "invalid": 0,
+       "answered_half": 36,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 17,
+       "under": 12,
+       "over": 19,
+       "invalid": 0,
+       "answered_half": 34,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 16,
+       "under": 12,
+       "over": 20,
+       "invalid": 0,
+       "answered_half": 35,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 12,
+       "gained": 5,
+       "lost": 0,
+       "missed": 31,
+       "gained_ids": [
+        "half-v32-train-04-half-diff",
+        "half-v32-train-06-below-diff",
+        "half-v32-train-09-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ],
+       "lost_ids": [],
+       "net": 5,
+       "changed_values": [
+        "half-v32-train-02-above-diff",
+        "half-v32-train-04-half-diff",
+        "half-v32-train-04-above-diff",
+        "half-v32-train-06-below-diff",
+        "half-v32-train-09-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 48,
+       "kept": 12,
+       "gained": 4,
+       "lost": 0,
+       "missed": 32,
+       "gained_ids": [
+        "half-v32-train-04-half-diff",
+        "half-v32-train-06-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ],
+       "lost_ids": [],
+       "net": 4,
+       "changed_values": [
+        "half-v32-train-02-above-diff",
+        "half-v32-train-04-half-diff",
+        "half-v32-train-04-above-diff",
+        "half-v32-train-06-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 48,
+       "kept": 16,
+       "gained": 0,
+       "lost": 1,
+       "missed": 31,
+       "gained_ids": [],
+       "lost_ids": [
+        "half-v32-train-09-below-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "half-v32-train-09-below-diff"
+       ]
+      }
+     }
+    },
+    "non_center": {
+     "n": 32,
+     "models": {
+      "parent": {
+       "correct": 0,
+       "under": 11,
+       "over": 21,
+       "invalid": 0,
+       "answered_half": 24,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 4,
+       "under": 12,
+       "over": 16,
+       "invalid": 0,
+       "answered_half": 21,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 3,
+       "under": 12,
+       "over": 17,
+       "invalid": 0,
+       "answered_half": 22,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 32,
+       "kept": 0,
+       "gained": 4,
+       "lost": 0,
+       "missed": 28,
+       "gained_ids": [
+        "half-v32-train-06-below-diff",
+        "half-v32-train-09-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ],
+       "lost_ids": [],
+       "net": 4,
+       "changed_values": [
+        "half-v32-train-02-above-diff",
+        "half-v32-train-04-above-diff",
+        "half-v32-train-06-below-diff",
+        "half-v32-train-09-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 32,
+       "kept": 0,
+       "gained": 3,
+       "lost": 0,
+       "missed": 29,
+       "gained_ids": [
+        "half-v32-train-06-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ],
+       "lost_ids": [],
+       "net": 3,
+       "changed_values": [
+        "half-v32-train-02-above-diff",
+        "half-v32-train-04-above-diff",
+        "half-v32-train-06-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 32,
+       "kept": 3,
+       "gained": 0,
+       "lost": 1,
+       "missed": 28,
+       "gained_ids": [],
+       "lost_ids": [
+        "half-v32-train-09-below-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "half-v32-train-09-below-diff"
+       ]
+      }
+     }
+    },
+    "below": {
+     "n": 16,
+     "models": {
+      "parent": {
+       "correct": 0,
+       "under": 0,
+       "over": 16,
+       "invalid": 0,
+       "answered_half": 13,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 4,
+       "under": 0,
+       "over": 12,
+       "invalid": 0,
+       "answered_half": 9,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 3,
+       "under": 0,
+       "over": 13,
+       "invalid": 0,
+       "answered_half": 10,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 4,
+       "lost": 0,
+       "missed": 12,
+       "gained_ids": [
+        "half-v32-train-06-below-diff",
+        "half-v32-train-09-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ],
+       "lost_ids": [],
+       "net": 4,
+       "changed_values": [
+        "half-v32-train-06-below-diff",
+        "half-v32-train-09-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 3,
+       "lost": 0,
+       "missed": 13,
+       "gained_ids": [
+        "half-v32-train-06-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ],
+       "lost_ids": [],
+       "net": 3,
+       "changed_values": [
+        "half-v32-train-06-below-diff",
+        "half-v32-train-11-below-diff",
+        "half-v32-train-14-below-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 3,
+       "gained": 0,
+       "lost": 1,
+       "missed": 12,
+       "gained_ids": [],
+       "lost_ids": [
+        "half-v32-train-09-below-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "half-v32-train-09-below-diff"
+       ]
+      }
+     }
+    },
+    "half": {
+     "n": 16,
+     "models": {
+      "parent": {
+       "correct": 12,
+       "under": 0,
+       "over": 4,
+       "invalid": 0,
+       "answered_half": 12,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 13,
+       "under": 0,
+       "over": 3,
+       "invalid": 0,
+       "answered_half": 13,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 13,
+       "under": 0,
+       "over": 3,
+       "invalid": 0,
+       "answered_half": 13,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 12,
+       "gained": 1,
+       "lost": 0,
+       "missed": 3,
+       "gained_ids": [
+        "half-v32-train-04-half-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "half-v32-train-04-half-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 12,
+       "gained": 1,
+       "lost": 0,
+       "missed": 3,
+       "gained_ids": [
+        "half-v32-train-04-half-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "half-v32-train-04-half-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 13,
+       "gained": 0,
+       "lost": 0,
+       "missed": 3,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    },
+    "above": {
+     "n": 16,
+     "models": {
+      "parent": {
+       "correct": 0,
+       "under": 11,
+       "over": 5,
+       "invalid": 0,
+       "answered_half": 11,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 0,
+       "under": 12,
+       "over": 4,
+       "invalid": 0,
+       "answered_half": 12,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 0,
+       "under": 12,
+       "over": 4,
+       "invalid": 0,
+       "answered_half": 12,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "half-v32-train-02-above-diff",
+        "half-v32-train-04-above-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "half-v32-train-02-above-diff",
+        "half-v32-train-04-above-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    }
+   },
+   "tick_step": {
+    "10": {
+     "all": {
+      "n": 24,
+      "models": {
+       "parent": {
+        "correct": 4,
+        "under": 3,
+        "over": 17,
+        "invalid": 0,
+        "answered_half": 12,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 7,
+        "under": 4,
+        "over": 13,
+        "invalid": 0,
+        "answered_half": 12,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 7,
+        "under": 4,
+        "over": 13,
+        "invalid": 0,
+        "answered_half": 12,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 24,
+        "kept": 4,
+        "gained": 3,
+        "lost": 0,
+        "missed": 17,
+        "gained_ids": [
+         "half-v32-train-04-half-diff",
+         "half-v32-train-11-below-diff",
+         "half-v32-train-14-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 3,
+        "changed_values": [
+         "half-v32-train-02-above-diff",
+         "half-v32-train-04-half-diff",
+         "half-v32-train-04-above-diff",
+         "half-v32-train-11-below-diff",
+         "half-v32-train-14-below-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 24,
+        "kept": 4,
+        "gained": 3,
+        "lost": 0,
+        "missed": 17,
+        "gained_ids": [
+         "half-v32-train-04-half-diff",
+         "half-v32-train-11-below-diff",
+         "half-v32-train-14-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 3,
+        "changed_values": [
+         "half-v32-train-02-above-diff",
+         "half-v32-train-04-half-diff",
+         "half-v32-train-04-above-diff",
+         "half-v32-train-11-below-diff",
+         "half-v32-train-14-below-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 24,
+        "kept": 7,
+        "gained": 0,
+        "lost": 0,
+        "missed": 17,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       }
+      }
+     },
+     "non_center": {
+      "n": 16,
+      "models": {
+       "parent": {
+        "correct": 0,
+        "under": 3,
+        "over": 13,
+        "invalid": 0,
+        "answered_half": 8,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 2,
+        "under": 4,
+        "over": 10,
+        "invalid": 0,
+        "answered_half": 7,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 2,
+        "under": 4,
+        "over": 10,
+        "invalid": 0,
+        "answered_half": 7,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 16,
+        "kept": 0,
+        "gained": 2,
+        "lost": 0,
+        "missed": 14,
+        "gained_ids": [
+         "half-v32-train-11-below-diff",
+         "half-v32-train-14-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 2,
+        "changed_values": [
+         "half-v32-train-02-above-diff",
+         "half-v32-train-04-above-diff",
+         "half-v32-train-11-below-diff",
+         "half-v32-train-14-below-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 16,
+        "kept": 0,
+        "gained": 2,
+        "lost": 0,
+        "missed": 14,
+        "gained_ids": [
+         "half-v32-train-11-below-diff",
+         "half-v32-train-14-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 2,
+        "changed_values": [
+         "half-v32-train-02-above-diff",
+         "half-v32-train-04-above-diff",
+         "half-v32-train-11-below-diff",
+         "half-v32-train-14-below-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 16,
+        "kept": 2,
+        "gained": 0,
+        "lost": 0,
+        "missed": 14,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       }
+      }
+     },
+     "half": {
+      "n": 8,
+      "models": {
+       "parent": {
+        "correct": 4,
+        "under": 0,
+        "over": 4,
+        "invalid": 0,
+        "answered_half": 4,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 5,
+        "under": 0,
+        "over": 3,
+        "invalid": 0,
+        "answered_half": 5,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 5,
+        "under": 0,
+        "over": 3,
+        "invalid": 0,
+        "answered_half": 5,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 8,
+        "kept": 4,
+        "gained": 1,
+        "lost": 0,
+        "missed": 3,
+        "gained_ids": [
+         "half-v32-train-04-half-diff"
+        ],
+        "lost_ids": [],
+        "net": 1,
+        "changed_values": [
+         "half-v32-train-04-half-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 8,
+        "kept": 4,
+        "gained": 1,
+        "lost": 0,
+        "missed": 3,
+        "gained_ids": [
+         "half-v32-train-04-half-diff"
+        ],
+        "lost_ids": [],
+        "net": 1,
+        "changed_values": [
+         "half-v32-train-04-half-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 8,
+        "kept": 5,
+        "gained": 0,
+        "lost": 0,
+        "missed": 3,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       }
+      }
+     }
+    },
+    "20": {
+     "all": {
+      "n": 24,
+      "models": {
+       "parent": {
+        "correct": 8,
+        "under": 8,
+        "over": 8,
+        "invalid": 0,
+        "answered_half": 24,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 10,
+        "under": 8,
+        "over": 6,
+        "invalid": 0,
+        "answered_half": 22,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 9,
+        "under": 8,
+        "over": 7,
+        "invalid": 0,
+        "answered_half": 23,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 24,
+        "kept": 8,
+        "gained": 2,
+        "lost": 0,
+        "missed": 14,
+        "gained_ids": [
+         "half-v32-train-06-below-diff",
+         "half-v32-train-09-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 2,
+        "changed_values": [
+         "half-v32-train-06-below-diff",
+         "half-v32-train-09-below-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 24,
+        "kept": 8,
+        "gained": 1,
+        "lost": 0,
+        "missed": 15,
+        "gained_ids": [
+         "half-v32-train-06-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 1,
+        "changed_values": [
+         "half-v32-train-06-below-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 24,
+        "kept": 9,
+        "gained": 0,
+        "lost": 1,
+        "missed": 14,
+        "gained_ids": [],
+        "lost_ids": [
+         "half-v32-train-09-below-diff"
+        ],
+        "net": -1,
+        "changed_values": [
+         "half-v32-train-09-below-diff"
+        ]
+       }
+      }
+     },
+     "non_center": {
+      "n": 16,
+      "models": {
+       "parent": {
+        "correct": 0,
+        "under": 8,
+        "over": 8,
+        "invalid": 0,
+        "answered_half": 16,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 2,
+        "under": 8,
+        "over": 6,
+        "invalid": 0,
+        "answered_half": 14,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 1,
+        "under": 8,
+        "over": 7,
+        "invalid": 0,
+        "answered_half": 15,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 16,
+        "kept": 0,
+        "gained": 2,
+        "lost": 0,
+        "missed": 14,
+        "gained_ids": [
+         "half-v32-train-06-below-diff",
+         "half-v32-train-09-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 2,
+        "changed_values": [
+         "half-v32-train-06-below-diff",
+         "half-v32-train-09-below-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 16,
+        "kept": 0,
+        "gained": 1,
+        "lost": 0,
+        "missed": 15,
+        "gained_ids": [
+         "half-v32-train-06-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 1,
+        "changed_values": [
+         "half-v32-train-06-below-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 16,
+        "kept": 1,
+        "gained": 0,
+        "lost": 1,
+        "missed": 14,
+        "gained_ids": [],
+        "lost_ids": [
+         "half-v32-train-09-below-diff"
+        ],
+        "net": -1,
+        "changed_values": [
+         "half-v32-train-09-below-diff"
+        ]
+       }
+      }
+     },
+     "half": {
+      "n": 8,
+      "models": {
+       "parent": {
+        "correct": 8,
+        "under": 0,
+        "over": 0,
+        "invalid": 0,
+        "answered_half": 8,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 8,
+        "under": 0,
+        "over": 0,
+        "invalid": 0,
+        "answered_half": 8,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 8,
+        "under": 0,
+        "over": 0,
+        "invalid": 0,
+        "answered_half": 8,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 8,
+        "kept": 8,
+        "gained": 0,
+        "lost": 0,
+        "missed": 0,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       },
+       "parent_to_contrast": {
+        "n": 8,
+        "kept": 8,
+        "gained": 0,
+        "lost": 0,
+        "missed": 0,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       },
+       "plain_to_contrast": {
+        "n": 8,
+        "kept": 8,
+        "gained": 0,
+        "lost": 0,
+        "missed": 0,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       }
+      }
+     }
+    }
+   },
+   "scenes": [
+    {
+     "scene": 1,
+     "tick_step": 10,
+     "low": 186,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-train-01-below-diff",
+      "half-v32-train-01-half-diff",
+      "half-v32-train-01-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 2,
+     "tick_step": 10,
+     "low": 188,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-train-02-below-diff",
+      "half-v32-train-02-half-diff",
+      "half-v32-train-02-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       5,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       5,
+       7
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       5,
+       7
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 3,
+     "tick_step": 20,
+     "low": 199,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-train-03-below-diff",
+      "half-v32-train-03-half-diff",
+      "half-v32-train-03-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 4,
+     "tick_step": 10,
+     "low": 180,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-train-04-below-diff",
+      "half-v32-train-04-half-diff",
+      "half-v32-train-04-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 5,
+     "tick_step": 20,
+     "low": 208,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-train-05-below-diff",
+      "half-v32-train-05-half-diff",
+      "half-v32-train-05-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 6,
+     "tick_step": 20,
+     "low": 194,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-train-06-below-diff",
+      "half-v32-train-06-half-diff",
+      "half-v32-train-06-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       9,
+       10,
+       10
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       9,
+       10,
+       10
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 7,
+     "tick_step": 20,
+     "low": 202,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-train-07-below-diff",
+      "half-v32-train-07-half-diff",
+      "half-v32-train-07-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 8,
+     "tick_step": 10,
+     "low": 156,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-train-08-below-diff",
+      "half-v32-train-08-half-diff",
+      "half-v32-train-08-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 9,
+     "tick_step": 20,
+     "low": 213,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-train-09-below-diff",
+      "half-v32-train-09-half-diff",
+      "half-v32-train-09-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       9,
+       10,
+       10
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 10,
+     "tick_step": 10,
+     "low": 184,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-train-10-below-diff",
+      "half-v32-train-10-half-diff",
+      "half-v32-train-10-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 11,
+     "tick_step": 10,
+     "low": 177,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-train-11-below-diff",
+      "half-v32-train-11-half-diff",
+      "half-v32-train-11-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       4,
+       5,
+       5
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       4,
+       5,
+       5
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 12,
+     "tick_step": 20,
+     "low": 190,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-train-12-below-diff",
+      "half-v32-train-12-half-diff",
+      "half-v32-train-12-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 13,
+     "tick_step": 20,
+     "low": 221,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-train-13-below-diff",
+      "half-v32-train-13-half-diff",
+      "half-v32-train-13-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 14,
+     "tick_step": 10,
+     "low": 158,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-train-14-below-diff",
+      "half-v32-train-14-half-diff",
+      "half-v32-train-14-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       4,
+       5,
+       5
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       4,
+       5,
+       5
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 15,
+     "tick_step": 20,
+     "low": 217,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-train-15-below-diff",
+      "half-v32-train-15-half-diff",
+      "half-v32-train-15-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 16,
+     "tick_step": 10,
+     "low": 163,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-train-16-below-diff",
+      "half-v32-train-16-half-diff",
+      "half-v32-train-16-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    }
+   ],
+   "triplets": {
+    "n": 16,
+    "models": {
+     "parent": {
+      "all_correct": 0,
+      "both_sides_correct": 0,
+      "always_half": 11,
+      "all_same": 14,
+      "strictly_increasing": 0,
+      "unusable": 0
+     },
+     "plain": {
+      "all_correct": 0,
+      "both_sides_correct": 0,
+      "always_half": 8,
+      "all_same": 11,
+      "strictly_increasing": 0,
+      "unusable": 0
+     },
+     "contrast": {
+      "all_correct": 0,
+      "both_sides_correct": 0,
+      "always_half": 9,
+      "all_same": 12,
+      "strictly_increasing": 0,
+      "unusable": 0
+     }
+    },
+    "comparisons": {
+     "all_correct": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "both_sides_correct": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "always_half": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 7,
+       "gained": 1,
+       "lost": 4,
+       "missed": 4,
+       "gained_ids": [
+        4
+       ],
+       "lost_ids": [
+        6,
+        9,
+        11,
+        14
+       ],
+       "net": -3
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 8,
+       "gained": 1,
+       "lost": 3,
+       "missed": 4,
+       "gained_ids": [
+        4
+       ],
+       "lost_ids": [
+        6,
+        11,
+        14
+       ],
+       "net": -2
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 8,
+       "gained": 1,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [
+        9
+       ],
+       "lost_ids": [],
+       "net": 1
+      }
+     },
+     "all_same": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 10,
+       "gained": 1,
+       "lost": 4,
+       "missed": 1,
+       "gained_ids": [
+        4
+       ],
+       "lost_ids": [
+        6,
+        9,
+        11,
+        14
+       ],
+       "net": -3
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 11,
+       "gained": 1,
+       "lost": 3,
+       "missed": 1,
+       "gained_ids": [
+        4
+       ],
+       "lost_ids": [
+        6,
+        11,
+        14
+       ],
+       "net": -2
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 11,
+       "gained": 1,
+       "lost": 0,
+       "missed": 4,
+       "gained_ids": [
+        9
+       ],
+       "lost_ids": [],
+       "net": 1
+      }
+     },
+     "strictly_increasing": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "unusable": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     }
+    }
+   }
+  },
+  "probe": {
+   "groups": {
+    "all": {
+     "n": 48,
+     "models": {
+      "parent": {
+       "correct": 12,
+       "under": 11,
+       "over": 25,
+       "invalid": 0,
+       "answered_half": 31,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 12,
+       "under": 16,
+       "over": 20,
+       "invalid": 0,
+       "answered_half": 31,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 12,
+       "under": 16,
+       "over": 20,
+       "invalid": 0,
+       "answered_half": 31,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 10,
+       "gained": 2,
+       "lost": 2,
+       "missed": 34,
+       "gained_ids": [
+        "half-v32-diagnostic-11-below-diff",
+        "half-v32-diagnostic-15-half-diff"
+       ],
+       "lost_ids": [
+        "half-v32-diagnostic-06-half-diff",
+        "half-v32-diagnostic-07-below-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-01-below-diff",
+        "half-v32-diagnostic-01-half-diff",
+        "half-v32-diagnostic-06-half-diff",
+        "half-v32-diagnostic-06-above-diff",
+        "half-v32-diagnostic-07-below-diff",
+        "half-v32-diagnostic-08-above-diff",
+        "half-v32-diagnostic-11-below-diff",
+        "half-v32-diagnostic-13-below-diff",
+        "half-v32-diagnostic-13-half-diff",
+        "half-v32-diagnostic-13-above-diff",
+        "half-v32-diagnostic-15-half-diff",
+        "half-v32-diagnostic-15-above-diff",
+        "half-v32-diagnostic-16-below-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 48,
+       "kept": 10,
+       "gained": 2,
+       "lost": 2,
+       "missed": 34,
+       "gained_ids": [
+        "half-v32-diagnostic-11-below-diff",
+        "half-v32-diagnostic-15-half-diff"
+       ],
+       "lost_ids": [
+        "half-v32-diagnostic-06-half-diff",
+        "half-v32-diagnostic-07-below-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-01-below-diff",
+        "half-v32-diagnostic-01-half-diff",
+        "half-v32-diagnostic-06-half-diff",
+        "half-v32-diagnostic-06-above-diff",
+        "half-v32-diagnostic-07-below-diff",
+        "half-v32-diagnostic-08-above-diff",
+        "half-v32-diagnostic-11-below-diff",
+        "half-v32-diagnostic-13-below-diff",
+        "half-v32-diagnostic-13-half-diff",
+        "half-v32-diagnostic-13-above-diff",
+        "half-v32-diagnostic-15-half-diff",
+        "half-v32-diagnostic-15-above-diff",
+        "half-v32-diagnostic-16-below-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 48,
+       "kept": 12,
+       "gained": 0,
+       "lost": 0,
+       "missed": 36,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-07-below-diff"
+       ]
+      }
+     }
+    },
+    "non_center": {
+     "n": 32,
+     "models": {
+      "parent": {
+       "correct": 1,
+       "under": 11,
+       "over": 20,
+       "invalid": 0,
+       "answered_half": 20,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 1,
+       "under": 15,
+       "over": 16,
+       "invalid": 0,
+       "answered_half": 20,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 1,
+       "under": 15,
+       "over": 16,
+       "invalid": 0,
+       "answered_half": 20,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 32,
+       "kept": 0,
+       "gained": 1,
+       "lost": 1,
+       "missed": 30,
+       "gained_ids": [
+        "half-v32-diagnostic-11-below-diff"
+       ],
+       "lost_ids": [
+        "half-v32-diagnostic-07-below-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-01-below-diff",
+        "half-v32-diagnostic-06-above-diff",
+        "half-v32-diagnostic-07-below-diff",
+        "half-v32-diagnostic-08-above-diff",
+        "half-v32-diagnostic-11-below-diff",
+        "half-v32-diagnostic-13-below-diff",
+        "half-v32-diagnostic-13-above-diff",
+        "half-v32-diagnostic-15-above-diff",
+        "half-v32-diagnostic-16-below-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 32,
+       "kept": 0,
+       "gained": 1,
+       "lost": 1,
+       "missed": 30,
+       "gained_ids": [
+        "half-v32-diagnostic-11-below-diff"
+       ],
+       "lost_ids": [
+        "half-v32-diagnostic-07-below-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-01-below-diff",
+        "half-v32-diagnostic-06-above-diff",
+        "half-v32-diagnostic-07-below-diff",
+        "half-v32-diagnostic-08-above-diff",
+        "half-v32-diagnostic-11-below-diff",
+        "half-v32-diagnostic-13-below-diff",
+        "half-v32-diagnostic-13-above-diff",
+        "half-v32-diagnostic-15-above-diff",
+        "half-v32-diagnostic-16-below-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 32,
+       "kept": 1,
+       "gained": 0,
+       "lost": 0,
+       "missed": 31,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-07-below-diff"
+       ]
+      }
+     }
+    },
+    "below": {
+     "n": 16,
+     "models": {
+      "parent": {
+       "correct": 1,
+       "under": 1,
+       "over": 14,
+       "invalid": 0,
+       "answered_half": 10,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 1,
+       "under": 3,
+       "over": 12,
+       "invalid": 0,
+       "answered_half": 9,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 1,
+       "under": 3,
+       "over": 12,
+       "invalid": 0,
+       "answered_half": 9,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 1,
+       "lost": 1,
+       "missed": 14,
+       "gained_ids": [
+        "half-v32-diagnostic-11-below-diff"
+       ],
+       "lost_ids": [
+        "half-v32-diagnostic-07-below-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-01-below-diff",
+        "half-v32-diagnostic-07-below-diff",
+        "half-v32-diagnostic-11-below-diff",
+        "half-v32-diagnostic-13-below-diff",
+        "half-v32-diagnostic-16-below-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 1,
+       "lost": 1,
+       "missed": 14,
+       "gained_ids": [
+        "half-v32-diagnostic-11-below-diff"
+       ],
+       "lost_ids": [
+        "half-v32-diagnostic-07-below-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-01-below-diff",
+        "half-v32-diagnostic-07-below-diff",
+        "half-v32-diagnostic-11-below-diff",
+        "half-v32-diagnostic-13-below-diff",
+        "half-v32-diagnostic-16-below-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 1,
+       "gained": 0,
+       "lost": 0,
+       "missed": 15,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-07-below-diff"
+       ]
+      }
+     }
+    },
+    "half": {
+     "n": 16,
+     "models": {
+      "parent": {
+       "correct": 11,
+       "under": 0,
+       "over": 5,
+       "invalid": 0,
+       "answered_half": 11,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 11,
+       "under": 1,
+       "over": 4,
+       "invalid": 0,
+       "answered_half": 11,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 11,
+       "under": 1,
+       "over": 4,
+       "invalid": 0,
+       "answered_half": 11,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 10,
+       "gained": 1,
+       "lost": 1,
+       "missed": 4,
+       "gained_ids": [
+        "half-v32-diagnostic-15-half-diff"
+       ],
+       "lost_ids": [
+        "half-v32-diagnostic-06-half-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-01-half-diff",
+        "half-v32-diagnostic-06-half-diff",
+        "half-v32-diagnostic-13-half-diff",
+        "half-v32-diagnostic-15-half-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 10,
+       "gained": 1,
+       "lost": 1,
+       "missed": 4,
+       "gained_ids": [
+        "half-v32-diagnostic-15-half-diff"
+       ],
+       "lost_ids": [
+        "half-v32-diagnostic-06-half-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-01-half-diff",
+        "half-v32-diagnostic-06-half-diff",
+        "half-v32-diagnostic-13-half-diff",
+        "half-v32-diagnostic-15-half-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 11,
+       "gained": 0,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    },
+    "above": {
+     "n": 16,
+     "models": {
+      "parent": {
+       "correct": 0,
+       "under": 10,
+       "over": 6,
+       "invalid": 0,
+       "answered_half": 10,
+       "wrong_unit": 0
+      },
+      "plain": {
+       "correct": 0,
+       "under": 12,
+       "over": 4,
+       "invalid": 0,
+       "answered_half": 11,
+       "wrong_unit": 0
+      },
+      "contrast": {
+       "correct": 0,
+       "under": 12,
+       "over": 4,
+       "invalid": 0,
+       "answered_half": 11,
+       "wrong_unit": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-06-above-diff",
+        "half-v32-diagnostic-08-above-diff",
+        "half-v32-diagnostic-13-above-diff",
+        "half-v32-diagnostic-15-above-diff"
+       ]
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "half-v32-diagnostic-06-above-diff",
+        "half-v32-diagnostic-08-above-diff",
+        "half-v32-diagnostic-13-above-diff",
+        "half-v32-diagnostic-15-above-diff"
+       ]
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    }
+   },
+   "tick_step": {
+    "10": {
+     "all": {
+      "n": 24,
+      "models": {
+       "parent": {
+        "correct": 4,
+        "under": 3,
+        "over": 17,
+        "invalid": 0,
+        "answered_half": 12,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 6,
+        "under": 5,
+        "over": 13,
+        "invalid": 0,
+        "answered_half": 15,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 6,
+        "under": 5,
+        "over": 13,
+        "invalid": 0,
+        "answered_half": 15,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 24,
+        "kept": 4,
+        "gained": 2,
+        "lost": 0,
+        "missed": 18,
+        "gained_ids": [
+         "half-v32-diagnostic-11-below-diff",
+         "half-v32-diagnostic-15-half-diff"
+        ],
+        "lost_ids": [],
+        "net": 2,
+        "changed_values": [
+         "half-v32-diagnostic-01-below-diff",
+         "half-v32-diagnostic-01-half-diff",
+         "half-v32-diagnostic-08-above-diff",
+         "half-v32-diagnostic-11-below-diff",
+         "half-v32-diagnostic-13-below-diff",
+         "half-v32-diagnostic-13-half-diff",
+         "half-v32-diagnostic-13-above-diff",
+         "half-v32-diagnostic-15-half-diff",
+         "half-v32-diagnostic-15-above-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 24,
+        "kept": 4,
+        "gained": 2,
+        "lost": 0,
+        "missed": 18,
+        "gained_ids": [
+         "half-v32-diagnostic-11-below-diff",
+         "half-v32-diagnostic-15-half-diff"
+        ],
+        "lost_ids": [],
+        "net": 2,
+        "changed_values": [
+         "half-v32-diagnostic-01-below-diff",
+         "half-v32-diagnostic-01-half-diff",
+         "half-v32-diagnostic-08-above-diff",
+         "half-v32-diagnostic-11-below-diff",
+         "half-v32-diagnostic-13-below-diff",
+         "half-v32-diagnostic-13-half-diff",
+         "half-v32-diagnostic-13-above-diff",
+         "half-v32-diagnostic-15-half-diff",
+         "half-v32-diagnostic-15-above-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 24,
+        "kept": 6,
+        "gained": 0,
+        "lost": 0,
+        "missed": 18,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       }
+      }
+     },
+     "non_center": {
+      "n": 16,
+      "models": {
+       "parent": {
+        "correct": 0,
+        "under": 3,
+        "over": 13,
+        "invalid": 0,
+        "answered_half": 8,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 1,
+        "under": 5,
+        "over": 10,
+        "invalid": 0,
+        "answered_half": 10,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 1,
+        "under": 5,
+        "over": 10,
+        "invalid": 0,
+        "answered_half": 10,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 16,
+        "kept": 0,
+        "gained": 1,
+        "lost": 0,
+        "missed": 15,
+        "gained_ids": [
+         "half-v32-diagnostic-11-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 1,
+        "changed_values": [
+         "half-v32-diagnostic-01-below-diff",
+         "half-v32-diagnostic-08-above-diff",
+         "half-v32-diagnostic-11-below-diff",
+         "half-v32-diagnostic-13-below-diff",
+         "half-v32-diagnostic-13-above-diff",
+         "half-v32-diagnostic-15-above-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 16,
+        "kept": 0,
+        "gained": 1,
+        "lost": 0,
+        "missed": 15,
+        "gained_ids": [
+         "half-v32-diagnostic-11-below-diff"
+        ],
+        "lost_ids": [],
+        "net": 1,
+        "changed_values": [
+         "half-v32-diagnostic-01-below-diff",
+         "half-v32-diagnostic-08-above-diff",
+         "half-v32-diagnostic-11-below-diff",
+         "half-v32-diagnostic-13-below-diff",
+         "half-v32-diagnostic-13-above-diff",
+         "half-v32-diagnostic-15-above-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 16,
+        "kept": 1,
+        "gained": 0,
+        "lost": 0,
+        "missed": 15,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       }
+      }
+     },
+     "half": {
+      "n": 8,
+      "models": {
+       "parent": {
+        "correct": 4,
+        "under": 0,
+        "over": 4,
+        "invalid": 0,
+        "answered_half": 4,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 5,
+        "under": 0,
+        "over": 3,
+        "invalid": 0,
+        "answered_half": 5,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 5,
+        "under": 0,
+        "over": 3,
+        "invalid": 0,
+        "answered_half": 5,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 8,
+        "kept": 4,
+        "gained": 1,
+        "lost": 0,
+        "missed": 3,
+        "gained_ids": [
+         "half-v32-diagnostic-15-half-diff"
+        ],
+        "lost_ids": [],
+        "net": 1,
+        "changed_values": [
+         "half-v32-diagnostic-01-half-diff",
+         "half-v32-diagnostic-13-half-diff",
+         "half-v32-diagnostic-15-half-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 8,
+        "kept": 4,
+        "gained": 1,
+        "lost": 0,
+        "missed": 3,
+        "gained_ids": [
+         "half-v32-diagnostic-15-half-diff"
+        ],
+        "lost_ids": [],
+        "net": 1,
+        "changed_values": [
+         "half-v32-diagnostic-01-half-diff",
+         "half-v32-diagnostic-13-half-diff",
+         "half-v32-diagnostic-15-half-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 8,
+        "kept": 5,
+        "gained": 0,
+        "lost": 0,
+        "missed": 3,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       }
+      }
+     }
+    },
+    "20": {
+     "all": {
+      "n": 24,
+      "models": {
+       "parent": {
+        "correct": 8,
+        "under": 8,
+        "over": 8,
+        "invalid": 0,
+        "answered_half": 19,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 6,
+        "under": 11,
+        "over": 7,
+        "invalid": 0,
+        "answered_half": 16,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 6,
+        "under": 11,
+        "over": 7,
+        "invalid": 0,
+        "answered_half": 16,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 24,
+        "kept": 6,
+        "gained": 0,
+        "lost": 2,
+        "missed": 16,
+        "gained_ids": [],
+        "lost_ids": [
+         "half-v32-diagnostic-06-half-diff",
+         "half-v32-diagnostic-07-below-diff"
+        ],
+        "net": -2,
+        "changed_values": [
+         "half-v32-diagnostic-06-half-diff",
+         "half-v32-diagnostic-06-above-diff",
+         "half-v32-diagnostic-07-below-diff",
+         "half-v32-diagnostic-16-below-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 24,
+        "kept": 6,
+        "gained": 0,
+        "lost": 2,
+        "missed": 16,
+        "gained_ids": [],
+        "lost_ids": [
+         "half-v32-diagnostic-06-half-diff",
+         "half-v32-diagnostic-07-below-diff"
+        ],
+        "net": -2,
+        "changed_values": [
+         "half-v32-diagnostic-06-half-diff",
+         "half-v32-diagnostic-06-above-diff",
+         "half-v32-diagnostic-07-below-diff",
+         "half-v32-diagnostic-16-below-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 24,
+        "kept": 6,
+        "gained": 0,
+        "lost": 0,
+        "missed": 18,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": [
+         "half-v32-diagnostic-07-below-diff"
+        ]
+       }
+      }
+     },
+     "non_center": {
+      "n": 16,
+      "models": {
+       "parent": {
+        "correct": 1,
+        "under": 8,
+        "over": 7,
+        "invalid": 0,
+        "answered_half": 12,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 0,
+        "under": 10,
+        "over": 6,
+        "invalid": 0,
+        "answered_half": 10,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 0,
+        "under": 10,
+        "over": 6,
+        "invalid": 0,
+        "answered_half": 10,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 16,
+        "kept": 0,
+        "gained": 0,
+        "lost": 1,
+        "missed": 15,
+        "gained_ids": [],
+        "lost_ids": [
+         "half-v32-diagnostic-07-below-diff"
+        ],
+        "net": -1,
+        "changed_values": [
+         "half-v32-diagnostic-06-above-diff",
+         "half-v32-diagnostic-07-below-diff",
+         "half-v32-diagnostic-16-below-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 16,
+        "kept": 0,
+        "gained": 0,
+        "lost": 1,
+        "missed": 15,
+        "gained_ids": [],
+        "lost_ids": [
+         "half-v32-diagnostic-07-below-diff"
+        ],
+        "net": -1,
+        "changed_values": [
+         "half-v32-diagnostic-06-above-diff",
+         "half-v32-diagnostic-07-below-diff",
+         "half-v32-diagnostic-16-below-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 16,
+        "kept": 0,
+        "gained": 0,
+        "lost": 0,
+        "missed": 16,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": [
+         "half-v32-diagnostic-07-below-diff"
+        ]
+       }
+      }
+     },
+     "half": {
+      "n": 8,
+      "models": {
+       "parent": {
+        "correct": 7,
+        "under": 0,
+        "over": 1,
+        "invalid": 0,
+        "answered_half": 7,
+        "wrong_unit": 0
+       },
+       "plain": {
+        "correct": 6,
+        "under": 1,
+        "over": 1,
+        "invalid": 0,
+        "answered_half": 6,
+        "wrong_unit": 0
+       },
+       "contrast": {
+        "correct": 6,
+        "under": 1,
+        "over": 1,
+        "invalid": 0,
+        "answered_half": 6,
+        "wrong_unit": 0
+       }
+      },
+      "comparisons": {
+       "parent_to_plain": {
+        "n": 8,
+        "kept": 6,
+        "gained": 0,
+        "lost": 1,
+        "missed": 1,
+        "gained_ids": [],
+        "lost_ids": [
+         "half-v32-diagnostic-06-half-diff"
+        ],
+        "net": -1,
+        "changed_values": [
+         "half-v32-diagnostic-06-half-diff"
+        ]
+       },
+       "parent_to_contrast": {
+        "n": 8,
+        "kept": 6,
+        "gained": 0,
+        "lost": 1,
+        "missed": 1,
+        "gained_ids": [],
+        "lost_ids": [
+         "half-v32-diagnostic-06-half-diff"
+        ],
+        "net": -1,
+        "changed_values": [
+         "half-v32-diagnostic-06-half-diff"
+        ]
+       },
+       "plain_to_contrast": {
+        "n": 8,
+        "kept": 6,
+        "gained": 0,
+        "lost": 0,
+        "missed": 2,
+        "gained_ids": [],
+        "lost_ids": [],
+        "net": 0,
+        "changed_values": []
+       }
+      }
+     }
+    }
+   },
+   "scenes": [
+    {
+     "scene": 1,
+     "tick_step": 10,
+     "low": 185,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-01-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       9,
+       9,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       9,
+       9,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 2,
+     "tick_step": 20,
+     "low": 210,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-02-half-diff",
+      "half-v32-diagnostic-02-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 3,
+     "tick_step": 20,
+     "low": 200,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-03-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 4,
+     "tick_step": 20,
+     "low": 205,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff"
+     ],
+     "parent": {
+      "values": [
+       15,
+       15,
+       15
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       15,
+       15,
+       15
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       15,
+       15,
+       15
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 5,
+     "tick_step": 20,
+     "low": 193,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-05-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 6,
+     "tick_step": 20,
+     "low": 223,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-06-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 7,
+     "tick_step": 20,
+     "low": 197,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-07-above-diff"
+     ],
+     "parent": {
+      "values": [
+       9,
+       10,
+       10
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       7,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       8,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 8,
+     "tick_step": 10,
+     "low": 179,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-08-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       5,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 9,
+     "tick_step": 10,
+     "low": 157,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-09-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 10,
+     "tick_step": 20,
+     "low": 220,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-10-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 11,
+     "tick_step": 10,
+     "low": 189,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-11-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       4,
+       5,
+       5
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       4,
+       5,
+       5
+      ],
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 12,
+     "tick_step": 10,
+     "low": 182,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-12-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 13,
+     "tick_step": 10,
+     "low": 162,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       7,
+       7
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       7,
+       7
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 14,
+     "tick_step": 10,
+     "low": 174,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 15,
+     "tick_step": 10,
+     "low": 187,
+     "expected": [
+      4,
+      5,
+      6
+     ],
+     "ids": [
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-15-above-diff"
+     ],
+     "parent": {
+      "values": [
+       5,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       5,
+       5,
+       5
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    },
+    {
+     "scene": 16,
+     "tick_step": 20,
+     "low": 214,
+     "expected": [
+      9,
+      10,
+      11
+     ],
+     "ids": [
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-half-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "parent": {
+      "values": [
+       10,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": true,
+      "all_same": true,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "plain": {
+      "values": [
+       7,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     },
+     "contrast": {
+      "values": [
+       7,
+       10,
+       10
+      ],
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "all_correct": false,
+      "both_sides_correct": false,
+      "always_half": false,
+      "all_same": false,
+      "strictly_increasing": false,
+      "unusable": false
+     }
+    }
+   ],
+   "triplets": {
+    "n": 16,
+    "models": {
+     "parent": {
+      "all_correct": 0,
+      "both_sides_correct": 0,
+      "always_half": 8,
+      "all_same": 12,
+      "strictly_increasing": 0,
+      "unusable": 0
+     },
+     "plain": {
+      "all_correct": 0,
+      "both_sides_correct": 0,
+      "always_half": 8,
+      "all_same": 11,
+      "strictly_increasing": 0,
+      "unusable": 0
+     },
+     "contrast": {
+      "all_correct": 0,
+      "both_sides_correct": 0,
+      "always_half": 8,
+      "all_same": 11,
+      "strictly_increasing": 0,
+      "unusable": 0
+     }
+    },
+    "comparisons": {
+     "all_correct": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "both_sides_correct": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "always_half": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 6,
+       "gained": 2,
+       "lost": 2,
+       "missed": 6,
+       "gained_ids": [
+        8,
+        15
+       ],
+       "lost_ids": [
+        11,
+        16
+       ],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 6,
+       "gained": 2,
+       "lost": 2,
+       "missed": 6,
+       "gained_ids": [
+        8,
+        15
+       ],
+       "lost_ids": [
+        11,
+        16
+       ],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 8,
+       "gained": 0,
+       "lost": 0,
+       "missed": 8,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "all_same": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 8,
+       "gained": 3,
+       "lost": 4,
+       "missed": 1,
+       "gained_ids": [
+        6,
+        8,
+        15
+       ],
+       "lost_ids": [
+        1,
+        11,
+        13,
+        16
+       ],
+       "net": -1
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 8,
+       "gained": 3,
+       "lost": 4,
+       "missed": 1,
+       "gained_ids": [
+        6,
+        8,
+        15
+       ],
+       "lost_ids": [
+        1,
+        11,
+        13,
+        16
+       ],
+       "net": -1
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 11,
+       "gained": 0,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "strictly_increasing": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "unusable": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_contrast": {
+       "n": 16,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     }
+    }
+   }
+  }
+ }
+}
