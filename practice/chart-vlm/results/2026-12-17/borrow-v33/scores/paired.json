@@ -1,0 +1,2469 @@
+{
+ "scope": "Post hoc diagnosis only. No selection, retry or change to the primary decision. Pairs agree on chart type, scale and answer, not necessarily on source, wording or operands. The width subset also matches both ordered operand digit counts.",
+ "definitions": "Each pair has one borrowing and one non-borrowing chart. Gaps are calculated in source-image pixels from the renderer's y coordinates. Seen means present in this round's training manifest. Auxiliary lengths are characters, not tokens.",
+ "script": "ad776d251b7fa8200884ef5c1e9279d3205b572955e4020401a72427aa358c1b",
+ "plan": "b64ef19b40def81cd781d5bd4c494463d6b187252a7dfe38d5ecd6ea78b8c3ca",
+ "primary": "5c2be692703854e640b0f1650d3f09322a6eaaeb98915de08e0cfa7d9b9bb43b",
+ "rows": "704d8dc105b866dbfea6da8a160e6d2216deb1d209d88ada17fc1eaaf94a9c20",
+ "dev": "e1d68b221806d3e57bbf68bc20b4cca3a53fedefbeb304a7a0678f39974061b4",
+ "manifests": {
+  "fit": "08c85117da28fd1a70621b024b0fbec591f58ab2aa5d0bbacdfbae7f6a3c149c",
+  "probe": "aa32c1c985beffc2dcac617069ca289e3a42c1bd75bff9b7967e77d742bd5f25"
+ },
+ "panels": {
+  "fit": {
+   "all": {
+    "n": 48,
+    "same_source": 0,
+    "same_unit": 0,
+    "same_question": 0,
+    "models": {
+     "parent": {
+      "both_correct": 18,
+      "no_borrow_only": 6,
+      "borrow_only": 10,
+      "both_wrong": 14,
+      "no_borrow_correct": 24,
+      "borrow_correct": 28,
+      "borrow_minus_no_borrow": 4
+     },
+     "plain": {
+      "both_correct": 19,
+      "no_borrow_only": 7,
+      "borrow_only": 10,
+      "both_wrong": 12,
+      "no_borrow_correct": 26,
+      "borrow_correct": 29,
+      "borrow_minus_no_borrow": 3
+     },
+     "equation": {
+      "both_correct": 18,
+      "no_borrow_only": 6,
+      "borrow_only": 11,
+      "both_wrong": 13,
+      "no_borrow_correct": 24,
+      "borrow_correct": 29,
+      "borrow_minus_no_borrow": 5
+     }
+    },
+    "comparisons": {
+     "no_borrow": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 24,
+       "gained": 2,
+       "lost": 0,
+       "missed": 22,
+       "gained_ids": [
+        "fit-bar-10-20",
+        "fit-bar-20-04"
+       ],
+       "lost_ids": [],
+       "net": 2
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 24,
+       "gained": 0,
+       "lost": 0,
+       "missed": 24,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 24,
+       "gained": 0,
+       "lost": 2,
+       "missed": 22,
+       "gained_ids": [],
+       "lost_ids": [
+        "fit-bar-10-20",
+        "fit-bar-20-04"
+       ],
+       "net": -2
+      }
+     },
+     "borrow": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 28,
+       "gained": 1,
+       "lost": 0,
+       "missed": 19,
+       "gained_ids": [
+        "fit-line-20-07"
+       ],
+       "lost_ids": [],
+       "net": 1
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 28,
+       "gained": 1,
+       "lost": 0,
+       "missed": 19,
+       "gained_ids": [
+        "fit-line-20-07"
+       ],
+       "lost_ids": [],
+       "net": 1
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 29,
+       "gained": 0,
+       "lost": 0,
+       "missed": 19,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "both_correct": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 18,
+       "gained": 1,
+       "lost": 0,
+       "missed": 29,
+       "gained_ids": [
+        "fit-bar-10-20"
+       ],
+       "lost_ids": [],
+       "net": 1
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 18,
+       "gained": 0,
+       "lost": 0,
+       "missed": 30,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 18,
+       "gained": 0,
+       "lost": 1,
+       "missed": 29,
+       "gained_ids": [],
+       "lost_ids": [
+        "fit-bar-10-20"
+       ],
+       "net": -1
+      }
+     }
+    },
+    "digits": {
+     "1": {
+      "n": 24,
+      "same_source": 0,
+      "same_unit": 0,
+      "same_question": 0,
+      "models": {
+       "parent": {
+        "both_correct": 2,
+        "no_borrow_only": 3,
+        "borrow_only": 6,
+        "both_wrong": 13,
+        "no_borrow_correct": 5,
+        "borrow_correct": 8,
+        "borrow_minus_no_borrow": 3
+       },
+       "plain": {
+        "both_correct": 2,
+        "no_borrow_only": 4,
+        "borrow_only": 7,
+        "both_wrong": 11,
+        "no_borrow_correct": 6,
+        "borrow_correct": 9,
+        "borrow_minus_no_borrow": 3
+       },
+       "equation": {
+        "both_correct": 2,
+        "no_borrow_only": 3,
+        "borrow_only": 7,
+        "both_wrong": 12,
+        "no_borrow_correct": 5,
+        "borrow_correct": 9,
+        "borrow_minus_no_borrow": 4
+       }
+      },
+      "comparisons": {
+       "no_borrow": {
+        "parent_to_plain": {
+         "n": 24,
+         "kept": 5,
+         "gained": 1,
+         "lost": 0,
+         "missed": 18,
+         "gained_ids": [
+          "fit-bar-20-04"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "parent_to_equation": {
+         "n": 24,
+         "kept": 5,
+         "gained": 0,
+         "lost": 0,
+         "missed": 19,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 24,
+         "kept": 5,
+         "gained": 0,
+         "lost": 1,
+         "missed": 18,
+         "gained_ids": [],
+         "lost_ids": [
+          "fit-bar-20-04"
+         ],
+         "net": -1
+        }
+       },
+       "borrow": {
+        "parent_to_plain": {
+         "n": 24,
+         "kept": 8,
+         "gained": 1,
+         "lost": 0,
+         "missed": 15,
+         "gained_ids": [
+          "fit-line-20-07"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "parent_to_equation": {
+         "n": 24,
+         "kept": 8,
+         "gained": 1,
+         "lost": 0,
+         "missed": 15,
+         "gained_ids": [
+          "fit-line-20-07"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "plain_to_equation": {
+         "n": 24,
+         "kept": 9,
+         "gained": 0,
+         "lost": 0,
+         "missed": 15,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "both_correct": {
+        "parent_to_plain": {
+         "n": 24,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 22,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 24,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 22,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 24,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 22,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       }
+      }
+     },
+     "2": {
+      "n": 24,
+      "same_source": 0,
+      "same_unit": 0,
+      "same_question": 0,
+      "models": {
+       "parent": {
+        "both_correct": 16,
+        "no_borrow_only": 3,
+        "borrow_only": 4,
+        "both_wrong": 1,
+        "no_borrow_correct": 19,
+        "borrow_correct": 20,
+        "borrow_minus_no_borrow": 1
+       },
+       "plain": {
+        "both_correct": 17,
+        "no_borrow_only": 3,
+        "borrow_only": 3,
+        "both_wrong": 1,
+        "no_borrow_correct": 20,
+        "borrow_correct": 20,
+        "borrow_minus_no_borrow": 0
+       },
+       "equation": {
+        "both_correct": 16,
+        "no_borrow_only": 3,
+        "borrow_only": 4,
+        "both_wrong": 1,
+        "no_borrow_correct": 19,
+        "borrow_correct": 20,
+        "borrow_minus_no_borrow": 1
+       }
+      },
+      "comparisons": {
+       "no_borrow": {
+        "parent_to_plain": {
+         "n": 24,
+         "kept": 19,
+         "gained": 1,
+         "lost": 0,
+         "missed": 4,
+         "gained_ids": [
+          "fit-bar-10-20"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "parent_to_equation": {
+         "n": 24,
+         "kept": 19,
+         "gained": 0,
+         "lost": 0,
+         "missed": 5,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 24,
+         "kept": 19,
+         "gained": 0,
+         "lost": 1,
+         "missed": 4,
+         "gained_ids": [],
+         "lost_ids": [
+          "fit-bar-10-20"
+         ],
+         "net": -1
+        }
+       },
+       "borrow": {
+        "parent_to_plain": {
+         "n": 24,
+         "kept": 20,
+         "gained": 0,
+         "lost": 0,
+         "missed": 4,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 24,
+         "kept": 20,
+         "gained": 0,
+         "lost": 0,
+         "missed": 4,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 24,
+         "kept": 20,
+         "gained": 0,
+         "lost": 0,
+         "missed": 4,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "both_correct": {
+        "parent_to_plain": {
+         "n": 24,
+         "kept": 16,
+         "gained": 1,
+         "lost": 0,
+         "missed": 7,
+         "gained_ids": [
+          "fit-bar-10-20"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "parent_to_equation": {
+         "n": 24,
+         "kept": 16,
+         "gained": 0,
+         "lost": 0,
+         "missed": 8,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 24,
+         "kept": 16,
+         "gained": 0,
+         "lost": 1,
+         "missed": 7,
+         "gained_ids": [],
+         "lost_ids": [
+          "fit-bar-10-20"
+         ],
+         "net": -1
+        }
+       }
+      }
+     }
+    }
+   },
+   "same_width": {
+    "n": 22,
+    "same_source": 0,
+    "same_unit": 0,
+    "same_question": 0,
+    "models": {
+     "parent": {
+      "both_correct": 5,
+      "no_borrow_only": 3,
+      "borrow_only": 4,
+      "both_wrong": 10,
+      "no_borrow_correct": 8,
+      "borrow_correct": 9,
+      "borrow_minus_no_borrow": 1
+     },
+     "plain": {
+      "both_correct": 5,
+      "no_borrow_only": 3,
+      "borrow_only": 5,
+      "both_wrong": 9,
+      "no_borrow_correct": 8,
+      "borrow_correct": 10,
+      "borrow_minus_no_borrow": 2
+     },
+     "equation": {
+      "both_correct": 5,
+      "no_borrow_only": 3,
+      "borrow_only": 5,
+      "both_wrong": 9,
+      "no_borrow_correct": 8,
+      "borrow_correct": 10,
+      "borrow_minus_no_borrow": 2
+     }
+    },
+    "comparisons": {
+     "no_borrow": {
+      "parent_to_plain": {
+       "n": 22,
+       "kept": 8,
+       "gained": 0,
+       "lost": 0,
+       "missed": 14,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_equation": {
+       "n": 22,
+       "kept": 8,
+       "gained": 0,
+       "lost": 0,
+       "missed": 14,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_equation": {
+       "n": 22,
+       "kept": 8,
+       "gained": 0,
+       "lost": 0,
+       "missed": 14,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "borrow": {
+      "parent_to_plain": {
+       "n": 22,
+       "kept": 9,
+       "gained": 1,
+       "lost": 0,
+       "missed": 12,
+       "gained_ids": [
+        "fit-line-20-07"
+       ],
+       "lost_ids": [],
+       "net": 1
+      },
+      "parent_to_equation": {
+       "n": 22,
+       "kept": 9,
+       "gained": 1,
+       "lost": 0,
+       "missed": 12,
+       "gained_ids": [
+        "fit-line-20-07"
+       ],
+       "lost_ids": [],
+       "net": 1
+      },
+      "plain_to_equation": {
+       "n": 22,
+       "kept": 10,
+       "gained": 0,
+       "lost": 0,
+       "missed": 12,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "both_correct": {
+      "parent_to_plain": {
+       "n": 22,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 17,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_equation": {
+       "n": 22,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 17,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_equation": {
+       "n": 22,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 17,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     }
+    },
+    "digits": {
+     "1": {
+      "n": 16,
+      "same_source": 0,
+      "same_unit": 0,
+      "same_question": 0,
+      "models": {
+       "parent": {
+        "both_correct": 1,
+        "no_borrow_only": 3,
+        "borrow_only": 3,
+        "both_wrong": 9,
+        "no_borrow_correct": 4,
+        "borrow_correct": 4,
+        "borrow_minus_no_borrow": 0
+       },
+       "plain": {
+        "both_correct": 1,
+        "no_borrow_only": 3,
+        "borrow_only": 4,
+        "both_wrong": 8,
+        "no_borrow_correct": 4,
+        "borrow_correct": 5,
+        "borrow_minus_no_borrow": 1
+       },
+       "equation": {
+        "both_correct": 1,
+        "no_borrow_only": 3,
+        "borrow_only": 4,
+        "both_wrong": 8,
+        "no_borrow_correct": 4,
+        "borrow_correct": 5,
+        "borrow_minus_no_borrow": 1
+       }
+      },
+      "comparisons": {
+       "no_borrow": {
+        "parent_to_plain": {
+         "n": 16,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 12,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 16,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 12,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 16,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 12,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "borrow": {
+        "parent_to_plain": {
+         "n": 16,
+         "kept": 4,
+         "gained": 1,
+         "lost": 0,
+         "missed": 11,
+         "gained_ids": [
+          "fit-line-20-07"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "parent_to_equation": {
+         "n": 16,
+         "kept": 4,
+         "gained": 1,
+         "lost": 0,
+         "missed": 11,
+         "gained_ids": [
+          "fit-line-20-07"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "plain_to_equation": {
+         "n": 16,
+         "kept": 5,
+         "gained": 0,
+         "lost": 0,
+         "missed": 11,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "both_correct": {
+        "parent_to_plain": {
+         "n": 16,
+         "kept": 1,
+         "gained": 0,
+         "lost": 0,
+         "missed": 15,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 16,
+         "kept": 1,
+         "gained": 0,
+         "lost": 0,
+         "missed": 15,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 16,
+         "kept": 1,
+         "gained": 0,
+         "lost": 0,
+         "missed": 15,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       }
+      }
+     },
+     "2": {
+      "n": 6,
+      "same_source": 0,
+      "same_unit": 0,
+      "same_question": 0,
+      "models": {
+       "parent": {
+        "both_correct": 4,
+        "no_borrow_only": 0,
+        "borrow_only": 1,
+        "both_wrong": 1,
+        "no_borrow_correct": 4,
+        "borrow_correct": 5,
+        "borrow_minus_no_borrow": 1
+       },
+       "plain": {
+        "both_correct": 4,
+        "no_borrow_only": 0,
+        "borrow_only": 1,
+        "both_wrong": 1,
+        "no_borrow_correct": 4,
+        "borrow_correct": 5,
+        "borrow_minus_no_borrow": 1
+       },
+       "equation": {
+        "both_correct": 4,
+        "no_borrow_only": 0,
+        "borrow_only": 1,
+        "both_wrong": 1,
+        "no_borrow_correct": 4,
+        "borrow_correct": 5,
+        "borrow_minus_no_borrow": 1
+       }
+      },
+      "comparisons": {
+       "no_borrow": {
+        "parent_to_plain": {
+         "n": 6,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 6,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 6,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "borrow": {
+        "parent_to_plain": {
+         "n": 6,
+         "kept": 5,
+         "gained": 0,
+         "lost": 0,
+         "missed": 1,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 6,
+         "kept": 5,
+         "gained": 0,
+         "lost": 0,
+         "missed": 1,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 6,
+         "kept": 5,
+         "gained": 0,
+         "lost": 0,
+         "missed": 1,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "both_correct": {
+        "parent_to_plain": {
+         "n": 6,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 6,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 6,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "probe": {
+   "all": {
+    "n": 24,
+    "same_source": 0,
+    "same_unit": 0,
+    "same_question": 0,
+    "models": {
+     "parent": {
+      "both_correct": 11,
+      "no_borrow_only": 4,
+      "borrow_only": 4,
+      "both_wrong": 5,
+      "no_borrow_correct": 15,
+      "borrow_correct": 15,
+      "borrow_minus_no_borrow": 0
+     },
+     "plain": {
+      "both_correct": 12,
+      "no_borrow_only": 3,
+      "borrow_only": 5,
+      "both_wrong": 4,
+      "no_borrow_correct": 15,
+      "borrow_correct": 17,
+      "borrow_minus_no_borrow": 2
+     },
+     "equation": {
+      "both_correct": 12,
+      "no_borrow_only": 3,
+      "borrow_only": 5,
+      "both_wrong": 4,
+      "no_borrow_correct": 15,
+      "borrow_correct": 17,
+      "borrow_minus_no_borrow": 2
+     }
+    },
+    "comparisons": {
+     "no_borrow": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "borrow": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 14,
+       "gained": 3,
+       "lost": 1,
+       "missed": 6,
+       "gained_ids": [
+        "probe-bar-10-02",
+        "probe-bar-10-90",
+        "probe-line-10-05"
+       ],
+       "lost_ids": [
+        "probe-bar-20-48"
+       ],
+       "net": 2
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 2,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [
+        "probe-bar-10-02",
+        "probe-line-10-05"
+       ],
+       "lost_ids": [],
+       "net": 2
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 16,
+       "gained": 1,
+       "lost": 1,
+       "missed": 6,
+       "gained_ids": [
+        "probe-bar-20-48"
+       ],
+       "lost_ids": [
+        "probe-bar-10-90"
+       ],
+       "net": 0
+      }
+     },
+     "both_correct": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 10,
+       "gained": 2,
+       "lost": 1,
+       "missed": 11,
+       "gained_ids": [
+        "probe-bar-10-02",
+        "probe-bar-10-90"
+       ],
+       "lost_ids": [
+        "probe-bar-20-48"
+       ],
+       "net": 1
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 11,
+       "gained": 1,
+       "lost": 0,
+       "missed": 12,
+       "gained_ids": [
+        "probe-bar-10-02"
+       ],
+       "lost_ids": [],
+       "net": 1
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 11,
+       "gained": 1,
+       "lost": 1,
+       "missed": 11,
+       "gained_ids": [
+        "probe-bar-20-48"
+       ],
+       "lost_ids": [
+        "probe-bar-10-90"
+       ],
+       "net": 0
+      }
+     }
+    },
+    "digits": {
+     "1": {
+      "n": 12,
+      "same_source": 0,
+      "same_unit": 0,
+      "same_question": 0,
+      "models": {
+       "parent": {
+        "both_correct": 2,
+        "no_borrow_only": 3,
+        "borrow_only": 2,
+        "both_wrong": 5,
+        "no_borrow_correct": 5,
+        "borrow_correct": 4,
+        "borrow_minus_no_borrow": -1
+       },
+       "plain": {
+        "both_correct": 3,
+        "no_borrow_only": 2,
+        "borrow_only": 3,
+        "both_wrong": 4,
+        "no_borrow_correct": 5,
+        "borrow_correct": 6,
+        "borrow_minus_no_borrow": 1
+       },
+       "equation": {
+        "both_correct": 3,
+        "no_borrow_only": 2,
+        "borrow_only": 3,
+        "both_wrong": 4,
+        "no_borrow_correct": 5,
+        "borrow_correct": 6,
+        "borrow_minus_no_borrow": 1
+       }
+      },
+      "comparisons": {
+       "no_borrow": {
+        "parent_to_plain": {
+         "n": 12,
+         "kept": 5,
+         "gained": 0,
+         "lost": 0,
+         "missed": 7,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 12,
+         "kept": 5,
+         "gained": 0,
+         "lost": 0,
+         "missed": 7,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 12,
+         "kept": 5,
+         "gained": 0,
+         "lost": 0,
+         "missed": 7,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "borrow": {
+        "parent_to_plain": {
+         "n": 12,
+         "kept": 4,
+         "gained": 2,
+         "lost": 0,
+         "missed": 6,
+         "gained_ids": [
+          "probe-bar-10-02",
+          "probe-line-10-05"
+         ],
+         "lost_ids": [],
+         "net": 2
+        },
+        "parent_to_equation": {
+         "n": 12,
+         "kept": 4,
+         "gained": 2,
+         "lost": 0,
+         "missed": 6,
+         "gained_ids": [
+          "probe-bar-10-02",
+          "probe-line-10-05"
+         ],
+         "lost_ids": [],
+         "net": 2
+        },
+        "plain_to_equation": {
+         "n": 12,
+         "kept": 6,
+         "gained": 0,
+         "lost": 0,
+         "missed": 6,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "both_correct": {
+        "parent_to_plain": {
+         "n": 12,
+         "kept": 2,
+         "gained": 1,
+         "lost": 0,
+         "missed": 9,
+         "gained_ids": [
+          "probe-bar-10-02"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "parent_to_equation": {
+         "n": 12,
+         "kept": 2,
+         "gained": 1,
+         "lost": 0,
+         "missed": 9,
+         "gained_ids": [
+          "probe-bar-10-02"
+         ],
+         "lost_ids": [],
+         "net": 1
+        },
+        "plain_to_equation": {
+         "n": 12,
+         "kept": 3,
+         "gained": 0,
+         "lost": 0,
+         "missed": 9,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       }
+      }
+     },
+     "2": {
+      "n": 12,
+      "same_source": 0,
+      "same_unit": 0,
+      "same_question": 0,
+      "models": {
+       "parent": {
+        "both_correct": 9,
+        "no_borrow_only": 1,
+        "borrow_only": 2,
+        "both_wrong": 0,
+        "no_borrow_correct": 10,
+        "borrow_correct": 11,
+        "borrow_minus_no_borrow": 1
+       },
+       "plain": {
+        "both_correct": 9,
+        "no_borrow_only": 1,
+        "borrow_only": 2,
+        "both_wrong": 0,
+        "no_borrow_correct": 10,
+        "borrow_correct": 11,
+        "borrow_minus_no_borrow": 1
+       },
+       "equation": {
+        "both_correct": 9,
+        "no_borrow_only": 1,
+        "borrow_only": 2,
+        "both_wrong": 0,
+        "no_borrow_correct": 10,
+        "borrow_correct": 11,
+        "borrow_minus_no_borrow": 1
+       }
+      },
+      "comparisons": {
+       "no_borrow": {
+        "parent_to_plain": {
+         "n": 12,
+         "kept": 10,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 12,
+         "kept": 10,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 12,
+         "kept": 10,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "borrow": {
+        "parent_to_plain": {
+         "n": 12,
+         "kept": 10,
+         "gained": 1,
+         "lost": 1,
+         "missed": 0,
+         "gained_ids": [
+          "probe-bar-10-90"
+         ],
+         "lost_ids": [
+          "probe-bar-20-48"
+         ],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 12,
+         "kept": 11,
+         "gained": 0,
+         "lost": 0,
+         "missed": 1,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 12,
+         "kept": 10,
+         "gained": 1,
+         "lost": 1,
+         "missed": 0,
+         "gained_ids": [
+          "probe-bar-20-48"
+         ],
+         "lost_ids": [
+          "probe-bar-10-90"
+         ],
+         "net": 0
+        }
+       },
+       "both_correct": {
+        "parent_to_plain": {
+         "n": 12,
+         "kept": 8,
+         "gained": 1,
+         "lost": 1,
+         "missed": 2,
+         "gained_ids": [
+          "probe-bar-10-90"
+         ],
+         "lost_ids": [
+          "probe-bar-20-48"
+         ],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 12,
+         "kept": 9,
+         "gained": 0,
+         "lost": 0,
+         "missed": 3,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 12,
+         "kept": 8,
+         "gained": 1,
+         "lost": 1,
+         "missed": 2,
+         "gained_ids": [
+          "probe-bar-20-48"
+         ],
+         "lost_ids": [
+          "probe-bar-10-90"
+         ],
+         "net": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "same_width": {
+    "n": 12,
+    "same_source": 0,
+    "same_unit": 0,
+    "same_question": 0,
+    "models": {
+     "parent": {
+      "both_correct": 3,
+      "no_borrow_only": 2,
+      "borrow_only": 3,
+      "both_wrong": 4,
+      "no_borrow_correct": 5,
+      "borrow_correct": 6,
+      "borrow_minus_no_borrow": 1
+     },
+     "plain": {
+      "both_correct": 2,
+      "no_borrow_only": 3,
+      "borrow_only": 3,
+      "both_wrong": 4,
+      "no_borrow_correct": 5,
+      "borrow_correct": 5,
+      "borrow_minus_no_borrow": 0
+     },
+     "equation": {
+      "both_correct": 3,
+      "no_borrow_only": 2,
+      "borrow_only": 3,
+      "both_wrong": 4,
+      "no_borrow_correct": 5,
+      "borrow_correct": 6,
+      "borrow_minus_no_borrow": 1
+     }
+    },
+    "comparisons": {
+     "no_borrow": {
+      "parent_to_plain": {
+       "n": 12,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "parent_to_equation": {
+       "n": 12,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_equation": {
+       "n": 12,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      }
+     },
+     "borrow": {
+      "parent_to_plain": {
+       "n": 12,
+       "kept": 5,
+       "gained": 0,
+       "lost": 1,
+       "missed": 6,
+       "gained_ids": [],
+       "lost_ids": [
+        "probe-bar-20-48"
+       ],
+       "net": -1
+      },
+      "parent_to_equation": {
+       "n": 12,
+       "kept": 6,
+       "gained": 0,
+       "lost": 0,
+       "missed": 6,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_equation": {
+       "n": 12,
+       "kept": 5,
+       "gained": 1,
+       "lost": 0,
+       "missed": 6,
+       "gained_ids": [
+        "probe-bar-20-48"
+       ],
+       "lost_ids": [],
+       "net": 1
+      }
+     },
+     "both_correct": {
+      "parent_to_plain": {
+       "n": 12,
+       "kept": 2,
+       "gained": 0,
+       "lost": 1,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [
+        "probe-bar-20-48"
+       ],
+       "net": -1
+      },
+      "parent_to_equation": {
+       "n": 12,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0
+      },
+      "plain_to_equation": {
+       "n": 12,
+       "kept": 2,
+       "gained": 1,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [
+        "probe-bar-20-48"
+       ],
+       "lost_ids": [],
+       "net": 1
+      }
+     }
+    },
+    "digits": {
+     "1": {
+      "n": 8,
+      "same_source": 0,
+      "same_unit": 0,
+      "same_question": 0,
+      "models": {
+       "parent": {
+        "both_correct": 1,
+        "no_borrow_only": 2,
+        "borrow_only": 1,
+        "both_wrong": 4,
+        "no_borrow_correct": 3,
+        "borrow_correct": 2,
+        "borrow_minus_no_borrow": -1
+       },
+       "plain": {
+        "both_correct": 1,
+        "no_borrow_only": 2,
+        "borrow_only": 1,
+        "both_wrong": 4,
+        "no_borrow_correct": 3,
+        "borrow_correct": 2,
+        "borrow_minus_no_borrow": -1
+       },
+       "equation": {
+        "both_correct": 1,
+        "no_borrow_only": 2,
+        "borrow_only": 1,
+        "both_wrong": 4,
+        "no_borrow_correct": 3,
+        "borrow_correct": 2,
+        "borrow_minus_no_borrow": -1
+       }
+      },
+      "comparisons": {
+       "no_borrow": {
+        "parent_to_plain": {
+         "n": 8,
+         "kept": 3,
+         "gained": 0,
+         "lost": 0,
+         "missed": 5,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 8,
+         "kept": 3,
+         "gained": 0,
+         "lost": 0,
+         "missed": 5,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 8,
+         "kept": 3,
+         "gained": 0,
+         "lost": 0,
+         "missed": 5,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "borrow": {
+        "parent_to_plain": {
+         "n": 8,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 6,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 8,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 6,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 8,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 6,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "both_correct": {
+        "parent_to_plain": {
+         "n": 8,
+         "kept": 1,
+         "gained": 0,
+         "lost": 0,
+         "missed": 7,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 8,
+         "kept": 1,
+         "gained": 0,
+         "lost": 0,
+         "missed": 7,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 8,
+         "kept": 1,
+         "gained": 0,
+         "lost": 0,
+         "missed": 7,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       }
+      }
+     },
+     "2": {
+      "n": 4,
+      "same_source": 0,
+      "same_unit": 0,
+      "same_question": 0,
+      "models": {
+       "parent": {
+        "both_correct": 2,
+        "no_borrow_only": 0,
+        "borrow_only": 2,
+        "both_wrong": 0,
+        "no_borrow_correct": 2,
+        "borrow_correct": 4,
+        "borrow_minus_no_borrow": 2
+       },
+       "plain": {
+        "both_correct": 1,
+        "no_borrow_only": 1,
+        "borrow_only": 2,
+        "both_wrong": 0,
+        "no_borrow_correct": 2,
+        "borrow_correct": 3,
+        "borrow_minus_no_borrow": 1
+       },
+       "equation": {
+        "both_correct": 2,
+        "no_borrow_only": 0,
+        "borrow_only": 2,
+        "both_wrong": 0,
+        "no_borrow_correct": 2,
+        "borrow_correct": 4,
+        "borrow_minus_no_borrow": 2
+       }
+      },
+      "comparisons": {
+       "no_borrow": {
+        "parent_to_plain": {
+         "n": 4,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "parent_to_equation": {
+         "n": 4,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 4,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        }
+       },
+       "borrow": {
+        "parent_to_plain": {
+         "n": 4,
+         "kept": 3,
+         "gained": 0,
+         "lost": 1,
+         "missed": 0,
+         "gained_ids": [],
+         "lost_ids": [
+          "probe-bar-20-48"
+         ],
+         "net": -1
+        },
+        "parent_to_equation": {
+         "n": 4,
+         "kept": 4,
+         "gained": 0,
+         "lost": 0,
+         "missed": 0,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 4,
+         "kept": 3,
+         "gained": 1,
+         "lost": 0,
+         "missed": 0,
+         "gained_ids": [
+          "probe-bar-20-48"
+         ],
+         "lost_ids": [],
+         "net": 1
+        }
+       },
+       "both_correct": {
+        "parent_to_plain": {
+         "n": 4,
+         "kept": 1,
+         "gained": 0,
+         "lost": 1,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [
+          "probe-bar-20-48"
+         ],
+         "net": -1
+        },
+        "parent_to_equation": {
+         "n": 4,
+         "kept": 2,
+         "gained": 0,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [],
+         "lost_ids": [],
+         "net": 0
+        },
+        "plain_to_equation": {
+         "n": 4,
+         "kept": 1,
+         "gained": 1,
+         "lost": 0,
+         "missed": 2,
+         "gained_ids": [
+          "probe-bar-20-48"
+         ],
+         "lost_ids": [],
+         "net": 1
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "appendix": {
+  "overlap": {
+   "image": 0,
+   "question": 0,
+   "target": 0,
+   "visible": 0
+  },
+  "panels": {
+   "fit": {
+    "all": {
+     "n": 96,
+     "distinct_answers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      13,
+      16,
+      20,
+      23,
+      28,
+      35,
+      39,
+      43,
+      44,
+      47,
+      50,
+      56,
+      61,
+      66,
+      67,
+      69,
+      71,
+      73,
+      75,
+      81,
+      82,
+      92,
+      95
+     ],
+     "seen_as_train_answer": 96,
+     "seen_as_train_operand": 14,
+     "seen_as_train_label": 36,
+     "crossing_hundreds": 22,
+     "chained_borrow": 16,
+     "operand_widths": {
+      "2x1": 1,
+      "2x2": 15,
+      "3x2": 16,
+      "3x3": 64
+     },
+     "high_on_right": 48,
+     "gap_pixels": {
+      "min": 1,
+      "max": 124,
+      "median": 13.0,
+      "at_most_five": 25
+     },
+     "answer_on_chart_ids": [
+      "borrow-v33-train-06-2d-1b-diff"
+     ]
+    },
+    "questions": 24,
+    "labels": 480,
+    "axes": {
+     "10": {
+      "bins": 18,
+      "top_tick": 180,
+      "n": 48,
+      "distinct_answers": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       11,
+       16,
+       20,
+       39,
+       43,
+       44,
+       56,
+       61,
+       66,
+       73,
+       75,
+       82
+      ],
+      "seen_as_train_answer": 48,
+      "seen_as_train_operand": 6,
+      "seen_as_train_label": 20,
+      "crossing_hundreds": 12,
+      "chained_borrow": 9,
+      "operand_widths": {
+       "2x2": 10,
+       "3x2": 12,
+       "3x3": 26
+      },
+      "high_on_right": 20,
+      "gap_pixels": {
+       "min": 1,
+       "max": 124,
+       "median": 14.5,
+       "at_most_five": 10
+      },
+      "answer_on_chart_ids": [
+       "borrow-v33-train-06-2d-1b-diff"
+      ]
+     },
+     "20": {
+      "bins": 12,
+      "top_tick": 240,
+      "n": 48,
+      "distinct_answers": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       13,
+       23,
+       28,
+       35,
+       47,
+       50,
+       67,
+       69,
+       71,
+       81,
+       92,
+       95
+      ],
+      "seen_as_train_answer": 48,
+      "seen_as_train_operand": 8,
+      "seen_as_train_label": 16,
+      "crossing_hundreds": 10,
+      "chained_borrow": 7,
+      "operand_widths": {
+       "2x1": 1,
+       "2x2": 5,
+       "3x2": 4,
+       "3x3": 38
+      },
+      "high_on_right": 28,
+      "gap_pixels": {
+       "min": 1,
+       "max": 108,
+       "median": 12.0,
+       "at_most_five": 15
+      },
+      "answer_on_chart_ids": []
+     }
+    },
+    "digits": {
+     "1": {
+      "n": 48,
+      "distinct_answers": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "seen_as_train_answer": 48,
+      "seen_as_train_operand": 0,
+      "seen_as_train_label": 0,
+      "crossing_hundreds": 7,
+      "chained_borrow": 7,
+      "operand_widths": {
+       "2x2": 6,
+       "3x2": 3,
+       "3x3": 39
+      },
+      "high_on_right": 24,
+      "gap_pixels": {
+       "min": 1,
+       "max": 12,
+       "median": 5.0,
+       "at_most_five": 25
+      },
+      "answer_on_chart_ids": []
+     },
+     "2": {
+      "n": 48,
+      "distinct_answers": [
+       11,
+       13,
+       16,
+       20,
+       23,
+       28,
+       35,
+       39,
+       43,
+       44,
+       47,
+       50,
+       56,
+       61,
+       66,
+       67,
+       69,
+       71,
+       73,
+       75,
+       81,
+       82,
+       92,
+       95
+      ],
+      "seen_as_train_answer": 48,
+      "seen_as_train_operand": 14,
+      "seen_as_train_label": 36,
+      "crossing_hundreds": 15,
+      "chained_borrow": 9,
+      "operand_widths": {
+       "2x1": 1,
+       "2x2": 9,
+       "3x2": 13,
+       "3x3": 25
+      },
+      "high_on_right": 24,
+      "gap_pixels": {
+       "min": 14,
+       "max": 124,
+       "median": 71.5,
+       "at_most_five": 0
+      },
+      "answer_on_chart_ids": [
+       "borrow-v33-train-06-2d-1b-diff"
+      ]
+     }
+    },
+    "cells": {
+     "one_no_borrow": {
+      "n": 24,
+      "distinct_answers": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "seen_as_train_answer": 24,
+      "seen_as_train_operand": 0,
+      "seen_as_train_label": 0,
+      "crossing_hundreds": 0,
+      "chained_borrow": 0,
+      "operand_widths": {
+       "2x2": 2,
+       "3x3": 22
+      },
+      "high_on_right": 12,
+      "gap_pixels": {
+       "min": 1,
+       "max": 12,
+       "median": 5.0,
+       "at_most_five": 13
+      },
+      "answer_on_chart_ids": []
+     },
+     "one_borrow": {
+      "n": 24,
+      "distinct_answers": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "seen_as_train_answer": 24,
+      "seen_as_train_operand": 0,
+      "seen_as_train_label": 0,
+      "crossing_hundreds": 7,
+      "chained_borrow": 7,
+      "operand_widths": {
+       "2x2": 4,
+       "3x2": 3,
+       "3x3": 17
+      },
+      "high_on_right": 12,
+      "gap_pixels": {
+       "min": 1,
+       "max": 12,
+       "median": 5.5,
+       "at_most_five": 12
+      },
+      "answer_on_chart_ids": []
+     },
+     "two_no_borrow": {
+      "n": 24,
+      "distinct_answers": [
+       11,
+       13,
+       16,
+       20,
+       23,
+       28,
+       35,
+       39,
+       43,
+       44,
+       47,
+       50,
+       56,
+       61,
+       66,
+       67,
+       69,
+       71,
+       73,
+       75,
+       81,
+       82,
+       92,
+       95
+      ],
+      "seen_as_train_answer": 24,
+      "seen_as_train_operand": 7,
+      "seen_as_train_label": 18,
+      "crossing_hundreds": 0,
+      "chained_borrow": 0,
+      "operand_widths": {
+       "2x2": 5,
+       "3x3": 19
+      },
+      "high_on_right": 12,
+      "gap_pixels": {
+       "min": 15,
+       "max": 124,
+       "median": 71.5,
+       "at_most_five": 0
+      },
+      "answer_on_chart_ids": []
+     },
+     "two_borrow": {
+      "n": 24,
+      "distinct_answers": [
+       11,
+       13,
+       16,
+       20,
+       23,
+       28,
+       35,
+       39,
+       43,
+       44,
+       47,
+       50,
+       56,
+       61,
+       66,
+       67,
+       69,
+       71,
+       73,
+       75,
+       81,
+       82,
+       92,
+       95
+      ],
+      "seen_as_train_answer": 24,
+      "seen_as_train_operand": 7,
+      "seen_as_train_label": 18,
+      "crossing_hundreds": 15,
+      "chained_borrow": 9,
+      "operand_widths": {
+       "2x1": 1,
+       "2x2": 4,
+       "3x2": 13,
+       "3x3": 6
+      },
+      "high_on_right": 12,
+      "gap_pixels": {
+       "min": 14,
+       "max": 124,
+       "median": 71.0,
+       "at_most_five": 0
+      },
+      "answer_on_chart_ids": [
+       "borrow-v33-train-06-2d-1b-diff"
+      ]
+     }
+    }
+   },
+   "probe": {
+    "all": {
+     "n": 48,
+     "distinct_answers": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      19,
+      26,
+      30,
+      37,
+      48,
+      52,
+      58,
+      79,
+      80,
+      85,
+      90,
+      98
+     ],
+     "seen_as_train_answer": 24,
+     "seen_as_train_operand": 16,
+     "seen_as_train_label": 18,
+     "crossing_hundreds": 14,
+     "chained_borrow": 11,
+     "operand_widths": {
+      "2x1": 1,
+      "2x2": 6,
+      "3x2": 8,
+      "3x3": 33
+     },
+     "high_on_right": 12,
+     "gap_pixels": {
+      "min": 1,
+      "max": 136,
+      "median": 17.0,
+      "at_most_five": 10
+     },
+     "answer_on_chart_ids": [
+      "borrow-v33-diagnostic-01-2d-0b-diff"
+     ]
+    },
+    "questions": 12,
+    "labels": 240,
+    "axes": {
+     "10": {
+      "bins": 18,
+      "top_tick": 180,
+      "n": 24,
+      "distinct_answers": [
+       2,
+       5,
+       6,
+       7,
+       8,
+       26,
+       30,
+       58,
+       80,
+       85,
+       90
+      ],
+      "seen_as_train_answer": 12,
+      "seen_as_train_operand": 8,
+      "seen_as_train_label": 8,
+      "crossing_hundreds": 7,
+      "chained_borrow": 4,
+      "operand_widths": {
+       "2x1": 1,
+       "2x2": 5,
+       "3x2": 7,
+       "3x3": 11
+      },
+      "high_on_right": 8,
+      "gap_pixels": {
+       "min": 3,
+       "max": 136,
+       "median": 26.0,
+       "at_most_five": 4
+      },
+      "answer_on_chart_ids": []
+     },
+     "20": {
+      "bins": 12,
+      "top_tick": 240,
+      "n": 24,
+      "distinct_answers": [
+       1,
+       2,
+       4,
+       6,
+       8,
+       19,
+       37,
+       48,
+       52,
+       79,
+       98
+      ],
+      "seen_as_train_answer": 12,
+      "seen_as_train_operand": 8,
+      "seen_as_train_label": 10,
+      "crossing_hundreds": 7,
+      "chained_borrow": 7,
+      "operand_widths": {
+       "2x2": 1,
+       "3x2": 1,
+       "3x3": 22
+      },
+      "high_on_right": 4,
+      "gap_pixels": {
+       "min": 1,
+       "max": 111,
+       "median": 15.5,
+       "at_most_five": 6
+      },
+      "answer_on_chart_ids": [
+       "borrow-v33-diagnostic-01-2d-0b-diff"
+      ]
+     }
+    },
+    "digits": {
+     "1": {
+      "n": 24,
+      "distinct_answers": [
+       1,
+       2,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "seen_as_train_answer": 24,
+      "seen_as_train_operand": 0,
+      "seen_as_train_label": 0,
+      "crossing_hundreds": 3,
+      "chained_borrow": 3,
+      "operand_widths": {
+       "2x2": 3,
+       "3x2": 1,
+       "3x3": 20
+      },
+      "high_on_right": 6,
+      "gap_pixels": {
+       "min": 1,
+       "max": 12,
+       "median": 6.5,
+       "at_most_five": 10
+      },
+      "answer_on_chart_ids": []
+     },
+     "2": {
+      "n": 24,
+      "distinct_answers": [
+       19,
+       26,
+       30,
+       37,
+       48,
+       52,
+       58,
+       79,
+       80,
+       85,
+       90,
+       98
+      ],
+      "seen_as_train_answer": 0,
+      "seen_as_train_operand": 16,
+      "seen_as_train_label": 18,
+      "crossing_hundreds": 11,
+      "chained_borrow": 8,
+      "operand_widths": {
+       "2x1": 1,
+       "2x2": 3,
+       "3x2": 7,
+       "3x3": 13
+      },
+      "high_on_right": 6,
+      "gap_pixels": {
+       "min": 22,
+       "max": 136,
+       "median": 73.0,
+       "at_most_five": 0
+      },
+      "answer_on_chart_ids": [
+       "borrow-v33-diagnostic-01-2d-0b-diff"
+      ]
+     }
+    },
+    "cells": {
+     "one_no_borrow": {
+      "n": 12,
+      "distinct_answers": [
+       1,
+       2,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "seen_as_train_answer": 12,
+      "seen_as_train_operand": 0,
+      "seen_as_train_label": 0,
+      "crossing_hundreds": 0,
+      "chained_borrow": 0,
+      "operand_widths": {
+       "2x2": 2,
+       "3x3": 10
+      },
+      "high_on_right": 3,
+      "gap_pixels": {
+       "min": 1,
+       "max": 12,
+       "median": 6.0,
+       "at_most_five": 5
+      },
+      "answer_on_chart_ids": []
+     },
+     "one_borrow": {
+      "n": 12,
+      "distinct_answers": [
+       1,
+       2,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "seen_as_train_answer": 12,
+      "seen_as_train_operand": 0,
+      "seen_as_train_label": 0,
+      "crossing_hundreds": 3,
+      "chained_borrow": 3,
+      "operand_widths": {
+       "2x2": 1,
+       "3x2": 1,
+       "3x3": 10
+      },
+      "high_on_right": 3,
+      "gap_pixels": {
+       "min": 1,
+       "max": 12,
+       "median": 7.0,
+       "at_most_five": 5
+      },
+      "answer_on_chart_ids": []
+     },
+     "two_no_borrow": {
+      "n": 12,
+      "distinct_answers": [
+       19,
+       26,
+       30,
+       37,
+       48,
+       52,
+       58,
+       79,
+       80,
+       85,
+       90,
+       98
+      ],
+      "seen_as_train_answer": 0,
+      "seen_as_train_operand": 8,
+      "seen_as_train_label": 9,
+      "crossing_hundreds": 0,
+      "chained_borrow": 0,
+      "operand_widths": {
+       "2x1": 1,
+       "2x2": 3,
+       "3x3": 8
+      },
+      "high_on_right": 3,
+      "gap_pixels": {
+       "min": 22,
+       "max": 136,
+       "median": 73.0,
+       "at_most_five": 0
+      },
+      "answer_on_chart_ids": [
+       "borrow-v33-diagnostic-01-2d-0b-diff"
+      ]
+     },
+     "two_borrow": {
+      "n": 12,
+      "distinct_answers": [
+       19,
+       26,
+       30,
+       37,
+       48,
+       52,
+       58,
+       79,
+       80,
+       85,
+       90,
+       98
+      ],
+      "seen_as_train_answer": 0,
+      "seen_as_train_operand": 8,
+      "seen_as_train_label": 9,
+      "crossing_hundreds": 11,
+      "chained_borrow": 8,
+      "operand_widths": {
+       "3x2": 7,
+       "3x3": 5
+      },
+      "high_on_right": 3,
+      "gap_pixels": {
+       "min": 22,
+       "max": 136,
+       "median": 73.5,
+       "at_most_five": 0
+      },
+      "answer_on_chart_ids": []
+     }
+    }
+   }
+  },
+  "auxiliary_characters": {
+   "operand_digits": 527,
+   "answer_digits": 144,
+   "operators": 192
+  }
+ }
+}

@@ -1,0 +1,4712 @@
+{
+ "scope": "Direct answers on labelled images only. No substitution, selection or fresh transfer decision.",
+ "definitions": "Strict formatted integer and unit. Digits refers to the true difference. Borrow columns list the places receiving a loan, starting at units. Width mismatch excludes invalid answers. Quartets use one_no_borrow, one_borrow, two_no_borrow, two_borrow order.",
+ "parent": "2ec06271b9b4aa5347cd1ffe2d9e1785f9ffc3274430576c7d988a3faebe4dd5",
+ "reference": "bf4f401d1fbe70e63a142ce034b0ab0dd0d32c62f00d3b7af20e7dae53be4354",
+ "dev": "e1d68b221806d3e57bbf68bc20b4cca3a53fedefbeb304a7a0678f39974061b4",
+ "audit": "31a3589875780b7716d8d2f48756844f44110f802d5b118f97bf1791dbefe382",
+ "manifests": {
+  "fit": "08c85117da28fd1a70621b024b0fbec591f58ab2aa5d0bbacdfbae7f6a3c149c",
+  "probe": "aa32c1c985beffc2dcac617069ca289e3a42c1bd75bff9b7967e77d742bd5f25"
+ },
+ "script": "6e400b6ab4044dc3bac93777a36c4faa2bfe4b71e63e87a4a748db5a145f92ce",
+ "adapters": {
+  "parent": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "c882edaf4b230765ae3ac79ea048a35b738d3be9608800e684781fdd7a204437"
+  },
+  "plain": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "a9f2e134729deb929f5bfa13eaf5b901c083197044e764115312c5d75fc20b13"
+  },
+  "equation": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "67ee1a6c5bb68952d82fcdaa08e96db8320f9258b682c9026120fe410afaa032"
+  }
+ },
+ "receipts": {
+  "plain": "19bf173b1f558a050d2a061c2b4fc021ba431009cb9f4c91aa4b9491d3c85632",
+  "equation": "dc47a5d9515ffe51e23d9183224abfb3eb58f1e53164f4216aef6125d5eeee89"
+ },
+ "runs": {
+  "fit": {
+   "parent": {
+    "receipt": "d73dfe211119ce280da89953ac2d8c859584166fbcfb412839bdb3cb692a326a",
+    "predictions": "d14e10adb3712a64d6c72bf7b777f51db9c23d965529df4b4779cfd4255656a0",
+    "n": 96
+   },
+   "plain": {
+    "receipt": "c05f5b9c7e2f7a48f3edd7d03b4ae4ab49019d842705d3f019d1737ab1a1abd1",
+    "predictions": "95f264dbf2d9c009ecd69386ddb2b852396019c0e9509ade420277c84ca34773",
+    "n": 96
+   },
+   "equation": {
+    "receipt": "2962199d56c0ec2122694c87da3284e1287a0022a94a22f94fbd0338491607b3",
+    "predictions": "ee6738659ad13ac1f51c499b1352cb7b77ff15373e1f1f0d148eba264cb315da",
+    "n": 96
+   }
+  },
+  "probe": {
+   "parent": {
+    "receipt": "516030d9d477555bffec2bb2305dcb937009ec1287d217389036eefafc3b5407",
+    "predictions": "4b077c790f2511a687c074c0e5a85975d47d60a525133e96d308733827b8f047",
+    "n": 48
+   },
+   "plain": {
+    "receipt": "37779407276b8bed42243df8edd3a5b772b503173536ead750eb0238ef6ba248",
+    "predictions": "97fce8bd22014f528496e1dd974fdf6ef6ab39334a2a272c6e578f970dccba80",
+    "n": 48
+   },
+   "equation": {
+    "receipt": "671b310cfbabe0371997f24e6dd3a6990a393b41a27c46090dd43ea342d3ac22",
+    "predictions": "d6a602e0eaf9656df78905a570536ca8af92b9b755a69c04dd407a4da89e54df",
+    "n": 48
+   }
+  }
+ },
+ "panels": {
+  "fit": {
+   "groups": {
+    "all": {
+     "n": 96,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 52,
+       "under": 19,
+       "over": 24,
+       "invalid": 1,
+       "raw_correct": 52,
+       "wrong_unit": 1,
+       "width_mismatch": 15,
+       "matches_operand": 1
+      },
+      "plain": {
+       "correct": 55,
+       "under": 18,
+       "over": 22,
+       "invalid": 1,
+       "raw_correct": 55,
+       "wrong_unit": 1,
+       "width_mismatch": 13,
+       "matches_operand": 1
+      },
+      "equation": {
+       "correct": 53,
+       "under": 19,
+       "over": 23,
+       "invalid": 1,
+       "raw_correct": 53,
+       "wrong_unit": 1,
+       "width_mismatch": 14,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 96,
+       "kept": 52,
+       "gained": 3,
+       "lost": 0,
+       "missed": 41,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 3,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 96,
+       "kept": 52,
+       "gained": 1,
+       "lost": 0,
+       "missed": 43,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 96,
+       "kept": 53,
+       "gained": 0,
+       "lost": 2,
+       "missed": 41,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "net": -2,
+       "changed_values": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "one_no_borrow": {
+     "n": 24,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 5,
+       "under": 8,
+       "over": 11,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 8,
+       "matches_operand": 1
+      },
+      "plain": {
+       "correct": 6,
+       "under": 8,
+       "over": 10,
+       "invalid": 0,
+       "raw_correct": 6,
+       "wrong_unit": 0,
+       "width_mismatch": 7,
+       "matches_operand": 1
+      },
+      "equation": {
+       "correct": 5,
+       "under": 8,
+       "over": 11,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 8,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 5,
+       "gained": 1,
+       "lost": 0,
+       "missed": 18,
+       "gained_ids": [
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 19,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 5,
+       "gained": 0,
+       "lost": 1,
+       "missed": 18,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "one_borrow": {
+     "n": 24,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 8,
+       "under": 6,
+       "over": 9,
+       "invalid": 1,
+       "raw_correct": 8,
+       "wrong_unit": 1,
+       "width_mismatch": 7,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 9,
+       "under": 6,
+       "over": 8,
+       "invalid": 1,
+       "raw_correct": 9,
+       "wrong_unit": 1,
+       "width_mismatch": 6,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 9,
+       "under": 6,
+       "over": 8,
+       "invalid": 1,
+       "raw_correct": 9,
+       "wrong_unit": 1,
+       "width_mismatch": 6,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 8,
+       "gained": 1,
+       "lost": 0,
+       "missed": 15,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 8,
+       "gained": 1,
+       "lost": 0,
+       "missed": 15,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 9,
+       "gained": 0,
+       "lost": 0,
+       "missed": 15,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    },
+    "two_no_borrow": {
+     "n": 24,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 19,
+       "under": 4,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 19,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 20,
+       "under": 3,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 20,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 19,
+       "under": 4,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 19,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 19,
+       "gained": 1,
+       "lost": 0,
+       "missed": 4,
+       "gained_ids": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 19,
+       "gained": 0,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 19,
+       "gained": 0,
+       "lost": 1,
+       "missed": 4,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ]
+      }
+     }
+    },
+    "two_borrow": {
+     "n": 24,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 20,
+       "under": 1,
+       "over": 3,
+       "invalid": 0,
+       "raw_correct": 20,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 20,
+       "under": 1,
+       "over": 3,
+       "invalid": 0,
+       "raw_correct": 20,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 20,
+       "under": 1,
+       "over": 3,
+       "invalid": 0,
+       "raw_correct": 20,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 20,
+       "gained": 0,
+       "lost": 0,
+       "missed": 4,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-15-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 20,
+       "gained": 0,
+       "lost": 0,
+       "missed": 4,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-15-2d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 20,
+       "gained": 0,
+       "lost": 0,
+       "missed": 4,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    }
+   },
+   "quartets": {
+    "n": 24,
+    "models": {
+     "parent": {
+      "all_correct": 0,
+      "constant": 0
+     },
+     "plain": {
+      "all_correct": 3,
+      "constant": 0
+     },
+     "equation": {
+      "all_correct": 1,
+      "constant": 0
+     }
+    },
+    "comparisons": {
+     "parent_to_plain": {
+      "n": 24,
+      "kept": 0,
+      "gained": 3,
+      "lost": 0,
+      "missed": 21,
+      "gained_ids": [
+       16,
+       20,
+       23
+      ],
+      "lost_ids": [],
+      "net": 3
+     },
+     "parent_to_equation": {
+      "n": 24,
+      "kept": 0,
+      "gained": 1,
+      "lost": 0,
+      "missed": 23,
+      "gained_ids": [
+       16
+      ],
+      "lost_ids": [],
+      "net": 1
+     },
+     "plain_to_equation": {
+      "n": 24,
+      "kept": 1,
+      "gained": 0,
+      "lost": 2,
+      "missed": 21,
+      "gained_ids": [],
+      "lost_ids": [
+       20,
+       23
+      ],
+      "net": -2
+     }
+    },
+    "scenes": [
+     {
+      "scene": 1,
+      "ids": [
+       "borrow-v33-train-01-1d-0b-diff",
+       "borrow-v33-train-01-1d-1b-diff",
+       "borrow-v33-train-01-2d-0b-diff",
+       "borrow-v33-train-01-2d-1b-diff"
+      ],
+      "expected": [
+       1,
+       4,
+       81,
+       47
+      ],
+      "parent": {
+       "values": [
+        2,
+        4,
+        81,
+        47
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        4,
+        81,
+        47
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        4,
+        81,
+        47
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 2,
+      "ids": [
+       "borrow-v33-train-02-1d-0b-diff",
+       "borrow-v33-train-02-1d-1b-diff",
+       "borrow-v33-train-02-2d-0b-diff",
+       "borrow-v33-train-02-2d-1b-diff"
+      ],
+      "expected": [
+       6,
+       4,
+       11,
+       20
+      ],
+      "parent": {
+       "values": [
+        3,
+        4,
+        11,
+        20
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        3,
+        4,
+        11,
+        20
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        3,
+        4,
+        11,
+        20
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 3,
+      "ids": [
+       "borrow-v33-train-03-1d-0b-diff",
+       "borrow-v33-train-03-1d-1b-diff",
+       "borrow-v33-train-03-2d-0b-diff",
+       "borrow-v33-train-03-2d-1b-diff"
+      ],
+      "expected": [
+       2,
+       1,
+       16,
+       82
+      ],
+      "parent": {
+       "values": [
+        0,
+        1,
+        16,
+        82
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        0,
+        1,
+        16,
+        82
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        0,
+        1,
+        16,
+        82
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 4,
+      "ids": [
+       "borrow-v33-train-04-1d-0b-diff",
+       "borrow-v33-train-04-1d-1b-diff",
+       "borrow-v33-train-04-2d-0b-diff",
+       "borrow-v33-train-04-2d-1b-diff"
+      ],
+      "expected": [
+       3,
+       1,
+       13,
+       35
+      ],
+      "parent": {
+       "values": [
+        27,
+        4,
+        13,
+        35
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        27,
+        4,
+        13,
+        35
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        27,
+        4,
+        13,
+        35
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 5,
+      "ids": [
+       "borrow-v33-train-05-1d-0b-diff",
+       "borrow-v33-train-05-1d-1b-diff",
+       "borrow-v33-train-05-2d-0b-diff",
+       "borrow-v33-train-05-2d-1b-diff"
+      ],
+      "expected": [
+       1,
+       5,
+       66,
+       43
+      ],
+      "parent": {
+       "values": [
+        2,
+        4,
+        66,
+        43
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        4,
+        66,
+        43
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        4,
+        66,
+        43
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 6,
+      "ids": [
+       "borrow-v33-train-06-1d-0b-diff",
+       "borrow-v33-train-06-1d-1b-diff",
+       "borrow-v33-train-06-2d-0b-diff",
+       "borrow-v33-train-06-2d-1b-diff"
+      ],
+      "expected": [
+       5,
+       6,
+       43,
+       11
+      ],
+      "parent": {
+       "values": [
+        5,
+        4,
+        43,
+        11
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        5,
+        4,
+        43,
+        11
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        5,
+        4,
+        43,
+        11
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 7,
+      "ids": [
+       "borrow-v33-train-07-1d-0b-diff",
+       "borrow-v33-train-07-1d-1b-diff",
+       "borrow-v33-train-07-2d-0b-diff",
+       "borrow-v33-train-07-2d-1b-diff"
+      ],
+      "expected": [
+       3,
+       1,
+       50,
+       81
+      ],
+      "parent": {
+       "values": [
+        226,
+        31,
+        49,
+        81
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        226,
+        31,
+        49,
+        81
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        226,
+        31,
+        49,
+        81
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 8,
+      "ids": [
+       "borrow-v33-train-08-1d-0b-diff",
+       "borrow-v33-train-08-1d-1b-diff",
+       "borrow-v33-train-08-2d-0b-diff",
+       "borrow-v33-train-08-2d-1b-diff"
+      ],
+      "expected": [
+       8,
+       5,
+       39,
+       61
+      ],
+      "parent": {
+       "values": [
+        2,
+        5,
+        39,
+        61
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        5,
+        39,
+        61
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        5,
+        39,
+        61
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 9,
+      "ids": [
+       "borrow-v33-train-09-1d-0b-diff",
+       "borrow-v33-train-09-1d-1b-diff",
+       "borrow-v33-train-09-2d-0b-diff",
+       "borrow-v33-train-09-2d-1b-diff"
+      ],
+      "expected": [
+       1,
+       3,
+       82,
+       44
+      ],
+      "parent": {
+       "values": [
+        2,
+        28,
+        82,
+        44
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        28,
+        82,
+        44
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        28,
+        82,
+        44
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 10,
+      "ids": [
+       "borrow-v33-train-10-1d-0b-diff",
+       "borrow-v33-train-10-1d-1b-diff",
+       "borrow-v33-train-10-2d-0b-diff",
+       "borrow-v33-train-10-2d-1b-diff"
+      ],
+      "expected": [
+       2,
+       5,
+       23,
+       92
+      ],
+      "parent": {
+       "values": [
+        2,
+        4,
+        23,
+        92
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        4,
+        23,
+        92
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        4,
+        23,
+        92
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 11,
+      "ids": [
+       "borrow-v33-train-11-1d-0b-diff",
+       "borrow-v33-train-11-1d-1b-diff",
+       "borrow-v33-train-11-2d-0b-diff",
+       "borrow-v33-train-11-2d-1b-diff"
+      ],
+      "expected": [
+       7,
+       2,
+       69,
+       23
+      ],
+      "parent": {
+       "values": [
+        1,
+        null,
+        69,
+        23
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        1,
+        null,
+        69,
+        23
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        1,
+        null,
+        69,
+        23
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 12,
+      "ids": [
+       "borrow-v33-train-12-1d-0b-diff",
+       "borrow-v33-train-12-1d-1b-diff",
+       "borrow-v33-train-12-2d-0b-diff",
+       "borrow-v33-train-12-2d-1b-diff"
+      ],
+      "expected": [
+       3,
+       8,
+       44,
+       39
+      ],
+      "parent": {
+       "values": [
+        3,
+        7,
+        44,
+        56
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        3,
+        7,
+        44,
+        56
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        3,
+        7,
+        44,
+        56
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 13,
+      "ids": [
+       "borrow-v33-train-13-1d-0b-diff",
+       "borrow-v33-train-13-1d-1b-diff",
+       "borrow-v33-train-13-2d-0b-diff",
+       "borrow-v33-train-13-2d-1b-diff"
+      ],
+      "expected": [
+       7,
+       6,
+       71,
+       95
+      ],
+      "parent": {
+       "values": [
+        47,
+        46,
+        71,
+        95
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        67,
+        46,
+        71,
+        95
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        67,
+        46,
+        71,
+        95
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 14,
+      "ids": [
+       "borrow-v33-train-14-1d-0b-diff",
+       "borrow-v33-train-14-1d-1b-diff",
+       "borrow-v33-train-14-2d-0b-diff",
+       "borrow-v33-train-14-2d-1b-diff"
+      ],
+      "expected": [
+       4,
+       2,
+       73,
+       16
+      ],
+      "parent": {
+       "values": [
+        24,
+        22,
+        73,
+        16
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        24,
+        20,
+        73,
+        16
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        24,
+        20,
+        73,
+        16
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 15,
+      "ids": [
+       "borrow-v33-train-15-1d-0b-diff",
+       "borrow-v33-train-15-1d-1b-diff",
+       "borrow-v33-train-15-2d-0b-diff",
+       "borrow-v33-train-15-2d-1b-diff"
+      ],
+      "expected": [
+       5,
+       3,
+       92,
+       50
+      ],
+      "parent": {
+       "values": [
+        4,
+        2,
+        92,
+        49
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        2,
+        92,
+        46
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        4,
+        2,
+        92,
+        46
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 16,
+      "ids": [
+       "borrow-v33-train-16-1d-0b-diff",
+       "borrow-v33-train-16-1d-1b-diff",
+       "borrow-v33-train-16-2d-0b-diff",
+       "borrow-v33-train-16-2d-1b-diff"
+      ],
+      "expected": [
+       4,
+       7,
+       47,
+       69
+      ],
+      "parent": {
+       "values": [
+        4,
+        73,
+        47,
+        69
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        7,
+        47,
+        69
+       ],
+       "all_correct": true,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        4,
+        7,
+        47,
+        69
+       ],
+       "all_correct": true,
+       "constant": false
+      }
+     },
+     {
+      "scene": 17,
+      "ids": [
+       "borrow-v33-train-17-1d-0b-diff",
+       "borrow-v33-train-17-1d-1b-diff",
+       "borrow-v33-train-17-2d-0b-diff",
+       "borrow-v33-train-17-2d-1b-diff"
+      ],
+      "expected": [
+       3,
+       7,
+       56,
+       75
+      ],
+      "parent": {
+       "values": [
+        13,
+        7,
+        56,
+        75
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        13,
+        7,
+        56,
+        75
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        13,
+        7,
+        56,
+        75
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 18,
+      "ids": [
+       "borrow-v33-train-18-1d-0b-diff",
+       "borrow-v33-train-18-1d-1b-diff",
+       "borrow-v33-train-18-2d-0b-diff",
+       "borrow-v33-train-18-2d-1b-diff"
+      ],
+      "expected": [
+       8,
+       4,
+       67,
+       28
+      ],
+      "parent": {
+       "values": [
+        18,
+        36,
+        68,
+        32
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        18,
+        36,
+        68,
+        32
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        18,
+        36,
+        68,
+        32
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 19,
+      "ids": [
+       "borrow-v33-train-19-1d-0b-diff",
+       "borrow-v33-train-19-1d-1b-diff",
+       "borrow-v33-train-19-2d-0b-diff",
+       "borrow-v33-train-19-2d-1b-diff"
+      ],
+      "expected": [
+       1,
+       7,
+       35,
+       71
+      ],
+      "parent": {
+       "values": [
+        29,
+        43,
+        29,
+        71
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        29,
+        43,
+        29,
+        71
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        29,
+        43,
+        29,
+        71
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 20,
+      "ids": [
+       "borrow-v33-train-20-1d-0b-diff",
+       "borrow-v33-train-20-1d-1b-diff",
+       "borrow-v33-train-20-2d-0b-diff",
+       "borrow-v33-train-20-2d-1b-diff"
+      ],
+      "expected": [
+       4,
+       3,
+       20,
+       56
+      ],
+      "parent": {
+       "values": [
+        4,
+        3,
+        19,
+        56
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        3,
+        20,
+        56
+       ],
+       "all_correct": true,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        4,
+        3,
+        19,
+        56
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 21,
+      "ids": [
+       "borrow-v33-train-21-1d-0b-diff",
+       "borrow-v33-train-21-1d-1b-diff",
+       "borrow-v33-train-21-2d-0b-diff",
+       "borrow-v33-train-21-2d-1b-diff"
+      ],
+      "expected": [
+       6,
+       8,
+       95,
+       67
+      ],
+      "parent": {
+       "values": [
+        2,
+        4,
+        55,
+        67
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        4,
+        55,
+        67
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        4,
+        55,
+        67
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 22,
+      "ids": [
+       "borrow-v33-train-22-1d-0b-diff",
+       "borrow-v33-train-22-1d-1b-diff",
+       "borrow-v33-train-22-2d-0b-diff",
+       "borrow-v33-train-22-2d-1b-diff"
+      ],
+      "expected": [
+       7,
+       1,
+       75,
+       66
+      ],
+      "parent": {
+       "values": [
+        4,
+        2,
+        75,
+        66
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        2,
+        75,
+        66
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        4,
+        2,
+        75,
+        66
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 23,
+      "ids": [
+       "borrow-v33-train-23-1d-0b-diff",
+       "borrow-v33-train-23-1d-1b-diff",
+       "borrow-v33-train-23-2d-0b-diff",
+       "borrow-v33-train-23-2d-1b-diff"
+      ],
+      "expected": [
+       4,
+       3,
+       28,
+       13
+      ],
+      "parent": {
+       "values": [
+        2,
+        3,
+        28,
+        13
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        3,
+        28,
+        13
+       ],
+       "all_correct": true,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        24,
+        3,
+        28,
+        13
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 24,
+      "ids": [
+       "borrow-v33-train-24-1d-0b-diff",
+       "borrow-v33-train-24-1d-1b-diff",
+       "borrow-v33-train-24-2d-0b-diff",
+       "borrow-v33-train-24-2d-1b-diff"
+      ],
+      "expected": [
+       5,
+       4,
+       61,
+       73
+      ],
+      "parent": {
+       "values": [
+        49,
+        4,
+        61,
+        74
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        4,
+        61,
+        74
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        4,
+        4,
+        61,
+        74
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     }
+    ]
+   },
+   "digits": {
+    "1": {
+     "n": 48,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 13,
+       "under": 14,
+       "over": 20,
+       "invalid": 1,
+       "raw_correct": 13,
+       "wrong_unit": 1,
+       "width_mismatch": 15,
+       "matches_operand": 1
+      },
+      "plain": {
+       "correct": 15,
+       "under": 14,
+       "over": 18,
+       "invalid": 1,
+       "raw_correct": 15,
+       "wrong_unit": 1,
+       "width_mismatch": 13,
+       "matches_operand": 1
+      },
+      "equation": {
+       "correct": 14,
+       "under": 14,
+       "over": 19,
+       "invalid": 1,
+       "raw_correct": 14,
+       "wrong_unit": 1,
+       "width_mismatch": 14,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 13,
+       "gained": 2,
+       "lost": 0,
+       "missed": 33,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 13,
+       "gained": 1,
+       "lost": 0,
+       "missed": 34,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 14,
+       "gained": 0,
+       "lost": 1,
+       "missed": 33,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "2": {
+     "n": 48,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 39,
+       "under": 5,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 39,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 40,
+       "under": 4,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 40,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 39,
+       "under": 5,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 39,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 39,
+       "gained": 1,
+       "lost": 0,
+       "missed": 8,
+       "gained_ids": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-20-2d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 39,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-15-2d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 39,
+       "gained": 0,
+       "lost": 1,
+       "missed": 8,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ]
+      }
+     }
+    }
+   },
+   "borrow": {
+    "false": {
+     "n": 48,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 24,
+       "under": 12,
+       "over": 12,
+       "invalid": 0,
+       "raw_correct": 24,
+       "wrong_unit": 0,
+       "width_mismatch": 8,
+       "matches_operand": 1
+      },
+      "plain": {
+       "correct": 26,
+       "under": 11,
+       "over": 11,
+       "invalid": 0,
+       "raw_correct": 26,
+       "wrong_unit": 0,
+       "width_mismatch": 7,
+       "matches_operand": 1
+      },
+      "equation": {
+       "correct": 24,
+       "under": 12,
+       "over": 12,
+       "invalid": 0,
+       "raw_correct": 24,
+       "wrong_unit": 0,
+       "width_mismatch": 8,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 24,
+       "gained": 2,
+       "lost": 0,
+       "missed": 22,
+       "gained_ids": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 24,
+       "gained": 0,
+       "lost": 0,
+       "missed": 24,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 24,
+       "gained": 0,
+       "lost": 2,
+       "missed": 22,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "net": -2,
+       "changed_values": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "true": {
+     "n": 48,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 28,
+       "under": 7,
+       "over": 12,
+       "invalid": 1,
+       "raw_correct": 28,
+       "wrong_unit": 1,
+       "width_mismatch": 7,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 29,
+       "under": 7,
+       "over": 11,
+       "invalid": 1,
+       "raw_correct": 29,
+       "wrong_unit": 1,
+       "width_mismatch": 6,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 29,
+       "under": 7,
+       "over": 11,
+       "invalid": 1,
+       "raw_correct": 29,
+       "wrong_unit": 1,
+       "width_mismatch": 6,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 28,
+       "gained": 1,
+       "lost": 0,
+       "missed": 19,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 28,
+       "gained": 1,
+       "lost": 0,
+       "missed": 19,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 29,
+       "gained": 0,
+       "lost": 0,
+       "missed": 19,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    }
+   },
+   "tick_step": {
+    "10": {
+     "n": 48,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 30,
+       "under": 8,
+       "over": 10,
+       "invalid": 0,
+       "raw_correct": 30,
+       "wrong_unit": 0,
+       "width_mismatch": 5,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 31,
+       "under": 8,
+       "over": 9,
+       "invalid": 0,
+       "raw_correct": 31,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 30,
+       "under": 9,
+       "over": 9,
+       "invalid": 0,
+       "raw_correct": 30,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 30,
+       "gained": 1,
+       "lost": 0,
+       "missed": 17,
+       "gained_ids": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 30,
+       "gained": 0,
+       "lost": 0,
+       "missed": 18,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 30,
+       "gained": 0,
+       "lost": 1,
+       "missed": 17,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-train-20-2d-0b-diff"
+       ]
+      }
+     }
+    },
+    "20": {
+     "n": 48,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 22,
+       "under": 11,
+       "over": 14,
+       "invalid": 1,
+       "raw_correct": 22,
+       "wrong_unit": 1,
+       "width_mismatch": 10,
+       "matches_operand": 1
+      },
+      "plain": {
+       "correct": 24,
+       "under": 10,
+       "over": 13,
+       "invalid": 1,
+       "raw_correct": 24,
+       "wrong_unit": 1,
+       "width_mismatch": 9,
+       "matches_operand": 1
+      },
+      "equation": {
+       "correct": 23,
+       "under": 10,
+       "over": 14,
+       "invalid": 1,
+       "raw_correct": 23,
+       "wrong_unit": 1,
+       "width_mismatch": 10,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 22,
+       "gained": 2,
+       "lost": 0,
+       "missed": 24,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 22,
+       "gained": 1,
+       "lost": 0,
+       "missed": 25,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 23,
+       "gained": 0,
+       "lost": 1,
+       "missed": 24,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      }
+     }
+    }
+   },
+   "chart_type": {
+    "bar": {
+     "n": 48,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 25,
+       "under": 10,
+       "over": 13,
+       "invalid": 0,
+       "raw_correct": 25,
+       "wrong_unit": 0,
+       "width_mismatch": 8,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 27,
+       "under": 8,
+       "over": 13,
+       "invalid": 0,
+       "raw_correct": 27,
+       "wrong_unit": 0,
+       "width_mismatch": 8,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 25,
+       "under": 9,
+       "over": 14,
+       "invalid": 0,
+       "raw_correct": 25,
+       "wrong_unit": 0,
+       "width_mismatch": 9,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 25,
+       "gained": 2,
+       "lost": 0,
+       "missed": 21,
+       "gained_ids": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 25,
+       "gained": 0,
+       "lost": 0,
+       "missed": 23,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 25,
+       "gained": 0,
+       "lost": 2,
+       "missed": 21,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "net": -2,
+       "changed_values": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "line": {
+     "n": 48,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 27,
+       "under": 9,
+       "over": 11,
+       "invalid": 1,
+       "raw_correct": 27,
+       "wrong_unit": 1,
+       "width_mismatch": 7,
+       "matches_operand": 1
+      },
+      "plain": {
+       "correct": 28,
+       "under": 10,
+       "over": 9,
+       "invalid": 1,
+       "raw_correct": 28,
+       "wrong_unit": 1,
+       "width_mismatch": 5,
+       "matches_operand": 1
+      },
+      "equation": {
+       "correct": 28,
+       "under": 10,
+       "over": 9,
+       "invalid": 1,
+       "raw_correct": 28,
+       "wrong_unit": 1,
+       "width_mismatch": 5,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 27,
+       "gained": 1,
+       "lost": 0,
+       "missed": 20,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 27,
+       "gained": 1,
+       "lost": 0,
+       "missed": 20,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-15-2d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 28,
+       "gained": 0,
+       "lost": 0,
+       "missed": 20,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    }
+   },
+   "columns": {
+    "none": {
+     "n": 48,
+     "scenes": 24,
+     "models": {
+      "parent": {
+       "correct": 24,
+       "under": 12,
+       "over": 12,
+       "invalid": 0,
+       "raw_correct": 24,
+       "wrong_unit": 0,
+       "width_mismatch": 8,
+       "matches_operand": 1
+      },
+      "plain": {
+       "correct": 26,
+       "under": 11,
+       "over": 11,
+       "invalid": 0,
+       "raw_correct": 26,
+       "wrong_unit": 0,
+       "width_mismatch": 7,
+       "matches_operand": 1
+      },
+      "equation": {
+       "correct": 24,
+       "under": 12,
+       "over": 12,
+       "invalid": 0,
+       "raw_correct": 24,
+       "wrong_unit": 0,
+       "width_mismatch": 8,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 24,
+       "gained": 2,
+       "lost": 0,
+       "missed": 22,
+       "gained_ids": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 24,
+       "gained": 0,
+       "lost": 0,
+       "missed": 24,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-13-1d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff",
+        "borrow-v33-train-24-1d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 24,
+       "gained": 0,
+       "lost": 2,
+       "missed": 22,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ],
+       "net": -2,
+       "changed_values": [
+        "borrow-v33-train-20-2d-0b-diff",
+        "borrow-v33-train-23-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "ones": {
+     "n": 26,
+     "scenes": 18,
+     "models": {
+      "parent": {
+       "correct": 12,
+       "under": 5,
+       "over": 8,
+       "invalid": 1,
+       "raw_correct": 12,
+       "wrong_unit": 1,
+       "width_mismatch": 5,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 13,
+       "under": 5,
+       "over": 7,
+       "invalid": 1,
+       "raw_correct": 13,
+       "wrong_unit": 1,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 13,
+       "under": 5,
+       "over": 7,
+       "invalid": 1,
+       "raw_correct": 13,
+       "wrong_unit": 1,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 26,
+       "kept": 12,
+       "gained": 1,
+       "lost": 0,
+       "missed": 13,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 26,
+       "kept": 12,
+       "gained": 1,
+       "lost": 0,
+       "missed": 13,
+       "gained_ids": [
+        "borrow-v33-train-16-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-train-14-1d-1b-diff",
+        "borrow-v33-train-16-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 26,
+       "kept": 13,
+       "gained": 0,
+       "lost": 0,
+       "missed": 13,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    },
+    "tens": {
+     "n": 6,
+     "scenes": 6,
+     "models": {
+      "parent": {
+       "correct": 5,
+       "under": 1,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 5,
+       "under": 1,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 5,
+       "under": 1,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 6,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 1,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-15-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 6,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 1,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-train-15-2d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 6,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 1,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    },
+    "chain": {
+     "n": 16,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 11,
+       "under": 1,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 11,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 11,
+       "under": 1,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 11,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 11,
+       "under": 1,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 11,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 16,
+       "kept": 11,
+       "gained": 0,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      },
+      "parent_to_equation": {
+       "n": 16,
+       "kept": 11,
+       "gained": 0,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      },
+      "plain_to_equation": {
+       "n": 16,
+       "kept": 11,
+       "gained": 0,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    }
+   }
+  },
+  "probe": {
+   "groups": {
+    "all": {
+     "n": 48,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 30,
+       "under": 7,
+       "over": 11,
+       "invalid": 0,
+       "raw_correct": 30,
+       "wrong_unit": 0,
+       "width_mismatch": 7,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 32,
+       "under": 7,
+       "over": 9,
+       "invalid": 0,
+       "raw_correct": 32,
+       "wrong_unit": 0,
+       "width_mismatch": 6,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 32,
+       "under": 7,
+       "over": 9,
+       "invalid": 0,
+       "raw_correct": 32,
+       "wrong_unit": 0,
+       "width_mismatch": 7,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 48,
+       "kept": 29,
+       "gained": 3,
+       "lost": 1,
+       "missed": 15,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 48,
+       "kept": 30,
+       "gained": 2,
+       "lost": 0,
+       "missed": 16,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 48,
+       "kept": 31,
+       "gained": 1,
+       "lost": 1,
+       "missed": 15,
+       "gained_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      }
+     }
+    },
+    "one_no_borrow": {
+     "n": 12,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 5,
+       "under": 3,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 5,
+       "under": 4,
+       "over": 3,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 5,
+       "under": 3,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 12,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 12,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      },
+      "plain_to_equation": {
+       "n": 12,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "one_borrow": {
+     "n": 12,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 4,
+       "under": 2,
+       "over": 6,
+       "invalid": 0,
+       "raw_correct": 4,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 6,
+       "under": 2,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 6,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 6,
+       "under": 2,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 6,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 12,
+       "kept": 4,
+       "gained": 2,
+       "lost": 0,
+       "missed": 6,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 12,
+       "kept": 4,
+       "gained": 2,
+       "lost": 0,
+       "missed": 6,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 12,
+       "kept": 6,
+       "gained": 0,
+       "lost": 0,
+       "missed": 6,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    },
+    "two_no_borrow": {
+     "n": 12,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 10,
+       "under": 1,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 10,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 10,
+       "under": 1,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 10,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 10,
+       "under": 1,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 10,
+       "wrong_unit": 0,
+       "width_mismatch": 1,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 12,
+       "kept": 10,
+       "gained": 0,
+       "lost": 0,
+       "missed": 2,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-05-2d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 12,
+       "kept": 10,
+       "gained": 0,
+       "lost": 0,
+       "missed": 2,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 12,
+       "kept": 10,
+       "gained": 0,
+       "lost": 0,
+       "missed": 2,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff"
+       ]
+      }
+     }
+    },
+    "two_borrow": {
+     "n": 12,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 11,
+       "under": 1,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 11,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 11,
+       "under": 0,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 11,
+       "wrong_unit": 0,
+       "width_mismatch": 1,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 11,
+       "under": 1,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 11,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 12,
+       "kept": 10,
+       "gained": 1,
+       "lost": 1,
+       "missed": 0,
+       "gained_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 12,
+       "kept": 11,
+       "gained": 0,
+       "lost": 0,
+       "missed": 1,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      },
+      "plain_to_equation": {
+       "n": 12,
+       "kept": 10,
+       "gained": 1,
+       "lost": 1,
+       "missed": 0,
+       "gained_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      }
+     }
+    }
+   },
+   "quartets": {
+    "n": 12,
+    "models": {
+     "parent": {
+      "all_correct": 0,
+      "constant": 0
+     },
+     "plain": {
+      "all_correct": 3,
+      "constant": 0
+     },
+     "equation": {
+      "all_correct": 2,
+      "constant": 0
+     }
+    },
+    "comparisons": {
+     "parent_to_plain": {
+      "n": 12,
+      "kept": 0,
+      "gained": 3,
+      "lost": 0,
+      "missed": 9,
+      "gained_ids": [
+       3,
+       4,
+       11
+      ],
+      "lost_ids": [],
+      "net": 3
+     },
+     "parent_to_equation": {
+      "n": 12,
+      "kept": 0,
+      "gained": 2,
+      "lost": 0,
+      "missed": 10,
+      "gained_ids": [
+       3,
+       4
+      ],
+      "lost_ids": [],
+      "net": 2
+     },
+     "plain_to_equation": {
+      "n": 12,
+      "kept": 2,
+      "gained": 0,
+      "lost": 1,
+      "missed": 9,
+      "gained_ids": [],
+      "lost_ids": [
+       11
+      ],
+      "net": -1
+     }
+    },
+    "scenes": [
+     {
+      "scene": 1,
+      "ids": [
+       "borrow-v33-diagnostic-01-1d-0b-diff",
+       "borrow-v33-diagnostic-01-1d-1b-diff",
+       "borrow-v33-diagnostic-01-2d-0b-diff",
+       "borrow-v33-diagnostic-01-2d-1b-diff"
+      ],
+      "expected": [
+       1,
+       6,
+       19,
+       79
+      ],
+      "parent": {
+       "values": [
+        2,
+        48,
+        41,
+        79
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        48,
+        41,
+        79
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        48,
+        119,
+        79
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 2,
+      "ids": [
+       "borrow-v33-diagnostic-02-1d-0b-diff",
+       "borrow-v33-diagnostic-02-1d-1b-diff",
+       "borrow-v33-diagnostic-02-2d-0b-diff",
+       "borrow-v33-diagnostic-02-2d-1b-diff"
+      ],
+      "expected": [
+       4,
+       6,
+       48,
+       98
+      ],
+      "parent": {
+       "values": [
+        4,
+        42,
+        48,
+        98
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        42,
+        48,
+        98
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        4,
+        42,
+        48,
+        98
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 3,
+      "ids": [
+       "borrow-v33-diagnostic-03-1d-0b-diff",
+       "borrow-v33-diagnostic-03-1d-1b-diff",
+       "borrow-v33-diagnostic-03-2d-0b-diff",
+       "borrow-v33-diagnostic-03-2d-1b-diff"
+      ],
+      "expected": [
+       8,
+       2,
+       85,
+       30
+      ],
+      "parent": {
+       "values": [
+        8,
+        4,
+        85,
+        30
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        8,
+        2,
+        85,
+        30
+       ],
+       "all_correct": true,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        8,
+        2,
+        85,
+        30
+       ],
+       "all_correct": true,
+       "constant": false
+      }
+     },
+     {
+      "scene": 4,
+      "ids": [
+       "borrow-v33-diagnostic-04-1d-0b-diff",
+       "borrow-v33-diagnostic-04-1d-1b-diff",
+       "borrow-v33-diagnostic-04-2d-0b-diff",
+       "borrow-v33-diagnostic-04-2d-1b-diff"
+      ],
+      "expected": [
+       2,
+       5,
+       80,
+       58
+      ],
+      "parent": {
+       "values": [
+        2,
+        15,
+        80,
+        58
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        5,
+        80,
+        58
+       ],
+       "all_correct": true,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        5,
+        80,
+        58
+       ],
+       "all_correct": true,
+       "constant": false
+      }
+     },
+     {
+      "scene": 5,
+      "ids": [
+       "borrow-v33-diagnostic-05-1d-0b-diff",
+       "borrow-v33-diagnostic-05-1d-1b-diff",
+       "borrow-v33-diagnostic-05-2d-0b-diff",
+       "borrow-v33-diagnostic-05-2d-1b-diff"
+      ],
+      "expected": [
+       6,
+       2,
+       79,
+       37
+      ],
+      "parent": {
+       "values": [
+        47,
+        2,
+        49,
+        37
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        47,
+        2,
+        70,
+        37
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        47,
+        2,
+        70,
+        37
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 6,
+      "ids": [
+       "borrow-v33-diagnostic-06-1d-0b-diff",
+       "borrow-v33-diagnostic-06-1d-1b-diff",
+       "borrow-v33-diagnostic-06-2d-0b-diff",
+       "borrow-v33-diagnostic-06-2d-1b-diff"
+      ],
+      "expected": [
+       2,
+       1,
+       37,
+       19
+      ],
+      "parent": {
+       "values": [
+        2,
+        2,
+        37,
+        19
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        2,
+        37,
+        19
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        2,
+        37,
+        19
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 7,
+      "ids": [
+       "borrow-v33-diagnostic-07-1d-0b-diff",
+       "borrow-v33-diagnostic-07-1d-1b-diff",
+       "borrow-v33-diagnostic-07-2d-0b-diff",
+       "borrow-v33-diagnostic-07-2d-1b-diff"
+      ],
+      "expected": [
+       5,
+       6,
+       58,
+       26
+      ],
+      "parent": {
+       "values": [
+        25,
+        4,
+        58,
+        26
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        4,
+        58,
+        26
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        25,
+        4,
+        58,
+        26
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 8,
+      "ids": [
+       "borrow-v33-diagnostic-08-1d-0b-diff",
+       "borrow-v33-diagnostic-08-1d-1b-diff",
+       "borrow-v33-diagnostic-08-2d-0b-diff",
+       "borrow-v33-diagnostic-08-2d-1b-diff"
+      ],
+      "expected": [
+       7,
+       8,
+       90,
+       85
+      ],
+      "parent": {
+       "values": [
+        4,
+        7,
+        90,
+        85
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        7,
+        90,
+        85
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        4,
+        7,
+        90,
+        85
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 9,
+      "ids": [
+       "borrow-v33-diagnostic-09-1d-0b-diff",
+       "borrow-v33-diagnostic-09-1d-1b-diff",
+       "borrow-v33-diagnostic-09-2d-0b-diff",
+       "borrow-v33-diagnostic-09-2d-1b-diff"
+      ],
+      "expected": [
+       6,
+       2,
+       26,
+       80
+      ],
+      "parent": {
+       "values": [
+        4,
+        2,
+        26,
+        80
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        4,
+        2,
+        26,
+        80
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        4,
+        2,
+        26,
+        80
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 10,
+      "ids": [
+       "borrow-v33-diagnostic-10-1d-0b-diff",
+       "borrow-v33-diagnostic-10-1d-1b-diff",
+       "borrow-v33-diagnostic-10-2d-0b-diff",
+       "borrow-v33-diagnostic-10-2d-1b-diff"
+      ],
+      "expected": [
+       6,
+       8,
+       98,
+       52
+      ],
+      "parent": {
+       "values": [
+        26,
+        8,
+        98,
+        52
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        26,
+        8,
+        98,
+        52
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        26,
+        8,
+        98,
+        52
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 11,
+      "ids": [
+       "borrow-v33-diagnostic-11-1d-0b-diff",
+       "borrow-v33-diagnostic-11-1d-1b-diff",
+       "borrow-v33-diagnostic-11-2d-0b-diff",
+       "borrow-v33-diagnostic-11-2d-1b-diff"
+      ],
+      "expected": [
+       2,
+       7,
+       30,
+       90
+      ],
+      "parent": {
+       "values": [
+        2,
+        7,
+        30,
+        89
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        7,
+        30,
+        90
+       ],
+       "all_correct": true,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        7,
+        30,
+        89
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     },
+     {
+      "scene": 12,
+      "ids": [
+       "borrow-v33-diagnostic-12-1d-0b-diff",
+       "borrow-v33-diagnostic-12-1d-1b-diff",
+       "borrow-v33-diagnostic-12-2d-0b-diff",
+       "borrow-v33-diagnostic-12-2d-1b-diff"
+      ],
+      "expected": [
+       8,
+       4,
+       52,
+       48
+      ],
+      "parent": {
+       "values": [
+        2,
+        41,
+        52,
+        48
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "plain": {
+       "values": [
+        2,
+        41,
+        52,
+        100
+       ],
+       "all_correct": false,
+       "constant": false
+      },
+      "equation": {
+       "values": [
+        2,
+        41,
+        52,
+        48
+       ],
+       "all_correct": false,
+       "constant": false
+      }
+     }
+    ]
+   },
+   "digits": {
+    "1": {
+     "n": 24,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 9,
+       "under": 5,
+       "over": 10,
+       "invalid": 0,
+       "raw_correct": 9,
+       "wrong_unit": 0,
+       "width_mismatch": 7,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 11,
+       "under": 6,
+       "over": 7,
+       "invalid": 0,
+       "raw_correct": 11,
+       "wrong_unit": 0,
+       "width_mismatch": 5,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 11,
+       "under": 5,
+       "over": 8,
+       "invalid": 0,
+       "raw_correct": 11,
+       "wrong_unit": 0,
+       "width_mismatch": 6,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 9,
+       "gained": 2,
+       "lost": 0,
+       "missed": 13,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 9,
+       "gained": 2,
+       "lost": 0,
+       "missed": 13,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 11,
+       "gained": 0,
+       "lost": 0,
+       "missed": 13,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "2": {
+     "n": 24,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 21,
+       "under": 2,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 21,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 21,
+       "under": 1,
+       "over": 2,
+       "invalid": 0,
+       "raw_correct": 21,
+       "wrong_unit": 0,
+       "width_mismatch": 1,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 21,
+       "under": 2,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 21,
+       "wrong_unit": 0,
+       "width_mismatch": 1,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 20,
+       "gained": 1,
+       "lost": 1,
+       "missed": 2,
+       "gained_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-05-2d-0b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 21,
+       "gained": 0,
+       "lost": 0,
+       "missed": 3,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 20,
+       "gained": 1,
+       "lost": 1,
+       "missed": 2,
+       "gained_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      }
+     }
+    }
+   },
+   "borrow": {
+    "false": {
+     "n": 24,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 15,
+       "under": 4,
+       "over": 5,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 15,
+       "under": 5,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 15,
+       "under": 4,
+       "over": 5,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-05-2d-0b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "true": {
+     "n": 24,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 15,
+       "under": 3,
+       "over": 6,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 17,
+       "under": 2,
+       "over": 5,
+       "invalid": 0,
+       "raw_correct": 17,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 17,
+       "under": 3,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 17,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 14,
+       "gained": 3,
+       "lost": 1,
+       "missed": 6,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 2,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 16,
+       "gained": 1,
+       "lost": 1,
+       "missed": 6,
+       "gained_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      }
+     }
+    }
+   },
+   "tick_step": {
+    "10": {
+     "n": 24,
+     "scenes": 6,
+     "models": {
+      "parent": {
+       "correct": 16,
+       "under": 5,
+       "over": 3,
+       "invalid": 0,
+       "raw_correct": 16,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 19,
+       "under": 5,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 19,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 18,
+       "under": 5,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 18,
+       "wrong_unit": 0,
+       "width_mismatch": 1,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 16,
+       "gained": 3,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 3,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 16,
+       "gained": 2,
+       "lost": 0,
+       "missed": 6,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 2,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 18,
+       "gained": 0,
+       "lost": 1,
+       "missed": 5,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-diagnostic-07-1d-0b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ]
+      }
+     }
+    },
+    "20": {
+     "n": 24,
+     "scenes": 6,
+     "models": {
+      "parent": {
+       "correct": 14,
+       "under": 2,
+       "over": 8,
+       "invalid": 0,
+       "raw_correct": 14,
+       "wrong_unit": 0,
+       "width_mismatch": 5,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 13,
+       "under": 2,
+       "over": 9,
+       "invalid": 0,
+       "raw_correct": 13,
+       "wrong_unit": 0,
+       "width_mismatch": 6,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 14,
+       "under": 2,
+       "over": 8,
+       "invalid": 0,
+       "raw_correct": 14,
+       "wrong_unit": 0,
+       "width_mismatch": 6,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 13,
+       "gained": 0,
+       "lost": 1,
+       "missed": 10,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-diagnostic-05-2d-0b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 14,
+       "gained": 0,
+       "lost": 0,
+       "missed": 10,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 13,
+       "gained": 1,
+       "lost": 0,
+       "missed": 10,
+       "gained_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      }
+     }
+    }
+   },
+   "chart_type": {
+    "bar": {
+     "n": 24,
+     "scenes": 6,
+     "models": {
+      "parent": {
+       "correct": 16,
+       "under": 4,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 16,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 17,
+       "under": 3,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 17,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 17,
+       "under": 4,
+       "over": 3,
+       "invalid": 0,
+       "raw_correct": 17,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 15,
+       "gained": 2,
+       "lost": 1,
+       "missed": 6,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 16,
+       "gained": 1,
+       "lost": 0,
+       "missed": 7,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 16,
+       "gained": 1,
+       "lost": 1,
+       "missed": 6,
+       "gained_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-11-2d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      }
+     }
+    },
+    "line": {
+     "n": 24,
+     "scenes": 6,
+     "models": {
+      "parent": {
+       "correct": 14,
+       "under": 3,
+       "over": 7,
+       "invalid": 0,
+       "raw_correct": 14,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 15,
+       "under": 4,
+       "over": 5,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 15,
+       "under": 3,
+       "over": 6,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 14,
+       "gained": 1,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 14,
+       "gained": 1,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-04-1d-1b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      }
+     }
+    }
+   },
+   "columns": {
+    "none": {
+     "n": 24,
+     "scenes": 12,
+     "models": {
+      "parent": {
+       "correct": 15,
+       "under": 4,
+       "over": 5,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 15,
+       "under": 5,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 15,
+       "under": 4,
+       "over": 5,
+       "invalid": 0,
+       "raw_correct": 15,
+       "wrong_unit": 0,
+       "width_mismatch": 4,
+       "matches_operand": 1
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-05-2d-0b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-05-2d-0b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 24,
+       "kept": 15,
+       "gained": 0,
+       "lost": 0,
+       "missed": 9,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-01-2d-0b-diff",
+        "borrow-v33-diagnostic-07-1d-0b-diff"
+       ]
+      }
+     }
+    },
+    "ones": {
+     "n": 10,
+     "scenes": 9,
+     "models": {
+      "parent": {
+       "correct": 4,
+       "under": 2,
+       "over": 4,
+       "invalid": 0,
+       "raw_correct": 4,
+       "wrong_unit": 0,
+       "width_mismatch": 3,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 5,
+       "under": 2,
+       "over": 3,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 5,
+       "under": 2,
+       "over": 3,
+       "invalid": 0,
+       "raw_correct": 5,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 10,
+       "kept": 4,
+       "gained": 1,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 10,
+       "kept": 4,
+       "gained": 1,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-04-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 10,
+       "kept": 5,
+       "gained": 0,
+       "lost": 0,
+       "missed": 5,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      }
+     }
+    },
+    "tens": {
+     "n": 3,
+     "scenes": 3,
+     "models": {
+      "parent": {
+       "correct": 2,
+       "under": 1,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 2,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 3,
+       "under": 0,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 3,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 2,
+       "under": 1,
+       "over": 0,
+       "invalid": 0,
+       "raw_correct": 2,
+       "wrong_unit": 0,
+       "width_mismatch": 0,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 3,
+       "kept": 2,
+       "gained": 1,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 3,
+       "kept": 2,
+       "gained": 0,
+       "lost": 0,
+       "missed": 1,
+       "gained_ids": [],
+       "lost_ids": [],
+       "net": 0,
+       "changed_values": []
+      },
+      "plain_to_equation": {
+       "n": 3,
+       "kept": 2,
+       "gained": 0,
+       "lost": 1,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ],
+       "net": -1,
+       "changed_values": [
+        "borrow-v33-diagnostic-11-2d-1b-diff"
+       ]
+      }
+     }
+    },
+    "chain": {
+     "n": 11,
+     "scenes": 9,
+     "models": {
+      "parent": {
+       "correct": 9,
+       "under": 0,
+       "over": 2,
+       "invalid": 0,
+       "raw_correct": 9,
+       "wrong_unit": 0,
+       "width_mismatch": 1,
+       "matches_operand": 0
+      },
+      "plain": {
+       "correct": 9,
+       "under": 0,
+       "over": 2,
+       "invalid": 0,
+       "raw_correct": 9,
+       "wrong_unit": 0,
+       "width_mismatch": 2,
+       "matches_operand": 0
+      },
+      "equation": {
+       "correct": 10,
+       "under": 0,
+       "over": 1,
+       "invalid": 0,
+       "raw_correct": 10,
+       "wrong_unit": 0,
+       "width_mismatch": 1,
+       "matches_operand": 0
+      }
+     },
+     "comparisons": {
+      "parent_to_plain": {
+       "n": 11,
+       "kept": 8,
+       "gained": 1,
+       "lost": 1,
+       "missed": 1,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff"
+       ],
+       "lost_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "net": 0,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff",
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      },
+      "parent_to_equation": {
+       "n": 11,
+       "kept": 9,
+       "gained": 1,
+       "lost": 0,
+       "missed": 1,
+       "gained_ids": [
+        "borrow-v33-diagnostic-03-1d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-03-1d-1b-diff"
+       ]
+      },
+      "plain_to_equation": {
+       "n": 11,
+       "kept": 9,
+       "gained": 1,
+       "lost": 0,
+       "missed": 1,
+       "gained_ids": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ],
+       "lost_ids": [],
+       "net": 1,
+       "changed_values": [
+        "borrow-v33-diagnostic-12-2d-1b-diff"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
