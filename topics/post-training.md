@@ -72,6 +72,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 [单点读数与位置稳定性](../practice/chart-vlm/point-v18.md)分别测试了两种变化。移动目标 1 个单位，单点训练比直接求差多 2 组把前后两个数都读准。保持数据不动，把整张图下移 8 像素，48 次读数有 28 次改答。新图中两点都读对的 5 张图里，3 张直接求差仍然出错。开发 5/7，补练未恢复格式。[逐题读数图](../practice/chart-vlm/results/2026-12-16/point-v18/scores/points.svg)
 
+[分层缩放与新数列迁移](../practice/chart-vlm/transfer-v21.md)把两个比较分开。相同新图上，后 14 层 LoRA 增量减半，比缩放前多对 6 道差值题，仍比同批底模少对 3 道。24 道开发主问题全对，追问只对 16/24，迁移只过 1/3。完全去掉后 14 层的增量，开发退至 5/7。[场景与逐题对照](../practice/chart-vlm/results/2026-12-17/layer-v21/scores/answers.svg)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
@@ -84,6 +86,7 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 ## 日期笔记
 
+- 2026-12-17 [图表 LoRA 分层缩放与新数列迁移验收](../daily/2026/12/2026-12-17-chart-vlm-transfer.md)
 - 2026-12-16 [图表 LoRA 开发筛选 7/7 与相邻差值复核](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md)
 - 2026-12-15 [图表 LoRA 刻度密度与读数误差对照](../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md)
 - 2026-12-14 [图表 LoRA 差值退化复盘与独立验收](../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
