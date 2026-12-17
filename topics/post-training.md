@@ -76,6 +76,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 [同图三问实验](../practice/chart-vlm/triad-v23.md)检查同一张图上的三个差值能否同时答对。两种训练在旧图上都是 6/32。新数列的全标注题上，训练起点与候选同错 21/48，五道相对底模的退步题在训练前已存在。单点读数全对和三个差值彼此自洽，都不足以保证直接求差正确。固定前缀的数字分数要用实际生成复核。[三问对照图](../practice/chart-vlm/results/2026-12-17/triad-v23/scores/seen.svg) · [全标注复跑](../practice/chart-vlm/results/2026-12-17/triad-v23/scores/decode.json)
 
+[首位保护与纵轴对照](../practice/chart-vlm/guard-v24-v25.md)检查了训练内保留与迁移之间的差距。v24 保护项在训练池多保住 1 道底模已会的题，旧图上普通组与保护组逐题对错相同。v25 开发过关，迁移只过两项求差。固定数列将纵轴从 8 格换为 10 格，读数净少对 5 题，绝对误差总和只增加 1。[配对复测](../practice/chart-vlm/results/2026-12-17/residual-v25/scores/scale.json)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)

@@ -39,7 +39,7 @@
 
 12 月 16 日完成图表 LoRA 单点读数与整图平移实验。开发 5/7，移动点读数改善，直接求差未达标。[v18 完整报告](practice/chart-vlm/point-v18.md) · [v17 完整报告](practice/chart-vlm/step-v17.md) · [v16 实验报告](practice/chart-vlm/views-v16.md) · [v15 实验报告](practice/chart-vlm/dual-v15.md) · [v14 同图换问与换图复测](practice/chart-vlm/ratio-v14.md) · [v13 报告](practice/chart-vlm/origin-v13.md) · [v12 实验与逐题核对](practice/chart-vlm/density-v12.md) · [v11 实验与复算](practice/chart-vlm/triangle-v11.md) · [当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 问句与轮次名称对照](practice/chart-vlm/prompt-v10.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
 
-12 月 17 日图表 LoRA v23 开发 7/7，迁移 2/3。全标注求差比底模少对 2 题，项目继续。[当日笔记](daily/2026/12/2026-12-17-chart-vlm-transfer.md) · [同图三问与退步追踪](practice/chart-vlm/triad-v23.md)
+12 月 17 日图表 LoRA v25 开发 7/7，迁移 2/3。两项求差通过，单点读数少于底模 2 题。[当日笔记](daily/2026/12/2026-12-17-chart-vlm-transfer.md) · [首位数字保护与纵轴对照](practice/chart-vlm/guard-v24-v25.md)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
