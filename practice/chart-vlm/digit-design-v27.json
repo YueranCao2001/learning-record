@@ -1,0 +1,19 @@
+{
+  "candidate": "digit",
+  "arms": [
+    "plain",
+    "digit"
+  ],
+  "steps": 96,
+  "seed": 608,
+  "lr": 0.00000125,
+  "weight": 0.1,
+  "temperature": 2,
+  "design": "One training-source chart per question, without point labels. 6 sources x 2 tick sizes x 8. Ten intervals, half above 8. All final digits, 9 or 10 each. No error-specific inclusion. Same v21 late adapter, restarted AdamW, full JSON and shuffled order.",
+  "teacher": "Only v21 late strict correct training generations. Read ten raw scores before the final numeric digit under the actual native prefix. Do not select or reject by logit margin. Retain every training question for full JSON CE.",
+  "treatment": "For eligible examples in the digit arm only, add 0.1 * 2^2 * KL(parent || student) restricted to 10 digits at T=2 at the preceding token. Do not apply the KL to other tokens or samples.",
+  "diagnosis": "Paired training retention among teacher-correct reads and newly learned among the others. Check retained parent-correct unlabelled reads on the old v26 panel, tracking losses on other questions as well. Old panels are diagnostic only.",
+  "development": "Only digit, no fallback. Original 7/7 plus raw schema >=23/24 and highest >= base.",
+  "transfer": "After development, new 16 series on original sources following v26, matched rank and gap bins. No old target pairs or co-occurrence with current and inherited training pools. First feasible intervals 10, 12, 14. Compare formatted strict correct counts with the base separately on 48 unlabelled differences, 48 labelled differences and 96 reads. No negative delta allowed.",
+  "regression": "Require 48/48 raw development reload agreement, original v3/v4/v5 regressions, fresh independent evaluation and Hub verification. Stop at first failed stage."
+}
