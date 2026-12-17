@@ -1,0 +1,1169 @@
+{
+ "scope": "Training-source transfer veto only. No candidate selection or release.",
+ "environment": {
+  "font": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+  "pillow": "13.0.0"
+ },
+ "sources": {
+  "candidate": "equation",
+  "adapter": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "67ee1a6c5bb68952d82fcdaa08e96db8320f9258b682c9026120fe410afaa032"
+  },
+  "development": "e1d68b221806d3e57bbf68bc20b4cca3a53fedefbeb304a7a0678f39974061b4",
+  "plan": "b64ef19b40def81cd781d5bd4c494463d6b187252a7dfe38d5ecd6ea78b8c3ca",
+  "v28_screen": "d0296f8872712efd6b08ae5e7d3cb209eb58452e061e7f9a44e2b502356e8af7",
+  "v28_sources": {
+   "pilot/combined.jsonl": "6b36e878c85b5e2d922ed48375388dcf91681b74892909d49cdba1e4487bdac5",
+   "alternate/combined.jsonl": "d646c7c4b49b7de0e330220037d6da7798cd02e753db3909068004da2d253fb7",
+   "data/plain.jsonl": "e1d2581a767889650250de7bb726dad55671eb179d21137010d00de525347269",
+   "data/palette.jsonl": "aba56b7e3e244f1764318a67d362ace079315d350e266645968d7de99e57050c"
+  },
+  "v29_sources": {
+   "data/manifest.jsonl": "e5b9acf1b77375405403657195a0af1812c787b6a8bb2394b2c45749b49760bc",
+   "transfer/data/combined.jsonl": "41fd6a9fef78d53f002b744226d24f6bb9b431950372ce98c106818b385de14e"
+  },
+  "v30_sources": {
+   "data/manifest.jsonl": "5355094de5647e7ad370a82ac8fc188de5c57a7967ccf1de8761bd829fdc6528",
+   "transfer/data/combined.jsonl": "4feac553b66b6263efda43b19dc9bab19b82c3f9d12ef1fe06f239898f9644ea"
+  },
+  "v31_sources": {
+   "data/manifest.jsonl": "de96d7819586119a18d179fc86f7b4351bdcccc498cdfadbc7b22b5c23c61e5a"
+  },
+  "v31_audit": "ec46359283b48c168074cf6bb986f371961b8efbcf48e0c0b587395e6a184a1b",
+  "parent_receipt": "20216aba5a5800dbe4724066286f6ac8878b0e6384fda1eb043d6334710ea27f",
+  "previous_transfer": "2ec06271b9b4aa5347cd1ffe2d9e1785f9ffc3274430576c7d988a3faebe4dd5",
+  "previous_audit": "3a7c6ecfd17cebddbe12ce9474c568bcbbd055b73e3dcab2f5a3661cbf87a06e",
+  "templates": "9bdd44c036a1aa53be8107407bdaf9497d456939bd568ff007c642f603e7239c",
+  "v32_pixel": "8892ed8c274e0561dac3c10e3fcde9137ed6638fb27d89b03fddfc4aa485c649",
+  "v32_sources": {
+   "data/manifest.jsonl": "5294e02bea1f53c2d1bc139f898dbb2ed019f3b2430fab4563ccb96956c4620f",
+   "data/probe.jsonl": "29faff714a6445096a104b7f798ed13d5237c91ae4e84414cedd0ff38be938d6",
+   "pixel/data/manifest.jsonl": "97e57da4f5e708a71b2f70ec6e07df99b8c1c0f5e2b96ae2b33bed88c0d2b205",
+   "transfer/data/combined.jsonl": "9bdd44c036a1aa53be8107407bdaf9497d456939bd568ff007c642f603e7239c"
+  },
+  "prior": {
+   "results/2026-12-08/open-baseline/manifest.jsonl": "2d5e86ca2e6eaf22f743ccb76df7feec0a9704db4a27d01f11ba041411466a38",
+   "results/2026-12-08/release/confirmation-manifest.jsonl": "7cc2b267030867d77fe7660f968d78bfefe7dbcfcd619e3448b1f46c0ccc7308",
+   "results/2026-12-08/release/holdout-manifest.jsonl": "9707bb77b3639813de3c38e2a731cf48bc96b2d9abe6130dc094d6e36b527853",
+   "results/2026-12-08/release/train-manifest.jsonl": "46a4d6b8cfde3302da957086c70f68dc61ade8aef34e61a45ddb93bc65349921",
+   "results/2026-12-09/annotation-audit/manifest.jsonl": "7fb66de0a6e630c23565fe29813f363458a02abf81a79f2eab6c25bc96feb740",
+   "results/2026-12-10/offgrid-difference/manifest.jsonl": "85efb2f21a16fa012fa564547224b43ae9ca430bbc3b350962856070eb2b761b",
+   "results/2026-12-14/diagnosis/inputs/manifest.jsonl": "1903ed06e3e2bba6cece57c408c73c6ddeab4485812a1cb28082dd42186b9e4d",
+   "results/2026-12-14/v2/data/dev/manifest.jsonl": "a9e79be69fb0a9285c64ff5192615dc12a5dab59bbff4dead9b7a0ecef9f6e49",
+   "results/2026-12-14/v2/data/dev/probes.jsonl": "b9e051b63ff0396f88884c745fa837f3f74c41cab32d8387290e6edb1d257295",
+   "results/2026-12-14/v2/data/holdout/manifest.jsonl": "bd24cf657916c107966d719a89108f77eeda0e4193fa8aff4cef325e24b32cae",
+   "results/2026-12-14/v2/data/holdout/probes.jsonl": "be218493d5d85b37ee0617eb114f623a5ca0e08bc0dd0e37b499f98ed9b28259",
+   "results/2026-12-14/v2/data/train/manifest.jsonl": "a85ffd1896c2dcaad564275e13ebb409f862e31ecd6547ba1f6646d3550ec08b",
+   "results/2026-12-14/v3-gap/data/fresh/manifest.jsonl": "21533672a6193e1d6d18e67e96b5bdf8140fb93aae4ba762f9c03263cabe3354",
+   "results/2026-12-14/v3-gap/data/fresh/probes.jsonl": "84a0c942b8541cbe6201a838a8f0ae550f74e568e9707c64529f355fcf46b1ba",
+   "results/2026-12-14/v3-gap/data/train/control-aux.jsonl": "4d7e6f59812024e848922ae8e0630bc6903a6a215ad244734b36993591d076d6",
+   "results/2026-12-14/v3-gap/data/train/manifest.jsonl": "a92b44e09dda0bae6cf5ac10a3e0681ce08dcc0e6ec95420f7e1a159d8912b99",
+   "results/2026-12-14/v3-gap/data/train/operands-aux.jsonl": "6f2ca93f9e163c303b269921c5257a776305380de48e9cf7e342c5c9a23c6b6a",
+   "results/2026-12-14/v3-point-train/data/distractor-01.jsonl": "c00e48de051c75c6ef7df6254a1050d8bc23a6a87dbca0a81804d0fb807f1c10",
+   "results/2026-12-14/v3-point-train/data/distractor-02.jsonl": "e75b7e7ed73b6f4a2b33276baa9b9cf82d846812d020b54f830f8ec567ffd348",
+   "results/2026-12-14/v3-point-train/data/distractor-03.jsonl": "ac6eb03f2137856a0f89c1965e6e6a6224ab06f135207e1842d3bed3b5bb1ea5",
+   "results/2026-12-14/v3-point-train/data/distractor-04.jsonl": "95b206ddd3b56cfb06661cd3ca3c0d46644c44ca5e5e2f803b962b89f8b8f86a",
+   "results/2026-12-14/v3-point-train/data/palette-01.jsonl": "18ac42921378bbe8c52eeaab1e631c5489f8e0eb760001172d90d042795df8ba",
+   "results/2026-12-14/v3-point-train/data/palette-02.jsonl": "198f048e41d08bf4bb1bf8ba8665ec5f9b5737a66a0ca2c31df71b1f688120ea",
+   "results/2026-12-14/v3-point-train/data/palette-03.jsonl": "8787f9cd147feff6f517c21d8cbbd1d1722c40004bea3f2c79eb90820f7c30e5",
+   "results/2026-12-14/v3-point-train/data/palette-04.jsonl": "69d63b2c9e35fedb18dafca6b00a387c61ff07e0493cf2a3a72e1327910cf1b3",
+   "results/2026-12-14/v3-points/data/manifest.jsonl": "6279b6dad41e0da05219fb23b34c60a0e89917b88dc8915385190508cd4777ed",
+   "results/2026-12-14/v3-points/data/probes.jsonl": "c83f53f1d864fda129f379fa791d7ac6447fb4cd71387689d573b86ebbec180d",
+   "results/2026-12-14/v3/data/dev/manifest.jsonl": "3ba138792b3c76a89e4623b321fb37bb1b994c00bcf633ae15a38224ac9e5039",
+   "results/2026-12-14/v3/data/dev/probes.jsonl": "2de28a9bbfdbe09d15b78479f4b608cb7bbeeebcfbdc15c8882581c72ce1986f",
+   "results/2026-12-14/v3/data/holdout/manifest.jsonl": "cbbc291d7c66c7d5e49a8e2885396fd4ada9af9cca9cd7edd56b4134845392d7",
+   "results/2026-12-14/v3/data/holdout/probes.jsonl": "42bcf77f18a30c2f077ba89975c61b7c33b2b8d961e5ee7b2dcb7a646690b5c0",
+   "results/2026-12-14/v3/data/train/control-aux.jsonl": "0f69fd5f517860e876f3d73d556dc73f6c589ac96e0b4ccb13bc6a22ea46a28c",
+   "results/2026-12-14/v3/data/train/manifest.jsonl": "b23d861046a7d85f641ee10c6b9b281ae272bcaf33cacf1fbafd1880cad4c815",
+   "results/2026-12-14/v3/data/train/operands-aux.jsonl": "5f982041cb1d7e18aa711904619e3c380faf9a9de90a2fefd9b9b0517d839ec3",
+   "results/2026-12-16/contrast/data/below.jsonl": "a8a8ae98fceef2415cfc35d9f7f9ffbf66c678c8453877c33aabf269def9422d",
+   "results/2026-12-16/contrast/data/boundary.jsonl": "a61aeb85b9ac06dad487e441682a0dad61cf126169f68f1ffde7b3abca3a7e5c",
+   "results/2026-12-16/contrast/data/halves.jsonl": "9fae50c028d749cc2a3d40d3109c713b63610832816b4c2d152f84d9eae36935",
+   "results/2026-12-16/contrast/data/uniform.jsonl": "e73300a7a40ebefef58b4f65a83d5459a1eafaa93312db33641adf445f4b8545",
+   "results/2026-12-16/density-v12/data/both.jsonl": "e1dd06ba5e349e748df686538034d58c0f0a57e55d32b4e0a657386e67bbe804",
+   "results/2026-12-16/density-v12/data/control.jsonl": "b4c6af088b8dc957def489fda3d9c58d3244a3160b74ebcce9eecd66171f4f7e",
+   "results/2026-12-16/density-v12/data/ten.jsonl": "e241e4a3e41cead3b072558841009f9ea7cbb250c5934c1456486cf426207315",
+   "results/2026-12-16/density-v12/data/twenty.jsonl": "b6a4c0c2ab4094fb76b28724f1d0c419a9e5002bfd30c5bb85d7967d39701d66",
+   "results/2026-12-16/dual-v15/data/dual.jsonl": "4cf5282b4b165e4cae54692c0e3044b97df1baca823db52131d7456ba985e8d9",
+   "results/2026-12-16/dual-v15/data/probe.jsonl": "89864788157fe91d5f2b2662c907b461c1bd7e1d9c4dd2fe896bd6e1c3b06017",
+   "results/2026-12-16/dual-v15/data/repeat.jsonl": "91502af9e27bc5dfc9d5992e5e0b9e9153cba29d7c93d71c2c07a672cc2e297e",
+   "results/2026-12-16/fresh-v4/data/holdout/manifest.jsonl": "871fd26ed8aa4fbc43601c0d29659733df796e0fd6c4ad5767f25fc4e2ee73bb",
+   "results/2026-12-16/fresh-v4/data/holdout/probes.jsonl": "2cd350bb5b1c84c7896095924e05ab228c9b911cfdc20feff82d928cced82049",
+   "results/2026-12-16/fresh-v5/data/holdout/manifest.jsonl": "9b1b31cd70314505e994c2e31524bd304a071a57becf102baef39fc234b57cd0",
+   "results/2026-12-16/fresh-v5/data/holdout/probes.jsonl": "c1f237bf3a248536b7b14b6cc7862b36a48c121a0db8397a03baca2c9e6ec9f1",
+   "results/2026-12-16/local-gaps-v8/data/manifest.jsonl": "9799335d9e76404752fdf7bfcb12803fb53bbdfd4122b3a75e79ba3d6f1f6233",
+   "results/2026-12-16/mixed-v11/data/manifest.jsonl": "76368e4ae6c5bc468d6e0c418744dc5d91c2aa70ed99074957022d5dce7af584",
+   "results/2026-12-16/motion-v5/data/manifest.jsonl": "4fba47fa9d49634a99bb83a41146fc27a96aa92b267b97b4c520052431afe3a5",
+   "results/2026-12-16/panel-v10/data/combined.jsonl": "c9d4c2050f09bae1865f49207638a3c7b0dcfb841498f7a1685cc2cee5ce316d",
+   "results/2026-12-16/panel-v11/data/combined.jsonl": "682d9c116da99d88550c54916d7924d2930d5676980863b3b830aa2b49bf6acf",
+   "results/2026-12-16/panel-v12/data/combined.jsonl": "205bba037010c1aca2cee806dcf44381ec85b9e7b5af5c3e1a21e09054de26b3",
+   "results/2026-12-16/panel-v7/data/combined.jsonl": "70541b64388fd54ad926af444d4ac47224fb993b8f0fd30a255da7ed764c73df",
+   "results/2026-12-16/panel-v8/data/combined.jsonl": "bcf3ede9fadd5daf1b22dff61b53f0ba5288b59612f489bf8625425c5d1f9529",
+   "results/2026-12-16/panel-v9/data/visual.jsonl": "dda5c8cd2090ff258966ed2987336416b982f8ecb675013db16fa9a64e2ac9a1",
+   "results/2026-12-16/point-v18/data/difference.jsonl": "4e588a944424637d469785beda3e512135d09fc59fe8bd71e134d579156c1313",
+   "results/2026-12-16/point-v18/data/mixed.jsonl": "5fc3b84e111c034f660e9093c4e3eb488ed951803b7aa2edd6e65961aecdec0c",
+   "results/2026-12-16/point-v18/data/point.jsonl": "f30e054ecc74ec4a68b4a9d8b2ff3e8cbfa83317ab4ddd1b07d2bbabf5b483c2",
+   "results/2026-12-16/point-v18/data/probe.jsonl": "591af8bfffd72763a5e5cf4c180f66689fad28372ef93961a1190892c8205b98",
+   "results/2026-12-16/point-v18/data/readback.jsonl": "4728b986eddf58c3a8ac28c605a78dc6d612979584af37b84e3aece5a912b0ee",
+   "results/2026-12-16/point-v18/layout/data/manifest.jsonl": "e0808717b6eb56a140250ed2daae27d9697b3af6b928564185dc02075f6c09e0",
+   "results/2026-12-16/prompt-v10/naming/data/combined.jsonl": "8b64c17b326911ffd3e7b8c34202c7ac6c01ef0eddfd2fd8e31d1420205b2214",
+   "results/2026-12-16/ratio-v14/data/balanced.jsonl": "5478d69106289cf8b40deb75f08aef90c120d9e6797f59c7173d35bb105fde60",
+   "results/2026-12-16/ratio-v14/data/control.jsonl": "de7e60c73f5921020050e0730cb7b86ace701c782b02fc0feab7ec11ab097249",
+   "results/2026-12-16/ratio-v14/data/probe.jsonl": "c2f54d4d5777f2a046154dd8d1cd5c1d0a07bcbc39efa02b271defa6bc6f78c6",
+   "results/2026-12-16/ratio-v14/swap/combined.jsonl": "bf8662e2d44e7a350f83ae828c9fb52026452e3a9fcc537e2c3d91ffbb953ce6",
+   "results/2026-12-16/response-v4/data/half.jsonl": "79ae9302fe66f0dc04d0627ccfdf29e097b1cfd961b00c8b6c74c54044833662",
+   "results/2026-12-16/response-v4/data/manifest.jsonl": "6c0259d2b012e345f29a37ee465902af32bd2c5c0a219cb683f38b5e367e68be",
+   "results/2026-12-16/response-v4/neighbour/manifest.jsonl": "907611b1a7ba32ee2098dfc010f39d9391835f6cc062663751da2465f0973eab",
+   "results/2026-12-16/spread-v7/data/manifest.jsonl": "7f9513328e8cad3eb7d8977203ffd49a8ed33b4765133284ec62f1f0bd38aba1",
+   "results/2026-12-16/step-v17/data/paired.jsonl": "011cd21c1b14fedbd60c7c917897b399ec3b85ff7832569b28f0acca39a2d3d8",
+   "results/2026-12-16/step-v17/data/probe.jsonl": "b65a6ad1f3871bd6673bf903adda72cdc3ea053613b3f828fa6d6ae82b01d5e1",
+   "results/2026-12-16/step-v17/data/repeat.jsonl": "0a239e09c129e91f715879d5dc869bc25078e4450528d073cc74964e3bad7407",
+   "results/2026-12-16/step-v17/shift/data/manifest.jsonl": "515c7e14a0df499403253a516bf180349175523b1f1d62aa0aa1ceb42f787490",
+   "results/2026-12-16/transfer-v6/data/combined.jsonl": "15a1b56d6c64f701fdb5381068f1f3722c759017077b9dad89822dd3cc05b49f",
+   "results/2026-12-16/trio/data/matched.jsonl": "0432cdd005a32336b8377171bc93db23b6c79ffeb945b264b8f004b74b99ca11",
+   "results/2026-12-16/views-v16/data/fixed.jsonl": "4e660f26a2673e4251f2164071c091b0049bce243cb37ee27be0958e6bd958b2",
+   "results/2026-12-16/views-v16/data/probe.jsonl": "f5ae81739d095e24653008f40dd76a9d1ac30667a8f0f652da37ad673befc14d",
+   "results/2026-12-16/views-v16/data/switch.jsonl": "eb04c07ac5851b43ba8402e316a235323eb52c21c64979dcdcf90c49d495237b",
+   "results/2026-12-17/axis-v26/data/axis.jsonl": "cc0ecd6fe86409712f9403749cd228ff384499b3df3a6065a914e30ef29d2c96",
+   "results/2026-12-17/axis-v26/data/repeat.jsonl": "3d2df1cb2f8770b0d0cc870ba663f2e014fb347fc11c55a861a933a0113231b9",
+   "results/2026-12-17/axis-v26/transfer/data/combined.jsonl": "2eadad8d3b77d146a622772dec2c8692e1b3096f8705ff3469c425da771ffb04",
+   "results/2026-12-17/digit-v27/data/manifest.jsonl": "9e138f0e2ae0cd1c0e4d0b5337a85369303fdc9d060ce298a9dae8527688cf5e",
+   "results/2026-12-17/digit-v27/transfer/data/combined.jsonl": "e94efb94e949b7e6ed189afd354896cde80a431b07ae933d473350ca09c0ee77",
+   "results/2026-12-17/guard-v24/data/manifest.jsonl": "94489fbdb577b048e874c073e16f6c141964eb35765f54d6a848570b25eb5d8d",
+   "results/2026-12-17/layer-v21/transfer/data/combined.jsonl": "ed947c5a9f345210b8d30641c0e47f81b7ac8eb8907232486c19e77a1c8b0c1e",
+   "results/2026-12-17/layout-v19/data/repeat.jsonl": "f2a681664a7640aa850aa5f2bf3037992c0a4f924219474882bc1895bc6f9a7e",
+   "results/2026-12-17/layout-v19/data/shift.jsonl": "adb2a68ba66165e85af4edcbc20258c785c37f150e395413fdb69c5b74264844",
+   "results/2026-12-17/layout-v19/probe/data/manifest.jsonl": "a874efaba44e4e16bb9f41bee47fbba02613e9e222f0b74966522ece4be005bc",
+   "results/2026-12-17/pair-v20/data/pair.jsonl": "fbd8454354a1617f52be8f56a5cddc3de6aa5d13baf94973ef6a076db0bb24ad",
+   "results/2026-12-17/pair-v20/data/repeat.jsonl": "3081f9c9f1997c5b33ac822a9b479fa0c69a78940dc70314468d9b3399f41cbe",
+   "results/2026-12-17/pair-v20/transfer/data/combined.jsonl": "419abd38d1994535bd017a27e5e53b806f1c6586981fa8454522a8c28e51a2c8",
+   "results/2026-12-17/residual-v25/scale/data/combined.jsonl": "e96d789ee9017f35448a6347151b5527ffa61ffc36b5c488eb17a6ac4e91bc82",
+   "results/2026-12-17/residual-v25/transfer/data/combined.jsonl": "0758bf14cb1b41ff6a48a6095944210af0b72678aaaa0353fe16b345c1725972",
+   "results/2026-12-17/triad-v23/data/cross.jsonl": "808eb2c304811f2993967fc76fbd9c626f70f0a4eea0bb44380683f16b061ba4",
+   "results/2026-12-17/triad-v23/data/triad.jsonl": "346d389745c04dbc74ee4812b2b80d62e05ed1c2b226755ed3b5ba26f56cdb82",
+   "results/2026-12-17/triad-v23/transfer/data/combined.jsonl": "98fb3e5bb5f92625fa120c4c0c4e93d949e6451019dbb6fa7c210e8b249e7f12"
+  },
+  "ancestors": {
+   "results/2026-12-16/response-v4/data/manifest.jsonl": "6c0259d2b012e345f29a37ee465902af32bd2c5c0a219cb683f38b5e367e68be",
+   "results/2026-12-17/digit-v27/data/manifest.jsonl": "9e138f0e2ae0cd1c0e4d0b5337a85369303fdc9d060ce298a9dae8527688cf5e",
+   "results/2026-12-17/pair-v20/data/pair.jsonl": "fbd8454354a1617f52be8f56a5cddc3de6aa5d13baf94973ef6a076db0bb24ad"
+  },
+  "training": {
+   "manifest.jsonl": "08c85117da28fd1a70621b024b0fbec591f58ab2aa5d0bbacdfbae7f6a3c149c",
+   "probe.jsonl": "aa32c1c985beffc2dcac617069ca289e3a42c1bd75bff9b7967e77d742bd5f25"
+  },
+  "training_audit": "31a3589875780b7716d8d2f48756844f44110f802d5b118f97bf1791dbefe382",
+  "script": "9792a92a039e4a4b7964f1f9928368a8aff502c27cc8aa3b6e674cd1ab5ebb7c",
+  "dependencies": {
+   "transfer_layout_v19": "ee53062b224f4d04671b4141122787331803172a996398252a5312685615f928",
+   "transfer_layer_v21": "462354865f9dc9fc764a174dcc6c654fd145f61dadc58eb0c6439b96d27814f0",
+   "transfer_triad_v23": "03cadc7a12e3ab7bb6c781184acd836a061f612a0b44db228f12c76ebe4bb897",
+   "transfer_guard_v24": "21a3473b0a0e28d64000411424093cf18e09c127fbcf00c73bc1dd22d5d4154c",
+   "transfer_digit_v27": "984e9b69d8bab408f8618eb73abf7928dafb8810140551e2a684ac1051bf381f",
+   "transfer_teacher_v29": "23177308331f5e462d957eabd1068ee4809b2eff7311daed8e837e076a8421e0",
+   "transfer_margin_v30": "6b9074bb4c6d688300b402d5017dfb35aec51ea11999487d19ed3a4245958bd5",
+   "build_panel_v12": "366df4dfb377f644f09b73a6dfd7ef9eee0fd12b9ea47b605535f5461fe60625",
+   "build_triangle_v11": "e6549d7573acb437cf3d6d8f4bdf4b0f8001efed067e5a8b4bfcaffe0ab6ceb9",
+   "build_release_data": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8",
+   "build_difference_v3": "3f0fb9313da02ff8eb88578a2284a94c59afdddcc9733ee5109410e05c001fd3",
+   "build_palette_v28": "6bbfd5fbd636460c1fdece5228568b8e1e9ae85becc8002667ea716cd62439e7",
+   "build_shift_v31": "2905a59b7871244ea2942fb88154d5c8354eac995b2db5651bbc8a9ce02d1138",
+   "build_half_v32": "7e1475380e841e43748d1aa00ad44b3fbb0eda46db8d2bf3c69ca50860dab7f3",
+   "transfer_half_v32": "0d361e5e7eb90fc65f203da3c58846ba69f1dba1fb5cbf2dd2f7b5d2dce87a88",
+   "pixel_half_v32": "eaebbd935dc65e2302efdca62048316143b99b9905892d432dddd25254a536a3",
+   "build_borrow_v33": "52522980b464ec15a7fd52b22b2cf844e2b6c2187904d1c611eb65cd57413f69",
+   "train_borrow_v33": "7a10e169224009ded5667453eeaff4f6fffc48c23cc5b7499cd910524964e030",
+   "audit_triad_v23": "0fbf1850eaa947c7060f6804102982eeff28080b1860a04211639dce92eab66f",
+   "score_prompt_v10": "2c94203d421802b5c32be1cde961f6fc2ea186a6310af392623f344920f601a6",
+   "score_transfer_v6": "47082242cfc87fe8821871882de4cf0c2265658f7414f7b5044b83be31efdae7",
+   "format_chart_output": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e"
+  }
+ },
+ "manifest": "c65845b60df5c565ecb6c2024c5cde6bf8084fc1a846158576033ca0b37aae23",
+ "historical_pairs": 2331,
+ "new_pairs": 48,
+ "new_series": 16,
+ "seed": 241217,
+ "intervals": 15,
+ "attempts": [
+  {
+   "intervals": 10,
+   "legal_triples": [
+    15,
+    0,
+    0,
+    0,
+    20,
+    13,
+    0,
+    0,
+    1456,
+    1832,
+    1990,
+    1886,
+    1456,
+    1456,
+    1990,
+    1886
+   ],
+   "assigned": false
+  },
+  {
+   "intervals": 12,
+   "legal_triples": [
+    25,
+    0,
+    0,
+    0,
+    27,
+    24,
+    0,
+    0,
+    3419,
+    3756,
+    4058,
+    3805,
+    3419,
+    3266,
+    4058,
+    3783
+   ],
+   "assigned": false
+  },
+  {
+   "intervals": 14,
+   "legal_triples": [
+    44,
+    3,
+    3,
+    3,
+    44,
+    41,
+    3,
+    3,
+    8082,
+    8264,
+    8364,
+    8025,
+    8106,
+    8255,
+    8284,
+    8151
+   ],
+   "assigned": false
+  },
+  {
+   "intervals": 15,
+   "legal_triples": [
+    52,
+    8,
+    17,
+    9,
+    68,
+    50,
+    9,
+    9,
+    10635,
+    10802,
+    10957,
+    10563,
+    10659,
+    10808,
+    10939,
+    10689
+   ],
+   "assigned": true
+  }
+ ],
+ "changed_gaps": [
+  {
+   "scene": 1,
+   "role": "hl",
+   "before": 7,
+   "after": 8
+  },
+  {
+   "scene": 1,
+   "role": "hm",
+   "before": 2,
+   "after": 1
+  },
+  {
+   "scene": 1,
+   "role": "ml",
+   "before": 5,
+   "after": 7
+  },
+  {
+   "scene": 2,
+   "role": "hm",
+   "before": 7,
+   "after": 6
+  },
+  {
+   "scene": 2,
+   "role": "ml",
+   "before": 7,
+   "after": 8
+  },
+  {
+   "scene": 3,
+   "role": "hl",
+   "before": 12,
+   "after": 14
+  },
+  {
+   "scene": 3,
+   "role": "ml",
+   "before": 5,
+   "after": 7
+  },
+  {
+   "scene": 4,
+   "role": "hl",
+   "before": 11,
+   "after": 12
+  },
+  {
+   "scene": 4,
+   "role": "hm",
+   "before": 3,
+   "after": 4
+  },
+  {
+   "scene": 5,
+   "role": "hl",
+   "before": 6,
+   "after": 5
+  },
+  {
+   "scene": 5,
+   "role": "ml",
+   "before": 4,
+   "after": 3
+  },
+  {
+   "scene": 6,
+   "role": "hl",
+   "before": 6,
+   "after": 5
+  },
+  {
+   "scene": 6,
+   "role": "ml",
+   "before": 5,
+   "after": 4
+  },
+  {
+   "scene": 7,
+   "role": "hm",
+   "before": 5,
+   "after": 6
+  },
+  {
+   "scene": 7,
+   "role": "ml",
+   "before": 6,
+   "after": 5
+  },
+  {
+   "scene": 8,
+   "role": "hm",
+   "before": 6,
+   "after": 5
+  },
+  {
+   "scene": 8,
+   "role": "ml",
+   "before": 7,
+   "after": 8
+  }
+ ],
+ "changed_ranks": [],
+ "ranges": {
+  "before": {
+   "intervals": 14,
+   "reads_above_eight": 94
+  },
+  "after": {
+   "intervals": 15,
+   "reads_above_eight": 96
+  }
+ },
+ "training_cooccurrences": 0,
+ "protected_scope": "v4, v20, v27 and v29 training pools, v28 pilot, alternate and both reserved arms, v30 train and transfer, v31, v32 train, probe, annotated probe and transfer, v33 train and probe.",
+ "blocked_pairs": 7337,
+ "previous_chart_cooccurrences": [
+  [
+   93,
+   89
+  ],
+  [
+   94,
+   89
+  ],
+  [
+   94,
+   93
+  ],
+  [
+   113,
+   108
+  ],
+  [
+   119,
+   108
+  ],
+  [
+   119,
+   113
+  ],
+  [
+   121,
+   118
+  ],
+  [
+   123,
+   118
+  ],
+  [
+   133,
+   125
+  ],
+  [
+   133,
+   126
+  ],
+  [
+   134,
+   133
+  ],
+  [
+   135,
+   127
+  ],
+  [
+   139,
+   125
+  ],
+  [
+   139,
+   131
+  ],
+  [
+   139,
+   135
+  ],
+  [
+   141,
+   134
+  ],
+  [
+   144,
+   131
+  ],
+  [
+   144,
+   139
+  ],
+  [
+   148,
+   134
+  ]
+ ],
+ "visible_pairs": 157,
+ "known_target_overlap": 0,
+ "overlap_scope": "Distinct numeric pairs from explicit chart values. Target pairs exclude distractors.",
+ "overlap_by_source": {
+  "borrow-v33/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "borrow-v33/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-08/open-baseline/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-08/release/confirmation-manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-08/release/holdout-manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-08/release/train-manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-09/annotation-audit/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-10/offgrid-difference/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/diagnosis/inputs/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/dev/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/dev/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/holdout/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/holdout/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/train/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/fresh/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/fresh/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/train/control-aux.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/train/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/train/operands-aux.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/distractor-01.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-14/v3-point-train/data/distractor-02.jsonl": {
+   "target_pairs": [
+    [
+     121,
+     118
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-14/v3-point-train/data/distractor-03.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/distractor-04.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/palette-01.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-14/v3-point-train/data/palette-02.jsonl": {
+   "target_pairs": [
+    [
+     121,
+     118
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-14/v3-point-train/data/palette-03.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/palette-04.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-points/data/manifest.jsonl": {
+   "target_pairs": [
+    [
+     94,
+     89
+    ],
+    [
+     123,
+     118
+    ]
+   ],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-14/v3-points/data/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/dev/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/dev/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/holdout/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/holdout/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/train/control-aux.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/train/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/train/operands-aux.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/contrast/data/below.jsonl": {
+   "target_pairs": [
+    [
+     93,
+     89
+    ]
+   ],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-16/contrast/data/boundary.jsonl": {
+   "target_pairs": [
+    [
+     93,
+     89
+    ],
+    [
+     94,
+     93
+    ]
+   ],
+   "all_pairs_including_distractors": 5
+  },
+  "results/2026-12-16/contrast/data/halves.jsonl": {
+   "target_pairs": [
+    [
+     93,
+     89
+    ],
+    [
+     94,
+     93
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-16/contrast/data/uniform.jsonl": {
+   "target_pairs": [
+    [
+     93,
+     89
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-16/density-v12/data/both.jsonl": {
+   "target_pairs": [
+    [
+     135,
+     127
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/density-v12/data/control.jsonl": {
+   "target_pairs": [
+    [
+     135,
+     127
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/density-v12/data/ten.jsonl": {
+   "target_pairs": [
+    [
+     135,
+     127
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/density-v12/data/twenty.jsonl": {
+   "target_pairs": [
+    [
+     135,
+     127
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/dual-v15/data/dual.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/dual-v15/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/dual-v15/data/repeat.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/fresh-v4/data/holdout/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/fresh-v4/data/holdout/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/fresh-v5/data/holdout/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/fresh-v5/data/holdout/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/local-gaps-v8/data/manifest.jsonl": {
+   "target_pairs": [
+    [
+     133,
+     126
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/mixed-v11/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/motion-v5/data/manifest.jsonl": {
+   "target_pairs": [
+    [
+     119,
+     113
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-16/panel-v10/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/panel-v11/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/panel-v12/data/combined.jsonl": {
+   "target_pairs": [
+    [
+     144,
+     131
+    ]
+   ],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-16/panel-v7/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/panel-v8/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/panel-v9/data/visual.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/data/difference.jsonl": {
+   "target_pairs": [
+    [
+     133,
+     125
+    ],
+    [
+     148,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-16/point-v18/data/mixed.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/data/point.jsonl": {
+   "target_pairs": [
+    [
+     133,
+     125
+    ],
+    [
+     148,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-16/point-v18/data/probe.jsonl": {
+   "target_pairs": [
+    [
+     139,
+     131
+    ],
+    [
+     139,
+     135
+    ],
+    [
+     141,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 5
+  },
+  "results/2026-12-16/point-v18/data/readback.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/layout/data/manifest.jsonl": {
+   "target_pairs": [
+    [
+     139,
+     131
+    ],
+    [
+     139,
+     135
+    ],
+    [
+     141,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 5
+  },
+  "results/2026-12-16/prompt-v10/naming/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/ratio-v14/data/balanced.jsonl": {
+   "target_pairs": [
+    [
+     134,
+     133
+    ],
+    [
+     148,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-16/ratio-v14/data/control.jsonl": {
+   "target_pairs": [
+    [
+     134,
+     133
+    ],
+    [
+     148,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-16/ratio-v14/data/probe.jsonl": {
+   "target_pairs": [
+    [
+     134,
+     133
+    ],
+    [
+     148,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-16/ratio-v14/swap/combined.jsonl": {
+   "target_pairs": [
+    [
+     134,
+     133
+    ],
+    [
+     148,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-16/response-v4/data/half.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-16/response-v4/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-16/response-v4/neighbour/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/spread-v7/data/manifest.jsonl": {
+   "target_pairs": [
+    [
+     133,
+     126
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/step-v17/data/paired.jsonl": {
+   "target_pairs": [
+    [
+     113,
+     108
+    ]
+   ],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-16/step-v17/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/step-v17/data/repeat.jsonl": {
+   "target_pairs": [
+    [
+     113,
+     108
+    ]
+   ],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-16/step-v17/shift/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/transfer-v6/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/trio/data/matched.jsonl": {
+   "target_pairs": [
+    [
+     119,
+     108
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/views-v16/data/fixed.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/views-v16/data/probe.jsonl": {
+   "target_pairs": [
+    [
+     119,
+     108
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-16/views-v16/data/switch.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/axis-v26/data/axis.jsonl": {
+   "target_pairs": [
+    [
+     139,
+     131
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-17/axis-v26/data/repeat.jsonl": {
+   "target_pairs": [
+    [
+     139,
+     131
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-17/axis-v26/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/digit-v27/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-17/digit-v27/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/guard-v24/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/half-v32/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/half-v32/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/half-v32/pixel/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/half-v32/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-17/layer-v21/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/layout-v19/data/repeat.jsonl": {
+   "target_pairs": [
+    [
+     133,
+     125
+    ],
+    [
+     148,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-17/layout-v19/data/shift.jsonl": {
+   "target_pairs": [
+    [
+     133,
+     125
+    ],
+    [
+     148,
+     134
+    ]
+   ],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-17/layout-v19/probe/data/manifest.jsonl": {
+   "target_pairs": [
+    [
+     139,
+     125
+    ],
+    [
+     144,
+     139
+    ]
+   ],
+   "all_pairs_including_distractors": 5
+  },
+  "results/2026-12-17/margin-v30/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/margin-v30/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/pair-v20/data/pair.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-17/pair-v20/data/repeat.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-17/pair-v20/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/palette-v28/alternate/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/palette-v28/data/palette.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-17/palette-v28/data/plain.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-17/palette-v28/pilot/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/residual-v25/scale/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/residual-v25/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/shift-v31/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-17/teacher-v29/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-17/teacher-v29/transfer/data/combined.jsonl": {
+   "target_pairs": [
+    [
+     113,
+     108
+    ]
+   ],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/triad-v23/data/cross.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 5
+  },
+  "results/2026-12-17/triad-v23/data/triad.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-17/triad-v23/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  }
+ }
+}
