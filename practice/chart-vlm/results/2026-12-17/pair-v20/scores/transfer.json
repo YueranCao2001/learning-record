@@ -1,0 +1,273 @@
+{
+ "scope": "Training-source transfer veto only. No candidate selection or release.",
+ "audit": "9b75b177037609aa0a73ebe989181eac732d3fe7d7afb1bf3e2c82c95f6eaac2",
+ "adapter": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "840306302403cb413df0764752c636908fefa798062bec49941eb67f38e5a35e"
+ },
+ "candidate": "pair",
+ "runs": {
+  "base": {
+   "receipt": "78eadd1c0428e75ab82fab28f745490a224320c724b4b8ce137567f228caecef",
+   "predictions": "8674948cdf4a721a4555fb1e121d1b39742e8cb297faa6cf788f34893badd851",
+   "n": 192
+  },
+  "pair": {
+   "receipt": "6a87a1871964ef7219dada19fe70d4681cc219a014a32648a98b3d57c895005a",
+   "predictions": "34ff6c72304e34b29d698a5988632445305759ef4d14aa76c15aec83531edeba",
+   "n": 192
+  }
+ },
+ "metrics": {
+  "axis": {
+   "n": 48,
+   "formatted": {
+    "correct": {
+     "base": 9,
+     "pair": 5
+    },
+    "changes": {
+     "n": 48,
+     "kept": 2,
+     "gained": 3,
+     "lost": 7,
+     "missed": 36,
+     "gained_ids": [
+      "triangle-v20-06-a-hl",
+      "triangle-v20-06-a-hm",
+      "triangle-v20-12-a-hl"
+     ],
+     "lost_ids": [
+      "triangle-v20-01-a-hl",
+      "triangle-v20-02-a-hm",
+      "triangle-v20-03-a-hm",
+      "triangle-v20-04-a-hl",
+      "triangle-v20-05-a-hm",
+      "triangle-v20-08-a-ml",
+      "triangle-v20-11-a-ml"
+     ]
+    }
+   },
+   "raw": {
+    "correct": {
+     "base": 0,
+     "pair": 5
+    },
+    "changes": {
+     "n": 48,
+     "kept": 0,
+     "gained": 5,
+     "lost": 0,
+     "missed": 43,
+     "gained_ids": [
+      "triangle-v20-05-a-ml",
+      "triangle-v20-06-a-hl",
+      "triangle-v20-06-a-hm",
+      "triangle-v20-07-a-hl",
+      "triangle-v20-12-a-hl"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "labels": {
+   "n": 48,
+   "formatted": {
+    "correct": {
+     "base": 35,
+     "pair": 31
+    },
+    "changes": {
+     "n": 48,
+     "kept": 29,
+     "gained": 2,
+     "lost": 6,
+     "missed": 11,
+     "gained_ids": [
+      "triangle-v20-12-b-hl",
+      "triangle-v20-16-b-hl"
+     ],
+     "lost_ids": [
+      "triangle-v20-03-b-hm",
+      "triangle-v20-03-b-ml",
+      "triangle-v20-04-b-hm",
+      "triangle-v20-05-b-hm",
+      "triangle-v20-11-b-ml",
+      "triangle-v20-14-b-ml"
+     ]
+    }
+   },
+   "raw": {
+    "correct": {
+     "base": 0,
+     "pair": 31
+    },
+    "changes": {
+     "n": 48,
+     "kept": 0,
+     "gained": 31,
+     "lost": 0,
+     "missed": 17,
+     "gained_ids": [
+      "triangle-v20-01-b-hl",
+      "triangle-v20-01-b-hm",
+      "triangle-v20-01-b-ml",
+      "triangle-v20-02-b-hl",
+      "triangle-v20-02-b-hm",
+      "triangle-v20-02-b-ml",
+      "triangle-v20-03-b-hl",
+      "triangle-v20-04-b-ml",
+      "triangle-v20-05-b-hl",
+      "triangle-v20-05-b-ml",
+      "triangle-v20-06-b-hl",
+      "triangle-v20-06-b-hm",
+      "triangle-v20-06-b-ml",
+      "triangle-v20-07-b-hl",
+      "triangle-v20-07-b-ml",
+      "triangle-v20-08-b-hl",
+      "triangle-v20-09-b-hl",
+      "triangle-v20-09-b-hm",
+      "triangle-v20-09-b-ml",
+      "triangle-v20-10-b-hl",
+      "triangle-v20-10-b-ml",
+      "triangle-v20-11-b-hl",
+      "triangle-v20-11-b-hm",
+      "triangle-v20-12-b-hl",
+      "triangle-v20-12-b-ml",
+      "triangle-v20-13-b-hl",
+      "triangle-v20-14-b-hm",
+      "triangle-v20-15-b-ml",
+      "triangle-v20-16-b-hl",
+      "triangle-v20-16-b-hm",
+      "triangle-v20-16-b-ml"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "probes": {
+   "n": 96,
+   "formatted": {
+    "correct": {
+     "base": 56,
+     "pair": 68
+    },
+    "changes": {
+     "n": 96,
+     "kept": 55,
+     "gained": 13,
+     "lost": 1,
+     "missed": 27,
+     "gained_ids": [
+      "triangle-v20-01-a-h",
+      "triangle-v20-01-a-m",
+      "triangle-v20-02-a-m",
+      "triangle-v20-02-a-l",
+      "triangle-v20-03-a-h",
+      "triangle-v20-03-a-m",
+      "triangle-v20-04-a-h",
+      "triangle-v20-06-a-h",
+      "triangle-v20-06-a-m",
+      "triangle-v20-07-a-h",
+      "triangle-v20-08-a-m",
+      "triangle-v20-08-a-l",
+      "triangle-v20-11-a-m"
+     ],
+     "lost_ids": [
+      "triangle-v20-05-a-m"
+     ]
+    }
+   },
+   "raw": {
+    "correct": {
+     "base": 0,
+     "pair": 68
+    },
+    "changes": {
+     "n": 96,
+     "kept": 0,
+     "gained": 68,
+     "lost": 0,
+     "missed": 28,
+     "gained_ids": [
+      "triangle-v20-01-a-h",
+      "triangle-v20-01-a-m",
+      "triangle-v20-01-b-h",
+      "triangle-v20-01-b-m",
+      "triangle-v20-01-b-l",
+      "triangle-v20-02-a-m",
+      "triangle-v20-02-a-l",
+      "triangle-v20-02-b-h",
+      "triangle-v20-02-b-m",
+      "triangle-v20-02-b-l",
+      "triangle-v20-03-a-h",
+      "triangle-v20-03-a-m",
+      "triangle-v20-03-b-h",
+      "triangle-v20-03-b-m",
+      "triangle-v20-03-b-l",
+      "triangle-v20-04-a-h",
+      "triangle-v20-04-a-m",
+      "triangle-v20-04-b-h",
+      "triangle-v20-04-b-m",
+      "triangle-v20-04-b-l",
+      "triangle-v20-05-a-h",
+      "triangle-v20-05-b-h",
+      "triangle-v20-05-b-m",
+      "triangle-v20-05-b-l",
+      "triangle-v20-06-a-h",
+      "triangle-v20-06-a-m",
+      "triangle-v20-06-a-l",
+      "triangle-v20-06-b-h",
+      "triangle-v20-06-b-m",
+      "triangle-v20-06-b-l",
+      "triangle-v20-07-a-h",
+      "triangle-v20-07-a-m",
+      "triangle-v20-07-b-h",
+      "triangle-v20-07-b-m",
+      "triangle-v20-07-b-l",
+      "triangle-v20-08-a-h",
+      "triangle-v20-08-a-m",
+      "triangle-v20-08-a-l",
+      "triangle-v20-08-b-h",
+      "triangle-v20-08-b-m",
+      "triangle-v20-08-b-l",
+      "triangle-v20-09-b-h",
+      "triangle-v20-09-b-m",
+      "triangle-v20-09-b-l",
+      "triangle-v20-10-b-h",
+      "triangle-v20-10-b-m",
+      "triangle-v20-10-b-l",
+      "triangle-v20-11-a-m",
+      "triangle-v20-11-b-h",
+      "triangle-v20-11-b-m",
+      "triangle-v20-11-b-l",
+      "triangle-v20-12-b-h",
+      "triangle-v20-12-b-m",
+      "triangle-v20-12-b-l",
+      "triangle-v20-13-a-m",
+      "triangle-v20-13-b-h",
+      "triangle-v20-13-b-m",
+      "triangle-v20-13-b-l",
+      "triangle-v20-14-b-h",
+      "triangle-v20-14-b-m",
+      "triangle-v20-14-b-l",
+      "triangle-v20-15-a-m",
+      "triangle-v20-15-b-h",
+      "triangle-v20-15-b-m",
+      "triangle-v20-15-b-l",
+      "triangle-v20-16-b-h",
+      "triangle-v20-16-b-m",
+      "triangle-v20-16-b-l"
+     ],
+     "lost_ids": []
+    }
+   }
+  }
+ },
+ "transfer_checks": {
+  "axis": false,
+  "labels": false,
+  "probes": true
+ },
+ "may_check_reload": false
+}

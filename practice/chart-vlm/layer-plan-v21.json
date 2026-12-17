@@ -1,0 +1,20 @@
+{
+  "candidate": "late",
+  "design": "One intervention after the failed v20 transfer. Reduce the B factors in exactly 14 language layers by half (56 matrices). Early 0-13 is control. Late 14-27 is candidate. Unchanged base, A, alpha=16, rank=8, runner, prompts and decoding. No gradient updates.",
+  "development": "Only late eligible. Use v3 direct original development questions. Require 7/7, raw schema >=23/24 and formatted highest >= base (4/4). No substitutions, scoring changes or test-time transformations.",
+  "transfer_criteria": "Only after development passes freeze a new unseen panel of training sources. Exclude all old target pairs and series including v18. Require formatted strict counts >= base separately on 48 axis and 48 labelled differences and 96 reads. Stop at first failed stage.",
+  "regression": "Next require exact repeat on 48 development outputs, unchanged v3/v4/v5 regressions, then fresh independent evaluation before any publication or closure.",
+  "transfer": "570312e8e47e042d9b28e8d97970381f1fe24262e7859cfe7f136ede58ea70f3",
+  "inputs": {
+    "layer_v21.py": "2f37172032de35478e4884e2d222377124afb17de582196bb66d89d7d1ae68c3",
+    "blend_origin_v13.py": "a30ce8341904b83d32c70fa6c13e21d2bfc2aadd662be8111b07c91014dc28ec",
+    "pair-plan-v20.json": "d67d5b869105bf4907fe86b89f4c1ca37f58676b4e46831982b5bcc1c464366e",
+    "transfer_pair_v20.py": "0ed7d087f6d7396903bc2aa5850c7712d183980102dc0631f12ea3b3879d07bc",
+    "transfer_layout_v19.py": "ee53062b224f4d04671b4141122787331803172a996398252a5312685615f928",
+    "train_pair_v20.py": "f24ec09cb1fbb0cfd3c037711f234fd57365ea3b8051343b0c5fdc130de739cb",
+    "score_response_v4.py": "029f44fbf45ef9fe71bc5571950d2ff96b5a948e90ad9508c206261ab42b0f04",
+    "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+    "response-plan-v4.json": "d5f67d7f6baaa5a1322cd944d07087a52fc5c54785c173405305c4ca16b878e2",
+    "select_difference_v3.py": "4f8d0c154008e84cc625c2e375c69b620f1c8b9febf16030ac40d0a69760f7d0"
+  }
+}
