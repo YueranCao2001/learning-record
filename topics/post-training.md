@@ -74,6 +74,8 @@ SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及
 
 [分层缩放与新数列迁移](../practice/chart-vlm/transfer-v21.md)把两个比较分开。相同新图上，后 14 层 LoRA 增量减半，比缩放前多对 6 道差值题，仍比同批底模少对 3 道。24 道开发主问题全对，追问只对 16/24，迁移只过 1/3。完全去掉后 14 层的增量，开发退至 5/7。[场景与逐题对照](../practice/chart-vlm/results/2026-12-17/layer-v21/scores/answers.svg)
 
+[同图三问实验](../practice/chart-vlm/triad-v23.md)检查同一张图上的三个差值能否同时答对。两种训练在旧图上都是 6/32。新数列的全标注题上，训练起点与候选同错 21/48，五道相对底模的退步题在训练前已存在。单点读数全对和三个差值彼此自洽，都不足以保证直接求差正确。固定前缀的数字分数要用实际生成复核。[三问对照图](../practice/chart-vlm/results/2026-12-17/triad-v23/scores/seen.svg) · [全标注复跑](../practice/chart-vlm/results/2026-12-17/triad-v23/scores/decode.json)
+
 ## 客服意图路由微调
 
 11 月 30 日启动 Qwen3-4B QLoRA，12 月 1 日完成 v2 独立确认和 Hugging Face 私有发布，共通过四项原定门槛。[意图路由项目](../practice/intent-routing/README.md)
