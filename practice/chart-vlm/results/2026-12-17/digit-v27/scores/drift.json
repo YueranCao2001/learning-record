@@ -1,0 +1,2114 @@
+{
+ "meta": {
+  "scope": "Only the parent-correct subset. Prefix supplied, no new answer or gate.",
+  "script": "9527f9f46fc8b730c521f3bcf5b7d9cd62b3c68916f48c357b3a8b516fc5bce0",
+  "plan": "d6be9cd82289e0e4b49c405f66dd7a0e31817ce0a438da35322fca011b5d517e",
+  "digits": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "temperature": 2,
+  "adapters": {
+   "parent": {
+    "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+    "adapter_model.safetensors": "c7a9f3fc687a7091425cceda0e6cf4ec69c76e21041b05eb6f4fd9506b4f7c8a"
+   },
+   "plain": {
+    "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+    "adapter_model.safetensors": "463a8f7c03e5705e6c9147393222a52434e828e6a15edec593ed9b3e34b0f88d"
+   },
+   "digit": {
+    "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+    "adapter_model.safetensors": "a16ab340c311fa24b660b5238b7382040a52cddd18d5321a2008bcf7272ba0f7"
+   }
+  },
+  "reports": [
+   "e770e021315490f4e5279d6bebec66d61c1734a95162e64c7d45075746bf5bcf",
+   "6ec38b904db6792e88586e3a39783c54d57d7f77ab52def2d1a01d9dbd5c3d6a"
+  ]
+ },
+ "tasks": {
+  "digit-v27-03": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 10",
+   "input_tokens": 444,
+   "expected": 100,
+   "decoded": {
+    "plain": 100,
+    "digit": 100
+   },
+   "teacher": [
+    42.0,
+    35.25,
+    37.75,
+    35.25,
+    32.75,
+    33.5,
+    27.0,
+    25.125,
+    24.125,
+    21.125
+   ]
+  },
+  "digit-v27-07": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 7",
+   "input_tokens": 444,
+   "expected": 78,
+   "decoded": {
+    "plain": 78,
+    "digit": 78
+   },
+   "teacher": [
+    33.0,
+    24.375,
+    25.75,
+    22.875,
+    23.5,
+    34.75,
+    31.0,
+    38.25,
+    45.0,
+    37.5
+   ]
+  },
+  "digit-v27-09": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 3",
+   "input_tokens": 444,
+   "expected": 30,
+   "decoded": {
+    "plain": 30,
+    "digit": 30
+   },
+   "teacher": [
+    49.75,
+    35.5,
+    31.0,
+    27.625,
+    27.25,
+    30.875,
+    28.625,
+    27.0,
+    26.875,
+    24.75
+   ]
+  },
+  "digit-v27-10": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 5",
+   "input_tokens": 443,
+   "expected": 55,
+   "decoded": {
+    "plain": 55,
+    "digit": 55
+   },
+   "teacher": [
+    43.75,
+    33.75,
+    37.0,
+    37.0,
+    39.5,
+    44.0,
+    37.5,
+    35.0,
+    32.75,
+    28.875
+   ]
+  },
+  "digit-v27-15": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 2",
+   "input_tokens": 444,
+   "expected": 27,
+   "decoded": {
+    "plain": 27,
+    "digit": 27
+   },
+   "teacher": [
+    23.625,
+    21.75,
+    22.0,
+    20.875,
+    22.25,
+    30.625,
+    34.75,
+    39.5,
+    36.5,
+    25.25
+   ]
+  },
+  "digit-v27-23": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 4",
+   "input_tokens": 444,
+   "expected": 45,
+   "decoded": {
+    "plain": 45,
+    "digit": 45
+   },
+   "teacher": [
+    29.25,
+    24.5,
+    26.375,
+    29.25,
+    36.75,
+    49.5,
+    43.0,
+    34.5,
+    26.0,
+    17.875
+   ]
+  },
+  "digit-v27-26": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 8",
+   "input_tokens": 444,
+   "expected": 80,
+   "decoded": {
+    "plain": 80,
+    "digit": 80
+   },
+   "teacher": [
+    53.0,
+    37.0,
+    33.25,
+    28.75,
+    26.25,
+    29.375,
+    25.75,
+    25.0,
+    24.125,
+    21.75
+   ]
+  },
+  "digit-v27-27": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 8",
+   "input_tokens": 444,
+   "expected": 85,
+   "decoded": {
+    "plain": 85,
+    "digit": 85
+   },
+   "teacher": [
+    40.5,
+    30.625,
+    33.75,
+    35.75,
+    40.75,
+    52.0,
+    41.5,
+    35.75,
+    30.75,
+    23.25
+   ]
+  },
+  "digit-v27-28": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 15",
+   "input_tokens": 444,
+   "expected": 150,
+   "decoded": {
+    "plain": 150,
+    "digit": 150
+   },
+   "teacher": [
+    44.0,
+    35.5,
+    36.5,
+    33.5,
+    31.875,
+    32.5,
+    28.75,
+    27.5,
+    27.375,
+    24.75
+   ]
+  },
+  "digit-v27-29": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 18",
+   "input_tokens": 444,
+   "expected": 180,
+   "decoded": {
+    "plain": 180,
+    "digit": 180
+   },
+   "teacher": [
+    44.0,
+    31.875,
+    32.25,
+    30.25,
+    29.125,
+    31.5,
+    27.0,
+    26.625,
+    26.5,
+    24.375
+   ]
+  },
+  "digit-v27-31": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 16",
+   "input_tokens": 445,
+   "expected": 160,
+   "decoded": {
+    "plain": 160,
+    "digit": 160
+   },
+   "teacher": [
+    53.25,
+    37.75,
+    37.25,
+    33.75,
+    31.25,
+    32.25,
+    27.875,
+    27.5,
+    27.125,
+    24.125
+   ]
+  },
+  "digit-v27-38": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 1",
+   "input_tokens": 444,
+   "expected": 18,
+   "decoded": {
+    "plain": 18,
+    "digit": 18
+   },
+   "teacher": [
+    34.5,
+    26.625,
+    28.5,
+    25.875,
+    28.75,
+    34.5,
+    34.5,
+    36.5,
+    39.5,
+    34.25
+   ]
+  },
+  "digit-v27-41": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 5",
+   "input_tokens": 444,
+   "expected": 52,
+   "decoded": {
+    "plain": 52,
+    "digit": 52
+   },
+   "teacher": [
+    44.25,
+    40.25,
+    48.25,
+    43.5,
+    36.0,
+    34.5,
+    29.375,
+    28.625,
+    28.25,
+    25.375
+   ]
+  },
+  "digit-v27-45": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 1",
+   "input_tokens": 444,
+   "expected": 12,
+   "decoded": {
+    "plain": 12,
+    "digit": 12
+   },
+   "teacher": [
+    39.75,
+    38.25,
+    47.0,
+    45.25,
+    40.5,
+    40.5,
+    30.375,
+    27.25,
+    27.125,
+    24.5
+   ]
+  },
+  "digit-v27-52": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 13",
+   "input_tokens": 444,
+   "expected": 135,
+   "decoded": {
+    "plain": 135,
+    "digit": 135
+   },
+   "teacher": [
+    43.75,
+    32.0,
+    34.5,
+    34.5,
+    37.75,
+    46.0,
+    43.5,
+    44.0,
+    43.5,
+    40.75
+   ]
+  },
+  "digit-v27-59": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 1",
+   "input_tokens": 444,
+   "expected": 10,
+   "decoded": {
+    "plain": 10,
+    "digit": 10
+   },
+   "teacher": [
+    49.5,
+    36.25,
+    30.875,
+    25.875,
+    23.875,
+    28.0,
+    25.75,
+    24.5,
+    24.875,
+    23.25
+   ]
+  },
+  "digit-v27-60": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 3",
+   "input_tokens": 444,
+   "expected": 37,
+   "decoded": {
+    "plain": 37,
+    "digit": 37
+   },
+   "teacher": [
+    29.0,
+    24.625,
+    24.125,
+    22.25,
+    23.0,
+    29.375,
+    33.25,
+    39.75,
+    38.75,
+    29.5
+   ]
+  },
+  "digit-v27-62": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 6",
+   "input_tokens": 444,
+   "expected": 63,
+   "decoded": {
+    "plain": 63,
+    "digit": 63
+   },
+   "teacher": [
+    40.0,
+    35.75,
+    41.25,
+    44.5,
+    43.25,
+    44.0,
+    30.875,
+    26.125,
+    25.0,
+    22.625
+   ]
+  },
+  "digit-v27-68": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 15",
+   "input_tokens": 444,
+   "expected": 155,
+   "decoded": {
+    "plain": 155,
+    "digit": 155
+   },
+   "teacher": [
+    42.25,
+    32.0,
+    36.0,
+    36.75,
+    41.25,
+    47.75,
+    44.75,
+    42.5,
+    39.0,
+    33.0
+   ]
+  },
+  "digit-v27-76": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 9",
+   "input_tokens": 444,
+   "expected": 90,
+   "decoded": {
+    "plain": 90,
+    "digit": 90
+   },
+   "teacher": [
+    46.0,
+    33.5,
+    31.0,
+    26.5,
+    26.0,
+    29.5,
+    25.75,
+    25.0,
+    25.125,
+    22.25
+   ]
+  },
+  "digit-v27-85": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 8",
+   "input_tokens": 444,
+   "expected": 85,
+   "decoded": {
+    "plain": 85,
+    "digit": 85
+   },
+   "teacher": [
+    45.5,
+    34.0,
+    38.5,
+    40.5,
+    41.5,
+    49.5,
+    35.0,
+    29.875,
+    27.75,
+    23.5
+   ]
+  },
+  "digit-v27-93": {
+   "pool": "train",
+   "prefix": "{\n  \"answer\": 1",
+   "input_tokens": 444,
+   "expected": 14,
+   "decoded": {
+    "plain": 14,
+    "digit": 14
+   },
+   "teacher": [
+    32.25,
+    30.375,
+    37.75,
+    45.25,
+    47.75,
+    46.75,
+    33.0,
+    26.125,
+    25.0,
+    21.875
+   ]
+  },
+  "triangle-v26-01-a-l": {
+   "pool": "seen",
+   "prefix": "{\n  \"answer\": 8",
+   "input_tokens": 454,
+   "expected": 85,
+   "decoded": {
+    "plain": 85,
+    "digit": 85
+   },
+   "teacher": [
+    33.0,
+    30.0,
+    35.25,
+    42.0,
+    46.0,
+    47.0,
+    33.25,
+    26.625,
+    23.875,
+    19.5
+   ]
+  },
+  "triangle-v26-02-a-h": {
+   "pool": "seen",
+   "prefix": "{\n  \"answer\": 8",
+   "input_tokens": 453,
+   "expected": 85,
+   "decoded": {
+    "plain": 85,
+    "digit": 85
+   },
+   "teacher": [
+    32.75,
+    29.0,
+    35.25,
+    42.75,
+    47.25,
+    49.0,
+    34.0,
+    26.0,
+    22.25,
+    17.125
+   ]
+  },
+  "triangle-v26-02-a-m": {
+   "pool": "seen",
+   "prefix": "{\n  \"answer\": 7",
+   "input_tokens": 453,
+   "expected": 79,
+   "decoded": {
+    "plain": 79,
+    "digit": 79
+   },
+   "teacher": [
+    25.75,
+    22.0,
+    22.25,
+    19.375,
+    19.75,
+    24.0,
+    23.375,
+    27.75,
+    35.75,
+    42.0
+   ]
+  },
+  "triangle-v26-02-a-l": {
+   "pool": "seen",
+   "prefix": "{\n  \"answer\": 7",
+   "input_tokens": 453,
+   "expected": 73,
+   "decoded": {
+    "plain": 73,
+    "digit": 73
+   },
+   "teacher": [
+    34.5,
+    32.75,
+    42.75,
+    47.75,
+    46.0,
+    45.0,
+    30.5,
+    23.625,
+    22.625,
+    18.625
+   ]
+  },
+  "triangle-v26-04-a-m": {
+   "pool": "seen",
+   "prefix": "{\n  \"answer\": 8",
+   "input_tokens": 452,
+   "expected": 85,
+   "decoded": {
+    "plain": 85,
+    "digit": 85
+   },
+   "teacher": [
+    35.0,
+    32.5,
+    38.75,
+    43.75,
+    47.0,
+    50.5,
+    37.75,
+    30.625,
+    27.25,
+    22.0
+   ]
+  },
+  "triangle-v26-08-a-h": {
+   "pool": "seen",
+   "prefix": "{\n  \"answer\": 9",
+   "input_tokens": 452,
+   "expected": 92,
+   "decoded": {
+    "plain": 92,
+    "digit": 92
+   },
+   "teacher": [
+    42.5,
+    44.75,
+    47.75,
+    39.5,
+    31.75,
+    31.0,
+    27.125,
+    25.875,
+    25.0,
+    21.875
+   ]
+  },
+  "triangle-v26-08-a-m": {
+   "pool": "seen",
+   "prefix": "{\n  \"answer\": 8",
+   "input_tokens": 452,
+   "expected": 85,
+   "decoded": {
+    "plain": 85,
+    "digit": 85
+   },
+   "teacher": [
+    29.375,
+    30.625,
+    37.0,
+    43.75,
+    47.75,
+    48.5,
+    37.5,
+    29.5,
+    25.625,
+    20.5
+   ]
+  }
+ },
+ "records": {
+  "digit-v27-03": {
+   "plain": {
+    "logits": [
+     37.75,
+     33.0,
+     35.25,
+     33.25,
+     31.375,
+     31.125,
+     26.125,
+     24.25,
+     23.25,
+     20.5
+    ],
+    "peak": 37.75,
+    "top": 15
+   },
+   "digit": {
+    "logits": [
+     38.0,
+     33.25,
+     35.5,
+     33.75,
+     31.75,
+     31.625,
+     26.375,
+     24.5,
+     23.375,
+     20.625
+    ],
+    "peak": 38.0,
+    "top": 15
+   }
+  },
+  "digit-v27-07": {
+   "plain": {
+    "logits": [
+     31.375,
+     24.125,
+     25.625,
+     23.125,
+     23.5,
+     32.75,
+     30.375,
+     37.5,
+     44.0,
+     38.75
+    ],
+    "peak": 44.0,
+    "top": 23
+   },
+   "digit": {
+    "logits": [
+     31.75,
+     24.25,
+     26.0,
+     23.375,
+     23.75,
+     33.0,
+     30.375,
+     37.25,
+     44.0,
+     38.75
+    ],
+    "peak": 44.0,
+    "top": 23
+   }
+  },
+  "digit-v27-09": {
+   "plain": {
+    "logits": [
+     47.5,
+     35.75,
+     31.0,
+     27.75,
+     27.625,
+     30.5,
+     28.625,
+     27.0,
+     27.0,
+     24.875
+    ],
+    "peak": 47.5,
+    "top": 15
+   },
+   "digit": {
+    "logits": [
+     47.75,
+     35.75,
+     31.125,
+     27.875,
+     27.625,
+     30.75,
+     28.625,
+     27.125,
+     27.125,
+     25.0
+    ],
+    "peak": 47.75,
+    "top": 15
+   }
+  },
+  "digit-v27-10": {
+   "plain": {
+    "logits": [
+     39.25,
+     31.875,
+     35.0,
+     35.5,
+     37.5,
+     41.0,
+     35.5,
+     33.25,
+     31.125,
+     27.5
+    ],
+    "peak": 41.0,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     40.0,
+     32.0,
+     35.0,
+     35.25,
+     37.5,
+     41.25,
+     36.0,
+     33.75,
+     31.75,
+     28.125
+    ],
+    "peak": 41.25,
+    "top": 20
+   }
+  },
+  "digit-v27-15": {
+   "plain": {
+    "logits": [
+     22.25,
+     21.25,
+     21.5,
+     20.625,
+     22.25,
+     29.375,
+     34.25,
+     37.75,
+     34.0,
+     24.0
+    ],
+    "peak": 37.75,
+    "top": 22
+   },
+   "digit": {
+    "logits": [
+     22.5,
+     21.25,
+     21.5,
+     20.75,
+     22.125,
+     29.375,
+     34.0,
+     37.75,
+     34.5,
+     24.375
+    ],
+    "peak": 37.75,
+    "top": 22
+   }
+  },
+  "digit-v27-23": {
+   "plain": {
+    "logits": [
+     27.25,
+     24.625,
+     26.25,
+     29.5,
+     37.25,
+     48.0,
+     43.25,
+     35.0,
+     26.25,
+     18.625
+    ],
+    "peak": 48.0,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     27.75,
+     24.625,
+     26.25,
+     29.25,
+     36.75,
+     47.75,
+     43.0,
+     35.0,
+     26.375,
+     18.625
+    ],
+    "peak": 47.75,
+    "top": 20
+   }
+  },
+  "digit-v27-26": {
+   "plain": {
+    "logits": [
+     51.25,
+     38.5,
+     34.75,
+     29.75,
+     27.125,
+     29.625,
+     26.25,
+     25.375,
+     24.5,
+     22.125
+    ],
+    "peak": 51.25,
+    "top": 15
+   },
+   "digit": {
+    "logits": [
+     51.5,
+     38.5,
+     34.75,
+     29.875,
+     27.125,
+     29.625,
+     26.125,
+     25.375,
+     24.5,
+     22.125
+    ],
+    "peak": 51.5,
+    "top": 15
+   }
+  },
+  "digit-v27-27": {
+   "plain": {
+    "logits": [
+     38.75,
+     30.75,
+     33.75,
+     36.0,
+     41.25,
+     51.25,
+     43.0,
+     38.0,
+     32.0,
+     24.625
+    ],
+    "peak": 51.25,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     39.0,
+     30.875,
+     33.75,
+     36.25,
+     41.5,
+     51.25,
+     42.75,
+     37.75,
+     32.0,
+     24.625
+    ],
+    "peak": 51.25,
+    "top": 20
+   }
+  },
+  "digit-v27-28": {
+   "plain": {
+    "logits": [
+     40.5,
+     34.25,
+     35.0,
+     32.5,
+     30.875,
+     31.0,
+     27.75,
+     26.625,
+     26.25,
+     24.0
+    ],
+    "peak": 40.5,
+    "top": 15
+   },
+   "digit": {
+    "logits": [
+     41.0,
+     34.25,
+     35.25,
+     32.75,
+     31.0,
+     31.375,
+     28.0,
+     26.875,
+     26.5,
+     24.25
+    ],
+    "peak": 41.0,
+    "top": 15
+   }
+  },
+  "digit-v27-29": {
+   "plain": {
+    "logits": [
+     40.5,
+     30.875,
+     31.375,
+     29.625,
+     28.5,
+     30.25,
+     26.25,
+     26.0,
+     25.75,
+     23.875
+    ],
+    "peak": 40.5,
+    "top": 15
+   },
+   "digit": {
+    "logits": [
+     41.0,
+     31.25,
+     31.625,
+     30.0,
+     28.875,
+     30.75,
+     26.75,
+     26.5,
+     26.25,
+     24.375
+    ],
+    "peak": 41.0,
+    "top": 15
+   }
+  },
+  "digit-v27-31": {
+   "plain": {
+    "logits": [
+     51.0,
+     38.25,
+     38.0,
+     34.75,
+     32.25,
+     32.5,
+     28.375,
+     28.0,
+     27.375,
+     24.375
+    ],
+    "peak": 51.0,
+    "top": 15
+   },
+   "digit": {
+    "logits": [
+     50.75,
+     37.75,
+     37.25,
+     34.0,
+     31.5,
+     32.0,
+     28.0,
+     27.75,
+     27.25,
+     24.375
+    ],
+    "peak": 50.75,
+    "top": 15
+   }
+  },
+  "digit-v27-38": {
+   "plain": {
+    "logits": [
+     32.25,
+     25.875,
+     27.625,
+     25.5,
+     28.25,
+     33.25,
+     34.0,
+     36.0,
+     38.0,
+     33.25
+    ],
+    "peak": 38.0,
+    "top": 23
+   },
+   "digit": {
+    "logits": [
+     32.5,
+     26.125,
+     27.875,
+     25.875,
+     28.625,
+     33.75,
+     34.5,
+     36.25,
+     38.5,
+     33.5
+    ],
+    "peak": 38.5,
+    "top": 23
+   }
+  },
+  "digit-v27-41": {
+   "plain": {
+    "logits": [
+     41.75,
+     40.25,
+     48.25,
+     44.5,
+     37.0,
+     34.5,
+     29.625,
+     28.875,
+     28.375,
+     25.75
+    ],
+    "peak": 48.25,
+    "top": 17
+   },
+   "digit": {
+    "logits": [
+     42.0,
+     40.25,
+     48.5,
+     44.5,
+     36.75,
+     34.5,
+     29.625,
+     28.75,
+     28.25,
+     25.375
+    ],
+    "peak": 48.5,
+    "top": 17
+   }
+  },
+  "digit-v27-45": {
+   "plain": {
+    "logits": [
+     37.25,
+     37.5,
+     45.75,
+     44.0,
+     38.75,
+     37.5,
+     29.5,
+     27.0,
+     26.75,
+     24.375
+    ],
+    "peak": 45.75,
+    "top": 17
+   },
+   "digit": {
+    "logits": [
+     37.25,
+     37.0,
+     45.5,
+     44.0,
+     39.0,
+     38.0,
+     29.5,
+     26.75,
+     26.5,
+     24.0
+    ],
+    "peak": 45.5,
+    "top": 17
+   }
+  },
+  "digit-v27-52": {
+   "plain": {
+    "logits": [
+     41.0,
+     31.5,
+     33.75,
+     34.0,
+     37.0,
+     44.25,
+     42.5,
+     43.25,
+     42.75,
+     40.0
+    ],
+    "peak": 44.25,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     41.75,
+     31.75,
+     34.0,
+     34.25,
+     37.5,
+     45.0,
+     43.0,
+     43.75,
+     43.25,
+     40.5
+    ],
+    "peak": 45.0,
+    "top": 20
+   }
+  },
+  "digit-v27-59": {
+   "plain": {
+    "logits": [
+     48.0,
+     36.0,
+     30.125,
+     25.5,
+     24.0,
+     27.875,
+     25.875,
+     24.5,
+     24.875,
+     23.25
+    ],
+    "peak": 48.0,
+    "top": 15
+   },
+   "digit": {
+    "logits": [
+     48.0,
+     36.25,
+     30.625,
+     26.0,
+     24.25,
+     28.125,
+     26.125,
+     24.75,
+     25.125,
+     23.5
+    ],
+    "peak": 48.0,
+    "top": 15
+   }
+  },
+  "digit-v27-60": {
+   "plain": {
+    "logits": [
+     26.25,
+     23.375,
+     22.75,
+     21.375,
+     22.375,
+     27.625,
+     32.5,
+     38.0,
+     36.5,
+     28.0
+    ],
+    "peak": 38.0,
+    "top": 22
+   },
+   "digit": {
+    "logits": [
+     26.625,
+     23.5,
+     23.0,
+     21.5,
+     22.25,
+     27.625,
+     32.25,
+     38.0,
+     36.75,
+     28.125
+    ],
+    "peak": 38.0,
+    "top": 22
+   }
+  },
+  "digit-v27-62": {
+   "plain": {
+    "logits": [
+     37.5,
+     35.0,
+     40.25,
+     44.25,
+     43.75,
+     43.25,
+     31.25,
+     26.5,
+     25.125,
+     23.0
+    ],
+    "peak": 44.25,
+    "top": 18
+   },
+   "digit": {
+    "logits": [
+     38.5,
+     35.75,
+     41.25,
+     44.75,
+     43.5,
+     43.0,
+     31.375,
+     27.0,
+     25.625,
+     23.375
+    ],
+    "peak": 44.75,
+    "top": 18
+   }
+  },
+  "digit-v27-68": {
+   "plain": {
+    "logits": [
+     38.75,
+     30.75,
+     34.25,
+     35.0,
+     39.25,
+     44.75,
+     43.0,
+     41.5,
+     38.5,
+     33.25
+    ],
+    "peak": 44.75,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     39.0,
+     31.125,
+     34.75,
+     35.75,
+     39.5,
+     44.75,
+     42.75,
+     41.0,
+     37.75,
+     32.25
+    ],
+    "peak": 44.75,
+    "top": 20
+   }
+  },
+  "digit-v27-76": {
+   "plain": {
+    "logits": [
+     43.5,
+     33.5,
+     30.875,
+     26.25,
+     25.625,
+     28.5,
+     25.125,
+     24.5,
+     24.625,
+     22.0
+    ],
+    "peak": 43.5,
+    "top": 15
+   },
+   "digit": {
+    "logits": [
+     43.75,
+     33.75,
+     31.0,
+     26.5,
+     25.875,
+     28.75,
+     25.375,
+     24.625,
+     24.75,
+     22.125
+    ],
+    "peak": 43.75,
+    "top": 15
+   }
+  },
+  "digit-v27-85": {
+   "plain": {
+    "logits": [
+     43.0,
+     33.75,
+     38.0,
+     40.5,
+     42.5,
+     49.75,
+     37.25,
+     32.0,
+     29.5,
+     24.75
+    ],
+    "peak": 49.75,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     43.25,
+     33.5,
+     38.0,
+     40.5,
+     42.5,
+     49.75,
+     36.75,
+     31.5,
+     29.125,
+     24.375
+    ],
+    "peak": 49.75,
+    "top": 20
+   }
+  },
+  "digit-v27-93": {
+   "plain": {
+    "logits": [
+     30.375,
+     30.0,
+     37.25,
+     44.75,
+     46.5,
+     44.0,
+     32.25,
+     25.875,
+     24.875,
+     22.25
+    ],
+    "peak": 46.5,
+    "top": 19
+   },
+   "digit": {
+    "logits": [
+     30.875,
+     30.125,
+     37.0,
+     44.75,
+     47.25,
+     45.5,
+     33.25,
+     26.625,
+     25.25,
+     22.5
+    ],
+    "peak": 47.25,
+    "top": 19
+   }
+  },
+  "triangle-v26-01-a-l": {
+   "plain": {
+    "logits": [
+     31.125,
+     29.0,
+     33.25,
+     39.5,
+     44.0,
+     45.25,
+     34.0,
+     27.5,
+     24.5,
+     20.25
+    ],
+    "peak": 45.25,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     31.125,
+     28.875,
+     33.5,
+     39.75,
+     44.25,
+     45.5,
+     33.75,
+     27.25,
+     24.375,
+     20.0
+    ],
+    "peak": 45.5,
+    "top": 20
+   }
+  },
+  "triangle-v26-02-a-h": {
+   "plain": {
+    "logits": [
+     31.25,
+     28.75,
+     34.0,
+     41.5,
+     46.75,
+     48.25,
+     35.25,
+     27.25,
+     23.25,
+     18.125
+    ],
+    "peak": 48.25,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     31.125,
+     28.75,
+     34.25,
+     42.0,
+     47.0,
+     48.25,
+     35.0,
+     27.0,
+     23.0,
+     17.875
+    ],
+    "peak": 48.25,
+    "top": 20
+   }
+  },
+  "triangle-v26-02-a-m": {
+   "plain": {
+    "logits": [
+     25.0,
+     22.125,
+     22.5,
+     20.125,
+     20.75,
+     24.0,
+     23.75,
+     27.625,
+     35.0,
+     41.5
+    ],
+    "peak": 41.5,
+    "top": 24
+   },
+   "digit": {
+    "logits": [
+     25.125,
+     22.125,
+     22.375,
+     20.0,
+     20.75,
+     24.0,
+     23.875,
+     27.75,
+     35.0,
+     41.5
+    ],
+    "peak": 41.5,
+    "top": 24
+   }
+  },
+  "triangle-v26-02-a-l": {
+   "plain": {
+    "logits": [
+     32.5,
+     32.0,
+     41.5,
+     47.0,
+     46.25,
+     43.75,
+     31.0,
+     24.25,
+     23.0,
+     19.375
+    ],
+    "peak": 47.0,
+    "top": 18
+   },
+   "digit": {
+    "logits": [
+     32.75,
+     32.0,
+     41.25,
+     47.0,
+     46.25,
+     44.25,
+     31.25,
+     24.375,
+     23.125,
+     19.375
+    ],
+    "peak": 47.0,
+    "top": 18
+   }
+  },
+  "triangle-v26-04-a-m": {
+   "plain": {
+    "logits": [
+     32.25,
+     30.875,
+     36.25,
+     41.25,
+     44.75,
+     47.75,
+     37.5,
+     31.0,
+     27.375,
+     22.25
+    ],
+    "peak": 47.75,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     32.5,
+     31.125,
+     36.5,
+     41.5,
+     45.0,
+     47.75,
+     37.5,
+     31.0,
+     27.375,
+     22.25
+    ],
+    "peak": 47.75,
+    "top": 20
+   }
+  },
+  "triangle-v26-08-a-h": {
+   "plain": {
+    "logits": [
+     38.5,
+     41.75,
+     45.0,
+     38.5,
+     31.5,
+     29.875,
+     26.5,
+     25.25,
+     24.125,
+     21.375
+    ],
+    "peak": 45.0,
+    "top": 17
+   },
+   "digit": {
+    "logits": [
+     38.75,
+     42.0,
+     45.0,
+     38.25,
+     31.5,
+     30.125,
+     26.625,
+     25.5,
+     24.25,
+     21.5
+    ],
+    "peak": 45.0,
+    "top": 17
+   }
+  },
+  "triangle-v26-08-a-m": {
+   "plain": {
+    "logits": [
+     28.0,
+     29.5,
+     35.25,
+     42.0,
+     46.0,
+     46.25,
+     37.25,
+     29.625,
+     25.75,
+     20.875
+    ],
+    "peak": 46.25,
+    "top": 20
+   },
+   "digit": {
+    "logits": [
+     28.125,
+     29.625,
+     35.0,
+     41.75,
+     46.0,
+     46.75,
+     37.75,
+     30.125,
+     25.875,
+     20.875
+    ],
+    "peak": 46.75,
+    "top": 20
+   }
+  }
+ },
+ "items": {
+  "digit-v27-03": {
+   "plain": {
+    "scaled_kl": 0.3461822558749946,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.37867298637360813,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-07": {
+   "plain": {
+    "scaled_kl": 0.08377357607740388,
+    "top_digit": 8,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.08205630389808047,
+    "top_digit": 8,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-09": {
+   "plain": {
+    "scaled_kl": 0.004843134619080671,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.0038248033940215457,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-10": {
+   "plain": {
+    "scaled_kl": 0.4074095274328487,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.21778728749320297,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-15": {
+   "plain": {
+    "scaled_kl": 0.11152397023437738,
+    "top_digit": 7,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.04710197074099959,
+    "top_digit": 7,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-23": {
+   "plain": {
+    "scaled_kl": 0.07836351635518163,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.07767379370095172,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-26": {
+   "plain": {
+    "scaled_kl": 0.0038642040519763915,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.003121354687365462,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-27": {
+   "plain": {
+    "scaled_kl": 0.026821798100235293,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.022806215530669634,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-28": {
+   "plain": {
+    "scaled_kl": 0.14982022097498898,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.1034920359109317,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-29": {
+   "plain": {
+    "scaled_kl": 0.04849466833877667,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.04260478172557499,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-31": {
+   "plain": {
+    "scaled_kl": 0.006281186675341134,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.004415459403608646,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-38": {
+   "plain": {
+    "scaled_kl": 0.10782046345304347,
+    "top_digit": 8,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.08825876909011264,
+    "top_digit": 8,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-41": {
+   "plain": {
+    "scaled_kl": 0.27606311152422763,
+    "top_digit": 2,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.25272009795039513,
+    "top_digit": 2,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-45": {
+   "plain": {
+    "scaled_kl": 0.04335121979227943,
+    "top_digit": 2,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.026535057196844937,
+    "top_digit": 2,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-52": {
+   "plain": {
+    "scaled_kl": 0.21120617713462506,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.14777602004438398,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-59": {
+   "plain": {
+    "scaled_kl": 0.0013783589457679805,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.00212336955324027,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-60": {
+   "plain": {
+    "scaled_kl": 0.04832560590130223,
+    "top_digit": 7,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.01733881582141142,
+    "top_digit": 7,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-62": {
+   "plain": {
+    "scaled_kl": 0.18940933616509206,
+    "top_digit": 3,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.1734766058968524,
+    "top_digit": 3,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-68": {
+   "plain": {
+    "scaled_kl": 0.2588173990554624,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.15996949268671343,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-76": {
+   "plain": {
+    "scaled_kl": 0.012909714814402503,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.012585941429792448,
+    "top_digit": 0,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-85": {
+   "plain": {
+    "scaled_kl": 0.28488182085323027,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.24293384174409607,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "digit-v27-93": {
+   "plain": {
+    "scaled_kl": 0.31268969433409055,
+    "top_digit": 4,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.05830896888728577,
+    "top_digit": 4,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "triangle-v26-01-a-l": {
+   "plain": {
+    "scaled_kl": 0.01961410419666473,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.018143101706386847,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "triangle-v26-02-a-h": {
+   "plain": {
+    "scaled_kl": 0.012019019782558971,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.027133269162733425,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "triangle-v26-02-a-m": {
+   "plain": {
+    "scaled_kl": 0.001394610052310106,
+    "top_digit": 9,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.0014423485930834328,
+    "top_digit": 9,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "triangle-v26-02-a-l": {
+   "plain": {
+    "scaled_kl": 0.14074938386826966,
+    "top_digit": 3,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.11795374887015597,
+    "top_digit": 3,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "triangle-v26-04-a-m": {
+   "plain": {
+    "scaled_kl": 0.023387400082193515,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.04602430497972385,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "triangle-v26-08-a-h": {
+   "plain": {
+    "scaled_kl": 0.06649204708093243,
+    "top_digit": 2,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.043394534519039914,
+    "top_digit": 2,
+    "same_prefix": true,
+    "agrees": true
+   }
+  },
+  "triangle-v26-08-a-m": {
+   "plain": {
+    "scaled_kl": 0.0360162924570769,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   },
+   "digit": {
+    "scaled_kl": 0.008401452939213823,
+    "top_digit": 5,
+    "same_prefix": true,
+    "agrees": true
+   }
+  }
+ },
+ "groups": {
+  "train": {
+   "n": 22,
+   "closer": 20,
+   "equal": 0,
+   "arms": {
+    "plain": {
+     "mean": 0.13701049821403313,
+     "median": 0.09579701976522367,
+     "prefix_changes": [],
+     "discrepancies": []
+    },
+    "digit": {
+     "mean": 0.09843563514364288,
+     "median": 0.06799138129411875,
+     "prefix_changes": [],
+     "discrepancies": []
+    }
+   }
+  },
+  "seen": {
+   "n": 7,
+   "closer": 4,
+   "equal": 0,
+   "arms": {
+    "plain": {
+     "mean": 0.042810408217143756,
+     "median": 0.023387400082193515,
+     "prefix_changes": [],
+     "discrepancies": []
+    },
+    "digit": {
+     "mean": 0.037498965824333895,
+     "median": 0.027133269162733425,
+     "prefix_changes": [],
+     "discrepancies": []
+    }
+   }
+  }
+ }
+}

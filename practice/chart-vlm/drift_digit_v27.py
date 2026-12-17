@@ -65,8 +65,9 @@ def measure(root, snapshot, previous, meta, tasks):
     batches = {}
     for pool, here, ref in (("train",root/"data",root/"data"),
                             ("seen",previous/"transfer/data",V26/"transfer/data")):
-        check(sha(here/MANIFEST) == sha(ref/MANIFEST), "input panel changed")
-        for q, img in with_images(here/MANIFEST):
+        filename = "manifest.jsonl" if pool == "train" else MANIFEST
+        check(sha(here/filename) == sha(ref/filename), "input panel changed")
+        for q, img in with_images(here/filename):
             k = q["case_id"]
             if k not in tasks:
                 continue
