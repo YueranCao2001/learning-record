@@ -1,0 +1,925 @@
+{
+ "script": "566bad46958bed57452e4042903733ca1cf4b6a7fe06090b97753a3b0567b039",
+ "source": "ac98877ae803f822e9691e894c127656b09d2c44c6720482a93f2a4575618c87",
+ "scope": "Post hoc. Repeated views are not independent. Never repair malformed outputs.",
+ "different": {
+  "base": {
+   "images": 16,
+   "scenes": 10,
+   "written_reads": 3,
+   "given": 16
+  },
+  "parent": {
+   "images": 16,
+   "scenes": 10,
+   "written_reads": 3,
+   "given": 16
+  }
+ },
+ "distinct_read_prompts": 11,
+ "equal_input": {
+  "base": {
+   "images": 14,
+   "scenes": 9,
+   "written_reads": 3,
+   "given": 14
+  },
+  "parent": {
+   "images": 14,
+   "scenes": 9,
+   "written_reads": 3,
+   "given": 14
+  }
+ },
+ "equal_io": 14,
+ "direct_base_to_parent": {
+  "gained": [
+   "08-a",
+   "09-a",
+   "09-b",
+   "13-a",
+   "13-b",
+   "16-a",
+   "16-b",
+   "19-a",
+   "19-b",
+   "23-a",
+   "23-b"
+  ],
+  "lost": [
+   "07-a",
+   "07-b"
+  ]
+ },
+ "cancelled_errors": [
+  "07-a",
+  "07-b",
+  "09-a"
+ ],
+ "cases": [
+  {
+   "id": "02-a",
+   "expected": 40,
+   "operands": [
+    290,
+    250
+   ],
+   "parent_reads": [
+    280,
+    245
+   ],
+   "base": {
+    "direct": 30,
+    "manual": 30,
+    "both_reads": false,
+    "given": 40,
+    "from_parent_reads": 35
+   },
+   "parent": {
+    "direct": 30,
+    "manual": 35,
+    "both_reads": false,
+    "given": 40,
+    "from_parent_reads": 35
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      22,
+      22
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      18,
+      18
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "02-b",
+   "expected": 40,
+   "operands": [
+    290,
+    250
+   ],
+   "parent_reads": [
+    280,
+    245
+   ],
+   "base": {
+    "direct": 30,
+    "manual": 40,
+    "both_reads": false,
+    "given": 40,
+    "from_parent_reads": 35
+   },
+   "parent": {
+    "direct": 30,
+    "manual": 35,
+    "both_reads": false,
+    "given": 40,
+    "from_parent_reads": 35
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      22,
+      22
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      18,
+      18
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "03-a",
+   "expected": 100,
+   "operands": [
+    105,
+    5
+   ],
+   "parent_reads": [
+    105,
+    10
+   ],
+   "base": {
+    "direct": 90,
+    "manual": 95,
+    "both_reads": false,
+    "given": 100,
+    "from_parent_reads": 95
+   },
+   "parent": {
+    "direct": 90,
+    "manual": 95,
+    "both_reads": false,
+    "given": 100,
+    "from_parent_reads": 95
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      467,
+      466
+     ],
+     "output": [
+      22,
+      23
+     ]
+    },
+    "parent": {
+     "input": [
+      467,
+      466
+     ],
+     "output": [
+      18,
+      19
+     ]
+    }
+   },
+   "same_input_length": false,
+   "same_output_length": false
+  },
+  {
+   "id": "03-b",
+   "expected": 100,
+   "operands": [
+    105,
+    5
+   ],
+   "parent_reads": [
+    105,
+    10
+   ],
+   "base": {
+    "direct": 90,
+    "manual": 95,
+    "both_reads": false,
+    "given": 100,
+    "from_parent_reads": 95
+   },
+   "parent": {
+    "direct": 90,
+    "manual": 95,
+    "both_reads": false,
+    "given": 100,
+    "from_parent_reads": 95
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      467,
+      466
+     ],
+     "output": [
+      22,
+      23
+     ]
+    },
+    "parent": {
+     "input": [
+      467,
+      466
+     ],
+     "output": [
+      18,
+      19
+     ]
+    }
+   },
+   "same_input_length": false,
+   "same_output_length": false
+  },
+  {
+   "id": "04-a",
+   "expected": 60,
+   "operands": [
+    250,
+    190
+   ],
+   "parent_reads": [
+    245,
+    190
+   ],
+   "base": {
+    "direct": 100,
+    "manual": 50,
+    "both_reads": false,
+    "given": 60,
+    "from_parent_reads": 55
+   },
+   "parent": {
+    "direct": 40,
+    "manual": 55,
+    "both_reads": false,
+    "given": 60,
+    "from_parent_reads": 55
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      469,
+      469
+     ],
+     "output": [
+      22,
+      22
+     ]
+    },
+    "parent": {
+     "input": [
+      469,
+      469
+     ],
+     "output": [
+      18,
+      18
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "05-a",
+   "expected": 80,
+   "operands": [
+    260,
+    180
+   ],
+   "parent_reads": [
+    250,
+    180
+   ],
+   "base": {
+    "direct": 40,
+    "manual": 80,
+    "both_reads": true,
+    "given": 80,
+    "from_parent_reads": 70
+   },
+   "parent": {
+    "direct": 60,
+    "manual": 70,
+    "both_reads": false,
+    "given": 80,
+    "from_parent_reads": 70
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      22,
+      22
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      18,
+      18
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "05-b",
+   "expected": 80,
+   "operands": [
+    260,
+    180
+   ],
+   "parent_reads": [
+    250,
+    180
+   ],
+   "base": {
+    "direct": 60,
+    "manual": 80,
+    "both_reads": true,
+    "given": 80,
+    "from_parent_reads": 70
+   },
+   "parent": {
+    "direct": 60,
+    "manual": 70,
+    "both_reads": false,
+    "given": 80,
+    "from_parent_reads": 70
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      22,
+      22
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      18,
+      18
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "07-a",
+   "expected": 100,
+   "operands": [
+    290,
+    190
+   ],
+   "parent_reads": [
+    280,
+    180
+   ],
+   "base": {
+    "direct": 100,
+    "manual": 90,
+    "both_reads": false,
+    "given": 100,
+    "from_parent_reads": 100
+   },
+   "parent": {
+    "direct": 90,
+    "manual": 100,
+    "both_reads": false,
+    "given": 100,
+    "from_parent_reads": 100
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      23,
+      23
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      19,
+      19
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "07-b",
+   "expected": 100,
+   "operands": [
+    290,
+    190
+   ],
+   "parent_reads": [
+    280,
+    180
+   ],
+   "base": {
+    "direct": 100,
+    "manual": 90,
+    "both_reads": false,
+    "given": 100,
+    "from_parent_reads": 100
+   },
+   "parent": {
+    "direct": 90,
+    "manual": 100,
+    "both_reads": false,
+    "given": 100,
+    "from_parent_reads": 100
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      23,
+      23
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      19,
+      19
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "08-a",
+   "expected": 60,
+   "operands": [
+    145,
+    85
+   ],
+   "parent_reads": [
+    140,
+    85
+   ],
+   "base": {
+    "direct": 50,
+    "manual": 60,
+    "both_reads": false,
+    "given": 60,
+    "from_parent_reads": 55
+   },
+   "parent": {
+    "direct": 60,
+    "manual": 55,
+    "both_reads": false,
+    "given": 60,
+    "from_parent_reads": 55
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      469,
+      469
+     ],
+     "output": [
+      22,
+      22
+     ]
+    },
+    "parent": {
+     "input": [
+      469,
+      469
+     ],
+     "output": [
+      18,
+      18
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "09-a",
+   "expected": 120,
+   "operands": [
+    280,
+    160
+   ],
+   "parent_reads": [
+    270,
+    150
+   ],
+   "base": {
+    "direct": 140,
+    "manual": 110,
+    "both_reads": false,
+    "given": 120,
+    "from_parent_reads": 120
+   },
+   "parent": {
+    "direct": 120,
+    "manual": 120,
+    "both_reads": false,
+    "given": 120,
+    "from_parent_reads": 120
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      23,
+      23
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      19,
+      19
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "09-b",
+   "expected": 120,
+   "operands": [
+    280,
+    160
+   ],
+   "parent_reads": [
+    275,
+    150
+   ],
+   "base": {
+    "direct": 140,
+    "manual": 110,
+    "both_reads": false,
+    "given": 120,
+    "from_parent_reads": 125
+   },
+   "parent": {
+    "direct": 120,
+    "manual": 125,
+    "both_reads": false,
+    "given": 120,
+    "from_parent_reads": 125
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      23,
+      23
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      19,
+      19
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "12-a",
+   "expected": 20,
+   "operands": [
+    200,
+    180
+   ],
+   "parent_reads": [
+    205,
+    180
+   ],
+   "base": {
+    "direct": 20,
+    "manual": 20,
+    "both_reads": true,
+    "given": 20,
+    "from_parent_reads": 25
+   },
+   "parent": {
+    "direct": 20,
+    "manual": 25,
+    "both_reads": false,
+    "given": 20,
+    "from_parent_reads": 25
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      22,
+      22
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      18,
+      18
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "20-a",
+   "expected": 80,
+   "operands": [
+    290,
+    210
+   ],
+   "parent_reads": [
+    280,
+    210
+   ],
+   "base": {
+    "direct": 50,
+    "manual": 80,
+    "both_reads": true,
+    "given": 80,
+    "from_parent_reads": 70
+   },
+   "parent": {
+    "direct": 60,
+    "manual": 70,
+    "both_reads": false,
+    "given": 80,
+    "from_parent_reads": 70
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      22,
+      22
+     ]
+    },
+    "parent": {
+     "input": [
+      470,
+      470
+     ],
+     "output": [
+      18,
+      18
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "22-a",
+   "expected": 220,
+   "operands": [
+    280,
+    60
+   ],
+   "parent_reads": [
+    270,
+    60
+   ],
+   "base": {
+    "direct": 180,
+    "manual": 220,
+    "both_reads": true,
+    "given": 220,
+    "from_parent_reads": 210
+   },
+   "parent": {
+    "direct": 200,
+    "manual": 210,
+    "both_reads": false,
+    "given": 220,
+    "from_parent_reads": 210
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      468,
+      468
+     ],
+     "output": [
+      23,
+      23
+     ]
+    },
+    "parent": {
+     "input": [
+      468,
+      468
+     ],
+     "output": [
+      19,
+      19
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  },
+  {
+   "id": "22-b",
+   "expected": 220,
+   "operands": [
+    280,
+    60
+   ],
+   "parent_reads": [
+    270,
+    60
+   ],
+   "base": {
+    "direct": 180,
+    "manual": 220,
+    "both_reads": true,
+    "given": 220,
+    "from_parent_reads": 210
+   },
+   "parent": {
+    "direct": 200,
+    "manual": 210,
+    "both_reads": false,
+    "given": 220,
+    "from_parent_reads": 210
+   },
+   "tokens": {
+    "base": {
+     "input": [
+      468,
+      468
+     ],
+     "output": [
+      23,
+      23
+     ]
+    },
+    "parent": {
+     "input": [
+      468,
+      468
+     ],
+     "output": [
+      19,
+      19
+     ]
+    }
+   },
+   "same_input_length": true,
+   "same_output_length": true
+  }
+ ],
+ "text": {
+  "base": {
+   "counts": {
+    "correct": 40,
+    "invalid_json": 8
+   },
+   "errors": {
+    "v28-02-arithmetic": {
+     "status": "invalid_json",
+     "ends_with_eos": true,
+     "expected": 40,
+     "raw": "{\"answer\": \"40, unit\": \"份\"}"
+    },
+    "v28-04-arithmetic": {
+     "status": "invalid_json",
+     "ends_with_eos": true,
+     "expected": 60,
+     "raw": "{\"answer\": \"60, \"unit\": \"件\"}"
+    },
+    "v28-07-arithmetic": {
+     "status": "invalid_json",
+     "ends_with_eos": true,
+     "expected": 100,
+     "raw": "{\"answer\": \"100, \"unit\": \"个\"}"
+    },
+    "v28-08-arithmetic": {
+     "status": "invalid_json",
+     "ends_with_eos": true,
+     "expected": 60,
+     "raw": "{\"answer\": \"60, \"unit\": \"张\"}"
+    },
+    "v28-10-arithmetic": {
+     "status": "invalid_json",
+     "ends_with_eos": true,
+     "expected": 30,
+     "raw": "{\"answer\": \"30, \"unit\": \"个\"}"
+    },
+    "v28-14-arithmetic": {
+     "status": "invalid_json",
+     "ends_with_eos": true,
+     "expected": 40,
+     "raw": "{\"answer\": \"40, \"unit\": \"件\"}"
+    },
+    "v28-20-arithmetic": {
+     "status": "invalid_json",
+     "ends_with_eos": true,
+     "expected": 80,
+     "raw": "{\"answer\": \"80, \"unit\": \"人\"}"
+    },
+    "v28-23-arithmetic": {
+     "status": "invalid_json",
+     "ends_with_eos": true,
+     "expected": 120,
+     "raw": "{\"answer\": \"120, \"unit\": \"盒\"}"
+    }
+   }
+  },
+  "parent": {
+   "counts": {
+    "correct": 48
+   },
+   "errors": {}
+  }
+ }
+}
