@@ -1,0 +1,21 @@
+{
+  "candidate": "palette",
+  "arms": [
+    "plain",
+    "palette"
+  ],
+  "steps": 96,
+  "seed": 608,
+  "lr": 0.00000125,
+  "parent": {
+    "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+    "adapter_model.safetensors": "a16ab340c311fa24b660b5238b7382040a52cddd18d5321a2008bcf7272ba0f7"
+  },
+  "parent_parameters": "daf4bc881af6d242e8dd09843dea58e1e59b955c64a29bf3237d03f0d62979f1",
+  "screen": "Fixed v27 digit. On 24 new unlabelled scenes with two colours each, ask direct difference and two endpoint questions independently, using the original formatter and strict number and unit. Train only if at least one pair flips strict direct correctness. Otherwise report the null screen and do not train.",
+  "design": "Use distinct training scenes. 48 differences with two full-JSON updates each, shuffled identically. Plain repeats a single colour within each scene. Palette sees one chart per colour. All other inputs and training settings identical. Restart AdamW from v27 digit.",
+  "diagnosis": "Compare both-colours-correct counts and track stable wrong, changed wrong, single hits, endpoint errors and consistency on all pilot pairs. Already seen diagnostics cannot change eligibility or select an arm. V5 only for regression.",
+  "development": "Only palette can advance. Original 7 criteria plus raw schema >=23/24 and highest >= base. No fallback.",
+  "transfer": "Only after development. 16 new training-source series with v27 template, ranks and gap bins. Exclude historical targets and co-occurrences from ancestor, training and pilot charts. First feasible intervals 10/12/14. No formatted strict loss against matched base in 48 axis differences, 48 labelled differences and 96 reads separately.",
+  "regression": "Require 48 identical development generations after reload and original v3/v4/v5 regression checks before new independent evaluation. Stop at first failed stage. No closure or release until independent gates and fixed Hub download verification."
+}

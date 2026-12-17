@@ -1,0 +1,833 @@
+{
+ "pilot": "d0296f8872712efd6b08ae5e7d3cb209eb58452e061e7f9a44e2b502356e8af7",
+ "script": "f1b8260824ca88b25d1462b790b299165f4d4d670c041ec6e281755a5924d242",
+ "base": "249d59604f7a6fe6ec41fac7eae225d21050a74ae834bab4a7b03de0626ac5bd",
+ "controls": "6a5b22389bc296be60d09c16463402f57d4826bdb0457d3cad5fe29adb838076",
+ "runs": {
+  "base-given": {
+   "receipt": "f4155f060662ddb3d4df27de0c2993710d22a1012bc86af1f71d7ac13c3edfe2",
+   "predictions": "bfd9e88a1fcffa9dfc683ef6c055ddc3aef8be224ddb08e78b8416453ab7f9b6",
+   "n": 64
+  },
+  "given": {
+   "receipt": "c11de042641a90e4cef007e7960ea9b39780d0952b3a8403cb37fb99f07dcf0f",
+   "predictions": "cd6e3997cd9b1b254f0091ebcf8eaf5347201c93bcc4af95b549a04ada586e6d",
+   "n": 64
+  },
+  "base-text": {
+   "receipt": "47fd66df25bbc7115b679da2604fcae178eb34a5e61c8b4b4fcdee505b731fcd",
+   "predictions": "f609df70b9181515d6f1492b4d4903a44800a18ff3ad97e4e9d20c0cec7adbe1",
+   "n": 48
+  },
+  "text": {
+   "receipt": "59e45f2a0630707d838346fecc18d748f3c5abafa33618dfb35de1e8191d9778",
+   "predictions": "08ffd4890649aa2ca892dd9217fa0c48355c63d80ce7d51b75f592008b850d22",
+   "n": 48
+  }
+ },
+ "scope": "Diagnostic only. Replay each image model with the same explicit parent reads. Manual uses that model's own independent reads. Text once per scene. Gains/losses vs direct.",
+ "visual": {
+  "base": {
+   "all": {
+    "n": 48,
+    "direct": {
+     "correct": 11,
+     "gained": [],
+     "lost": []
+    },
+    "given": {
+     "correct": 48,
+     "gained": [
+      "01-a",
+      "01-b",
+      "02-a",
+      "02-b",
+      "03-a",
+      "03-b",
+      "04-a",
+      "04-b",
+      "05-a",
+      "05-b",
+      "06-a",
+      "06-b",
+      "08-a",
+      "09-a",
+      "09-b",
+      "13-a",
+      "13-b",
+      "14-a",
+      "14-b",
+      "15-a",
+      "15-b",
+      "16-a",
+      "16-b",
+      "18-a",
+      "18-b",
+      "19-a",
+      "19-b",
+      "20-a",
+      "20-b",
+      "21-a",
+      "21-b",
+      "22-a",
+      "22-b",
+      "23-a",
+      "23-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": []
+    },
+    "from_parent_reads": {
+     "correct": 35,
+     "gained": [
+      "01-a",
+      "01-b",
+      "04-b",
+      "06-a",
+      "06-b",
+      "09-a",
+      "13-a",
+      "13-b",
+      "14-a",
+      "14-b",
+      "15-a",
+      "15-b",
+      "16-a",
+      "16-b",
+      "18-a",
+      "18-b",
+      "19-a",
+      "19-b",
+      "20-b",
+      "21-a",
+      "21-b",
+      "23-a",
+      "23-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": [
+      "12-a"
+     ]
+    },
+    "manual": {
+     "correct": 36,
+     "gained": [
+      "01-a",
+      "01-b",
+      "02-b",
+      "05-a",
+      "05-b",
+      "06-a",
+      "06-b",
+      "08-a",
+      "13-a",
+      "13-b",
+      "15-a",
+      "15-b",
+      "16-a",
+      "16-b",
+      "18-a",
+      "18-b",
+      "19-a",
+      "19-b",
+      "20-a",
+      "20-b",
+      "21-a",
+      "21-b",
+      "22-a",
+      "22-b",
+      "23-a",
+      "23-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": [
+      "07-a",
+      "07-b",
+      "17-b"
+     ]
+    },
+    "follows_parent_subtraction": 48
+   },
+   "both_read": {
+    "n": 33,
+    "direct": {
+     "correct": 7,
+     "gained": [],
+     "lost": []
+    },
+    "given": {
+     "correct": 33,
+     "gained": [
+      "01-a",
+      "01-b",
+      "05-a",
+      "05-b",
+      "06-a",
+      "06-b",
+      "13-a",
+      "13-b",
+      "15-a",
+      "15-b",
+      "16-a",
+      "16-b",
+      "18-a",
+      "18-b",
+      "19-a",
+      "19-b",
+      "20-a",
+      "20-b",
+      "21-a",
+      "21-b",
+      "22-a",
+      "22-b",
+      "23-a",
+      "23-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": []
+    },
+    "from_parent_reads": {
+     "correct": 27,
+     "gained": [
+      "01-a",
+      "01-b",
+      "06-a",
+      "06-b",
+      "13-a",
+      "13-b",
+      "15-a",
+      "15-b",
+      "16-a",
+      "16-b",
+      "18-a",
+      "18-b",
+      "19-a",
+      "19-b",
+      "20-b",
+      "21-a",
+      "21-b",
+      "23-a",
+      "23-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": [
+      "12-a"
+     ]
+    },
+    "manual": {
+     "correct": 33,
+     "gained": [
+      "01-a",
+      "01-b",
+      "05-a",
+      "05-b",
+      "06-a",
+      "06-b",
+      "13-a",
+      "13-b",
+      "15-a",
+      "15-b",
+      "16-a",
+      "16-b",
+      "18-a",
+      "18-b",
+      "19-a",
+      "19-b",
+      "20-a",
+      "20-b",
+      "21-a",
+      "21-b",
+      "22-a",
+      "22-b",
+      "23-a",
+      "23-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": []
+    },
+    "follows_parent_subtraction": 33
+   },
+   "other": {
+    "n": 15,
+    "direct": {
+     "correct": 4,
+     "gained": [],
+     "lost": []
+    },
+    "given": {
+     "correct": 15,
+     "gained": [
+      "02-a",
+      "02-b",
+      "03-a",
+      "03-b",
+      "04-a",
+      "04-b",
+      "08-a",
+      "09-a",
+      "09-b",
+      "14-a",
+      "14-b"
+     ],
+     "lost": []
+    },
+    "from_parent_reads": {
+     "correct": 8,
+     "gained": [
+      "04-b",
+      "09-a",
+      "14-a",
+      "14-b"
+     ],
+     "lost": []
+    },
+    "manual": {
+     "correct": 3,
+     "gained": [
+      "02-b",
+      "08-a"
+     ],
+     "lost": [
+      "07-a",
+      "07-b",
+      "17-b"
+     ]
+    },
+    "follows_parent_subtraction": 15
+   }
+  },
+  "parent": {
+   "all": {
+    "n": 48,
+    "direct": {
+     "correct": 20,
+     "gained": [],
+     "lost": []
+    },
+    "given": {
+     "correct": 48,
+     "gained": [
+      "01-a",
+      "01-b",
+      "02-a",
+      "02-b",
+      "03-a",
+      "03-b",
+      "04-a",
+      "04-b",
+      "05-a",
+      "05-b",
+      "06-a",
+      "06-b",
+      "07-a",
+      "07-b",
+      "14-a",
+      "14-b",
+      "15-a",
+      "15-b",
+      "18-a",
+      "18-b",
+      "20-a",
+      "20-b",
+      "21-a",
+      "21-b",
+      "22-a",
+      "22-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": []
+    },
+    "from_parent_reads": {
+     "correct": 35,
+     "gained": [
+      "01-a",
+      "01-b",
+      "04-b",
+      "06-a",
+      "06-b",
+      "07-a",
+      "07-b",
+      "14-a",
+      "14-b",
+      "15-a",
+      "15-b",
+      "18-a",
+      "18-b",
+      "20-b",
+      "21-a",
+      "21-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": [
+      "08-a",
+      "09-b",
+      "12-a"
+     ]
+    },
+    "manual": {
+     "correct": 35,
+     "gained": [
+      "01-a",
+      "01-b",
+      "04-b",
+      "06-a",
+      "06-b",
+      "07-a",
+      "07-b",
+      "14-a",
+      "14-b",
+      "15-a",
+      "15-b",
+      "18-a",
+      "18-b",
+      "20-b",
+      "21-a",
+      "21-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": [
+      "08-a",
+      "09-b",
+      "12-a"
+     ]
+    },
+    "follows_parent_subtraction": 48
+   },
+   "both_read": {
+    "n": 32,
+    "direct": {
+     "correct": 16,
+     "gained": [],
+     "lost": []
+    },
+    "given": {
+     "correct": 32,
+     "gained": [
+      "01-a",
+      "01-b",
+      "04-b",
+      "06-a",
+      "06-b",
+      "14-a",
+      "14-b",
+      "15-a",
+      "15-b",
+      "18-a",
+      "18-b",
+      "20-b",
+      "21-a",
+      "21-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": []
+    },
+    "from_parent_reads": {
+     "correct": 32,
+     "gained": [
+      "01-a",
+      "01-b",
+      "04-b",
+      "06-a",
+      "06-b",
+      "14-a",
+      "14-b",
+      "15-a",
+      "15-b",
+      "18-a",
+      "18-b",
+      "20-b",
+      "21-a",
+      "21-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": []
+    },
+    "manual": {
+     "correct": 32,
+     "gained": [
+      "01-a",
+      "01-b",
+      "04-b",
+      "06-a",
+      "06-b",
+      "14-a",
+      "14-b",
+      "15-a",
+      "15-b",
+      "18-a",
+      "18-b",
+      "20-b",
+      "21-a",
+      "21-b",
+      "24-a",
+      "24-b"
+     ],
+     "lost": []
+    },
+    "follows_parent_subtraction": 32
+   },
+   "other": {
+    "n": 16,
+    "direct": {
+     "correct": 4,
+     "gained": [],
+     "lost": []
+    },
+    "given": {
+     "correct": 16,
+     "gained": [
+      "02-a",
+      "02-b",
+      "03-a",
+      "03-b",
+      "04-a",
+      "05-a",
+      "05-b",
+      "07-a",
+      "07-b",
+      "20-a",
+      "22-a",
+      "22-b"
+     ],
+     "lost": []
+    },
+    "from_parent_reads": {
+     "correct": 3,
+     "gained": [
+      "07-a",
+      "07-b"
+     ],
+     "lost": [
+      "08-a",
+      "09-b",
+      "12-a"
+     ]
+    },
+    "manual": {
+     "correct": 3,
+     "gained": [
+      "07-a",
+      "07-b"
+     ],
+     "lost": [
+      "08-a",
+      "09-b",
+      "12-a"
+     ]
+    },
+    "follows_parent_subtraction": 16
+   }
+  }
+ },
+ "text": {
+  "base": {
+   "given_text": 24,
+   "arithmetic": 16
+  },
+  "parent": {
+   "given_text": 24,
+   "arithmetic": 24
+  }
+ },
+ "per_scene": [
+  {
+   "scene": 1,
+   "expected": 100,
+   "base": {
+    "given_text": 100,
+    "arithmetic": 100
+   },
+   "parent": {
+    "given_text": 100,
+    "arithmetic": 100
+   }
+  },
+  {
+   "scene": 2,
+   "expected": 40,
+   "base": {
+    "given_text": 40,
+    "arithmetic": null
+   },
+   "parent": {
+    "given_text": 40,
+    "arithmetic": 40
+   }
+  },
+  {
+   "scene": 3,
+   "expected": 100,
+   "base": {
+    "given_text": 100,
+    "arithmetic": 100
+   },
+   "parent": {
+    "given_text": 100,
+    "arithmetic": 100
+   }
+  },
+  {
+   "scene": 4,
+   "expected": 60,
+   "base": {
+    "given_text": 60,
+    "arithmetic": null
+   },
+   "parent": {
+    "given_text": 60,
+    "arithmetic": 60
+   }
+  },
+  {
+   "scene": 5,
+   "expected": 80,
+   "base": {
+    "given_text": 80,
+    "arithmetic": 80
+   },
+   "parent": {
+    "given_text": 80,
+    "arithmetic": 80
+   }
+  },
+  {
+   "scene": 6,
+   "expected": 70,
+   "base": {
+    "given_text": 70,
+    "arithmetic": 70
+   },
+   "parent": {
+    "given_text": 70,
+    "arithmetic": 70
+   }
+  },
+  {
+   "scene": 7,
+   "expected": 100,
+   "base": {
+    "given_text": 100,
+    "arithmetic": null
+   },
+   "parent": {
+    "given_text": 100,
+    "arithmetic": 100
+   }
+  },
+  {
+   "scene": 8,
+   "expected": 60,
+   "base": {
+    "given_text": 60,
+    "arithmetic": null
+   },
+   "parent": {
+    "given_text": 60,
+    "arithmetic": 60
+   }
+  },
+  {
+   "scene": 9,
+   "expected": 120,
+   "base": {
+    "given_text": 120,
+    "arithmetic": 120
+   },
+   "parent": {
+    "given_text": 120,
+    "arithmetic": 120
+   }
+  },
+  {
+   "scene": 10,
+   "expected": 30,
+   "base": {
+    "given_text": 30,
+    "arithmetic": null
+   },
+   "parent": {
+    "given_text": 30,
+    "arithmetic": 30
+   }
+  },
+  {
+   "scene": 11,
+   "expected": 20,
+   "base": {
+    "given_text": 20,
+    "arithmetic": 20
+   },
+   "parent": {
+    "given_text": 20,
+    "arithmetic": 20
+   }
+  },
+  {
+   "scene": 12,
+   "expected": 20,
+   "base": {
+    "given_text": 20,
+    "arithmetic": 20
+   },
+   "parent": {
+    "given_text": 20,
+    "arithmetic": 20
+   }
+  },
+  {
+   "scene": 13,
+   "expected": 90,
+   "base": {
+    "given_text": 90,
+    "arithmetic": 90
+   },
+   "parent": {
+    "given_text": 90,
+    "arithmetic": 90
+   }
+  },
+  {
+   "scene": 14,
+   "expected": 40,
+   "base": {
+    "given_text": 40,
+    "arithmetic": null
+   },
+   "parent": {
+    "given_text": 40,
+    "arithmetic": 40
+   }
+  },
+  {
+   "scene": 15,
+   "expected": 120,
+   "base": {
+    "given_text": 120,
+    "arithmetic": 120
+   },
+   "parent": {
+    "given_text": 120,
+    "arithmetic": 120
+   }
+  },
+  {
+   "scene": 16,
+   "expected": 110,
+   "base": {
+    "given_text": 110,
+    "arithmetic": 110
+   },
+   "parent": {
+    "given_text": 110,
+    "arithmetic": 110
+   }
+  },
+  {
+   "scene": 17,
+   "expected": 40,
+   "base": {
+    "given_text": 40,
+    "arithmetic": 40
+   },
+   "parent": {
+    "given_text": 40,
+    "arithmetic": 40
+   }
+  },
+  {
+   "scene": 18,
+   "expected": 120,
+   "base": {
+    "given_text": 120,
+    "arithmetic": 120
+   },
+   "parent": {
+    "given_text": 120,
+    "arithmetic": 120
+   }
+  },
+  {
+   "scene": 19,
+   "expected": 90,
+   "base": {
+    "given_text": 90,
+    "arithmetic": 90
+   },
+   "parent": {
+    "given_text": 90,
+    "arithmetic": 90
+   }
+  },
+  {
+   "scene": 20,
+   "expected": 80,
+   "base": {
+    "given_text": 80,
+    "arithmetic": null
+   },
+   "parent": {
+    "given_text": 80,
+    "arithmetic": 80
+   }
+  },
+  {
+   "scene": 21,
+   "expected": 100,
+   "base": {
+    "given_text": 100,
+    "arithmetic": 100
+   },
+   "parent": {
+    "given_text": 100,
+    "arithmetic": 100
+   }
+  },
+  {
+   "scene": 22,
+   "expected": 220,
+   "base": {
+    "given_text": 220,
+    "arithmetic": 220
+   },
+   "parent": {
+    "given_text": 220,
+    "arithmetic": 220
+   }
+  },
+  {
+   "scene": 23,
+   "expected": 120,
+   "base": {
+    "given_text": 120,
+    "arithmetic": null
+   },
+   "parent": {
+    "given_text": 120,
+    "arithmetic": 120
+   }
+  },
+  {
+   "scene": 24,
+   "expected": 30,
+   "base": {
+    "given_text": 30,
+    "arithmetic": 30
+   },
+   "parent": {
+    "given_text": 30,
+    "arithmetic": 30
+   }
+  }
+ ]
+}

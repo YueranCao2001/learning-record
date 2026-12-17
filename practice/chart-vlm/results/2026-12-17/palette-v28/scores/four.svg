@@ -1,0 +1,744 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1080" viewBox="0 0 840 1080" role="img">
+<title>同题换四种颜色，直接求差和端点读数的变化</title>
+<desc>逐行列出真值及蓝、红、绿、紫四图的直接答案。每格右侧两点依次表示高值和低值是否读对。</desc>
+<g font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="1080" rx="0" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="25" fill="#142F44" text-anchor="start" font-weight="700">同一道求差题，换色后还能答对吗？</text>
+<text x="816" y="40" font-size="15" fill="#49637A" text-anchor="end" font-weight="400">v28  /  起点模型 digit</text>
+<text x="24" y="70" font-size="15" fill="#49637A" text-anchor="start" font-weight="400">24 个场景，每题只改变图表颜色。数字为模型直接回答的差值，横线表示答案无效。</text>
+<rect x="24" y="90" width="258" height="54" rx="6" fill="#DEF3EA"/>
+<text x="39" y="123" font-size="16" fill="#006353" text-anchor="start" font-weight="700">四色均对</text>
+<text x="265" y="124" font-size="21" fill="#006353" text-anchor="end" font-weight="700">10 组</text>
+<rect x="291" y="90" width="258" height="54" rx="6" fill="#E9F0F8"/>
+<text x="306" y="123" font-size="16" fill="#142F44" text-anchor="start" font-weight="700">部分颜色答对</text>
+<text x="532" y="124" font-size="21" fill="#142F44" text-anchor="end" font-weight="700">2 组</text>
+<rect x="558" y="90" width="258" height="54" rx="6" fill="#FDEDE5"/>
+<text x="573" y="123" font-size="16" fill="#9B3720" text-anchor="start" font-weight="700">四色均错</text>
+<text x="799" y="124" font-size="21" fill="#9B3720" text-anchor="end" font-weight="700">12 组</text>
+<rect x="24" y="161" width="18" height="17" rx="3" fill="#DEF3EA"/>
+<text x="50" y="175" font-size="14" fill="#006353" text-anchor="start" font-weight="700">求差对</text>
+<rect x="115" y="161" width="18" height="17" rx="3" fill="#FDEDE5"/>
+<text x="141" y="175" font-size="14" fill="#9B3720" text-anchor="start" font-weight="700">求差错</text>
+<text x="233" y="175" font-size="14" fill="#49637A" text-anchor="start" font-weight="400">两点从左到右表示高值、低值</text>
+<circle cx="454" cy="170" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<text x="465" y="175" font-size="14" fill="#49637A" text-anchor="start" font-weight="400">读对</text>
+<circle cx="519" cy="170" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<text x="530" y="175" font-size="14" fill="#49637A" text-anchor="start" font-weight="400">读错</text>
+<text x="816" y="175" font-size="14" fill="#49637A" text-anchor="end" font-weight="400">整 / 半指整刻度或半刻度</text>
+<text x="456" y="204" font-size="14" fill="#49637A" text-anchor="middle" font-weight="700">原配色</text>
+<text x="696" y="204" font-size="14" fill="#49637A" text-anchor="middle" font-weight="700">追加配色</text>
+<rect x="24" y="213" width="310" height="32" rx="4" fill="#EAF0F6"/>
+<text x="52" y="235" font-size="14" fill="#142F44" text-anchor="middle" font-weight="700">场景</text>
+<text x="112" y="235" font-size="14" fill="#142F44" text-anchor="middle" font-weight="700">步长</text>
+<text x="210" y="235" font-size="14" fill="#142F44" text-anchor="middle" font-weight="700">高值 − 低值</text>
+<text x="303" y="235" font-size="14" fill="#142F44" text-anchor="middle" font-weight="700">真值</text>
+<rect x="338" y="213" width="116" height="32" rx="4" fill="#184F79"/>
+<text x="396" y="235" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">蓝</text>
+<rect x="458" y="213" width="116" height="32" rx="4" fill="#913D26"/>
+<text x="516" y="235" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">红</text>
+<rect x="578" y="213" width="116" height="32" rx="4" fill="#206855"/>
+<text x="636" y="235" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">绿</text>
+<rect x="698" y="213" width="116" height="32" rx="4" fill="#71428D"/>
+<text x="756" y="235" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">紫</text>
+<text x="52" y="267" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">01</text>
+<text x="112" y="267" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20整</text>
+<text x="210" y="267" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">280 − 180</text>
+<text x="303" y="267" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">100</text>
+<g><title>读图计算，第二轮比首轮多多少盒？ · 蓝图 · 求差错</title>
+<rect x="338" y="249" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="267" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="418" cy="262" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="262" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第二轮比首轮多多少盒？ · 红图 · 求差错</title>
+<rect x="458" y="249" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="267" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="538" cy="262" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="262" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第二轮比首轮多多少盒？ · 绿图 · 求差错</title>
+<rect x="578" y="249" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="267" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="658" cy="262" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="262" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第二轮比首轮多多少盒？ · 紫图 · 求差错</title>
+<rect x="698" y="249" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="267" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="778" cy="262" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="794" cy="262" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="277" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="295" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">02</text>
+<text x="112" y="295" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20半</text>
+<text x="210" y="295" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">290 − 250</text>
+<text x="303" y="295" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">40</text>
+<g><title>读图计算，绸缎比锦缎多多少份？ · 蓝图 · 求差错</title>
+<rect x="338" y="277" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="295" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">30</text>
+<circle cx="418" cy="290" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="290" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，绸缎比锦缎多多少份？ · 红图 · 求差错</title>
+<rect x="458" y="277" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="295" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">30</text>
+<circle cx="538" cy="290" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="554" cy="290" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，绸缎比锦缎多多少份？ · 绿图 · 求差错</title>
+<rect x="578" y="277" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="295" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">30</text>
+<circle cx="658" cy="290" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="290" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，绸缎比锦缎多多少份？ · 紫图 · 求差对</title>
+<rect x="698" y="277" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="295" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">40</text>
+<circle cx="778" cy="290" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="794" cy="290" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<text x="52" y="323" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">03</text>
+<text x="112" y="323" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10半</text>
+<text x="210" y="323" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">105 − 5</text>
+<text x="303" y="323" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">100</text>
+<g><title>读图计算，第三轮比首轮多多少盒？ · 蓝图 · 求差错</title>
+<rect x="338" y="305" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="323" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="418" cy="318" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="318" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第三轮比首轮多多少盒？ · 红图 · 求差错</title>
+<rect x="458" y="305" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="323" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="538" cy="318" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="318" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第三轮比首轮多多少盒？ · 绿图 · 求差错</title>
+<rect x="578" y="305" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="323" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="658" cy="318" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="318" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第三轮比首轮多多少盒？ · 紫图 · 求差错</title>
+<rect x="698" y="305" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="323" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="778" cy="318" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="318" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<rect x="24" y="333" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="351" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">04</text>
+<text x="112" y="351" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20半</text>
+<text x="210" y="351" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">250 − 190</text>
+<text x="303" y="351" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">60</text>
+<g><title>读图计算，七点比十三点多多少件？ · 蓝图 · 求差错</title>
+<rect x="338" y="333" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="351" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">40</text>
+<circle cx="418" cy="346" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="346" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十三点多多少件？ · 红图 · 求差错</title>
+<rect x="458" y="333" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="351" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">40</text>
+<circle cx="538" cy="346" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="346" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十三点多多少件？ · 绿图 · 求差错</title>
+<rect x="578" y="333" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="351" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">40</text>
+<circle cx="658" cy="346" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="346" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十三点多多少件？ · 紫图 · 求差错</title>
+<rect x="698" y="333" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="351" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">40</text>
+<circle cx="778" cy="346" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="346" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="379" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">05</text>
+<text x="112" y="379" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20整</text>
+<text x="210" y="379" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">260 − 180</text>
+<text x="303" y="379" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">80</text>
+<g><title>读图计算，腰包比登山包多多少个？ · 蓝图 · 求差错</title>
+<rect x="338" y="361" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="379" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="418" cy="374" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="374" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，腰包比登山包多多少个？ · 红图 · 求差错</title>
+<rect x="458" y="361" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="379" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="538" cy="374" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="554" cy="374" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，腰包比登山包多多少个？ · 绿图 · 求差错</title>
+<rect x="578" y="361" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="379" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="658" cy="374" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="374" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，腰包比登山包多多少个？ · 紫图 · 求差错</title>
+<rect x="698" y="361" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="379" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="778" cy="374" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="794" cy="374" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="389" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="407" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">06</text>
+<text x="112" y="407" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10整</text>
+<text x="210" y="407" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">80 − 10</text>
+<text x="303" y="407" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">70</text>
+<g><title>读图计算，云霞比群山多多少张？ · 蓝图 · 求差错</title>
+<rect x="338" y="389" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="407" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="418" cy="402" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="402" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，云霞比群山多多少张？ · 红图 · 求差错</title>
+<rect x="458" y="389" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="407" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="538" cy="402" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="402" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，云霞比群山多多少张？ · 绿图 · 求差对</title>
+<rect x="578" y="389" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="407" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">70</text>
+<circle cx="658" cy="402" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="402" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，云霞比群山多多少张？ · 紫图 · 求差错</title>
+<rect x="698" y="389" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="407" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="778" cy="402" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="402" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="435" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">07</text>
+<text x="112" y="435" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20半</text>
+<text x="210" y="435" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">290 − 190</text>
+<text x="303" y="435" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">100</text>
+<g><title>读图计算，登山包比挎包多多少个？ · 蓝图 · 求差错</title>
+<rect x="338" y="417" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="435" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="418" cy="430" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="430" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，登山包比挎包多多少个？ · 红图 · 求差错</title>
+<rect x="458" y="417" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="435" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="538" cy="430" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="554" cy="430" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，登山包比挎包多多少个？ · 绿图 · 求差错</title>
+<rect x="578" y="417" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="435" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="658" cy="430" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="430" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，登山包比挎包多多少个？ · 紫图 · 求差错</title>
+<rect x="698" y="417" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="435" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="778" cy="430" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="794" cy="430" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<rect x="24" y="445" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="463" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">08</text>
+<text x="112" y="463" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10半</text>
+<text x="210" y="463" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">145 − 85</text>
+<text x="303" y="463" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">60</text>
+<g><title>读图计算，竹林比云霞多多少张？ · 蓝图 · 求差对</title>
+<rect x="338" y="445" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="463" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">60</text>
+<circle cx="418" cy="458" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="458" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，竹林比云霞多多少张？ · 红图 · 求差对</title>
+<rect x="458" y="445" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="463" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">60</text>
+<circle cx="538" cy="458" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="458" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，竹林比云霞多多少张？ · 绿图 · 求差对</title>
+<rect x="578" y="445" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="463" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">60</text>
+<circle cx="658" cy="458" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="458" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，竹林比云霞多多少张？ · 紫图 · 求差对</title>
+<rect x="698" y="445" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="463" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">60</text>
+<circle cx="778" cy="458" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="458" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="491" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">09</text>
+<text x="112" y="491" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20整</text>
+<text x="210" y="491" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">280 − 160</text>
+<text x="303" y="491" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">120</text>
+<g><title>读图计算，云霞比古塔多多少张？ · 蓝图 · 求差对</title>
+<rect x="338" y="473" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="491" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">120</text>
+<circle cx="418" cy="486" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="486" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，云霞比古塔多多少张？ · 红图 · 求差对</title>
+<rect x="458" y="473" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="491" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">120</text>
+<circle cx="538" cy="486" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="554" cy="486" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，云霞比古塔多多少张？ · 绿图 · 求差对</title>
+<rect x="578" y="473" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="491" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">120</text>
+<circle cx="658" cy="486" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="486" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，云霞比古塔多多少张？ · 紫图 · 求差对</title>
+<rect x="698" y="473" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="491" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">120</text>
+<circle cx="778" cy="486" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="794" cy="486" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+</g>
+<rect x="24" y="501" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="519" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10</text>
+<text x="112" y="519" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10半</text>
+<text x="210" y="519" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">135 − 105</text>
+<text x="303" y="519" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">30</text>
+<g><title>读图计算，帆布包比书包多多少个？ · 蓝图 · 求差对</title>
+<rect x="338" y="501" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="519" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">30</text>
+<circle cx="418" cy="514" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="514" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，帆布包比书包多多少个？ · 红图 · 求差对</title>
+<rect x="458" y="501" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="519" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">30</text>
+<circle cx="538" cy="514" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="514" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，帆布包比书包多多少个？ · 绿图 · 求差对</title>
+<rect x="578" y="501" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="519" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">30</text>
+<circle cx="658" cy="514" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="514" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，帆布包比书包多多少个？ · 紫图 · 求差对</title>
+<rect x="698" y="501" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="519" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">30</text>
+<circle cx="778" cy="514" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="514" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="547" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">11</text>
+<text x="112" y="547" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20半</text>
+<text x="210" y="547" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">170 − 150</text>
+<text x="303" y="547" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">20</text>
+<g><title>读图计算，竹林比群山多多少张？ · 蓝图 · 求差对</title>
+<rect x="338" y="529" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="547" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">20</text>
+<circle cx="418" cy="542" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="542" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，竹林比群山多多少张？ · 红图 · 求差对</title>
+<rect x="458" y="529" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="547" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">20</text>
+<circle cx="538" cy="542" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="542" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，竹林比群山多多少张？ · 绿图 · 求差对</title>
+<rect x="578" y="529" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="547" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">20</text>
+<circle cx="658" cy="542" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="542" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，竹林比群山多多少张？ · 紫图 · 求差对</title>
+<rect x="698" y="529" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="547" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">20</text>
+<circle cx="778" cy="542" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="542" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="557" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="575" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">12</text>
+<text x="112" y="575" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20整</text>
+<text x="210" y="575" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">200 − 180</text>
+<text x="303" y="575" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">20</text>
+<g><title>读图计算，荷塘比石桥多多少人？ · 蓝图 · 求差对</title>
+<rect x="338" y="557" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="575" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">20</text>
+<circle cx="418" cy="570" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="570" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，荷塘比石桥多多少人？ · 红图 · 求差对</title>
+<rect x="458" y="557" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="575" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">20</text>
+<circle cx="538" cy="570" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="570" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，荷塘比石桥多多少人？ · 绿图 · 求差对</title>
+<rect x="578" y="557" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="575" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">20</text>
+<circle cx="658" cy="570" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="570" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，荷塘比石桥多多少人？ · 紫图 · 求差对</title>
+<rect x="698" y="557" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="575" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">20</text>
+<circle cx="778" cy="570" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="570" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="603" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">13</text>
+<text x="112" y="603" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10整</text>
+<text x="210" y="603" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">110 − 20</text>
+<text x="303" y="603" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">90</text>
+<g><title>读图计算，第三轮比第四轮多多少盒？ · 蓝图 · 求差对</title>
+<rect x="338" y="585" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="603" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">90</text>
+<circle cx="418" cy="598" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="598" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第三轮比第四轮多多少盒？ · 红图 · 求差对</title>
+<rect x="458" y="585" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="603" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">90</text>
+<circle cx="538" cy="598" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="598" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第三轮比第四轮多多少盒？ · 绿图 · 求差对</title>
+<rect x="578" y="585" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="603" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">90</text>
+<circle cx="658" cy="598" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="598" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第三轮比第四轮多多少盒？ · 紫图 · 求差对</title>
+<rect x="698" y="585" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="603" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">90</text>
+<circle cx="778" cy="598" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="598" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="613" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="631" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">14</text>
+<text x="112" y="631" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20整</text>
+<text x="210" y="631" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">240 − 200</text>
+<text x="303" y="631" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">40</text>
+<g><title>读图计算，七点比十五点多多少件？ · 蓝图 · 求差错</title>
+<rect x="338" y="613" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="631" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">20</text>
+<circle cx="418" cy="626" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="626" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十五点多多少件？ · 红图 · 求差错</title>
+<rect x="458" y="613" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="631" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">20</text>
+<circle cx="538" cy="626" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="626" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十五点多多少件？ · 绿图 · 求差错</title>
+<rect x="578" y="613" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="631" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">20</text>
+<circle cx="658" cy="626" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="626" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十五点多多少件？ · 紫图 · 求差错</title>
+<rect x="698" y="613" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="631" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">20</text>
+<circle cx="778" cy="626" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="626" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="659" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">15</text>
+<text x="112" y="659" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10半</text>
+<text x="210" y="659" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">125 − 5</text>
+<text x="303" y="659" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">120</text>
+<g><title>读图计算，绒布比棉布多多少份？ · 蓝图 · 求差错</title>
+<rect x="338" y="641" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="659" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">110</text>
+<circle cx="418" cy="654" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="654" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，绒布比棉布多多少份？ · 红图 · 求差错</title>
+<rect x="458" y="641" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="659" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">110</text>
+<circle cx="538" cy="654" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="654" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，绒布比棉布多多少份？ · 绿图 · 求差错</title>
+<rect x="578" y="641" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="659" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">110</text>
+<circle cx="658" cy="654" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="654" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，绒布比棉布多多少份？ · 紫图 · 求差错</title>
+<rect x="698" y="641" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="659" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">110</text>
+<circle cx="778" cy="654" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="654" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="669" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="687" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">16</text>
+<text x="112" y="687" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10整</text>
+<text x="210" y="687" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">120 − 10</text>
+<text x="303" y="687" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">110</text>
+<g><title>读图计算，帆布包比挎包多多少个？ · 蓝图 · 求差对</title>
+<rect x="338" y="669" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="687" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">110</text>
+<circle cx="418" cy="682" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="682" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，帆布包比挎包多多少个？ · 红图 · 求差对</title>
+<rect x="458" y="669" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="687" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">110</text>
+<circle cx="538" cy="682" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="682" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，帆布包比挎包多多少个？ · 绿图 · 求差对</title>
+<rect x="578" y="669" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="687" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">110</text>
+<circle cx="658" cy="682" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="682" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，帆布包比挎包多多少个？ · 紫图 · 求差对</title>
+<rect x="698" y="669" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="687" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">110</text>
+<circle cx="778" cy="682" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="682" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="715" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">17</text>
+<text x="112" y="715" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10半</text>
+<text x="210" y="715" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">115 − 75</text>
+<text x="303" y="715" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">40</text>
+<g><title>读图计算，花港比水街多多少人？ · 蓝图 · 求差对</title>
+<rect x="338" y="697" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="715" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">40</text>
+<circle cx="418" cy="710" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="710" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，花港比水街多多少人？ · 红图 · 求差对</title>
+<rect x="458" y="697" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="715" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">40</text>
+<circle cx="538" cy="710" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="710" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，花港比水街多多少人？ · 绿图 · 求差对</title>
+<rect x="578" y="697" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="715" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">40</text>
+<circle cx="658" cy="710" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="710" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，花港比水街多多少人？ · 紫图 · 求差对</title>
+<rect x="698" y="697" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="715" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">40</text>
+<circle cx="778" cy="710" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="710" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="725" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="743" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">18</text>
+<text x="112" y="743" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10整</text>
+<text x="210" y="743" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">130 − 10</text>
+<text x="303" y="743" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">120</text>
+<g><title>读图计算，十五点比九点多多少件？ · 蓝图 · 求差错</title>
+<rect x="338" y="725" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="743" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">110</text>
+<circle cx="418" cy="738" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="738" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，十五点比九点多多少件？ · 红图 · 求差错</title>
+<rect x="458" y="725" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="743" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">110</text>
+<circle cx="538" cy="738" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="738" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，十五点比九点多多少件？ · 绿图 · 求差错</title>
+<rect x="578" y="725" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="743" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">110</text>
+<circle cx="658" cy="738" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="738" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，十五点比九点多多少件？ · 紫图 · 求差错</title>
+<rect x="698" y="725" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="743" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">110</text>
+<circle cx="778" cy="738" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="738" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="771" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">19</text>
+<text x="112" y="771" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10半</text>
+<text x="210" y="771" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">115 − 25</text>
+<text x="303" y="771" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">90</text>
+<g><title>读图计算，七点比十一点多多少件？ · 蓝图 · 求差对</title>
+<rect x="338" y="753" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="771" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">90</text>
+<circle cx="418" cy="766" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="766" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十一点多多少件？ · 红图 · 求差对</title>
+<rect x="458" y="753" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="771" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">90</text>
+<circle cx="538" cy="766" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="766" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十一点多多少件？ · 绿图 · 求差对</title>
+<rect x="578" y="753" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="771" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">90</text>
+<circle cx="658" cy="766" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="766" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，七点比十一点多多少件？ · 紫图 · 求差对</title>
+<rect x="698" y="753" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="771" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">90</text>
+<circle cx="778" cy="766" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="766" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="781" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="799" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20</text>
+<text x="112" y="799" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20半</text>
+<text x="210" y="799" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">290 − 210</text>
+<text x="303" y="799" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">80</text>
+<g><title>读图计算，水街比石桥多多少人？ · 蓝图 · 求差错</title>
+<rect x="338" y="781" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="799" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="418" cy="794" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="794" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，水街比石桥多多少人？ · 红图 · 求差错</title>
+<rect x="458" y="781" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="799" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">40</text>
+<circle cx="538" cy="794" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="794" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，水街比石桥多多少人？ · 绿图 · 求差错</title>
+<rect x="578" y="781" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="799" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="658" cy="794" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="794" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，水街比石桥多多少人？ · 紫图 · 求差错</title>
+<rect x="698" y="781" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="799" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">60</text>
+<circle cx="778" cy="794" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="794" cy="794" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="827" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">21</text>
+<text x="112" y="827" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10整</text>
+<text x="210" y="827" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">110 − 10</text>
+<text x="303" y="827" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">100</text>
+<g><title>读图计算，亚麻比棉布多多少份？ · 蓝图 · 求差错</title>
+<rect x="338" y="809" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="827" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="418" cy="822" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="822" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，亚麻比棉布多多少份？ · 红图 · 求差错</title>
+<rect x="458" y="809" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="827" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="538" cy="822" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="822" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，亚麻比棉布多多少份？ · 绿图 · 求差错</title>
+<rect x="578" y="809" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="827" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="658" cy="822" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="822" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，亚麻比棉布多多少份？ · 紫图 · 求差错</title>
+<rect x="698" y="809" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="827" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">90</text>
+<circle cx="778" cy="822" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="822" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="837" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="855" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">22</text>
+<text x="112" y="855" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20整</text>
+<text x="210" y="855" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">280 − 60</text>
+<text x="303" y="855" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">220</text>
+<g><title>读图计算，棉布比亚麻多多少份？ · 蓝图 · 求差错</title>
+<rect x="338" y="837" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="855" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">200</text>
+<circle cx="418" cy="850" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="434" cy="850" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，棉布比亚麻多多少份？ · 红图 · 求差错</title>
+<rect x="458" y="837" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="855" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">200</text>
+<circle cx="538" cy="850" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="554" cy="850" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，棉布比亚麻多多少份？ · 绿图 · 求差错</title>
+<rect x="578" y="837" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="855" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">200</text>
+<circle cx="658" cy="850" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="674" cy="850" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，棉布比亚麻多多少份？ · 紫图 · 求差错</title>
+<rect x="698" y="837" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="855" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">200</text>
+<circle cx="778" cy="850" r="4" fill="#FFFFFF" stroke="#49637A" stroke-width="1.5"/>
+<circle cx="794" cy="850" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<text x="52" y="883" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">23</text>
+<text x="112" y="883" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">20半</text>
+<text x="210" y="883" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">190 − 70</text>
+<text x="303" y="883" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">120</text>
+<g><title>读图计算，第五轮比第二轮多多少盒？ · 蓝图 · 求差对</title>
+<rect x="338" y="865" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="381" y="883" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">120</text>
+<circle cx="418" cy="878" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="878" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第五轮比第二轮多多少盒？ · 红图 · 求差对</title>
+<rect x="458" y="865" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="501" y="883" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">120</text>
+<circle cx="538" cy="878" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="878" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第五轮比第二轮多多少盒？ · 绿图 · 求差对</title>
+<rect x="578" y="865" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="621" y="883" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">120</text>
+<circle cx="658" cy="878" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="878" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，第五轮比第二轮多多少盒？ · 紫图 · 求差对</title>
+<rect x="698" y="865" width="116" height="26" rx="3" fill="#DEF3EA"/>
+<text x="741" y="883" font-size="16" fill="#006353" text-anchor="middle" font-weight="700">120</text>
+<circle cx="778" cy="878" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="878" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="893" width="310" height="26" rx="0" fill="#F2F6FA"/>
+<text x="52" y="911" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">24</text>
+<text x="112" y="911" font-size="14" fill="#49637A" text-anchor="middle" font-weight="400">10整</text>
+<text x="210" y="911" font-size="15" fill="#142F44" text-anchor="middle" font-weight="400">110 − 80</text>
+<text x="303" y="911" font-size="16" fill="#142F44" text-anchor="middle" font-weight="700">30</text>
+<g><title>读图计算，花港比石桥多多少人？ · 蓝图 · 求差错</title>
+<rect x="338" y="893" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="381" y="911" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">20</text>
+<circle cx="418" cy="906" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="434" cy="906" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，花港比石桥多多少人？ · 红图 · 求差错</title>
+<rect x="458" y="893" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="501" y="911" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">20</text>
+<circle cx="538" cy="906" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="554" cy="906" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，花港比石桥多多少人？ · 绿图 · 求差错</title>
+<rect x="578" y="893" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="621" y="911" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">20</text>
+<circle cx="658" cy="906" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="674" cy="906" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<g><title>读图计算，花港比石桥多多少人？ · 紫图 · 求差错</title>
+<rect x="698" y="893" width="116" height="26" rx="3" fill="#FDEDE5"/>
+<text x="741" y="911" font-size="16" fill="#9B3720" text-anchor="middle" font-weight="400">20</text>
+<circle cx="778" cy="906" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+<circle cx="794" cy="906" r="4" fill="#006353" stroke="#006353" stroke-width="1.5"/>
+</g>
+<rect x="24" y="934" width="792" height="94" rx="5" fill="#EAF0F6"/>
+<text x="38" y="956" font-size="15" fill="#142F44" text-anchor="start" font-weight="700">直接求差正确</text>
+<text x="396" y="956" font-size="15" fill="#184F79" text-anchor="middle" font-weight="700">10 / 24</text>
+<text x="516" y="956" font-size="15" fill="#913D26" text-anchor="middle" font-weight="700">10 / 24</text>
+<text x="636" y="956" font-size="15" fill="#206855" text-anchor="middle" font-weight="700">11 / 24</text>
+<text x="756" y="956" font-size="15" fill="#71428D" text-anchor="middle" font-weight="700">11 / 24</text>
+<text x="38" y="986" font-size="15" fill="#142F44" text-anchor="start" font-weight="700">两个端点都读对</text>
+<text x="396" y="986" font-size="15" fill="#184F79" text-anchor="middle" font-weight="700">14 / 24</text>
+<text x="516" y="986" font-size="15" fill="#913D26" text-anchor="middle" font-weight="700">18 / 24</text>
+<text x="636" y="986" font-size="15" fill="#206855" text-anchor="middle" font-weight="700">14 / 24</text>
+<text x="756" y="986" font-size="15" fill="#71428D" text-anchor="middle" font-weight="700">16 / 24</text>
+<text x="38" y="1016" font-size="15" fill="#142F44" text-anchor="start" font-weight="700">两端读对但求差错</text>
+<text x="396" y="1016" font-size="15" fill="#184F79" text-anchor="middle" font-weight="700">7 / 24</text>
+<text x="516" y="1016" font-size="15" fill="#913D26" text-anchor="middle" font-weight="700">9 / 24</text>
+<text x="636" y="1016" font-size="15" fill="#206855" text-anchor="middle" font-weight="700">5 / 24</text>
+<text x="756" y="1016" font-size="15" fill="#71428D" text-anchor="middle" font-weight="700">7 / 24</text>
+<text x="24" y="1059" font-size="15" fill="#49637A" text-anchor="start" font-weight="400">每张图分三次独立提问。端点读数只用于分析，求差按直接回答的整数和单位计分。</text>
+</g></svg>
