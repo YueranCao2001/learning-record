@@ -1,0 +1,421 @@
+{
+ "scope": "Offline replay only. No service or network measurement, selection or release.",
+ "protocol": "Match exact question and image ID plus SHA-256. Subtract in prompt order. Require two integer JSON answers and both requested units. Raw excludes fences and numeric strings. Formatted uses format_chart_output first.",
+ "scoring": "Reference answers and direct scores enter after dispatch only. All 96 requests per panel count, including refusals. Strict means exact signed value and unit.",
+ "cost": "Per arm. Uncached reads count each reference to a stored generation. Unique reads count distinct requests reused on the same image. Token sums are from local logs.",
+ "script": "733a82825d969381695ab43afccdb2de33046c1e97ee4c89af876602f35fa619",
+ "reference": "bf4f401d1fbe70e63a142ce034b0ab0dd0d32c62f00d3b7af20e7dae53be4354",
+ "previous": {
+  "scores/dev.json": "01e35f810f0310125bf32f7f0a968ecbf2e9e779c6890ba434672233d258b345",
+  "scores/contrast.json": "6f7b791d7b2d91ef24c12f3a45b1d31a94a15def44a2d7fe6a782103d089594d",
+  "scores/contrast.jsonl": "9c6981fe78641fc78cc47da562aa49d8f6c056408301c974f5269b60cc7820eb"
+ },
+ "adapters": {
+  "base": null,
+  "parent": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "e7c17b6db2cc4490049361d76f6514bb122c2825c6e33d436a91fdfaf1fc94b4"
+  },
+  "plain": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "5fc27d8c6367843eecd593e03293c702e78cd0d67acc1f69bee85998d12cb97b"
+  },
+  "margin": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "3202dd5dd3edda51d3944114f96d285bf40e9421e06c23b0866a39a9330f3645"
+  }
+ },
+ "dependencies": {
+  "build_shift_v31.py": "2905a59b7871244ea2942fb88154d5c8354eac995b2db5651bbc8a9ce02d1138",
+  "score_prompt_v10.py": "2c94203d421802b5c32be1cde961f6fc2ea186a6310af392623f344920f601a6",
+  "score_transfer_v6.py": "47082242cfc87fe8821871882de4cf0c2265658f7414f7b5044b83be31efdae7",
+  "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+  "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e"
+ },
+ "panels": {
+  "v30": {
+   "manifest": "4feac553b66b6263efda43b19dc9bab19b82c3f9d12ef1fe06f239898f9644ea",
+   "runs": {
+    "base": {
+     "receipt": "0ceaa46a3a35268b50622a3d3fd339c3bb7da23f5f41b9669d44f7eb400e61e9",
+     "predictions": "ae33ab633fffd7d3fb8367cebe7363d25c10f8dbfa3c7c6f718417aa7bb20498",
+     "n": 192
+    },
+    "parent": {
+     "receipt": "7260dae208916fa67d7947016108a3fc59e1cb8b459be62cbf3f4eddbe7699eb",
+     "predictions": "d6ada07388a9ac49469fdf4429bd45869499bee61f6458cd25ea537fa0b9c99d",
+     "n": 192
+    },
+    "plain": {
+     "receipt": "9927092a0e0374af4b92a29437994891b2bf5ac178d11cd2de39397f246bf996",
+     "predictions": "2cd0ee51030a25aa96e5eed1384de40380902f7fc4cffa809c0c78bdac2e9722",
+     "n": 192
+    },
+    "margin": {
+     "receipt": "60a99b6e69f907bb6aca81f7f04cab39949d8c27061281b494eb03fcf25d13b9",
+     "predictions": "ee8b2f8822ecc496243bdc60d413ce4008da51c6cb73e0aea2ee7444480456e0",
+     "n": 192
+    }
+   },
+   "images": 32,
+   "arms": {
+    "base": {
+     "cost": {
+      "direct": {
+       "calls": 96,
+       "input_tokens": 43668,
+       "generated_tokens": 2095
+      },
+      "uncached_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3744
+      },
+      "unique_reads": {
+       "calls": 96,
+       "input_tokens": 43476,
+       "generated_tokens": 1872
+      }
+     },
+     "matched": 96,
+     "raw": {
+      "n": 96,
+      "direct": 0,
+      "direct_rate": 0.0,
+      "correct": 0,
+      "strict_rate": 0.0,
+      "refused": 96,
+      "reasons": {
+       "invalid_output": 96
+      },
+      "gained": 0,
+      "lost": 0
+     },
+     "formatted": {
+      "n": 96,
+      "direct": 20,
+      "direct_rate": 0.20833333333333334,
+      "correct": 54,
+      "strict_rate": 0.5625,
+      "refused": 0,
+      "reasons": {},
+      "gained": 35,
+      "lost": 1
+     },
+     "format_effect": {
+      "newly_accepted": 96,
+      "gained": 54,
+      "lost": 0
+     }
+    },
+    "parent": {
+     "cost": {
+      "direct": {
+       "calls": 96,
+       "input_tokens": 43668,
+       "generated_tokens": 1700
+      },
+      "uncached_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3648
+      },
+      "unique_reads": {
+       "calls": 96,
+       "input_tokens": 43476,
+       "generated_tokens": 1824
+      }
+     },
+     "matched": 96,
+     "raw": {
+      "n": 96,
+      "direct": 19,
+      "direct_rate": 0.19791666666666666,
+      "correct": 54,
+      "strict_rate": 0.5625,
+      "refused": 0,
+      "reasons": {},
+      "gained": 37,
+      "lost": 2
+     },
+     "formatted": {
+      "n": 96,
+      "direct": 19,
+      "direct_rate": 0.19791666666666666,
+      "correct": 54,
+      "strict_rate": 0.5625,
+      "refused": 0,
+      "reasons": {},
+      "gained": 37,
+      "lost": 2
+     },
+     "format_effect": {
+      "newly_accepted": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "plain": {
+     "cost": {
+      "direct": {
+       "calls": 96,
+       "input_tokens": 43668,
+       "generated_tokens": 1701
+      },
+      "uncached_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3648
+      },
+      "unique_reads": {
+       "calls": 96,
+       "input_tokens": 43476,
+       "generated_tokens": 1824
+      }
+     },
+     "matched": 96,
+     "raw": {
+      "n": 96,
+      "direct": 16,
+      "direct_rate": 0.16666666666666666,
+      "correct": 54,
+      "strict_rate": 0.5625,
+      "refused": 0,
+      "reasons": {},
+      "gained": 40,
+      "lost": 2
+     },
+     "formatted": {
+      "n": 96,
+      "direct": 16,
+      "direct_rate": 0.16666666666666666,
+      "correct": 54,
+      "strict_rate": 0.5625,
+      "refused": 0,
+      "reasons": {},
+      "gained": 40,
+      "lost": 2
+     },
+     "format_effect": {
+      "newly_accepted": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "margin": {
+     "cost": {
+      "direct": {
+       "calls": 96,
+       "input_tokens": 43668,
+       "generated_tokens": 1700
+      },
+      "uncached_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3648
+      },
+      "unique_reads": {
+       "calls": 96,
+       "input_tokens": 43476,
+       "generated_tokens": 1824
+      }
+     },
+     "matched": 96,
+     "raw": {
+      "n": 96,
+      "direct": 18,
+      "direct_rate": 0.1875,
+      "correct": 54,
+      "strict_rate": 0.5625,
+      "refused": 0,
+      "reasons": {},
+      "gained": 38,
+      "lost": 2
+     },
+     "formatted": {
+      "n": 96,
+      "direct": 18,
+      "direct_rate": 0.1875,
+      "correct": 54,
+      "strict_rate": 0.5625,
+      "refused": 0,
+      "reasons": {},
+      "gained": 38,
+      "lost": 2
+     },
+     "format_effect": {
+      "newly_accepted": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    }
+   }
+  },
+  "v31": {
+   "manifest": "de96d7819586119a18d179fc86f7b4351bdcccc498cdfadbc7b22b5c23c61e5a",
+   "runs": {
+    "base": {
+     "receipt": "6a187a2e8d0d4e9d93b1ef045901d0f329703f7456239d54900b870123023992",
+     "predictions": "7031ba01d3c740597bd4ec6496a7ba9b33c286063e39a6bd58bfe5d38a6ad46a",
+     "n": 288
+    },
+    "parent": {
+     "receipt": "49dcd7cfe258562789b515e570eb9700d0636ea030759dd58b0f20c7fa0390a6",
+     "predictions": "7c5066bad293615f9ef54cbcded0906e70f5234948444d2c06f7fc0e7dc1a58a",
+     "n": 288
+    },
+    "margin": {
+     "receipt": "16a4b5dfa323f91c7874771279f052583bb6d2965d93b2cd6b1c2bed3d22c7ab",
+     "predictions": "fa4db8790442e894fe2ed22534c7177107a670d6fd565d35a7d9465dd55ada9e",
+     "n": 288
+    }
+   },
+   "images": 96,
+   "arms": {
+    "base": {
+     "cost": {
+      "direct": {
+       "calls": 96,
+       "input_tokens": 43680,
+       "generated_tokens": 2115
+      },
+      "uncached_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3868
+      },
+      "unique_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3868
+      }
+     },
+     "matched": 96,
+     "raw": {
+      "n": 96,
+      "direct": 0,
+      "direct_rate": 0.0,
+      "correct": 0,
+      "strict_rate": 0.0,
+      "refused": 96,
+      "reasons": {
+       "invalid_output": 96
+      },
+      "gained": 0,
+      "lost": 0
+     },
+     "formatted": {
+      "n": 96,
+      "direct": 25,
+      "direct_rate": 0.2604166666666667,
+      "correct": 53,
+      "strict_rate": 0.5520833333333334,
+      "refused": 0,
+      "reasons": {},
+      "gained": 28,
+      "lost": 0
+     },
+     "format_effect": {
+      "newly_accepted": 96,
+      "gained": 53,
+      "lost": 0
+     }
+    },
+    "parent": {
+     "cost": {
+      "direct": {
+       "calls": 96,
+       "input_tokens": 43680,
+       "generated_tokens": 1718
+      },
+      "uncached_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3624
+      },
+      "unique_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3624
+      }
+     },
+     "matched": 96,
+     "raw": {
+      "n": 96,
+      "direct": 27,
+      "direct_rate": 0.28125,
+      "correct": 52,
+      "strict_rate": 0.5416666666666666,
+      "refused": 0,
+      "reasons": {},
+      "gained": 27,
+      "lost": 2
+     },
+     "formatted": {
+      "n": 96,
+      "direct": 27,
+      "direct_rate": 0.28125,
+      "correct": 52,
+      "strict_rate": 0.5416666666666666,
+      "refused": 0,
+      "reasons": {},
+      "gained": 27,
+      "lost": 2
+     },
+     "format_effect": {
+      "newly_accepted": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    },
+    "margin": {
+     "cost": {
+      "direct": {
+       "calls": 96,
+       "input_tokens": 43680,
+       "generated_tokens": 1716
+      },
+      "uncached_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3624
+      },
+      "unique_reads": {
+       "calls": 192,
+       "input_tokens": 86952,
+       "generated_tokens": 3624
+      }
+     },
+     "matched": 96,
+     "raw": {
+      "n": 96,
+      "direct": 25,
+      "direct_rate": 0.2604166666666667,
+      "correct": 52,
+      "strict_rate": 0.5416666666666666,
+      "refused": 0,
+      "reasons": {},
+      "gained": 29,
+      "lost": 2
+     },
+     "formatted": {
+      "n": 96,
+      "direct": 25,
+      "direct_rate": 0.2604166666666667,
+      "correct": 52,
+      "strict_rate": 0.5416666666666666,
+      "refused": 0,
+      "reasons": {},
+      "gained": 29,
+      "lost": 2
+     },
+     "format_effect": {
+      "newly_accepted": 0,
+      "gained": 0,
+      "lost": 0
+     }
+    }
+   }
+  }
+ }
+}
