@@ -1,0 +1,338 @@
+{
+ "scope": "Auxiliary prompt then local subtraction, retrospective diagnostic only. Abstentions are errors. No fallback or changes to official direct responses.",
+ "cost": "Generated tokens per request. Two reads are charged without caching.",
+ "source": "c65845b60df5c565ecb6c2024c5cde6bf8084fc1a846158576033ca0b37aae23",
+ "requests": "4cfe5b0ddd1ef125b4b722d2571f43e78dc15269f41f7a7d1a0a78b8128e8967",
+ "program": "21b808ce06e17cfd246b58d684233322b66aa9cf2dbeb3dd7dc2fc7d39caf22c",
+ "runner": "bcf9cd94aaa5df60ee1cb51a099717613eddc7b39f58923ce912d4b575748c5c",
+ "match": "82feaf4dd0c35e682c097465dc957470b27321c604edf025cb160e768840cb88",
+ "runs": {
+  "plain": {
+   "receipt": "e3347bceae66d8a655e68fad11dc6e8828617c54029e0650871d13ead985bc13",
+   "predictions": "8cb1e769c2c4937b58f9cebb65cefc09ceed9589c414ace79caae608779e1bfe",
+   "n": 96
+  },
+  "equation": {
+   "receipt": "35ff2626c44ee65d3450a914f18d529d7e6f8d9663588182dac0d42323c8df2a",
+   "predictions": "50ced44eb64859c37a887fa1cc0cd89ccccdfd61be5d967067584eae007342f4",
+   "n": 96
+  }
+ },
+ "groups": {
+  "axis": {
+   "plain": {
+    "n": 48,
+    "emitted": 18,
+    "both": 0,
+    "consistent": 18,
+    "correct": 0,
+    "coincidence": 0,
+    "direct": 2,
+    "twice": 6,
+    "read_both": 0,
+    "vs_direct": {
+     "kept": 0,
+     "gained": [],
+     "lost": [
+      "triangle-v33-05-a-hl",
+      "triangle-v33-11-a-ml"
+     ],
+     "net": -2
+    },
+    "vs_two": {
+     "kept": 0,
+     "gained": [],
+     "lost": [
+      "triangle-v33-02-a-hm",
+      "triangle-v33-05-a-ml",
+      "triangle-v33-06-a-hl",
+      "triangle-v33-10-a-hl",
+      "triangle-v33-14-a-hm",
+      "triangle-v33-16-a-hm"
+     ],
+     "net": -6
+    },
+    "generated": {
+     "direct": 847,
+     "single": 531,
+     "two": 1818
+    },
+    "reliable": []
+   },
+   "equation": {
+    "n": 48,
+    "emitted": 36,
+    "both": 0,
+    "consistent": 36,
+    "correct": 2,
+    "coincidence": 2,
+    "direct": 3,
+    "twice": 6,
+    "read_both": 0,
+    "vs_direct": {
+     "kept": 1,
+     "gained": [
+      "triangle-v33-08-a-hm"
+     ],
+     "lost": [
+      "triangle-v33-02-a-hm",
+      "triangle-v33-11-a-ml"
+     ],
+     "net": -1
+    },
+    "vs_two": {
+     "kept": 0,
+     "gained": [
+      "triangle-v33-05-a-hl",
+      "triangle-v33-08-a-hm"
+     ],
+     "lost": [
+      "triangle-v33-02-a-hm",
+      "triangle-v33-05-a-ml",
+      "triangle-v33-06-a-hl",
+      "triangle-v33-10-a-hl",
+      "triangle-v33-14-a-hm",
+      "triangle-v33-16-a-hm"
+     ],
+     "net": -4
+    },
+    "generated": {
+     "direct": 846,
+     "single": 500,
+     "two": 1818
+    },
+    "reliable": []
+   },
+   "new_vs_control": {
+    "kept": 0,
+    "gained": [
+     "triangle-v33-05-a-hl",
+     "triangle-v33-08-a-hm"
+    ],
+    "lost": [],
+    "net": 2
+   }
+  },
+  "labels": {
+   "plain": {
+    "n": 48,
+    "emitted": 0,
+    "both": 0,
+    "consistent": 0,
+    "correct": 0,
+    "coincidence": 0,
+    "direct": 17,
+    "twice": 48,
+    "read_both": 48,
+    "vs_direct": {
+     "kept": 0,
+     "gained": [],
+     "lost": [
+      "triangle-v33-01-b-hl",
+      "triangle-v33-01-b-ml",
+      "triangle-v33-02-b-hl",
+      "triangle-v33-03-b-hl",
+      "triangle-v33-04-b-hm",
+      "triangle-v33-06-b-ml",
+      "triangle-v33-07-b-hl",
+      "triangle-v33-08-b-hl",
+      "triangle-v33-09-b-ml",
+      "triangle-v33-10-b-hm",
+      "triangle-v33-10-b-ml",
+      "triangle-v33-12-b-ml",
+      "triangle-v33-13-b-hl",
+      "triangle-v33-13-b-hm",
+      "triangle-v33-14-b-hm",
+      "triangle-v33-16-b-hl",
+      "triangle-v33-16-b-hm"
+     ],
+     "net": -17
+    },
+    "vs_two": {
+     "kept": 0,
+     "gained": [],
+     "lost": [
+      "triangle-v33-01-b-hl",
+      "triangle-v33-01-b-hm",
+      "triangle-v33-01-b-ml",
+      "triangle-v33-02-b-hl",
+      "triangle-v33-02-b-hm",
+      "triangle-v33-02-b-ml",
+      "triangle-v33-03-b-hl",
+      "triangle-v33-03-b-hm",
+      "triangle-v33-03-b-ml",
+      "triangle-v33-04-b-hl",
+      "triangle-v33-04-b-hm",
+      "triangle-v33-04-b-ml",
+      "triangle-v33-05-b-hl",
+      "triangle-v33-05-b-hm",
+      "triangle-v33-05-b-ml",
+      "triangle-v33-06-b-hl",
+      "triangle-v33-06-b-hm",
+      "triangle-v33-06-b-ml",
+      "triangle-v33-07-b-hl",
+      "triangle-v33-07-b-hm",
+      "triangle-v33-07-b-ml",
+      "triangle-v33-08-b-hl",
+      "triangle-v33-08-b-hm",
+      "triangle-v33-08-b-ml",
+      "triangle-v33-09-b-hl",
+      "triangle-v33-09-b-hm",
+      "triangle-v33-09-b-ml",
+      "triangle-v33-10-b-hl",
+      "triangle-v33-10-b-hm",
+      "triangle-v33-10-b-ml",
+      "triangle-v33-11-b-hl",
+      "triangle-v33-11-b-hm",
+      "triangle-v33-11-b-ml",
+      "triangle-v33-12-b-hl",
+      "triangle-v33-12-b-hm",
+      "triangle-v33-12-b-ml",
+      "triangle-v33-13-b-hl",
+      "triangle-v33-13-b-hm",
+      "triangle-v33-13-b-ml",
+      "triangle-v33-14-b-hl",
+      "triangle-v33-14-b-hm",
+      "triangle-v33-14-b-ml",
+      "triangle-v33-15-b-hl",
+      "triangle-v33-15-b-hm",
+      "triangle-v33-15-b-ml",
+      "triangle-v33-16-b-hl",
+      "triangle-v33-16-b-hm",
+      "triangle-v33-16-b-ml"
+     ],
+     "net": -48
+    },
+    "generated": {
+     "direct": 847,
+     "single": 595,
+     "two": 1818
+    },
+    "reliable": []
+   },
+   "equation": {
+    "n": 48,
+    "emitted": 46,
+    "both": 41,
+    "consistent": 46,
+    "correct": 41,
+    "coincidence": 0,
+    "direct": 19,
+    "twice": 48,
+    "read_both": 48,
+    "vs_direct": {
+     "kept": 17,
+     "gained": [
+      "triangle-v33-02-b-hm",
+      "triangle-v33-02-b-ml",
+      "triangle-v33-03-b-hm",
+      "triangle-v33-04-b-hl",
+      "triangle-v33-04-b-ml",
+      "triangle-v33-05-b-hl",
+      "triangle-v33-05-b-hm",
+      "triangle-v33-05-b-ml",
+      "triangle-v33-06-b-hl",
+      "triangle-v33-06-b-hm",
+      "triangle-v33-07-b-ml",
+      "triangle-v33-08-b-hm",
+      "triangle-v33-08-b-ml",
+      "triangle-v33-09-b-hl",
+      "triangle-v33-09-b-hm",
+      "triangle-v33-11-b-hl",
+      "triangle-v33-11-b-hm",
+      "triangle-v33-11-b-ml",
+      "triangle-v33-12-b-hl",
+      "triangle-v33-14-b-hl",
+      "triangle-v33-14-b-ml",
+      "triangle-v33-15-b-hl",
+      "triangle-v33-15-b-hm",
+      "triangle-v33-16-b-ml"
+     ],
+     "lost": [
+      "triangle-v33-07-b-hm",
+      "triangle-v33-10-b-ml"
+     ],
+     "net": 22
+    },
+    "vs_two": {
+     "kept": 41,
+     "gained": [],
+     "lost": [
+      "triangle-v33-01-b-hm",
+      "triangle-v33-03-b-ml",
+      "triangle-v33-07-b-hm",
+      "triangle-v33-10-b-ml",
+      "triangle-v33-12-b-hm",
+      "triangle-v33-13-b-ml",
+      "triangle-v33-15-b-ml"
+     ],
+     "net": -7
+    },
+    "generated": {
+     "direct": 849,
+     "single": 503,
+     "two": 1818
+    },
+    "reliable": [
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     14,
+     16
+    ]
+   },
+   "new_vs_control": {
+    "kept": 0,
+    "gained": [
+     "triangle-v33-01-b-hl",
+     "triangle-v33-01-b-ml",
+     "triangle-v33-02-b-hl",
+     "triangle-v33-02-b-hm",
+     "triangle-v33-02-b-ml",
+     "triangle-v33-03-b-hl",
+     "triangle-v33-03-b-hm",
+     "triangle-v33-04-b-hl",
+     "triangle-v33-04-b-hm",
+     "triangle-v33-04-b-ml",
+     "triangle-v33-05-b-hl",
+     "triangle-v33-05-b-hm",
+     "triangle-v33-05-b-ml",
+     "triangle-v33-06-b-hl",
+     "triangle-v33-06-b-hm",
+     "triangle-v33-06-b-ml",
+     "triangle-v33-07-b-hl",
+     "triangle-v33-07-b-ml",
+     "triangle-v33-08-b-hl",
+     "triangle-v33-08-b-hm",
+     "triangle-v33-08-b-ml",
+     "triangle-v33-09-b-hl",
+     "triangle-v33-09-b-hm",
+     "triangle-v33-09-b-ml",
+     "triangle-v33-10-b-hl",
+     "triangle-v33-10-b-hm",
+     "triangle-v33-11-b-hl",
+     "triangle-v33-11-b-hm",
+     "triangle-v33-11-b-ml",
+     "triangle-v33-12-b-hl",
+     "triangle-v33-12-b-ml",
+     "triangle-v33-13-b-hl",
+     "triangle-v33-13-b-hm",
+     "triangle-v33-14-b-hl",
+     "triangle-v33-14-b-hm",
+     "triangle-v33-14-b-ml",
+     "triangle-v33-15-b-hl",
+     "triangle-v33-15-b-hm",
+     "triangle-v33-16-b-hl",
+     "triangle-v33-16-b-hm",
+     "triangle-v33-16-b-ml"
+    ],
+    "lost": [],
+    "net": 41
+   }
+  }
+ }
+}
