@@ -1,0 +1,2910 @@
+{
+ "scope": "Post-transfer diagnosis only. Parent and plain cannot replace margin, prompt a retry, alter the primary decision, or authorize further evaluation.",
+ "definitions": "Strict formatted integer and unit. A cluster is one series across both views. Improved, tied and worse use net correct counts. Mixed means both gains and losses. Observer groups use the two independent responses on the same chart and target pair. Recovery counts only answers originally correct for base.",
+ "script": "b3fc0da7af72cf953d5121d5ded5f177ce98d422c8613b2bf83a4066dee1861a",
+ "transfer": "79c72867cb9dadcefeb03370576d71398e8159142279f65bea66f09d6d67b501",
+ "dev": "01e35f810f0310125bf32f7f0a968ecbf2e9e779c6890ba434672233d258b345",
+ "manifest": "4feac553b66b6263efda43b19dc9bab19b82c3f9d12ef1fe06f239898f9644ea",
+ "adapters": {
+  "base": null,
+  "parent": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "e7c17b6db2cc4490049361d76f6514bb122c2825c6e33d436a91fdfaf1fc94b4"
+  },
+  "plain": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "5fc27d8c6367843eecd593e03293c702e78cd0d67acc1f69bee85998d12cb97b"
+  },
+  "margin": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "3202dd5dd3edda51d3944114f96d285bf40e9421e06c23b0866a39a9330f3645"
+  }
+ },
+ "runs": {
+  "base": {
+   "receipt": "0ceaa46a3a35268b50622a3d3fd339c3bb7da23f5f41b9669d44f7eb400e61e9",
+   "predictions": "ae33ab633fffd7d3fb8367cebe7363d25c10f8dbfa3c7c6f718417aa7bb20498",
+   "n": 192
+  },
+  "margin": {
+   "receipt": "60a99b6e69f907bb6aca81f7f04cab39949d8c27061281b494eb03fcf25d13b9",
+   "predictions": "ee8b2f8822ecc496243bdc60d413ce4008da51c6cb73e0aea2ee7444480456e0",
+   "n": 192
+  },
+  "parent": {
+   "receipt": "7260dae208916fa67d7947016108a3fc59e1cb8b459be62cbf3f4eddbe7699eb",
+   "predictions": "d6ada07388a9ac49469fdf4429bd45869499bee61f6458cd25ea537fa0b9c99d",
+   "n": 192
+  },
+  "plain": {
+   "receipt": "9927092a0e0374af4b92a29437994891b2bf5ac178d11cd2de39397f246bf996",
+   "predictions": "2cd0ee51030a25aa96e5eed1384de40380902f7fc4cffa809c0c78bdac2e9722",
+   "n": 192
+  }
+ },
+ "original_checks": {
+  "axis": false,
+  "labels": false,
+  "probes": true
+ },
+ "metrics": {
+  "axis": {
+   "n": 48,
+   "correct": {
+    "base": 4,
+    "parent": 3,
+    "plain": 3,
+    "margin": 3
+   }
+  },
+  "labels": {
+   "n": 48,
+   "correct": {
+    "base": 16,
+    "parent": 16,
+    "plain": 13,
+    "margin": 15
+   }
+  },
+  "probes": {
+   "n": 96,
+   "correct": {
+    "base": 54,
+    "parent": 54,
+    "plain": 54,
+    "margin": 54
+   }
+  },
+  "direct": {
+   "n": 96,
+   "correct": {
+    "base": 20,
+    "parent": 19,
+    "plain": 16,
+    "margin": 18
+   }
+  },
+  "all": {
+   "n": 192,
+   "correct": {
+    "base": 74,
+    "parent": 73,
+    "plain": 70,
+    "margin": 72
+   }
+  }
+ },
+ "comparisons": {
+  "base_to_margin": {
+   "axis": {
+    "n": 48,
+    "kept": 2,
+    "gained": 1,
+    "lost": 2,
+    "missed": 43,
+    "gained_ids": [
+     "triangle-v30-14-a-hm"
+    ],
+    "lost_ids": [
+     "triangle-v30-06-a-ml",
+     "triangle-v30-16-a-hm"
+    ],
+    "net": -1,
+    "clusters": {
+     "improved": 1,
+     "tied": 13,
+     "worse": 2,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      }
+     }
+    }
+   },
+   "labels": {
+    "n": 48,
+    "kept": 11,
+    "gained": 4,
+    "lost": 5,
+    "missed": 28,
+    "gained_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-05-b-ml",
+     "triangle-v30-09-b-hl",
+     "triangle-v30-16-b-hl"
+    ],
+    "lost_ids": [
+     "triangle-v30-03-b-hm",
+     "triangle-v30-03-b-ml",
+     "triangle-v30-06-b-ml",
+     "triangle-v30-07-b-hl",
+     "triangle-v30-15-b-ml"
+    ],
+    "net": -1,
+    "clusters": {
+     "improved": 4,
+     "tied": 8,
+     "worse": 4,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 2,
+       "net": -2
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "6": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "7": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      }
+     }
+    }
+   },
+   "probes": {
+    "n": 96,
+    "kept": 54,
+    "gained": 0,
+    "lost": 0,
+    "missed": 42,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0,
+    "clusters": {
+     "improved": 0,
+     "tied": 16,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "direct": {
+    "n": 96,
+    "kept": 13,
+    "gained": 5,
+    "lost": 7,
+    "missed": 71,
+    "gained_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-05-b-ml",
+     "triangle-v30-09-b-hl",
+     "triangle-v30-14-a-hm",
+     "triangle-v30-16-b-hl"
+    ],
+    "lost_ids": [
+     "triangle-v30-03-b-hm",
+     "triangle-v30-03-b-ml",
+     "triangle-v30-06-a-ml",
+     "triangle-v30-06-b-ml",
+     "triangle-v30-07-b-hl",
+     "triangle-v30-15-b-ml",
+     "triangle-v30-16-a-hm"
+    ],
+    "net": -2,
+    "clusters": {
+     "improved": 4,
+     "tied": 8,
+     "worse": 4,
+     "mixed": 1,
+     "by_scene": {
+      "1": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 2,
+       "net": -2
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "6": {
+       "gained": 0,
+       "lost": 2,
+       "net": -2
+      },
+      "7": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 1,
+       "lost": 1,
+       "net": 0
+      }
+     }
+    }
+   },
+   "all": {
+    "n": 192,
+    "kept": 67,
+    "gained": 5,
+    "lost": 7,
+    "missed": 113,
+    "gained_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-05-b-ml",
+     "triangle-v30-09-b-hl",
+     "triangle-v30-14-a-hm",
+     "triangle-v30-16-b-hl"
+    ],
+    "lost_ids": [
+     "triangle-v30-03-b-hm",
+     "triangle-v30-03-b-ml",
+     "triangle-v30-06-a-ml",
+     "triangle-v30-06-b-ml",
+     "triangle-v30-07-b-hl",
+     "triangle-v30-15-b-ml",
+     "triangle-v30-16-a-hm"
+    ],
+    "net": -2,
+    "clusters": {
+     "improved": 4,
+     "tied": 8,
+     "worse": 4,
+     "mixed": 1,
+     "by_scene": {
+      "1": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 2,
+       "net": -2
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "6": {
+       "gained": 0,
+       "lost": 2,
+       "net": -2
+      },
+      "7": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 1,
+       "lost": 1,
+       "net": 0
+      }
+     }
+    }
+   }
+  },
+  "parent_to_margin": {
+   "axis": {
+    "n": 48,
+    "kept": 3,
+    "gained": 0,
+    "lost": 0,
+    "missed": 45,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0,
+    "clusters": {
+     "improved": 0,
+     "tied": 16,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "labels": {
+    "n": 48,
+    "kept": 15,
+    "gained": 0,
+    "lost": 1,
+    "missed": 32,
+    "gained_ids": [],
+    "lost_ids": [
+     "triangle-v30-15-b-ml"
+    ],
+    "net": -1,
+    "clusters": {
+     "improved": 0,
+     "tied": 15,
+     "worse": 1,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "probes": {
+    "n": 96,
+    "kept": 54,
+    "gained": 0,
+    "lost": 0,
+    "missed": 42,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0,
+    "clusters": {
+     "improved": 0,
+     "tied": 16,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "direct": {
+    "n": 96,
+    "kept": 18,
+    "gained": 0,
+    "lost": 1,
+    "missed": 77,
+    "gained_ids": [],
+    "lost_ids": [
+     "triangle-v30-15-b-ml"
+    ],
+    "net": -1,
+    "clusters": {
+     "improved": 0,
+     "tied": 15,
+     "worse": 1,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "all": {
+    "n": 192,
+    "kept": 72,
+    "gained": 0,
+    "lost": 1,
+    "missed": 119,
+    "gained_ids": [],
+    "lost_ids": [
+     "triangle-v30-15-b-ml"
+    ],
+    "net": -1,
+    "clusters": {
+     "improved": 0,
+     "tied": 15,
+     "worse": 1,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   }
+  },
+  "plain_to_margin": {
+   "axis": {
+    "n": 48,
+    "kept": 3,
+    "gained": 0,
+    "lost": 0,
+    "missed": 45,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0,
+    "clusters": {
+     "improved": 0,
+     "tied": 16,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "labels": {
+    "n": 48,
+    "kept": 13,
+    "gained": 2,
+    "lost": 0,
+    "missed": 33,
+    "gained_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-02-b-ml"
+    ],
+    "lost_ids": [],
+    "net": 2,
+    "clusters": {
+     "improved": 2,
+     "tied": 14,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "2": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "probes": {
+    "n": 96,
+    "kept": 54,
+    "gained": 0,
+    "lost": 0,
+    "missed": 42,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0,
+    "clusters": {
+     "improved": 0,
+     "tied": 16,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "direct": {
+    "n": 96,
+    "kept": 16,
+    "gained": 2,
+    "lost": 0,
+    "missed": 78,
+    "gained_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-02-b-ml"
+    ],
+    "lost_ids": [],
+    "net": 2,
+    "clusters": {
+     "improved": 2,
+     "tied": 14,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "2": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "all": {
+    "n": 192,
+    "kept": 70,
+    "gained": 2,
+    "lost": 0,
+    "missed": 120,
+    "gained_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-02-b-ml"
+    ],
+    "lost_ids": [],
+    "net": 2,
+    "clusters": {
+     "improved": 2,
+     "tied": 14,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "2": {
+       "gained": 1,
+       "lost": 0,
+       "net": 1
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   }
+  },
+  "parent_to_plain": {
+   "axis": {
+    "n": 48,
+    "kept": 3,
+    "gained": 0,
+    "lost": 0,
+    "missed": 45,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0,
+    "clusters": {
+     "improved": 0,
+     "tied": 16,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "labels": {
+    "n": 48,
+    "kept": 13,
+    "gained": 0,
+    "lost": 3,
+    "missed": 32,
+    "gained_ids": [],
+    "lost_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-02-b-ml",
+     "triangle-v30-15-b-ml"
+    ],
+    "net": -3,
+    "clusters": {
+     "improved": 0,
+     "tied": 13,
+     "worse": 3,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "2": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "probes": {
+    "n": 96,
+    "kept": 54,
+    "gained": 0,
+    "lost": 0,
+    "missed": 42,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0,
+    "clusters": {
+     "improved": 0,
+     "tied": 16,
+     "worse": 0,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "2": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "direct": {
+    "n": 96,
+    "kept": 16,
+    "gained": 0,
+    "lost": 3,
+    "missed": 77,
+    "gained_ids": [],
+    "lost_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-02-b-ml",
+     "triangle-v30-15-b-ml"
+    ],
+    "net": -3,
+    "clusters": {
+     "improved": 0,
+     "tied": 13,
+     "worse": 3,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "2": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   },
+   "all": {
+    "n": 192,
+    "kept": 70,
+    "gained": 0,
+    "lost": 3,
+    "missed": 119,
+    "gained_ids": [],
+    "lost_ids": [
+     "triangle-v30-01-b-hm",
+     "triangle-v30-02-b-ml",
+     "triangle-v30-15-b-ml"
+    ],
+    "net": -3,
+    "clusters": {
+     "improved": 0,
+     "tied": 13,
+     "worse": 3,
+     "mixed": 0,
+     "by_scene": {
+      "1": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "2": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "3": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "4": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "5": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "6": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "7": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "8": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "9": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "10": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "11": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "12": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "13": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "14": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      },
+      "15": {
+       "gained": 0,
+       "lost": 1,
+       "net": -1
+      },
+      "16": {
+       "gained": 0,
+       "lost": 0,
+       "net": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "observers": {
+  "axis": {
+   "base": {
+    "both": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "margin": 0
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "parent_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    },
+    "other": {
+     "n": 48,
+     "correct": {
+      "base": 4,
+      "parent": 3,
+      "plain": 3,
+      "margin": 3
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 48,
+       "kept": 2,
+       "gained": 1,
+       "lost": 2,
+       "missed": 43,
+       "gained_ids": [
+        "triangle-v30-14-a-hm"
+       ],
+       "lost_ids": [
+        "triangle-v30-06-a-ml",
+        "triangle-v30-16-a-hm"
+       ]
+      },
+      "parent_to_margin": {
+       "n": 48,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 45,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 48,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 45,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    }
+   },
+   "parent": {
+    "both": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "margin": 0
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "parent_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    },
+    "other": {
+     "n": 48,
+     "correct": {
+      "base": 4,
+      "parent": 3,
+      "plain": 3,
+      "margin": 3
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 48,
+       "kept": 2,
+       "gained": 1,
+       "lost": 2,
+       "missed": 43,
+       "gained_ids": [
+        "triangle-v30-14-a-hm"
+       ],
+       "lost_ids": [
+        "triangle-v30-06-a-ml",
+        "triangle-v30-16-a-hm"
+       ]
+      },
+      "parent_to_margin": {
+       "n": 48,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 45,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 48,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 45,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    }
+   },
+   "plain": {
+    "both": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "margin": 0
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "parent_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    },
+    "other": {
+     "n": 48,
+     "correct": {
+      "base": 4,
+      "parent": 3,
+      "plain": 3,
+      "margin": 3
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 48,
+       "kept": 2,
+       "gained": 1,
+       "lost": 2,
+       "missed": 43,
+       "gained_ids": [
+        "triangle-v30-14-a-hm"
+       ],
+       "lost_ids": [
+        "triangle-v30-06-a-ml",
+        "triangle-v30-16-a-hm"
+       ]
+      },
+      "parent_to_margin": {
+       "n": 48,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 45,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 48,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 45,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    }
+   },
+   "margin": {
+    "both": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "margin": 0
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "parent_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    },
+    "other": {
+     "n": 48,
+     "correct": {
+      "base": 4,
+      "parent": 3,
+      "plain": 3,
+      "margin": 3
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 48,
+       "kept": 2,
+       "gained": 1,
+       "lost": 2,
+       "missed": 43,
+       "gained_ids": [
+        "triangle-v30-14-a-hm"
+       ],
+       "lost_ids": [
+        "triangle-v30-06-a-ml",
+        "triangle-v30-16-a-hm"
+       ]
+      },
+      "parent_to_margin": {
+       "n": 48,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 45,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 48,
+       "kept": 3,
+       "gained": 0,
+       "lost": 0,
+       "missed": 45,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    }
+   }
+  },
+  "labels": {
+   "base": {
+    "both": {
+     "n": 48,
+     "correct": {
+      "base": 16,
+      "parent": 16,
+      "plain": 13,
+      "margin": 15
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 48,
+       "kept": 11,
+       "gained": 4,
+       "lost": 5,
+       "missed": 28,
+       "gained_ids": [
+        "triangle-v30-01-b-hm",
+        "triangle-v30-05-b-ml",
+        "triangle-v30-09-b-hl",
+        "triangle-v30-16-b-hl"
+       ],
+       "lost_ids": [
+        "triangle-v30-03-b-hm",
+        "triangle-v30-03-b-ml",
+        "triangle-v30-06-b-ml",
+        "triangle-v30-07-b-hl",
+        "triangle-v30-15-b-ml"
+       ]
+      },
+      "parent_to_margin": {
+       "n": 48,
+       "kept": 15,
+       "gained": 0,
+       "lost": 1,
+       "missed": 32,
+       "gained_ids": [],
+       "lost_ids": [
+        "triangle-v30-15-b-ml"
+       ]
+      },
+      "plain_to_margin": {
+       "n": 48,
+       "kept": 13,
+       "gained": 2,
+       "lost": 0,
+       "missed": 33,
+       "gained_ids": [
+        "triangle-v30-01-b-hm",
+        "triangle-v30-02-b-ml"
+       ],
+       "lost_ids": []
+      }
+     }
+    },
+    "other": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "margin": 0
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "parent_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    }
+   },
+   "parent": {
+    "both": {
+     "n": 48,
+     "correct": {
+      "base": 16,
+      "parent": 16,
+      "plain": 13,
+      "margin": 15
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 48,
+       "kept": 11,
+       "gained": 4,
+       "lost": 5,
+       "missed": 28,
+       "gained_ids": [
+        "triangle-v30-01-b-hm",
+        "triangle-v30-05-b-ml",
+        "triangle-v30-09-b-hl",
+        "triangle-v30-16-b-hl"
+       ],
+       "lost_ids": [
+        "triangle-v30-03-b-hm",
+        "triangle-v30-03-b-ml",
+        "triangle-v30-06-b-ml",
+        "triangle-v30-07-b-hl",
+        "triangle-v30-15-b-ml"
+       ]
+      },
+      "parent_to_margin": {
+       "n": 48,
+       "kept": 15,
+       "gained": 0,
+       "lost": 1,
+       "missed": 32,
+       "gained_ids": [],
+       "lost_ids": [
+        "triangle-v30-15-b-ml"
+       ]
+      },
+      "plain_to_margin": {
+       "n": 48,
+       "kept": 13,
+       "gained": 2,
+       "lost": 0,
+       "missed": 33,
+       "gained_ids": [
+        "triangle-v30-01-b-hm",
+        "triangle-v30-02-b-ml"
+       ],
+       "lost_ids": []
+      }
+     }
+    },
+    "other": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "margin": 0
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "parent_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    }
+   },
+   "plain": {
+    "both": {
+     "n": 48,
+     "correct": {
+      "base": 16,
+      "parent": 16,
+      "plain": 13,
+      "margin": 15
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 48,
+       "kept": 11,
+       "gained": 4,
+       "lost": 5,
+       "missed": 28,
+       "gained_ids": [
+        "triangle-v30-01-b-hm",
+        "triangle-v30-05-b-ml",
+        "triangle-v30-09-b-hl",
+        "triangle-v30-16-b-hl"
+       ],
+       "lost_ids": [
+        "triangle-v30-03-b-hm",
+        "triangle-v30-03-b-ml",
+        "triangle-v30-06-b-ml",
+        "triangle-v30-07-b-hl",
+        "triangle-v30-15-b-ml"
+       ]
+      },
+      "parent_to_margin": {
+       "n": 48,
+       "kept": 15,
+       "gained": 0,
+       "lost": 1,
+       "missed": 32,
+       "gained_ids": [],
+       "lost_ids": [
+        "triangle-v30-15-b-ml"
+       ]
+      },
+      "plain_to_margin": {
+       "n": 48,
+       "kept": 13,
+       "gained": 2,
+       "lost": 0,
+       "missed": 33,
+       "gained_ids": [
+        "triangle-v30-01-b-hm",
+        "triangle-v30-02-b-ml"
+       ],
+       "lost_ids": []
+      }
+     }
+    },
+    "other": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "margin": 0
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "parent_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    }
+   },
+   "margin": {
+    "both": {
+     "n": 48,
+     "correct": {
+      "base": 16,
+      "parent": 16,
+      "plain": 13,
+      "margin": 15
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 48,
+       "kept": 11,
+       "gained": 4,
+       "lost": 5,
+       "missed": 28,
+       "gained_ids": [
+        "triangle-v30-01-b-hm",
+        "triangle-v30-05-b-ml",
+        "triangle-v30-09-b-hl",
+        "triangle-v30-16-b-hl"
+       ],
+       "lost_ids": [
+        "triangle-v30-03-b-hm",
+        "triangle-v30-03-b-ml",
+        "triangle-v30-06-b-ml",
+        "triangle-v30-07-b-hl",
+        "triangle-v30-15-b-ml"
+       ]
+      },
+      "parent_to_margin": {
+       "n": 48,
+       "kept": 15,
+       "gained": 0,
+       "lost": 1,
+       "missed": 32,
+       "gained_ids": [],
+       "lost_ids": [
+        "triangle-v30-15-b-ml"
+       ]
+      },
+      "plain_to_margin": {
+       "n": 48,
+       "kept": 13,
+       "gained": 2,
+       "lost": 0,
+       "missed": 33,
+       "gained_ids": [
+        "triangle-v30-01-b-hm",
+        "triangle-v30-02-b-ml"
+       ],
+       "lost_ids": []
+      }
+     }
+    },
+    "other": {
+     "n": 0,
+     "correct": {
+      "base": 0,
+      "parent": 0,
+      "plain": 0,
+      "margin": 0
+     },
+     "comparisons": {
+      "base_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "parent_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      },
+      "plain_to_margin": {
+       "n": 0,
+       "kept": 0,
+       "gained": 0,
+       "lost": 0,
+       "missed": 0,
+       "gained_ids": [],
+       "lost_ids": []
+      }
+     }
+    }
+   }
+  }
+ },
+ "recovery": {
+  "parent": {
+   "axis": {
+    "lost_by_control": 2,
+    "restored": 0,
+    "still_wrong": 2,
+    "new_losses": 0,
+    "restored_ids": [],
+    "new_loss_ids": []
+   },
+   "labels": {
+    "lost_by_control": 4,
+    "restored": 0,
+    "still_wrong": 4,
+    "new_losses": 1,
+    "restored_ids": [],
+    "new_loss_ids": [
+     "triangle-v30-15-b-ml"
+    ]
+   },
+   "probes": {
+    "lost_by_control": 0,
+    "restored": 0,
+    "still_wrong": 0,
+    "new_losses": 0,
+    "restored_ids": [],
+    "new_loss_ids": []
+   }
+  },
+  "plain": {
+   "axis": {
+    "lost_by_control": 2,
+    "restored": 0,
+    "still_wrong": 2,
+    "new_losses": 0,
+    "restored_ids": [],
+    "new_loss_ids": []
+   },
+   "labels": {
+    "lost_by_control": 6,
+    "restored": 1,
+    "still_wrong": 5,
+    "new_losses": 0,
+    "restored_ids": [
+     "triangle-v30-02-b-ml"
+    ],
+    "new_loss_ids": []
+   },
+   "probes": {
+    "lost_by_control": 0,
+    "restored": 0,
+    "still_wrong": 0,
+    "new_losses": 0,
+    "restored_ids": [],
+    "new_loss_ids": []
+   }
+  }
+ }
+}
