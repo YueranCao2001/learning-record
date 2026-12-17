@@ -1,0 +1,1591 @@
+{
+ "scope": "Unseen diagnostic only. No selection or substitution for the registered raw images.",
+ "definitions": "All cases stay in the denominator. Pixel arithmetic uses only signed observed operands and unit. Declines count as failures. If any probe declines, the entire annotation panel is unavailable. Comparisons run from original to labelled. Pixel comparisons use arithmetic as the starting point. Triplets require three hits.",
+ "script": "ace9b6d8aef91b936659e80b7e12271480547b970cc2095c9ae38e6311048f5f",
+ "pixel_script": "eaebbd935dc65e2302efdca62048316143b99b9905892d432dddd25254a536a3",
+ "reference": "bf4f401d1fbe70e63a142ce034b0ab0dd0d32c62f00d3b7af20e7dae53be4354",
+ "half": "c37921a1fc2a3d1903101326f59cb3d209fd7ae713e60b963396e0ec24fdb198",
+ "dev": "28e3c7ec4ecd667c91b7f892c9924649cb7d5c484a02808fbba4326b2d4f3526",
+ "probe": "29faff714a6445096a104b7f798ed13d5237c91ae4e84414cedd0ff38be938d6",
+ "pixel_audit": "8892ed8c274e0561dac3c10e3fcde9137ed6638fb27d89b03fddfc4aa485c649",
+ "reads": "31a3ce68ca4b115b4b0fe1a209cd006653a1cc51f3a8b0d463e62545f0bef8e5",
+ "manifest": "97e57da4f5e708a71b2f70ec6e07df99b8c1c0f5e2b96ae2b33bed88c0d2b205",
+ "annotations_available": true,
+ "adapters": {
+  "parent": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "e7c17b6db2cc4490049361d76f6514bb122c2825c6e33d436a91fdfaf1fc94b4"
+  },
+  "contrast": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "c882edaf4b230765ae3ac79ea048a35b738d3be9608800e684781fdd7a204437"
+  }
+ },
+ "runs": {
+  "original": {
+   "parent": {
+    "receipt": "fb1648cb11dc2a200b79bc7c1813f734853672d01b6e56a28fea44518129aa40",
+    "predictions": "1b2aa4309f119c2fd90c05f786c3cb72e088a330f1aad9935424d16a92bac532",
+    "n": 48
+   },
+   "contrast": {
+    "receipt": "3d30b314e8a6a8447b9a9edac9d7656750d9b9391339d9f6b50a41a2bbdcfaa6",
+    "predictions": "e09b9cda517ac5e0d3147ae443a1170003f179dd6401625610d20d247646a471",
+    "n": 48
+   }
+  },
+  "labelled": {
+   "parent": {
+    "receipt": "9270cf1fe7bc1a6a9380ca8ed55fbe93cf88b27ff1a9ce5a6cc238930bf48d34",
+    "predictions": "36fa2c1e913d4241b08ee6f142d35dbf1c9257ccb83783a07aee7eec86c95445",
+    "n": 48
+   },
+   "contrast": {
+    "receipt": "2bad8282dcf7dd7e504e89fe9daf88fa8b2790564496cb0f04e91e5b41cf3301",
+    "predictions": "56ec02bf0a24cbf43cedf077a4c34dd142a4382a1e72377d4206e6ce5924e253",
+    "n": 48
+   }
+  }
+ },
+ "groups": {
+  "all": {
+   "n": 48,
+   "pixel": {
+    "n": 48,
+    "correct": 48,
+    "rate": 1.0,
+    "declined": 0,
+    "reasons": {},
+    "both_reads": 48,
+    "full_series": 48,
+    "cancellation": 0
+   },
+   "models": {
+    "parent": {
+     "original": {
+      "n": 48,
+      "correct": 12,
+      "rate": 0.25
+     },
+     "labelled": {
+      "n": 48,
+      "correct": 11,
+      "rate": 0.22916666666666666
+     }
+    },
+    "contrast": {
+     "original": {
+      "n": 48,
+      "correct": 12,
+      "rate": 0.25
+     },
+     "labelled": {
+      "n": 48,
+      "correct": 10,
+      "rate": 0.20833333333333334
+     }
+    }
+   },
+   "comparisons": {
+    "parent": {
+     "n": 48,
+     "kept": 1,
+     "gained": 10,
+     "lost": 11,
+     "missed": 26,
+     "gained_ids": [
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-16-half-diff"
+     ],
+     "net": -1
+    },
+    "contrast": {
+     "n": 48,
+     "kept": 1,
+     "gained": 9,
+     "lost": 11,
+     "missed": 27,
+     "gained_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-16-half-diff"
+     ],
+     "net": -2
+    }
+   },
+   "pixel_to_original": {
+    "parent": {
+     "n": 48,
+     "kept": 12,
+     "gained": 0,
+     "lost": 36,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -36
+    },
+    "contrast": {
+     "n": 48,
+     "kept": 12,
+     "gained": 0,
+     "lost": 36,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -36
+    }
+   },
+   "pixel_to_labelled": {
+    "parent": {
+     "n": 48,
+     "kept": 11,
+     "gained": 0,
+     "lost": 37,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-half-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -37
+    },
+    "contrast": {
+     "n": 48,
+     "kept": 10,
+     "gained": 0,
+     "lost": 38,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-half-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -38
+    }
+   }
+  },
+  "non_center": {
+   "n": 32,
+   "pixel": {
+    "n": 32,
+    "correct": 32,
+    "rate": 1.0,
+    "declined": 0,
+    "reasons": {},
+    "both_reads": 32,
+    "full_series": 32,
+    "cancellation": 0
+   },
+   "models": {
+    "parent": {
+     "original": {
+      "n": 32,
+      "correct": 1,
+      "rate": 0.03125
+     },
+     "labelled": {
+      "n": 32,
+      "correct": 8,
+      "rate": 0.25
+     }
+    },
+    "contrast": {
+     "original": {
+      "n": 32,
+      "correct": 1,
+      "rate": 0.03125
+     },
+     "labelled": {
+      "n": 32,
+      "correct": 8,
+      "rate": 0.25
+     }
+    }
+   },
+   "comparisons": {
+    "parent": {
+     "n": 32,
+     "kept": 0,
+     "gained": 8,
+     "lost": 1,
+     "missed": 23,
+     "gained_ids": [
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-07-below-diff"
+     ],
+     "net": 7
+    },
+    "contrast": {
+     "n": 32,
+     "kept": 0,
+     "gained": 8,
+     "lost": 1,
+     "missed": 23,
+     "gained_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-11-below-diff"
+     ],
+     "net": 7
+    }
+   },
+   "pixel_to_original": {
+    "parent": {
+     "n": 32,
+     "kept": 1,
+     "gained": 0,
+     "lost": 31,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -31
+    },
+    "contrast": {
+     "n": 32,
+     "kept": 1,
+     "gained": 0,
+     "lost": 31,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -31
+    }
+   },
+   "pixel_to_labelled": {
+    "parent": {
+     "n": 32,
+     "kept": 8,
+     "gained": 0,
+     "lost": 24,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -24
+    },
+    "contrast": {
+     "n": 32,
+     "kept": 8,
+     "gained": 0,
+     "lost": 24,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -24
+    }
+   }
+  },
+  "below": {
+   "n": 16,
+   "pixel": {
+    "n": 16,
+    "correct": 16,
+    "rate": 1.0,
+    "declined": 0,
+    "reasons": {},
+    "both_reads": 16,
+    "full_series": 16,
+    "cancellation": 0
+   },
+   "models": {
+    "parent": {
+     "original": {
+      "n": 16,
+      "correct": 1,
+      "rate": 0.0625
+     },
+     "labelled": {
+      "n": 16,
+      "correct": 5,
+      "rate": 0.3125
+     }
+    },
+    "contrast": {
+     "original": {
+      "n": 16,
+      "correct": 1,
+      "rate": 0.0625
+     },
+     "labelled": {
+      "n": 16,
+      "correct": 5,
+      "rate": 0.3125
+     }
+    }
+   },
+   "comparisons": {
+    "parent": {
+     "n": 16,
+     "kept": 0,
+     "gained": 5,
+     "lost": 1,
+     "missed": 10,
+     "gained_ids": [
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-07-below-diff"
+     ],
+     "net": 4
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 0,
+     "gained": 5,
+     "lost": 1,
+     "missed": 10,
+     "gained_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-11-below-diff"
+     ],
+     "net": 4
+    }
+   },
+   "pixel_to_original": {
+    "parent": {
+     "n": 16,
+     "kept": 1,
+     "gained": 0,
+     "lost": 15,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-16-below-diff"
+     ],
+     "net": -15
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 1,
+     "gained": 0,
+     "lost": 15,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-16-below-diff"
+     ],
+     "net": -15
+    }
+   },
+   "pixel_to_labelled": {
+    "parent": {
+     "n": 16,
+     "kept": 5,
+     "gained": 0,
+     "lost": 11,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-16-below-diff"
+     ],
+     "net": -11
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 5,
+     "gained": 0,
+     "lost": 11,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-16-below-diff"
+     ],
+     "net": -11
+    }
+   }
+  },
+  "half": {
+   "n": 16,
+   "pixel": {
+    "n": 16,
+    "correct": 16,
+    "rate": 1.0,
+    "declined": 0,
+    "reasons": {},
+    "both_reads": 16,
+    "full_series": 16,
+    "cancellation": 0
+   },
+   "models": {
+    "parent": {
+     "original": {
+      "n": 16,
+      "correct": 11,
+      "rate": 0.6875
+     },
+     "labelled": {
+      "n": 16,
+      "correct": 3,
+      "rate": 0.1875
+     }
+    },
+    "contrast": {
+     "original": {
+      "n": 16,
+      "correct": 11,
+      "rate": 0.6875
+     },
+     "labelled": {
+      "n": 16,
+      "correct": 2,
+      "rate": 0.125
+     }
+    }
+   },
+   "comparisons": {
+    "parent": {
+     "n": 16,
+     "kept": 1,
+     "gained": 2,
+     "lost": 10,
+     "missed": 3,
+     "gained_ids": [
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-04-half-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-16-half-diff"
+     ],
+     "net": -8
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 1,
+     "gained": 1,
+     "lost": 10,
+     "missed": 4,
+     "gained_ids": [
+      "half-v32-diagnostic-04-half-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-16-half-diff"
+     ],
+     "net": -9
+    }
+   },
+   "pixel_to_original": {
+    "parent": {
+     "n": 16,
+     "kept": 11,
+     "gained": 0,
+     "lost": 5,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-15-half-diff"
+     ],
+     "net": -5
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 11,
+     "gained": 0,
+     "lost": 5,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-14-half-diff"
+     ],
+     "net": -5
+    }
+   },
+   "pixel_to_labelled": {
+    "parent": {
+     "n": 16,
+     "kept": 3,
+     "gained": 0,
+     "lost": 13,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-16-half-diff"
+     ],
+     "net": -13
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 2,
+     "gained": 0,
+     "lost": 14,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-16-half-diff"
+     ],
+     "net": -14
+    }
+   }
+  },
+  "above": {
+   "n": 16,
+   "pixel": {
+    "n": 16,
+    "correct": 16,
+    "rate": 1.0,
+    "declined": 0,
+    "reasons": {},
+    "both_reads": 16,
+    "full_series": 16,
+    "cancellation": 0
+   },
+   "models": {
+    "parent": {
+     "original": {
+      "n": 16,
+      "correct": 0,
+      "rate": 0.0
+     },
+     "labelled": {
+      "n": 16,
+      "correct": 3,
+      "rate": 0.1875
+     }
+    },
+    "contrast": {
+     "original": {
+      "n": 16,
+      "correct": 0,
+      "rate": 0.0
+     },
+     "labelled": {
+      "n": 16,
+      "correct": 3,
+      "rate": 0.1875
+     }
+    }
+   },
+   "comparisons": {
+    "parent": {
+     "n": 16,
+     "kept": 0,
+     "gained": 3,
+     "lost": 0,
+     "missed": 13,
+     "gained_ids": [
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-above-diff"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 0,
+     "gained": 3,
+     "lost": 0,
+     "missed": 13,
+     "gained_ids": [
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-above-diff"
+     ],
+     "lost_ids": [],
+     "net": 3
+    }
+   },
+   "pixel_to_original": {
+    "parent": {
+     "n": 16,
+     "kept": 0,
+     "gained": 0,
+     "lost": 16,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -16
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 0,
+     "gained": 0,
+     "lost": 16,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -16
+    }
+   },
+   "pixel_to_labelled": {
+    "parent": {
+     "n": 16,
+     "kept": 3,
+     "gained": 0,
+     "lost": 13,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -13
+    },
+    "contrast": {
+     "n": 16,
+     "kept": 3,
+     "gained": 0,
+     "lost": 13,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-above-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -13
+    }
+   }
+  }
+ },
+ "tick_step": {
+  "10": {
+   "n": 24,
+   "pixel": {
+    "n": 24,
+    "correct": 24,
+    "rate": 1.0,
+    "declined": 0,
+    "reasons": {},
+    "both_reads": 24,
+    "full_series": 24,
+    "cancellation": 0
+   },
+   "models": {
+    "parent": {
+     "original": {
+      "n": 24,
+      "correct": 4,
+      "rate": 0.16666666666666666
+     },
+     "labelled": {
+      "n": 24,
+      "correct": 4,
+      "rate": 0.16666666666666666
+     }
+    },
+    "contrast": {
+     "original": {
+      "n": 24,
+      "correct": 6,
+      "rate": 0.25
+     },
+     "labelled": {
+      "n": 24,
+      "correct": 4,
+      "rate": 0.16666666666666666
+     }
+    }
+   },
+   "comparisons": {
+    "parent": {
+     "n": 24,
+     "kept": 0,
+     "gained": 4,
+     "lost": 4,
+     "missed": 16,
+     "gained_ids": [
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-12-half-diff"
+     ],
+     "net": 0
+    },
+    "contrast": {
+     "n": 24,
+     "kept": 0,
+     "gained": 4,
+     "lost": 6,
+     "missed": 14,
+     "gained_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-15-below-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-15-half-diff"
+     ],
+     "net": -2
+    }
+   },
+   "pixel_to_original": {
+    "parent": {
+     "n": 24,
+     "kept": 4,
+     "gained": 0,
+     "lost": 20,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-15-above-diff"
+     ],
+     "net": -20
+    },
+    "contrast": {
+     "n": 24,
+     "kept": 6,
+     "gained": 0,
+     "lost": 18,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-below-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-below-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-below-diff",
+      "half-v32-diagnostic-15-above-diff"
+     ],
+     "net": -18
+    }
+   },
+   "pixel_to_labelled": {
+    "parent": {
+     "n": 24,
+     "kept": 4,
+     "gained": 0,
+     "lost": 20,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-below-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-15-above-diff"
+     ],
+     "net": -20
+    },
+    "contrast": {
+     "n": 24,
+     "kept": 4,
+     "gained": 0,
+     "lost": 20,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-01-half-diff",
+      "half-v32-diagnostic-01-above-diff",
+      "half-v32-diagnostic-08-below-diff",
+      "half-v32-diagnostic-08-half-diff",
+      "half-v32-diagnostic-08-above-diff",
+      "half-v32-diagnostic-09-half-diff",
+      "half-v32-diagnostic-09-above-diff",
+      "half-v32-diagnostic-11-below-diff",
+      "half-v32-diagnostic-11-half-diff",
+      "half-v32-diagnostic-11-above-diff",
+      "half-v32-diagnostic-12-below-diff",
+      "half-v32-diagnostic-12-half-diff",
+      "half-v32-diagnostic-12-above-diff",
+      "half-v32-diagnostic-13-below-diff",
+      "half-v32-diagnostic-13-half-diff",
+      "half-v32-diagnostic-13-above-diff",
+      "half-v32-diagnostic-14-half-diff",
+      "half-v32-diagnostic-14-above-diff",
+      "half-v32-diagnostic-15-half-diff",
+      "half-v32-diagnostic-15-above-diff"
+     ],
+     "net": -20
+    }
+   }
+  },
+  "20": {
+   "n": 24,
+   "pixel": {
+    "n": 24,
+    "correct": 24,
+    "rate": 1.0,
+    "declined": 0,
+    "reasons": {},
+    "both_reads": 24,
+    "full_series": 24,
+    "cancellation": 0
+   },
+   "models": {
+    "parent": {
+     "original": {
+      "n": 24,
+      "correct": 8,
+      "rate": 0.3333333333333333
+     },
+     "labelled": {
+      "n": 24,
+      "correct": 7,
+      "rate": 0.2916666666666667
+     }
+    },
+    "contrast": {
+     "original": {
+      "n": 24,
+      "correct": 6,
+      "rate": 0.25
+     },
+     "labelled": {
+      "n": 24,
+      "correct": 6,
+      "rate": 0.25
+     }
+    }
+   },
+   "comparisons": {
+    "parent": {
+     "n": 24,
+     "kept": 1,
+     "gained": 6,
+     "lost": 7,
+     "missed": 10,
+     "gained_ids": [
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-16-half-diff"
+     ],
+     "net": -1
+    },
+    "contrast": {
+     "n": 24,
+     "kept": 1,
+     "gained": 5,
+     "lost": 5,
+     "missed": 13,
+     "gained_ids": [
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff"
+     ],
+     "lost_ids": [
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-16-half-diff"
+     ],
+     "net": 0
+    }
+   },
+   "pixel_to_original": {
+    "parent": {
+     "n": 24,
+     "kept": 8,
+     "gained": 0,
+     "lost": 16,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -16
+    },
+    "contrast": {
+     "n": 24,
+     "kept": 6,
+     "gained": 0,
+     "lost": 18,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-02-above-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-04-half-diff",
+      "half-v32-diagnostic-04-above-diff",
+      "half-v32-diagnostic-05-below-diff",
+      "half-v32-diagnostic-05-above-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -18
+    }
+   },
+   "pixel_to_labelled": {
+    "parent": {
+     "n": 24,
+     "kept": 7,
+     "gained": 0,
+     "lost": 17,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-half-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -17
+    },
+    "contrast": {
+     "n": 24,
+     "kept": 6,
+     "gained": 0,
+     "lost": 18,
+     "missed": 0,
+     "gained_ids": [],
+     "lost_ids": [
+      "half-v32-diagnostic-02-below-diff",
+      "half-v32-diagnostic-03-below-diff",
+      "half-v32-diagnostic-03-half-diff",
+      "half-v32-diagnostic-03-above-diff",
+      "half-v32-diagnostic-04-below-diff",
+      "half-v32-diagnostic-05-half-diff",
+      "half-v32-diagnostic-06-below-diff",
+      "half-v32-diagnostic-06-half-diff",
+      "half-v32-diagnostic-06-above-diff",
+      "half-v32-diagnostic-07-below-diff",
+      "half-v32-diagnostic-07-half-diff",
+      "half-v32-diagnostic-07-above-diff",
+      "half-v32-diagnostic-10-below-diff",
+      "half-v32-diagnostic-10-half-diff",
+      "half-v32-diagnostic-10-above-diff",
+      "half-v32-diagnostic-16-below-diff",
+      "half-v32-diagnostic-16-half-diff",
+      "half-v32-diagnostic-16-above-diff"
+     ],
+     "net": -18
+    }
+   }
+  }
+ },
+ "triplets": {
+  "n": 16,
+  "models": {
+   "parent": {
+    "original": {
+     "n": 16,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "labelled": {
+     "n": 16,
+     "correct": 0,
+     "rate": 0.0
+    }
+   },
+   "contrast": {
+    "original": {
+     "n": 16,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "labelled": {
+     "n": 16,
+     "correct": 0,
+     "rate": 0.0
+    }
+   }
+  },
+  "comparisons": {
+   "parent": {
+    "n": 16,
+    "kept": 0,
+    "gained": 0,
+    "lost": 0,
+    "missed": 16,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0
+   },
+   "contrast": {
+    "n": 16,
+    "kept": 0,
+    "gained": 0,
+    "lost": 0,
+    "missed": 16,
+    "gained_ids": [],
+    "lost_ids": [],
+    "net": 0
+   }
+  },
+  "pixel": {
+   "n": 16,
+   "correct": 16,
+   "rate": 1.0
+  }
+ }
+}

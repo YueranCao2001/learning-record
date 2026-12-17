@@ -1,0 +1,769 @@
+{
+ "scope": "Eight v31 layouts, three shifts each, at two scales. Repeated observations. One call per input. Corner changes red at (0,0) from 249 to 248, without changing the chart. No model result on modified pixels. Replay checks archived observations only.",
+ "script": "982396bbe0816a1ffa12557ce9b1829d13fc14aa93582736b3ff29215935783b",
+ "reader": {
+  "pixel_half_v32.py": "eaebbd935dc65e2302efdca62048316143b99b9905892d432dddd25254a536a3",
+  "pixels_margin_v30.py": "658eed5cbe97fa56dba741003d12320e7ef70456f10e25a580bc36103bf3e999",
+  "build_difference_v3.py": "3f0fb9313da02ff8eb88578a2284a94c59afdddcc9733ee5109410e05c001fd3",
+  "build_release_data.py": "3662c4d4ff8eddc6d62f5dc65e2c2f178abd849ade4968fc42c9364e2fa611f8"
+ },
+ "font": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+ "manifest": "de96d7819586119a18d179fc86f7b4351bdcccc498cdfadbc7b22b5c23c61e5a",
+ "pixels": "3f731d7ba67d31f036cf012910b9f545c5c4320446adfe9c8019bf66a0a7a147",
+ "shift": "aeaebc0d7fbedc860e2b6439973af4f71cdb9b94b03294f11596014ac016c50a",
+ "adapter": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "3202dd5dd3edda51d3944114f96d285bf40e9421e06c23b0866a39a9330f3645"
+ },
+ "summary": {
+  "n": 48,
+  "geometries": 8,
+  "ambiguity": {
+   "none": 24,
+   "distractors_only": 9,
+   "target": 15
+  },
+  "pixel": {
+   "original": {
+    "accepted": 24,
+    "declines": {
+     "ambiguous or unsupported integer height": 24
+    },
+    "correct": 24
+   },
+   "labeled": {
+    "accepted": 0,
+    "declines": {
+     "unexpected source pixels": 24,
+     "ambiguous or unsupported integer height": 24
+    },
+    "correct": 0
+   },
+   "corner": {
+    "accepted": 0,
+    "declines": {
+     "unexpected source pixels": 24,
+     "ambiguous or unsupported integer height": 24
+    },
+    "correct": 0
+   }
+  },
+  "original_accepted_then_corner_declined": 24,
+  "margin_direct": {
+   "raw": 6,
+   "formatted": 6
+  },
+  "margin_labeled": {
+   "raw": 19,
+   "formatted": 19
+  },
+  "margin_direct_on_accepted": 3
+ },
+ "by_step": {
+  "10": {
+   "n": 24,
+   "geometries": 8,
+   "ambiguity": {
+    "none": 24
+   },
+   "pixel": {
+    "original": {
+     "accepted": 24,
+     "declines": {},
+     "correct": 24
+    },
+    "labeled": {
+     "accepted": 0,
+     "declines": {
+      "unexpected source pixels": 24
+     },
+     "correct": 0
+    },
+    "corner": {
+     "accepted": 0,
+     "declines": {
+      "unexpected source pixels": 24
+     },
+     "correct": 0
+    }
+   },
+   "original_accepted_then_corner_declined": 24,
+   "margin_direct": {
+    "raw": 3,
+    "formatted": 3
+   },
+   "margin_labeled": {
+    "raw": 10,
+    "formatted": 10
+   },
+   "margin_direct_on_accepted": 3
+  },
+  "20": {
+   "n": 24,
+   "geometries": 8,
+   "ambiguity": {
+    "distractors_only": 9,
+    "target": 15
+   },
+   "pixel": {
+    "original": {
+     "accepted": 0,
+     "declines": {
+      "ambiguous or unsupported integer height": 24
+     },
+     "correct": 0
+    },
+    "labeled": {
+     "accepted": 0,
+     "declines": {
+      "ambiguous or unsupported integer height": 24
+     },
+     "correct": 0
+    },
+    "corner": {
+     "accepted": 0,
+     "declines": {
+      "ambiguous or unsupported integer height": 24
+     },
+     "correct": 0
+    }
+   },
+   "original_accepted_then_corner_declined": 0,
+   "margin_direct": {
+    "raw": 3,
+    "formatted": 3
+   },
+   "margin_labeled": {
+    "raw": 9,
+    "formatted": 9
+   },
+   "margin_direct_on_accepted": 0
+  }
+ },
+ "records": [
+  {
+   "case_id": "shift-v31-01-down-a-diff",
+   "original": {
+    "values": [
+     66,
+     120,
+     161,
+     155,
+     117
+    ],
+    "indices": [
+     1,
+     4
+    ],
+    "answer": 3,
+    "unit": "个"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-01-center-a-diff",
+   "original": {
+    "values": [
+     66,
+     125,
+     161,
+     155,
+     122
+    ],
+    "indices": [
+     1,
+     4
+    ],
+    "answer": 3,
+    "unit": "个"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-01-up-a-diff",
+   "original": {
+    "values": [
+     66,
+     130,
+     161,
+     155,
+     127
+    ],
+    "indices": [
+     1,
+     4
+    ],
+    "answer": 3,
+    "unit": "个"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-02-down-a-diff",
+   "original": {
+    "values": [
+     134,
+     69,
+     83,
+     138,
+     36
+    ],
+    "indices": [
+     3,
+     0
+    ],
+    "answer": 4,
+    "unit": "人"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-02-center-a-diff",
+   "original": {
+    "values": [
+     139,
+     69,
+     83,
+     143,
+     36
+    ],
+    "indices": [
+     3,
+     0
+    ],
+    "answer": 4,
+    "unit": "人"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-02-up-a-diff",
+   "original": {
+    "values": [
+     144,
+     69,
+     83,
+     148,
+     36
+    ],
+    "indices": [
+     3,
+     0
+    ],
+    "answer": 4,
+    "unit": "人"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-03-down-a-diff",
+   "original": {
+    "values": [
+     118,
+     49,
+     155,
+     150,
+     114
+    ],
+    "indices": [
+     2,
+     3
+    ],
+    "answer": 5,
+    "unit": "份"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-03-center-a-diff",
+   "original": {
+    "values": [
+     118,
+     49,
+     160,
+     155,
+     114
+    ],
+    "indices": [
+     2,
+     3
+    ],
+    "answer": 5,
+    "unit": "份"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-03-up-a-diff",
+   "original": {
+    "values": [
+     118,
+     49,
+     165,
+     160,
+     114
+    ],
+    "indices": [
+     2,
+     3
+    ],
+    "answer": 5,
+    "unit": "份"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-04-down-a-diff",
+   "original": {
+    "values": [
+     86,
+     44,
+     144,
+     82,
+     151
+    ],
+    "indices": [
+     4,
+     2
+    ],
+    "answer": 7,
+    "unit": "件"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-04-center-a-diff",
+   "original": {
+    "values": [
+     86,
+     44,
+     149,
+     82,
+     156
+    ],
+    "indices": [
+     4,
+     2
+    ],
+    "answer": 7,
+    "unit": "件"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-04-up-a-diff",
+   "original": {
+    "values": [
+     86,
+     44,
+     154,
+     82,
+     161
+    ],
+    "indices": [
+     4,
+     2
+    ],
+    "answer": 7,
+    "unit": "件"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-05-down-a-diff",
+   "original": {
+    "values": [
+     44,
+     164,
+     87,
+     9,
+     101
+    ],
+    "indices": [
+     4,
+     2
+    ],
+    "answer": 14,
+    "unit": "张"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-05-center-a-diff",
+   "original": {
+    "values": [
+     44,
+     164,
+     92,
+     9,
+     106
+    ],
+    "indices": [
+     4,
+     2
+    ],
+    "answer": 14,
+    "unit": "张"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-05-up-a-diff",
+   "original": {
+    "values": [
+     44,
+     164,
+     97,
+     9,
+     111
+    ],
+    "indices": [
+     4,
+     2
+    ],
+    "answer": 14,
+    "unit": "张"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-06-down-a-diff",
+   "original": {
+    "values": [
+     63,
+     28,
+     154,
+     83,
+     102
+    ],
+    "indices": [
+     4,
+     3
+    ],
+    "answer": 19,
+    "unit": "盒"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-06-center-a-diff",
+   "original": {
+    "values": [
+     63,
+     28,
+     154,
+     88,
+     107
+    ],
+    "indices": [
+     4,
+     3
+    ],
+    "answer": 19,
+    "unit": "盒"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-06-up-a-diff",
+   "original": {
+    "values": [
+     63,
+     28,
+     154,
+     93,
+     112
+    ],
+    "indices": [
+     4,
+     3
+    ],
+    "answer": 19,
+    "unit": "盒"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-07-down-a-diff",
+   "original": {
+    "values": [
+     157,
+     124,
+     103,
+     31,
+     140
+    ],
+    "indices": [
+     1,
+     2
+    ],
+    "answer": 21,
+    "unit": "个"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-07-center-a-diff",
+   "original": {
+    "values": [
+     157,
+     129,
+     108,
+     31,
+     140
+    ],
+    "indices": [
+     1,
+     2
+    ],
+    "answer": 21,
+    "unit": "个"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-07-up-a-diff",
+   "original": {
+    "values": [
+     157,
+     134,
+     113,
+     31,
+     140
+    ],
+    "indices": [
+     1,
+     2
+    ],
+    "answer": 21,
+    "unit": "个"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-08-down-a-diff",
+   "original": {
+    "values": [
+     81,
+     58,
+     158,
+     137,
+     132
+    ],
+    "indices": [
+     0,
+     1
+    ],
+    "answer": 23,
+    "unit": "人"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-08-center-a-diff",
+   "original": {
+    "values": [
+     86,
+     63,
+     158,
+     137,
+     132
+    ],
+    "indices": [
+     0,
+     1
+    ],
+    "answer": 23,
+    "unit": "人"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-08-up-a-diff",
+   "original": {
+    "values": [
+     91,
+     68,
+     158,
+     137,
+     132
+    ],
+    "indices": [
+     0,
+     1
+    ],
+    "answer": 23,
+    "unit": "人"
+   },
+   "labeled": "unexpected source pixels",
+   "corner": "unexpected source pixels"
+  },
+  {
+   "case_id": "shift-v31-09-down-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-09-center-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-09-up-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-10-down-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-10-center-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-10-up-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-11-down-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-11-center-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-11-up-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-12-down-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-12-center-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-12-up-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-13-down-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-13-center-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-13-up-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-14-down-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-14-center-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-14-up-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-15-down-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-15-center-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-15-up-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-16-down-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-16-center-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  },
+  {
+   "case_id": "shift-v31-16-up-a-diff",
+   "original": "ambiguous or unsupported integer height",
+   "labeled": "ambiguous or unsupported integer height",
+   "corner": "ambiguous or unsupported integer height"
+  }
+ ]
+}
