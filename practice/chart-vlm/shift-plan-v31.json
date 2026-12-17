@@ -1,0 +1,56 @@
+{
+  "scope": "Frozen diagnostic using train sources only. No new adapter, model selection, retry, gate change or release. Preserve v30 veto. All questions and weights fixed before model runs.",
+  "inputs": "Eight five-category layouts, 2 step scales, three common vertical shifts (-0.5, 0, +0.5 tick), two annotation views. Same pixels outside y-axis ticks for unlabelled scale pairs. Only the two queried points move vertically within each trio. Keep all values ranked identically. Exclude prior targets and protected co-occurrences in every chart, and all prior co-occurrences for queried pairs.",
+  "seed": 311217,
+  "bins": 17,
+  "center_low_gap": [
+    [
+      122,
+      3
+    ],
+    [
+      139,
+      4
+    ],
+    [
+      155,
+      5
+    ],
+    [
+      149,
+      7
+    ],
+    [
+      92,
+      14
+    ],
+    [
+      88,
+      19
+    ],
+    [
+      108,
+      21
+    ],
+    [
+      63,
+      23
+    ]
+  ],
+  "models": [
+    "base",
+    "parent",
+    "margin"
+  ],
+  "primary": "Per view report both independent reads and direct gap all correct. Count paired gains and losses for v30 margin vs v29 align. Use formatted exact integer with correct unit. Keep raw protocol results separate.",
+  "checks": "Report direct correctness, both reads correct, per-operand errors, cancellation, and invariance across three positions. Report doubling across scales separately from correctness. Group by eight geometric templates. Each gap > 0. No imputation or absolute value.",
+  "route": "Compare a deterministic two-read decomposition keyed only by same image and literal questions, with signed subtraction. Fail closed on unsupported formats. Diagnostic only. No best-answer switching. No promotion by postprocessing.",
+  "prior": {
+    "scores/transfer.json": "79c72867cb9dadcefeb03370576d71398e8159142279f65bea66f09d6d67b501",
+    "scores/dev.json": "01e35f810f0310125bf32f7f0a968ecbf2e9e779c6890ba434672233d258b345",
+    "data/manifest.jsonl": "5355094de5647e7ad370a82ac8fc188de5c57a7967ccf1de8761bd829fdc6528",
+    "transfer/data/combined.jsonl": "4feac553b66b6263efda43b19dc9bab19b82c3f9d12ef1fe06f239898f9644ea",
+    "scores/subtract.json": "df708cc4bfd6a41f7aff426a28355ab9d00f4244e325322268c365f3fcf215bc",
+    "scores/contrast.json": "6f7b791d7b2d91ef24c12f3a45b1d31a94a15def44a2d7fe6a782103d089594d"
+  }
+}
