@@ -1,0 +1,1062 @@
+{
+ "run": {
+  "receipt": "726e11307d6b6b1413f3f47b74ead5b5f07d05703d7e5e897ee4010347a7f81e",
+  "predictions": "527daf16b9e2c0bbbe3f429fe77205c66b58cab7c977f5690a76cb1a35461f17",
+  "n": 96
+ },
+ "meta": {
+  "manifest": "94489fbdb577b048e874c073e16f6c141964eb35765f54d6a848570b25eb5d8d",
+  "audit": "f54f00ebe4084f8b1d765bde34f2e55ff7996783d694ea6da58f823576f53064",
+  "parent": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "c7a9f3fc687a7091425cceda0e6cf4ec69c76e21041b05eb6f4fd9506b4f7c8a"
+  },
+  "prefix": "{\n  \"answer\": ",
+  "reference": "bf4f401d1fbe70e63a142ce034b0ab0dd0d32c62f00d3b7af20e7dae53be4354",
+  "scripts": {
+   "profile_guard_v24": "46dd0296a2079921e9dd1665d938bbcd6d6ae404ad74c02e6b02c3b89c768674",
+   "build_guard_v24": "dc01404fe3cab9422883b9ae0584222e1478dc7278575e3060e004de87287823",
+   "measure_gap_digits": "9888f6f9867273eaf7d292cdf4cfa6891b072f0199bd8b47ebeb7e6d8731837e",
+   "prefix_triad_v23": "32848c9d7c9af203d141081dde884bc65690554d8a68e9d0ce34480dbf2da233",
+   "run_baseline": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860"
+  }
+ },
+ "raw": "fbe73923d603c4dae26f2b38c233a65c642240ca8efb0577b356304947d6db52",
+ "protected": [
+  "guard-v24-02",
+  "guard-v24-03",
+  "guard-v24-04",
+  "guard-v24-05",
+  "guard-v24-12",
+  "guard-v24-13",
+  "guard-v24-14",
+  "guard-v24-16",
+  "guard-v24-18",
+  "guard-v24-22",
+  "guard-v24-24",
+  "guard-v24-25",
+  "guard-v24-28",
+  "guard-v24-31",
+  "guard-v24-34",
+  "guard-v24-35",
+  "guard-v24-37",
+  "guard-v24-39",
+  "guard-v24-40",
+  "guard-v24-42",
+  "guard-v24-44",
+  "guard-v24-45",
+  "guard-v24-49",
+  "guard-v24-50",
+  "guard-v24-57",
+  "guard-v24-58",
+  "guard-v24-60",
+  "guard-v24-61",
+  "guard-v24-62",
+  "guard-v24-63",
+  "guard-v24-66",
+  "guard-v24-71",
+  "guard-v24-73",
+  "guard-v24-74",
+  "guard-v24-75",
+  "guard-v24-78",
+  "guard-v24-80",
+  "guard-v24-81",
+  "guard-v24-83",
+  "guard-v24-84",
+  "guard-v24-85",
+  "guard-v24-86",
+  "guard-v24-90",
+  "guard-v24-93",
+  "guard-v24-96"
+ ],
+ "by_step": {
+  "10": {
+   "n": 48,
+   "correct": 28
+  },
+  "20": {
+   "n": 48,
+   "correct": 17
+  }
+ },
+ "margin_on_protected": {
+  "base": {
+   "min": -0.25,
+   "median": 5.5,
+   "max": 17.25,
+   "negative": 1,
+   "ties": 0,
+   "below_one": 4
+  },
+  "parent": {
+   "min": -9.75,
+   "median": 6.0,
+   "max": 16.5,
+   "negative": 9,
+   "ties": 1,
+   "below_one": 12
+  }
+ },
+ "detail": [
+  {
+   "case_id": "guard-v24-01",
+   "expected": 1,
+   "step": 10,
+   "protect": false,
+   "observed": 21,
+   "digit": 1,
+   "base": -1.25,
+   "parent": -9.0
+  },
+  {
+   "case_id": "guard-v24-02",
+   "expected": 4,
+   "step": 10,
+   "protect": true,
+   "observed": 4,
+   "digit": 4,
+   "base": 7.25,
+   "parent": 8.5
+  },
+  {
+   "case_id": "guard-v24-03",
+   "expected": 8,
+   "step": 10,
+   "protect": true,
+   "observed": 8,
+   "digit": 8,
+   "base": 4.75,
+   "parent": -0.75
+  },
+  {
+   "case_id": "guard-v24-04",
+   "expected": 13,
+   "step": 20,
+   "protect": true,
+   "observed": 13,
+   "digit": 1,
+   "base": 10.875,
+   "parent": 10.75
+  },
+  {
+   "case_id": "guard-v24-05",
+   "expected": 10,
+   "step": 20,
+   "protect": true,
+   "observed": 10,
+   "digit": 1,
+   "base": 1.25,
+   "parent": -5.5
+  },
+  {
+   "case_id": "guard-v24-06",
+   "expected": 5,
+   "step": 20,
+   "protect": false,
+   "observed": 45,
+   "digit": 5,
+   "base": -0.5,
+   "parent": -4.5
+  },
+  {
+   "case_id": "guard-v24-07",
+   "expected": 1,
+   "step": 10,
+   "protect": false,
+   "observed": 7,
+   "digit": 1,
+   "base": -3.0,
+   "parent": -1.75
+  },
+  {
+   "case_id": "guard-v24-08",
+   "expected": 8,
+   "step": 10,
+   "protect": false,
+   "observed": 2,
+   "digit": 8,
+   "base": -4.0,
+   "parent": -10.75
+  },
+  {
+   "case_id": "guard-v24-09",
+   "expected": 3,
+   "step": 10,
+   "protect": false,
+   "observed": 13,
+   "digit": 3,
+   "base": -6.0,
+   "parent": -3.25
+  },
+  {
+   "case_id": "guard-v24-10",
+   "expected": 9,
+   "step": 20,
+   "protect": false,
+   "observed": 88,
+   "digit": 9,
+   "base": -2.5,
+   "parent": 0.0
+  },
+  {
+   "case_id": "guard-v24-11",
+   "expected": 19,
+   "step": 20,
+   "protect": false,
+   "observed": 20,
+   "digit": 1,
+   "base": -4.75,
+   "parent": -6.25
+  },
+  {
+   "case_id": "guard-v24-12",
+   "expected": 2,
+   "step": 10,
+   "protect": true,
+   "observed": 2,
+   "digit": 2,
+   "base": 1.5,
+   "parent": 0.75
+  },
+  {
+   "case_id": "guard-v24-13",
+   "expected": 2,
+   "step": 10,
+   "protect": true,
+   "observed": 2,
+   "digit": 2,
+   "base": 2.5,
+   "parent": 7.5
+  },
+  {
+   "case_id": "guard-v24-14",
+   "expected": 7,
+   "step": 10,
+   "protect": true,
+   "observed": 7,
+   "digit": 7,
+   "base": 0.5,
+   "parent": -2.75
+  },
+  {
+   "case_id": "guard-v24-15",
+   "expected": 2,
+   "step": 20,
+   "protect": false,
+   "observed": 30,
+   "digit": 2,
+   "base": -2.75,
+   "parent": -2.0
+  },
+  {
+   "case_id": "guard-v24-16",
+   "expected": 7,
+   "step": 10,
+   "protect": true,
+   "observed": 7,
+   "digit": 7,
+   "base": 3.75,
+   "parent": 1.0
+  },
+  {
+   "case_id": "guard-v24-17",
+   "expected": 9,
+   "step": 20,
+   "protect": false,
+   "observed": 7,
+   "digit": 9,
+   "base": -7.75,
+   "parent": -1.75
+  },
+  {
+   "case_id": "guard-v24-18",
+   "expected": 9,
+   "step": 10,
+   "protect": true,
+   "observed": 9,
+   "digit": 9,
+   "base": -0.25,
+   "parent": 4.0
+  },
+  {
+   "case_id": "guard-v24-19",
+   "expected": 15,
+   "step": 20,
+   "protect": false,
+   "observed": 19,
+   "digit": 1,
+   "base": 5.0,
+   "parent": 10.0
+  },
+  {
+   "case_id": "guard-v24-20",
+   "expected": 1,
+   "step": 20,
+   "protect": false,
+   "observed": 21,
+   "digit": 1,
+   "base": -0.75,
+   "parent": -2.5
+  },
+  {
+   "case_id": "guard-v24-21",
+   "expected": 5,
+   "step": 10,
+   "protect": false,
+   "observed": 31,
+   "digit": 5,
+   "base": -4.875,
+   "parent": -7.75
+  },
+  {
+   "case_id": "guard-v24-22",
+   "expected": 1,
+   "step": 10,
+   "protect": true,
+   "observed": 1,
+   "digit": 1,
+   "base": 7.25,
+   "parent": 4.25
+  },
+  {
+   "case_id": "guard-v24-23",
+   "expected": 20,
+   "step": 20,
+   "protect": false,
+   "observed": 19,
+   "digit": 2,
+   "base": -6.0,
+   "parent": -4.5
+  },
+  {
+   "case_id": "guard-v24-24",
+   "expected": 4,
+   "step": 10,
+   "protect": true,
+   "observed": 4,
+   "digit": 4,
+   "base": 10.0,
+   "parent": 11.25
+  },
+  {
+   "case_id": "guard-v24-25",
+   "expected": 7,
+   "step": 20,
+   "protect": true,
+   "observed": 7,
+   "digit": 7,
+   "base": 1.25,
+   "parent": 1.75
+  },
+  {
+   "case_id": "guard-v24-26",
+   "expected": 6,
+   "step": 20,
+   "protect": false,
+   "observed": 11,
+   "digit": 6,
+   "base": -5.0,
+   "parent": -7.75
+  },
+  {
+   "case_id": "guard-v24-27",
+   "expected": 9,
+   "step": 10,
+   "protect": false,
+   "observed": 19,
+   "digit": 9,
+   "base": -6.75,
+   "parent": -5.5
+  },
+  {
+   "case_id": "guard-v24-28",
+   "expected": 6,
+   "step": 20,
+   "protect": true,
+   "observed": 6,
+   "digit": 6,
+   "base": 1.75,
+   "parent": 1.0
+  },
+  {
+   "case_id": "guard-v24-29",
+   "expected": 6,
+   "step": 20,
+   "protect": false,
+   "observed": 76,
+   "digit": 6,
+   "base": -0.25,
+   "parent": 0.0
+  },
+  {
+   "case_id": "guard-v24-30",
+   "expected": 3,
+   "step": 10,
+   "protect": false,
+   "observed": 2,
+   "digit": 3,
+   "base": 0.25,
+   "parent": -3.25
+  },
+  {
+   "case_id": "guard-v24-31",
+   "expected": 6,
+   "step": 10,
+   "protect": true,
+   "observed": 6,
+   "digit": 6,
+   "base": 4.5,
+   "parent": 2.5
+  },
+  {
+   "case_id": "guard-v24-32",
+   "expected": 4,
+   "step": 20,
+   "protect": false,
+   "observed": 20,
+   "digit": 4,
+   "base": -2.75,
+   "parent": -1.5
+  },
+  {
+   "case_id": "guard-v24-33",
+   "expected": 8,
+   "step": 10,
+   "protect": false,
+   "observed": 7,
+   "digit": 8,
+   "base": -1.5,
+   "parent": -1.25
+  },
+  {
+   "case_id": "guard-v24-34",
+   "expected": 5,
+   "step": 20,
+   "protect": true,
+   "observed": 5,
+   "digit": 5,
+   "base": 0.25,
+   "parent": -3.25
+  },
+  {
+   "case_id": "guard-v24-35",
+   "expected": 21,
+   "step": 20,
+   "protect": true,
+   "observed": 21,
+   "digit": 2,
+   "base": 13.0,
+   "parent": 12.5
+  },
+  {
+   "case_id": "guard-v24-36",
+   "expected": 8,
+   "step": 20,
+   "protect": false,
+   "observed": 2,
+   "digit": 8,
+   "base": -0.75,
+   "parent": 2.25
+  },
+  {
+   "case_id": "guard-v24-37",
+   "expected": 2,
+   "step": 10,
+   "protect": true,
+   "observed": 2,
+   "digit": 2,
+   "base": 8.75,
+   "parent": 6.0
+  },
+  {
+   "case_id": "guard-v24-38",
+   "expected": 3,
+   "step": 20,
+   "protect": false,
+   "observed": 53,
+   "digit": 3,
+   "base": -0.5,
+   "parent": -3.0
+  },
+  {
+   "case_id": "guard-v24-39",
+   "expected": 3,
+   "step": 10,
+   "protect": true,
+   "observed": 3,
+   "digit": 3,
+   "base": 11.0,
+   "parent": 7.25
+  },
+  {
+   "case_id": "guard-v24-40",
+   "expected": 4,
+   "step": 20,
+   "protect": true,
+   "observed": 4,
+   "digit": 4,
+   "base": 7.0,
+   "parent": 9.25
+  },
+  {
+   "case_id": "guard-v24-41",
+   "expected": 2,
+   "step": 10,
+   "protect": false,
+   "observed": 10,
+   "digit": 2,
+   "base": -1.75,
+   "parent": -1.5
+  },
+  {
+   "case_id": "guard-v24-42",
+   "expected": 4,
+   "step": 10,
+   "protect": true,
+   "observed": 4,
+   "digit": 4,
+   "base": 5.5,
+   "parent": 10.75
+  },
+  {
+   "case_id": "guard-v24-43",
+   "expected": 8,
+   "step": 20,
+   "protect": false,
+   "observed": 74,
+   "digit": 8,
+   "base": -2.0,
+   "parent": -4.25
+  },
+  {
+   "case_id": "guard-v24-44",
+   "expected": 23,
+   "step": 20,
+   "protect": true,
+   "observed": 23,
+   "digit": 2,
+   "base": 6.5,
+   "parent": 9.0
+  },
+  {
+   "case_id": "guard-v24-45",
+   "expected": 7,
+   "step": 10,
+   "protect": true,
+   "observed": 7,
+   "digit": 7,
+   "base": 17.25,
+   "parent": 16.0
+  },
+  {
+   "case_id": "guard-v24-46",
+   "expected": 8,
+   "step": 10,
+   "protect": false,
+   "observed": 7,
+   "digit": 8,
+   "base": -5.75,
+   "parent": -7.5
+  },
+  {
+   "case_id": "guard-v24-47",
+   "expected": 1,
+   "step": 10,
+   "protect": false,
+   "observed": 11,
+   "digit": 1,
+   "base": -1.0,
+   "parent": -4.0
+  },
+  {
+   "case_id": "guard-v24-48",
+   "expected": 8,
+   "step": 20,
+   "protect": false,
+   "observed": 50,
+   "digit": 8,
+   "base": -4.125,
+   "parent": -1.25
+  },
+  {
+   "case_id": "guard-v24-49",
+   "expected": 18,
+   "step": 20,
+   "protect": true,
+   "observed": 18,
+   "digit": 1,
+   "base": 16.5,
+   "parent": 16.5
+  },
+  {
+   "case_id": "guard-v24-50",
+   "expected": 2,
+   "step": 10,
+   "protect": true,
+   "observed": 2,
+   "digit": 2,
+   "base": 9.75,
+   "parent": 5.0
+  },
+  {
+   "case_id": "guard-v24-51",
+   "expected": 7,
+   "step": 10,
+   "protect": false,
+   "observed": 4,
+   "digit": 7,
+   "base": -1.75,
+   "parent": -5.75
+  },
+  {
+   "case_id": "guard-v24-52",
+   "expected": 1,
+   "step": 10,
+   "protect": false,
+   "observed": 6,
+   "digit": 1,
+   "base": -2.0,
+   "parent": -3.75
+  },
+  {
+   "case_id": "guard-v24-53",
+   "expected": 7,
+   "step": 10,
+   "protect": false,
+   "observed": 4,
+   "digit": 7,
+   "base": -4.5,
+   "parent": -8.75
+  },
+  {
+   "case_id": "guard-v24-54",
+   "expected": 1,
+   "step": 20,
+   "protect": false,
+   "observed": 37,
+   "digit": 1,
+   "base": -0.5,
+   "parent": -5.25
+  },
+  {
+   "case_id": "guard-v24-55",
+   "expected": 1,
+   "step": 20,
+   "protect": false,
+   "observed": 73,
+   "digit": 1,
+   "base": -8.75,
+   "parent": -4.25
+  },
+  {
+   "case_id": "guard-v24-56",
+   "expected": 2,
+   "step": 20,
+   "protect": false,
+   "observed": 20,
+   "digit": 2,
+   "base": 0.5,
+   "parent": 3.0
+  },
+  {
+   "case_id": "guard-v24-57",
+   "expected": 6,
+   "step": 10,
+   "protect": true,
+   "observed": 6,
+   "digit": 6,
+   "base": 12.75,
+   "parent": 14.75
+  },
+  {
+   "case_id": "guard-v24-58",
+   "expected": 22,
+   "step": 20,
+   "protect": true,
+   "observed": 22,
+   "digit": 2,
+   "base": 13.0,
+   "parent": 13.5
+  },
+  {
+   "case_id": "guard-v24-59",
+   "expected": 3,
+   "step": 10,
+   "protect": false,
+   "observed": 4,
+   "digit": 3,
+   "base": -2.0,
+   "parent": -5.75
+  },
+  {
+   "case_id": "guard-v24-60",
+   "expected": 7,
+   "step": 20,
+   "protect": true,
+   "observed": 7,
+   "digit": 7,
+   "base": 1.5,
+   "parent": 0.0
+  },
+  {
+   "case_id": "guard-v24-61",
+   "expected": 7,
+   "step": 10,
+   "protect": true,
+   "observed": 7,
+   "digit": 7,
+   "base": 2.5,
+   "parent": -2.0
+  },
+  {
+   "case_id": "guard-v24-62",
+   "expected": 2,
+   "step": 10,
+   "protect": true,
+   "observed": 2,
+   "digit": 2,
+   "base": 11.75,
+   "parent": 11.75
+  },
+  {
+   "case_id": "guard-v24-63",
+   "expected": 14,
+   "step": 20,
+   "protect": true,
+   "observed": 14,
+   "digit": 1,
+   "base": 11.0,
+   "parent": 12.5
+  },
+  {
+   "case_id": "guard-v24-64",
+   "expected": 1,
+   "step": 10,
+   "protect": false,
+   "observed": 21,
+   "digit": 1,
+   "base": -1.75,
+   "parent": -3.5
+  },
+  {
+   "case_id": "guard-v24-65",
+   "expected": 4,
+   "step": 20,
+   "protect": false,
+   "observed": 16,
+   "digit": 4,
+   "base": -1.0,
+   "parent": 1.75
+  },
+  {
+   "case_id": "guard-v24-66",
+   "expected": 7,
+   "step": 10,
+   "protect": true,
+   "observed": 7,
+   "digit": 7,
+   "base": 1.0,
+   "parent": -3.0
+  },
+  {
+   "case_id": "guard-v24-67",
+   "expected": 4,
+   "step": 20,
+   "protect": false,
+   "observed": 10,
+   "digit": 4,
+   "base": -1.25,
+   "parent": 3.5
+  },
+  {
+   "case_id": "guard-v24-68",
+   "expected": 3,
+   "step": 10,
+   "protect": false,
+   "observed": 2,
+   "digit": 3,
+   "base": -2.0,
+   "parent": -4.5
+  },
+  {
+   "case_id": "guard-v24-69",
+   "expected": 5,
+   "step": 20,
+   "protect": false,
+   "observed": 35,
+   "digit": 5,
+   "base": -2.0,
+   "parent": -4.25
+  },
+  {
+   "case_id": "guard-v24-70",
+   "expected": 7,
+   "step": 10,
+   "protect": false,
+   "observed": 57,
+   "digit": 7,
+   "base": -3.25,
+   "parent": -3.5
+  },
+  {
+   "case_id": "guard-v24-71",
+   "expected": 3,
+   "step": 10,
+   "protect": true,
+   "observed": 3,
+   "digit": 3,
+   "base": 5.25,
+   "parent": 3.5
+  },
+  {
+   "case_id": "guard-v24-72",
+   "expected": 3,
+   "step": 20,
+   "protect": false,
+   "observed": 43,
+   "digit": 3,
+   "base": -3.75,
+   "parent": -4.75
+  },
+  {
+   "case_id": "guard-v24-73",
+   "expected": 3,
+   "step": 10,
+   "protect": true,
+   "observed": 3,
+   "digit": 3,
+   "base": 13.75,
+   "parent": 12.75
+  },
+  {
+   "case_id": "guard-v24-74",
+   "expected": 3,
+   "step": 20,
+   "protect": true,
+   "observed": 3,
+   "digit": 3,
+   "base": 5.25,
+   "parent": 6.75
+  },
+  {
+   "case_id": "guard-v24-75",
+   "expected": 8,
+   "step": 10,
+   "protect": true,
+   "observed": 8,
+   "digit": 8,
+   "base": 3.0,
+   "parent": -0.75
+  },
+  {
+   "case_id": "guard-v24-76",
+   "expected": 7,
+   "step": 20,
+   "protect": false,
+   "observed": 107,
+   "digit": 7,
+   "base": -1.75,
+   "parent": -2.75
+  },
+  {
+   "case_id": "guard-v24-77",
+   "expected": 8,
+   "step": 20,
+   "protect": false,
+   "observed": 10,
+   "digit": 8,
+   "base": -1.75,
+   "parent": -3.0
+  },
+  {
+   "case_id": "guard-v24-78",
+   "expected": 11,
+   "step": 20,
+   "protect": true,
+   "observed": 11,
+   "digit": 1,
+   "base": 10.625,
+   "parent": 10.25
+  },
+  {
+   "case_id": "guard-v24-79",
+   "expected": 1,
+   "step": 20,
+   "protect": false,
+   "observed": 0,
+   "digit": 1,
+   "base": -3.25,
+   "parent": -4.0
+  },
+  {
+   "case_id": "guard-v24-80",
+   "expected": 2,
+   "step": 10,
+   "protect": true,
+   "observed": 2,
+   "digit": 2,
+   "base": 2.25,
+   "parent": 0.25
+  },
+  {
+   "case_id": "guard-v24-81",
+   "expected": 6,
+   "step": 10,
+   "protect": true,
+   "observed": 6,
+   "digit": 6,
+   "base": 2.5,
+   "parent": -0.75
+  },
+  {
+   "case_id": "guard-v24-82",
+   "expected": 3,
+   "step": 20,
+   "protect": false,
+   "observed": 43,
+   "digit": 3,
+   "base": -2.0,
+   "parent": -2.0
+  },
+  {
+   "case_id": "guard-v24-83",
+   "expected": 1,
+   "step": 10,
+   "protect": true,
+   "observed": 1,
+   "digit": 1,
+   "base": 2.25,
+   "parent": 4.75
+  },
+  {
+   "case_id": "guard-v24-84",
+   "expected": 5,
+   "step": 10,
+   "protect": true,
+   "observed": 5,
+   "digit": 5,
+   "base": 16.75,
+   "parent": 15.5
+  },
+  {
+   "case_id": "guard-v24-85",
+   "expected": 3,
+   "step": 10,
+   "protect": true,
+   "observed": 3,
+   "digit": 3,
+   "base": 11.75,
+   "parent": 10.0
+  },
+  {
+   "case_id": "guard-v24-86",
+   "expected": 2,
+   "step": 10,
+   "protect": true,
+   "observed": 2,
+   "digit": 2,
+   "base": 2.0,
+   "parent": -9.75
+  },
+  {
+   "case_id": "guard-v24-87",
+   "expected": 7,
+   "step": 20,
+   "protect": false,
+   "observed": 37,
+   "digit": 7,
+   "base": -3.75,
+   "parent": -5.0
+  },
+  {
+   "case_id": "guard-v24-88",
+   "expected": 2,
+   "step": 20,
+   "protect": false,
+   "observed": 20,
+   "digit": 2,
+   "base": 1.0,
+   "parent": -5.25
+  },
+  {
+   "case_id": "guard-v24-89",
+   "expected": 12,
+   "step": 20,
+   "protect": false,
+   "observed": 32,
+   "digit": 1,
+   "base": -2.75,
+   "parent": -2.75
+  },
+  {
+   "case_id": "guard-v24-90",
+   "expected": 16,
+   "step": 20,
+   "protect": true,
+   "observed": 16,
+   "digit": 1,
+   "base": 13.75,
+   "parent": 11.25
+  },
+  {
+   "case_id": "guard-v24-91",
+   "expected": 6,
+   "step": 20,
+   "protect": false,
+   "observed": 7,
+   "digit": 6,
+   "base": -0.25,
+   "parent": -5.25
+  },
+  {
+   "case_id": "guard-v24-92",
+   "expected": 1,
+   "step": 10,
+   "protect": false,
+   "observed": 21,
+   "digit": 1,
+   "base": -2.0,
+   "parent": -2.75
+  },
+  {
+   "case_id": "guard-v24-93",
+   "expected": 2,
+   "step": 20,
+   "protect": true,
+   "observed": 2,
+   "digit": 2,
+   "base": 0.5,
+   "parent": 1.25
+  },
+  {
+   "case_id": "guard-v24-94",
+   "expected": 8,
+   "step": 10,
+   "protect": false,
+   "observed": 2,
+   "digit": 8,
+   "base": -4.75,
+   "parent": -4.5
+  },
+  {
+   "case_id": "guard-v24-95",
+   "expected": 17,
+   "step": 20,
+   "protect": false,
+   "observed": 15,
+   "digit": 1,
+   "base": 11.5,
+   "parent": 11.75
+  },
+  {
+   "case_id": "guard-v24-96",
+   "expected": 5,
+   "step": 20,
+   "protect": true,
+   "observed": 5,
+   "digit": 5,
+   "base": 10.25,
+   "parent": 10.25
+  }
+ ]
+}
