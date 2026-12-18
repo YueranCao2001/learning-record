@@ -1,0 +1,361 @@
+{
+ "scope": "Historical diagnostics on completed panels only. No model selection.",
+ "script": "7505436e0bd527eabf7b19afa5ba4c10e2ff814f6cc170850c51f3eafb280226",
+ "sources": {
+  "v33": "b2ac0dcb33eac673708222e94d6fe9a424c48af2c504765cb0ef28b181438d5a",
+  "v34": "de6d597d35ecb60d59993f1a5595c118fb72b9191e059456d1f74dd271590738"
+ },
+ "panels": {
+  "v3": {
+   "unchanged_text": 77,
+   "changed": [
+    {
+     "case_id": "v3-holdout-01-b-high",
+     "expected": 35,
+     "before": {
+      "status": "correct",
+      "observed": 35,
+      "observed_unit": "个",
+      "answer_correct": true,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "wrong_numeric",
+      "observed": 34,
+      "observed_unit": "个",
+      "answer_correct": false,
+      "unit_correct": true
+     }
+    },
+    {
+     "case_id": "v3-holdout-03-b-high",
+     "expected": 64,
+     "before": {
+      "status": "wrong_numeric",
+      "observed": 65,
+      "observed_unit": "份",
+      "answer_correct": false,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "correct",
+      "observed": 64,
+      "observed_unit": "份",
+      "answer_correct": true,
+      "unit_correct": true
+     }
+    },
+    {
+     "case_id": "v3-holdout-05-b-high",
+     "expected": 117,
+     "before": {
+      "status": "wrong_numeric",
+      "observed": 118,
+      "observed_unit": "人",
+      "answer_correct": false,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "correct",
+      "observed": 117,
+      "observed_unit": "人",
+      "answer_correct": true,
+      "unit_correct": true
+     }
+    }
+   ],
+   "gained": [
+    "v3-holdout-03-b-high",
+    "v3-holdout-05-b-high"
+   ],
+   "lost": [
+    "v3-holdout-01-b-high"
+   ],
+   "axis": {
+    "base": {
+     "direct": 3,
+     "both_read": 4,
+     "wrong_after_exact_reads": 3,
+     "calculated": 6,
+     "cancellation": 3
+    },
+    "v33": {
+     "direct": 4,
+     "both_read": 4,
+     "wrong_after_exact_reads": 2,
+     "calculated": 6,
+     "cancellation": 2
+    },
+    "v34": {
+     "direct": 4,
+     "both_read": 4,
+     "wrong_after_exact_reads": 2,
+     "calculated": 5,
+     "cancellation": 1
+    }
+   },
+   "labels": {
+    "base": {
+     "direct": 6,
+     "both_read": 8,
+     "wrong_after_exact_reads": 2,
+     "calculated": 8,
+     "cancellation": 0
+    },
+    "v33": {
+     "direct": 8,
+     "both_read": 8,
+     "wrong_after_exact_reads": 0,
+     "calculated": 8,
+     "cancellation": 0
+    },
+    "v34": {
+     "direct": 8,
+     "both_read": 8,
+     "wrong_after_exact_reads": 0,
+     "calculated": 8,
+     "cancellation": 0
+    }
+   }
+  },
+  "v4": {
+   "unchanged_text": 75,
+   "changed": [
+    {
+     "case_id": "v4-holdout-01-b",
+     "expected": 40,
+     "before": {
+      "status": "wrong_numeric",
+      "observed": 44,
+      "observed_unit": "个",
+      "answer_correct": false,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "wrong_numeric",
+      "observed": 43,
+      "observed_unit": "个",
+      "answer_correct": false,
+      "unit_correct": true
+     }
+    },
+    {
+     "case_id": "v4-holdout-03-a",
+     "expected": 3,
+     "before": {
+      "status": "wrong_numeric",
+      "observed": 4,
+      "observed_unit": "份",
+      "answer_correct": false,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "correct",
+      "observed": 3,
+      "observed_unit": "份",
+      "answer_correct": true,
+      "unit_correct": true
+     }
+    },
+    {
+     "case_id": "v4-holdout-03-b",
+     "expected": 3,
+     "before": {
+      "status": "wrong_numeric",
+      "observed": 4,
+      "observed_unit": "份",
+      "answer_correct": false,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "correct",
+      "observed": 3,
+      "observed_unit": "份",
+      "answer_correct": true,
+      "unit_correct": true
+     }
+    },
+    {
+     "case_id": "v4-holdout-06-b",
+     "expected": 10,
+     "before": {
+      "status": "wrong_numeric",
+      "observed": 43,
+      "observed_unit": "件",
+      "answer_correct": false,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "wrong_numeric",
+      "observed": 42,
+      "observed_unit": "件",
+      "answer_correct": false,
+      "unit_correct": true
+     }
+    },
+    {
+     "case_id": "v4-holdout-05-a-low",
+     "expected": 29,
+     "before": {
+      "status": "wrong_numeric",
+      "observed": 28,
+      "observed_unit": "人",
+      "answer_correct": false,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "correct",
+      "observed": 29,
+      "observed_unit": "人",
+      "answer_correct": true,
+      "unit_correct": true
+     }
+    }
+   ],
+   "gained": [
+    "v4-holdout-03-a",
+    "v4-holdout-03-b",
+    "v4-holdout-05-a-low"
+   ],
+   "lost": [],
+   "axis": {
+    "base": {
+     "direct": 3,
+     "both_read": 4,
+     "wrong_after_exact_reads": 1,
+     "calculated": 4,
+     "cancellation": 0
+    },
+    "v33": {
+     "direct": 3,
+     "both_read": 6,
+     "wrong_after_exact_reads": 3,
+     "calculated": 6,
+     "cancellation": 0
+    },
+    "v34": {
+     "direct": 5,
+     "both_read": 7,
+     "wrong_after_exact_reads": 2,
+     "calculated": 7,
+     "cancellation": 0
+    }
+   },
+   "labels": {
+    "base": {
+     "direct": 8,
+     "both_read": 8,
+     "wrong_after_exact_reads": 0,
+     "calculated": 8,
+     "cancellation": 0
+    },
+    "v33": {
+     "direct": 7,
+     "both_read": 8,
+     "wrong_after_exact_reads": 1,
+     "calculated": 8,
+     "cancellation": 0
+    },
+    "v34": {
+     "direct": 7,
+     "both_read": 8,
+     "wrong_after_exact_reads": 1,
+     "calculated": 8,
+     "cancellation": 0
+    }
+   }
+  },
+  "v5": {
+   "unchanged_text": 78,
+   "changed": [
+    {
+     "case_id": "v5-holdout-15-a",
+     "expected": 13,
+     "before": {
+      "status": "correct",
+      "observed": 13,
+      "observed_unit": "人",
+      "answer_correct": true,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "wrong_numeric",
+      "observed": 12,
+      "observed_unit": "人",
+      "answer_correct": false,
+      "unit_correct": true
+     }
+    },
+    {
+     "case_id": "v5-holdout-07-b-high",
+     "expected": 90,
+     "before": {
+      "status": "correct",
+      "observed": 90,
+      "observed_unit": "盒",
+      "answer_correct": true,
+      "unit_correct": true
+     },
+     "after": {
+      "status": "wrong_numeric",
+      "observed": 88,
+      "observed_unit": "盒",
+      "answer_correct": false,
+      "unit_correct": true
+     }
+    }
+   ],
+   "gained": [],
+   "lost": [
+    "v5-holdout-15-a",
+    "v5-holdout-07-b-high"
+   ],
+   "axis": {
+    "base": {
+     "direct": 5,
+     "both_read": 4,
+     "wrong_after_exact_reads": 0,
+     "calculated": 4,
+     "cancellation": 0
+    },
+    "v33": {
+     "direct": 3,
+     "both_read": 4,
+     "wrong_after_exact_reads": 2,
+     "calculated": 4,
+     "cancellation": 0
+    },
+    "v34": {
+     "direct": 3,
+     "both_read": 3,
+     "wrong_after_exact_reads": 2,
+     "calculated": 3,
+     "cancellation": 0
+    }
+   },
+   "labels": {
+    "base": {
+     "direct": 5,
+     "both_read": 8,
+     "wrong_after_exact_reads": 3,
+     "calculated": 8,
+     "cancellation": 0
+    },
+    "v33": {
+     "direct": 5,
+     "both_read": 8,
+     "wrong_after_exact_reads": 3,
+     "calculated": 8,
+     "cancellation": 0
+    },
+    "v34": {
+     "direct": 5,
+     "both_read": 8,
+     "wrong_after_exact_reads": 3,
+     "calculated": 8,
+     "cancellation": 0
+    }
+   }
+  }
+ }
+}
