@@ -1,0 +1,156 @@
+"""Train two fixed arms from v35 s012. No checkpoint selection or fallback."""
+import argparse
+import math
+from pathlib import Path
+import time
+
+from curriculum_v38 import ARMS, build
+from transfer_layout_v19 import P, check, encode, load, sha
+from train_mixed_v11 import rebuild
+from train_triad_v23 import parameter_digest
+
+PLAN = P/"ticks-plan-v38.json"
+REF = P/"results/2026-12-18/ruler-v35"
+
+
+def inputs(root, arm, images=False):
+    plan = load(PLAN)
+    check(arm in ARMS and plan["arms"]==list(ARMS) and plan["candidate"]=="ticks"
+          and plan["steps"]==96 and plan["lr"]==4e-6 and plan["seed"]==608,"bad training plan")
+    for name,digest in plan["inputs"].items():
+        check(sha(P/name)==digest,"dependency changed: "+name)
+    data = build(root,images=images)
+    check(all(sha(root/"data"/(a+".jsonl"))==plan["manifests"][a] for a in ARMS)
+          and sha(root/"data/audit.json")==plan["audit"],"training data changed")
+    parent = load(REF/"train/ruler/train-receipt.json")
+    check(parent["arm"]=="s012" and parent["artifact_sha256"]==plan["parent"]==
+          load(REF/"scores/transfer.json")["adapter"] and
+          parent["parameter_sha256_after"]==plan["parent_parameters"],"parent drift")
+    return plan,data[arm],parent
+
+
+def schedule(rows, plan):
+    check(len(rows)==4*plan["steps"],"step mismatch")
+    for n in range(plan["steps"]):
+        group = rows[4*n:4*n+4]
+        check(all(r["block"]==n+1 and r["image_sha256"]==group[0]["image_sha256"] for r in group),
+              "unmatched step")
+        yield 1,group
+
+
+def receipt(root,arm,plan,rows,parent,replay):
+    dest = root/"train"/arm
+    run = load(dest/"train-receipt.json")
+    check(arm in ARMS and run["arm"]==arm and run["plan"]==sha(PLAN)
+          and run["trainer_sha256"]==sha(Path(__file__)) and run["manifest_sha256"]==plan["manifests"][arm]
+          and run["parent"]==plan["parent"] and run["parameter_sha256_before"]==plan["parent_parameters"]
+          and run["parameter_sha256_after"]!=plan["parent_parameters"] and run["seed"]==plan["seed"]
+          and run["training_cases"]==len(rows) and run["steps"]==plan["steps"]
+          and run["optimizer"]==dict(name="AdamW",lr=plan["lr"],weight_decay=0,clip_grad_norm=1.0,restarted=True)
+          and run["artifact_sha256"]["adapter_config.json"]==plan["parent"]["adapter_config.json"]
+          and set(run["artifact_sha256"])=={"adapter_config.json","adapter_model.safetensors"},"training drift")
+    for field in ("model_id","revision","weight_sha256","lora","trainable_parameters"):
+        check(parent[field]==run[field],"unexpected setting: "+field)
+    check(run["execution"]==dict(parent["execution"],batch_size=1,accumulation=4),"runtime drift")
+    count = 0
+    expected = list(schedule(rows,plan))[:plan["steps"]]
+    for n,((epoch,pair),step) in enumerate(zip(expected,run["step_logs"],strict=True),1):
+        check(step["step"]==n and step["epoch"]==epoch and step["ids"]==[q["case_id"] for q in pair],
+              "order drift")
+        check(len(step["tokens"])==len(step["ce"])==4 and all(type(t) is int and t>0 for t in step["tokens"])
+              and all(math.isfinite(v) and v>=0 for v in step["ce"]+[step["gradient_norm_before_clip"]]),
+              "invalid training log")
+        count += sum(step["tokens"])
+    check(count==run["supervised_tokens"],"token count")
+    if not replay:
+        check(all(sha(dest/"adapter"/k)==v for k,v in run["artifact_sha256"].items()) and
+              parameter_digest(dest/"adapter/adapter_model.safetensors")==run["parameter_sha256_after"],"saved weights")
+    return run
+
+
+def train(root,snapshot,start,arm):
+    import peft
+    import torch
+    import train_lora as core
+    plan,rows,parent = inputs(root,arm,True)
+    dest = root/"train"/arm
+    check(not dest.exists() and all(sha(start/k)==v for k,v in plan["parent"].items()),"path or parent")
+    check(snapshot.name==core.MODEL_REVISION and sha(snapshot/"model.safetensors")==core.WEIGHTS_SHA256 and
+          torch.cuda.is_available() and torch.cuda.is_bf16_supported(),"snapshot or device")
+    processor = core.AutoProcessor.from_pretrained(snapshot,local_files_only=True)
+    torch.manual_seed(plan["seed"])
+    torch.cuda.synchronize()
+    torch.cuda.reset_peak_memory_stats()
+    then = time.perf_counter()
+    base = core.Qwen3VLForConditionalGeneration.from_pretrained(snapshot,local_files_only=True,dtype=torch.bfloat16,
+                                                               attn_implementation="sdpa",device_map={"":"cuda:0"})
+    base.config.use_cache = False
+    base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant":False})
+    model = peft.PeftModel.from_pretrained(base,start,is_trainable=True,local_files_only=True).train()
+    config = model.peft_config["default"]
+    config.base_model_name_or_path = core.MODEL_ID
+    config.revision = core.MODEL_REVISION
+    params = [(k,v) for k,v in model.named_parameters() if v.requires_grad]
+    check(all(".language_model.layers." in k and ".lora_" in k for k,_ in params)
+          and core.parameter_digest(params)==plan["parent_parameters"],"wrong trainable weights")
+    opt = torch.optim.AdamW([v for _,v in params],lr=plan["lr"],weight_decay=0)
+    pack = rebuild(core.make_batch)
+    cache = {}
+    for q,path in core.read_cases(root/"data"/(arm+".jsonl")):
+        cache[q["case_id"]] = pack(processor,q,path)
+    logs = []
+    for num,(epoch,pair) in enumerate(schedule(rows,plan),1):
+        opt.zero_grad(set_to_none=True)
+        ids,tokens,losses = [],[],[]
+        for q in pair:
+            batch,n = cache[q["case_id"]]
+            with torch.autocast("cuda",dtype=torch.bfloat16):
+                ce = model(**{k:v.to("cuda:0") for k,v in batch.items()},use_cache=False).loss
+            (ce*0.25).backward()
+            ids.append(q["case_id"])
+            tokens.append(n)
+            losses.append(ce.item())
+            del ce
+        grad = torch.nn.utils.clip_grad_norm_([v for _,v in params],1.,error_if_nonfinite=True).item()
+        opt.step()
+        logs.append(dict(step=num,epoch=epoch,ids=ids,tokens=tokens,ce=losses,gradient_norm_before_clip=grad))
+        if num % 24 == 0:
+            print(arm, num, flush=True)
+    torch.cuda.synchronize()
+    elapsed = time.perf_counter()-then
+    dest.mkdir(parents=True)
+    model.save_pretrained(dest/"adapter",safe_serialization=True,save_embedding_layers=False)
+    info = dict(arm=arm,model_id=core.MODEL_ID,revision=core.MODEL_REVISION,weight_sha256=core.WEIGHTS_SHA256,
+                trainer_sha256=sha(Path(__file__)),plan=sha(PLAN),manifest_sha256=plan["manifests"][arm],parent=plan["parent"],
+                seed=plan["seed"],training_cases=len(cache),steps=len(logs),supervised_tokens=sum(sum(r["tokens"]) for r in logs),
+                optimizer=dict(name="AdamW",lr=plan["lr"],weight_decay=0,clip_grad_norm=1.0,restarted=True),
+                trainable_parameters=sum(v.numel() for k,v in params),
+                lora=dict(r=config.r,alpha=config.lora_alpha,dropout=config.lora_dropout,target_modules=config.target_modules),
+                execution=dict(dtype="bfloat16",attention="sdpa",batch_size=1,accumulation=4,gradient_checkpointing="non-reentrant",
+                               peft=peft.__version__,gpu=torch.cuda.get_device_name()),
+                parameter_sha256_before=plan["parent_parameters"],parameter_sha256_after=core.parameter_digest(params),
+                cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated(),load_and_train_seconds=round(elapsed,3),
+                artifact_sha256={k:sha(dest/"adapter"/k) for k in plan["parent"]},step_logs=logs)
+    (dest/"train-receipt.json").write_bytes(encode(info))
+    receipt(root,arm,plan,rows,parent,False)
+
+
+def verify(root, arm, replay):
+    plan,rows,parent=inputs(root,arm,not replay)
+    return receipt(root,arm,plan,rows,parent,replay)
+
+
+if __name__=="__main__":
+    cli = argparse.ArgumentParser(allow_abbrev=False)
+    cli.add_argument("--root",type=Path,required=True)
+    cli.add_argument("--arm",choices=ARMS,required=True)
+    cli.add_argument("--parent",type=Path)
+    cli.add_argument("--model-snapshot",type=Path)
+    cli.add_argument("--replay",action="store_true")
+    args=cli.parse_args()
+    if args.replay and not (args.parent or args.model_snapshot):
+        verify(args.root,args.arm,True)
+    elif args.parent and args.model_snapshot and not args.replay:
+        train(args.root,args.model_snapshot.resolve(),args.parent.resolve(),args.arm)
+    else:
+        cli.error("provide either --replay or both input directories")
