@@ -1,0 +1,625 @@
+{
+ "scope": "Retrospective only. The frozen transfer decision uses direct responses. The two-read alternative uses the v31 parser and only the model's own read predictions.",
+ "sources": {
+  "matched_paired_v34.py": "5f539feca07980fdeb0273f303928a3d680e843405c67e670acf8a1d451222c0",
+  "route_shift_v31.py": "733a82825d969381695ab43afccdb2de33046c1e97ee4c89af876602f35fa619",
+  "transfer.json": "28548c988fea770dccb3fcb002ef8110dbce14333befe22cd91b8ca398b986ff",
+  "combined.jsonl": "0013d5bc0ba7d000bb7277612aaaba604eda0106dc840d700d370e2e772ce077",
+  "matched_borrow_v33.py": "e517a5eb02983e84d4239fbc96d93d6c26ec41194d6712405677078d1cc1426a"
+ },
+ "runs": {
+  "base": {
+   "receipt": "be7d453c8ca6fd9ff45e2a55ef13fe09727608d32e8e8ccc41826c971173181e",
+   "predictions": "e87ff8d5c27c121ec6f920aba49235e650af25f119ffcc46576a397ac6feded9",
+   "n": 192
+  },
+  "parent": {
+   "receipt": "3eff084a7b970db320ade6235bf97369c994533c3de9d4ee22c4375204c79bad",
+   "predictions": "f379bca95d39a90f43b464a89257916f6f2d99a02071597b9c19a1b189dbd042",
+   "n": 192
+  },
+  "direct": {
+   "receipt": "5010741f4abf256bc0f76c1bc67e0bfee18a9d930fedf49d7f42d39ef86dcd7c",
+   "predictions": "559778b8b3d097f1654a60d85a65ee53ab03957fde53b7d41fe5b820321ff1bb",
+   "n": 192
+  },
+  "joint": {
+   "receipt": "7c58dfa6e1529303f411461c99711210eb485951927e5d1e934dbbfa6a03ac73",
+   "predictions": "01366a7cc7f9e1697fb52375000358f7068cf07ebb163098406ac2eb4dfc9077",
+   "n": 192
+  }
+ },
+ "models": {
+  "base": {
+   "cost": {
+    "direct": {
+     "calls": 96,
+     "input_tokens": 43668,
+     "generated_tokens": 2098
+    },
+    "uncached_reads": {
+     "calls": 192,
+     "input_tokens": 86952,
+     "generated_tokens": 3800
+    },
+    "unique_reads": {
+     "calls": 96,
+     "input_tokens": 43476,
+     "generated_tokens": 1900
+    }
+   },
+   "matched": 96,
+   "raw": {
+    "n": 96,
+    "direct": 0,
+    "direct_rate": 0.0,
+    "correct": 0,
+    "strict_rate": 0.0,
+    "refused": 96,
+    "reasons": {
+     "invalid_output": 96
+    },
+    "gained": 0,
+    "lost": 0
+   },
+   "formatted": {
+    "n": 96,
+    "direct": 19,
+    "direct_rate": 0.19791666666666666,
+    "correct": 53,
+    "strict_rate": 0.5520833333333334,
+    "refused": 0,
+    "reasons": {},
+    "gained": 35,
+    "lost": 1
+   },
+   "format_effect": {
+    "newly_accepted": 96,
+    "gained": 53,
+    "lost": 0
+   }
+  },
+  "parent": {
+   "cost": {
+    "direct": {
+     "calls": 96,
+     "input_tokens": 43668,
+     "generated_tokens": 1696
+    },
+    "uncached_reads": {
+     "calls": 192,
+     "input_tokens": 86952,
+     "generated_tokens": 3648
+    },
+    "unique_reads": {
+     "calls": 96,
+     "input_tokens": 43476,
+     "generated_tokens": 1824
+    }
+   },
+   "matched": 96,
+   "raw": {
+    "n": 96,
+    "direct": 21,
+    "direct_rate": 0.21875,
+    "correct": 52,
+    "strict_rate": 0.5416666666666666,
+    "refused": 0,
+    "reasons": {},
+    "gained": 35,
+    "lost": 4
+   },
+   "formatted": {
+    "n": 96,
+    "direct": 21,
+    "direct_rate": 0.21875,
+    "correct": 52,
+    "strict_rate": 0.5416666666666666,
+    "refused": 0,
+    "reasons": {},
+    "gained": 35,
+    "lost": 4
+   },
+   "format_effect": {
+    "newly_accepted": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  },
+  "direct": {
+   "cost": {
+    "direct": {
+     "calls": 96,
+     "input_tokens": 43668,
+     "generated_tokens": 1695
+    },
+    "uncached_reads": {
+     "calls": 192,
+     "input_tokens": 86952,
+     "generated_tokens": 3648
+    },
+    "unique_reads": {
+     "calls": 96,
+     "input_tokens": 43476,
+     "generated_tokens": 1824
+    }
+   },
+   "matched": 96,
+   "raw": {
+    "n": 96,
+    "direct": 20,
+    "direct_rate": 0.20833333333333334,
+    "correct": 51,
+    "strict_rate": 0.53125,
+    "refused": 0,
+    "reasons": {},
+    "gained": 34,
+    "lost": 3
+   },
+   "formatted": {
+    "n": 96,
+    "direct": 20,
+    "direct_rate": 0.20833333333333334,
+    "correct": 51,
+    "strict_rate": 0.53125,
+    "refused": 0,
+    "reasons": {},
+    "gained": 34,
+    "lost": 3
+   },
+   "format_effect": {
+    "newly_accepted": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  },
+  "joint": {
+   "cost": {
+    "direct": {
+     "calls": 96,
+     "input_tokens": 43668,
+     "generated_tokens": 1695
+    },
+    "uncached_reads": {
+     "calls": 192,
+     "input_tokens": 86952,
+     "generated_tokens": 3648
+    },
+    "unique_reads": {
+     "calls": 96,
+     "input_tokens": 43476,
+     "generated_tokens": 1824
+    }
+   },
+   "matched": 96,
+   "raw": {
+    "n": 96,
+    "direct": 20,
+    "direct_rate": 0.20833333333333334,
+    "correct": 51,
+    "strict_rate": 0.53125,
+    "refused": 0,
+    "reasons": {},
+    "gained": 34,
+    "lost": 3
+   },
+   "formatted": {
+    "n": 96,
+    "direct": 20,
+    "direct_rate": 0.20833333333333334,
+    "correct": 51,
+    "strict_rate": 0.53125,
+    "refused": 0,
+    "reasons": {},
+    "gained": 34,
+    "lost": 3
+   },
+   "format_effect": {
+    "newly_accepted": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  }
+ },
+ "groups": {
+  "axis": {
+   "n": 48,
+   "correct": {
+    "base": 3,
+    "parent": 4,
+    "direct": 3,
+    "joint": 3
+   },
+   "joint_vs": {
+    "base": {
+     "kept": 1,
+     "gained": [
+      "triangle-v34-03-a-ml",
+      "triangle-v34-11-a-ml"
+     ],
+     "lost": [
+      "triangle-v34-02-a-hm",
+      "triangle-v34-06-a-hl"
+     ],
+     "net": 0
+    },
+    "parent": {
+     "kept": 2,
+     "gained": [
+      "triangle-v34-03-a-ml"
+     ],
+     "lost": [
+      "triangle-v34-02-a-hm",
+      "triangle-v34-05-a-hm"
+     ],
+     "net": -1
+    },
+    "direct": {
+     "kept": 2,
+     "gained": [
+      "triangle-v34-03-a-ml"
+     ],
+     "lost": [
+      "triangle-v34-05-a-hm"
+     ],
+     "net": 0
+    }
+   }
+  },
+  "labels": {
+   "n": 48,
+   "correct": {
+    "base": 16,
+    "parent": 17,
+    "direct": 17,
+    "joint": 17
+   },
+   "joint_vs": {
+    "base": {
+     "kept": 11,
+     "gained": [
+      "triangle-v34-05-b-hm",
+      "triangle-v34-06-b-ml",
+      "triangle-v34-09-b-hl",
+      "triangle-v34-13-b-hl",
+      "triangle-v34-14-b-hl",
+      "triangle-v34-16-b-hl"
+     ],
+     "lost": [
+      "triangle-v34-01-b-hl",
+      "triangle-v34-03-b-ml",
+      "triangle-v34-07-b-ml",
+      "triangle-v34-11-b-hm",
+      "triangle-v34-11-b-ml"
+     ],
+     "net": 1
+    },
+    "parent": {
+     "kept": 16,
+     "gained": [
+      "triangle-v34-13-b-hl"
+     ],
+     "lost": [
+      "triangle-v34-16-b-ml"
+     ],
+     "net": 0
+    },
+    "direct": {
+     "kept": 17,
+     "gained": [],
+     "lost": [],
+     "net": 0
+    }
+   }
+  },
+  "probes": {
+   "n": 96,
+   "correct": {
+    "base": 52,
+    "parent": 55,
+    "direct": 55,
+    "joint": 56
+   },
+   "joint_vs": {
+    "base": {
+     "kept": 52,
+     "gained": [
+      "triangle-v34-02-a-m",
+      "triangle-v34-02-a-l",
+      "triangle-v34-06-a-h",
+      "triangle-v34-08-a-m"
+     ],
+     "lost": [],
+     "net": 4
+    },
+    "parent": {
+     "kept": 55,
+     "gained": [
+      "triangle-v34-02-a-m"
+     ],
+     "lost": [],
+     "net": 1
+    },
+    "direct": {
+     "kept": 55,
+     "gained": [
+      "triangle-v34-02-a-m"
+     ],
+     "lost": [],
+     "net": 1
+    }
+   }
+  }
+ },
+ "routing": {
+  "axis": {
+   "base": {
+    "n": 48,
+    "direct": 3,
+    "calculated": 5,
+    "both": 0,
+    "cancelled": 5,
+    "change": {
+     "kept": 2,
+     "gained": [
+      "triangle-v34-08-a-hm",
+      "triangle-v34-11-a-ml",
+      "triangle-v34-12-a-hl"
+     ],
+     "lost": [
+      "triangle-v34-05-a-hl"
+     ],
+     "net": 2
+    }
+   },
+   "parent": {
+    "n": 48,
+    "direct": 4,
+    "calculated": 4,
+    "both": 0,
+    "cancelled": 4,
+    "change": {
+     "kept": 0,
+     "gained": [
+      "triangle-v34-08-a-hl",
+      "triangle-v34-12-a-hl",
+      "triangle-v34-14-a-hl",
+      "triangle-v34-16-a-hm"
+     ],
+     "lost": [
+      "triangle-v34-02-a-hm",
+      "triangle-v34-05-a-hl",
+      "triangle-v34-05-a-hm",
+      "triangle-v34-11-a-ml"
+     ],
+     "net": 0
+    }
+   },
+   "direct": {
+    "n": 48,
+    "direct": 3,
+    "calculated": 3,
+    "both": 0,
+    "cancelled": 3,
+    "change": {
+     "kept": 0,
+     "gained": [
+      "triangle-v34-08-a-hl",
+      "triangle-v34-14-a-hl",
+      "triangle-v34-16-a-hm"
+     ],
+     "lost": [
+      "triangle-v34-05-a-hl",
+      "triangle-v34-05-a-hm",
+      "triangle-v34-11-a-ml"
+     ],
+     "net": 0
+    }
+   },
+   "joint": {
+    "n": 48,
+    "direct": 3,
+    "calculated": 3,
+    "both": 1,
+    "cancelled": 2,
+    "change": {
+     "kept": 0,
+     "gained": [
+      "triangle-v34-02-a-ml",
+      "triangle-v34-08-a-hl",
+      "triangle-v34-16-a-hm"
+     ],
+     "lost": [
+      "triangle-v34-03-a-ml",
+      "triangle-v34-05-a-hl",
+      "triangle-v34-11-a-ml"
+     ],
+     "net": 0
+    }
+   }
+  },
+  "labels": {
+   "base": {
+    "n": 48,
+    "direct": 16,
+    "calculated": 48,
+    "both": 48,
+    "cancelled": 0,
+    "change": {
+     "kept": 16,
+     "gained": [
+      "triangle-v34-01-b-ml",
+      "triangle-v34-02-b-hm",
+      "triangle-v34-02-b-ml",
+      "triangle-v34-03-b-hm",
+      "triangle-v34-04-b-hl",
+      "triangle-v34-04-b-ml",
+      "triangle-v34-05-b-hl",
+      "triangle-v34-05-b-hm",
+      "triangle-v34-06-b-hl",
+      "triangle-v34-06-b-hm",
+      "triangle-v34-06-b-ml",
+      "triangle-v34-07-b-hm",
+      "triangle-v34-08-b-hm",
+      "triangle-v34-08-b-ml",
+      "triangle-v34-09-b-hl",
+      "triangle-v34-09-b-hm",
+      "triangle-v34-10-b-hm",
+      "triangle-v34-10-b-ml",
+      "triangle-v34-12-b-hl",
+      "triangle-v34-12-b-hm",
+      "triangle-v34-13-b-hl",
+      "triangle-v34-13-b-hm",
+      "triangle-v34-13-b-ml",
+      "triangle-v34-14-b-hl",
+      "triangle-v34-14-b-hm",
+      "triangle-v34-14-b-ml",
+      "triangle-v34-15-b-hl",
+      "triangle-v34-15-b-hm",
+      "triangle-v34-15-b-ml",
+      "triangle-v34-16-b-hl",
+      "triangle-v34-16-b-hm",
+      "triangle-v34-16-b-ml"
+     ],
+     "lost": [],
+     "net": 32
+    }
+   },
+   "parent": {
+    "n": 48,
+    "direct": 17,
+    "calculated": 48,
+    "both": 48,
+    "cancelled": 0,
+    "change": {
+     "kept": 17,
+     "gained": [
+      "triangle-v34-01-b-hl",
+      "triangle-v34-01-b-ml",
+      "triangle-v34-02-b-hm",
+      "triangle-v34-02-b-ml",
+      "triangle-v34-03-b-hm",
+      "triangle-v34-03-b-ml",
+      "triangle-v34-04-b-hl",
+      "triangle-v34-04-b-ml",
+      "triangle-v34-05-b-hl",
+      "triangle-v34-06-b-hl",
+      "triangle-v34-06-b-hm",
+      "triangle-v34-07-b-hm",
+      "triangle-v34-07-b-ml",
+      "triangle-v34-08-b-hm",
+      "triangle-v34-08-b-ml",
+      "triangle-v34-09-b-hm",
+      "triangle-v34-10-b-hm",
+      "triangle-v34-10-b-ml",
+      "triangle-v34-11-b-hm",
+      "triangle-v34-11-b-ml",
+      "triangle-v34-12-b-hl",
+      "triangle-v34-12-b-hm",
+      "triangle-v34-13-b-hl",
+      "triangle-v34-13-b-hm",
+      "triangle-v34-13-b-ml",
+      "triangle-v34-14-b-hm",
+      "triangle-v34-14-b-ml",
+      "triangle-v34-15-b-hl",
+      "triangle-v34-15-b-hm",
+      "triangle-v34-15-b-ml",
+      "triangle-v34-16-b-hm"
+     ],
+     "lost": [],
+     "net": 31
+    }
+   },
+   "direct": {
+    "n": 48,
+    "direct": 17,
+    "calculated": 48,
+    "both": 48,
+    "cancelled": 0,
+    "change": {
+     "kept": 17,
+     "gained": [
+      "triangle-v34-01-b-hl",
+      "triangle-v34-01-b-ml",
+      "triangle-v34-02-b-hm",
+      "triangle-v34-02-b-ml",
+      "triangle-v34-03-b-hm",
+      "triangle-v34-03-b-ml",
+      "triangle-v34-04-b-hl",
+      "triangle-v34-04-b-ml",
+      "triangle-v34-05-b-hl",
+      "triangle-v34-06-b-hl",
+      "triangle-v34-06-b-hm",
+      "triangle-v34-07-b-hm",
+      "triangle-v34-07-b-ml",
+      "triangle-v34-08-b-hm",
+      "triangle-v34-08-b-ml",
+      "triangle-v34-09-b-hm",
+      "triangle-v34-10-b-hm",
+      "triangle-v34-10-b-ml",
+      "triangle-v34-11-b-hm",
+      "triangle-v34-11-b-ml",
+      "triangle-v34-12-b-hl",
+      "triangle-v34-12-b-hm",
+      "triangle-v34-13-b-hm",
+      "triangle-v34-13-b-ml",
+      "triangle-v34-14-b-hm",
+      "triangle-v34-14-b-ml",
+      "triangle-v34-15-b-hl",
+      "triangle-v34-15-b-hm",
+      "triangle-v34-15-b-ml",
+      "triangle-v34-16-b-hm",
+      "triangle-v34-16-b-ml"
+     ],
+     "lost": [],
+     "net": 31
+    }
+   },
+   "joint": {
+    "n": 48,
+    "direct": 17,
+    "calculated": 48,
+    "both": 48,
+    "cancelled": 0,
+    "change": {
+     "kept": 17,
+     "gained": [
+      "triangle-v34-01-b-hl",
+      "triangle-v34-01-b-ml",
+      "triangle-v34-02-b-hm",
+      "triangle-v34-02-b-ml",
+      "triangle-v34-03-b-hm",
+      "triangle-v34-03-b-ml",
+      "triangle-v34-04-b-hl",
+      "triangle-v34-04-b-ml",
+      "triangle-v34-05-b-hl",
+      "triangle-v34-06-b-hl",
+      "triangle-v34-06-b-hm",
+      "triangle-v34-07-b-hm",
+      "triangle-v34-07-b-ml",
+      "triangle-v34-08-b-hm",
+      "triangle-v34-08-b-ml",
+      "triangle-v34-09-b-hm",
+      "triangle-v34-10-b-hm",
+      "triangle-v34-10-b-ml",
+      "triangle-v34-11-b-hm",
+      "triangle-v34-11-b-ml",
+      "triangle-v34-12-b-hl",
+      "triangle-v34-12-b-hm",
+      "triangle-v34-13-b-hm",
+      "triangle-v34-13-b-ml",
+      "triangle-v34-14-b-hm",
+      "triangle-v34-14-b-ml",
+      "triangle-v34-15-b-hl",
+      "triangle-v34-15-b-hm",
+      "triangle-v34-15-b-ml",
+      "triangle-v34-16-b-hm",
+      "triangle-v34-16-b-ml"
+     ],
+     "lost": [],
+     "net": 31
+    }
+   }
+  }
+ }
+}
