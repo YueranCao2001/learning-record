@@ -1,0 +1,187 @@
+{
+ "scope": "Post-hoc range sensitivity on eight paired scenes, in-range targets only.",
+ "source": "217f5a07f5dc91fe787cbd2af34f214747ee62f3b41350628cb048c0f065afea",
+ "script": "464e5309f6e4037e222a0789f4a689245535ee7d65a5db5620768e1a3cd8bd1a",
+ "runs": {
+  "parent": {
+   "short": {
+    "receipt": "b0073d1a6cab1e1c98a4386eced9d9b77400c8d670d7ae4f0d0d7c451e582ce8",
+    "predictions": "ab1fe3849ffd2abad951e3889a50b1be1c45206ed7e0e06de324a05bd34e1482",
+    "n": 96
+   },
+   "tall": {
+    "receipt": "905e4e58ad308e57e1f6e3045ba2ad8d78324c256b9d3686e979068521929934",
+    "predictions": "f5486d649237f54fc9a8deecd9acb05717c718b58f0a7585a3a7bc2a84b1d560",
+    "n": 48
+   }
+  },
+  "joint": {
+   "short": {
+    "receipt": "4a56909bc99b5f1290ee667b4756eebb6347a419967fe2e7359e5c38ad2c4824",
+    "predictions": "ed0da1014274d0f46ca97941d8d8ad7a9bf21fbab323db1fe2603baeeaed7437",
+    "n": 96
+   },
+   "tall": {
+    "receipt": "8c0711440a168b3b66786cf7b346ac12ece54df990677f2cef8117cb043ae73b",
+    "predictions": "ded4a413f2898a3ac74efcb0578d96071afafc1d8f288de280465f1534dd6081",
+    "n": 48
+   }
+  }
+ },
+ "arms": {
+  "parent": {
+   "diff": {
+    "top240": 6,
+    "top320": 9,
+    "transitions": {
+     "n": 16,
+     "kept": 6,
+     "gained": 3,
+     "lost": 0,
+     "missed": 7,
+     "gained_ids": [
+      "paired-v34-diagnostic-07-a-diff",
+      "paired-v34-diagnostic-11-a-diff",
+      "paired-v34-diagnostic-11-b-diff"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "changed": 6
+   },
+   "read": {
+    "top240": 8,
+    "top320": 4,
+    "transitions": {
+     "n": 32,
+     "kept": 4,
+     "gained": 0,
+     "lost": 4,
+     "missed": 24,
+     "gained_ids": [],
+     "lost_ids": [
+      "paired-v34-diagnostic-07-a-high",
+      "paired-v34-diagnostic-07-a-low",
+      "paired-v34-diagnostic-07-b-high",
+      "paired-v34-diagnostic-07-b-low"
+     ],
+     "net": -4
+    },
+    "changed": 16
+   },
+   "high": {
+    "top240": 4,
+    "top320": 2,
+    "transitions": {
+     "n": 16,
+     "kept": 2,
+     "gained": 0,
+     "lost": 2,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [
+      "paired-v34-diagnostic-07-a-high",
+      "paired-v34-diagnostic-07-b-high"
+     ],
+     "net": -2
+    },
+    "changed": 8
+   },
+   "low": {
+    "top240": 4,
+    "top320": 2,
+    "transitions": {
+     "n": 16,
+     "kept": 2,
+     "gained": 0,
+     "lost": 2,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [
+      "paired-v34-diagnostic-07-a-low",
+      "paired-v34-diagnostic-07-b-low"
+     ],
+     "net": -2
+    },
+    "changed": 8
+   }
+  },
+  "joint": {
+   "diff": {
+    "top240": 6,
+    "top320": 9,
+    "transitions": {
+     "n": 16,
+     "kept": 6,
+     "gained": 3,
+     "lost": 0,
+     "missed": 7,
+     "gained_ids": [
+      "paired-v34-diagnostic-07-b-diff",
+      "paired-v34-diagnostic-11-a-diff",
+      "paired-v34-diagnostic-11-b-diff"
+     ],
+     "lost_ids": [],
+     "net": 3
+    },
+    "changed": 4
+   },
+   "read": {
+    "top240": 8,
+    "top320": 4,
+    "transitions": {
+     "n": 32,
+     "kept": 4,
+     "gained": 0,
+     "lost": 4,
+     "missed": 24,
+     "gained_ids": [],
+     "lost_ids": [
+      "paired-v34-diagnostic-07-a-high",
+      "paired-v34-diagnostic-07-a-low",
+      "paired-v34-diagnostic-07-b-high",
+      "paired-v34-diagnostic-07-b-low"
+     ],
+     "net": -4
+    },
+    "changed": 12
+   },
+   "high": {
+    "top240": 4,
+    "top320": 2,
+    "transitions": {
+     "n": 16,
+     "kept": 2,
+     "gained": 0,
+     "lost": 2,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [
+      "paired-v34-diagnostic-07-a-high",
+      "paired-v34-diagnostic-07-b-high"
+     ],
+     "net": -2
+    },
+    "changed": 6
+   },
+   "low": {
+    "top240": 4,
+    "top320": 2,
+    "transitions": {
+     "n": 16,
+     "kept": 2,
+     "gained": 0,
+     "lost": 2,
+     "missed": 12,
+     "gained_ids": [],
+     "lost_ids": [
+      "paired-v34-diagnostic-07-a-low",
+      "paired-v34-diagnostic-07-b-low"
+     ],
+     "net": -2
+    },
+    "changed": 6
+   }
+  }
+ }
+}

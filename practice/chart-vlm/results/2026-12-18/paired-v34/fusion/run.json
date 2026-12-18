@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "program": "890fee0de6f3103fb7cab837a67164f31a4580656ebf965acade89393c05e2f3",
+  "source": "f37dde2b2e1042f6511353498e7cbeb70fec211fc99e51878c03c417b08c5efb",
+  "dev": "b716a89f3a12ef608f7f04f3dfa00a3b4c6d9f4c1657e53107a2e8871625a7d0",
+  "adapter": {
+   "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+   "adapter_model.safetensors": "782f155d7b7c9cb34de3743255aa5ec44a61eb5840ad957ed589171b363abaa2"
+  },
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "weights": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "generation": {
+   "do_sample": false,
+   "use_model_defaults": false,
+   "max_new_tokens": 64,
+   "system_prompt": "根据图表回答问题。只输出一个 JSON 对象，包含 answer 和 unit 两个键。数值答案用整数，类别答案用图上的原文字符串。数值的单位使用图中的中文单位；类别答案的 unit 为 null。不要添加 Markdown 围栏或解释。"
+  },
+  "settings": {
+   "device": "cuda:0",
+   "dtype": "bfloat16",
+   "attention": "sdpa",
+   "batch_size": 2,
+   "control": "independent",
+   "paired": "mean logits before greedy"
+  }
+ },
+ "digest": "47f4c75ea1538d14ce827ce6488bf044bcf2284447b529657f8cde9e11f4405c",
+ "torch": "2.7.1+cu128",
+ "transformers": "4.57.1",
+ "peft": "0.17.1",
+ "hardware": "NVIDIA GeForce RTX 5070"
+}
