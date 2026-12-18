@@ -1,0 +1,3426 @@
+{
+ "scope": "Training-source transfer veto only. No candidate selection or release.",
+ "environment": {
+  "font": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+  "pillow": "13.0.0"
+ },
+ "sources": {
+  "candidate": "vision",
+  "adapter": {
+   "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+   "adapter_model.safetensors": "683644f6674c58aa1120863e61a815a8e99e5d33e01f110bb343ad05049d1c29"
+  },
+  "plan": "044e681b0c580019ec0e7c9780d506a45740c5d792ce9687f0589fb82dbd1fa0",
+  "development": "8e298092092a502add1dd062cf2bf24db35b67206d2753cf170e4a820e248f13",
+  "study": "689723f958a132aca3d9ba5adb7b5994023327e7c0ff7ef4db7e3557a91b300d",
+  "previous_audit": "88ec9d490b8bc72ced046058f5ad9166160274042977d80083c6a5274c1371d9",
+  "v37_veto": "586dd855e5aef386d8f88b212131da8eb9f49eff53d2a2a967269098d7037844",
+  "v38_veto": "5e822de3444b9909c9e9fbbb9af11de765494def8a1351e69f107da741ea836f",
+  "recent": {
+   "results/2026-12-18/splice-v37/transfer/data/combined.jsonl": "7d9ae0c0cf761569796047bd72f152a4050cfb0448093a140103718fe6531dce",
+   "results/2026-12-18/splice-v37/pixel-pair/data/combined.jsonl": "f671c3e5eca3720b0b91af6710728abe3264830412738a51afc23b651fb02dc5",
+   "results/2026-12-18/ticks-v38/data/repeat.jsonl": "1a1e71835730a23b98f0620470f5b5437aeebe3953dde5098050e1bfc97bc635",
+   "results/2026-12-18/ticks-v38/data/ticks.jsonl": "b4e82804f6424fec642091600b063ab10fe901ad992e5065003657f3f8748e2a",
+   "results/2026-12-18/ticks-v38/diagnostic/data/combined.jsonl": "926209546fdd94d805db8d2cb293c8dfe1fdff8fa38cbfce89df72b350bc4628",
+   "results/2026-12-18/ticks-v38/movement/data/manifest.jsonl": "1e4647c947d823d433831eec2813e282291842342eecf8d73f67057e574b4503",
+   "results/2026-12-18/sequence-v39/data/manifest.jsonl": "9aa8427d44cd8d995c1d6fa2b738ae29913ee4c03cccd38e27f19d145b17d3cc",
+   "results/2026-12-18/sequence-v39/diagnostic/data/manifest.jsonl": "c5f0c646100c2b0aa81284311681d1ee2c3845b53531ec36e8372955c6c1d56a"
+  },
+  "v39_veto": {
+   "plan": "91f36bfb1f22ef623cf86dd624f18f08c185ebd94f51ba87f2e14c6f1db59c10",
+   "development": "7d9563527602067244e5d8f82b92e6bfebd2271bbfd38ae4dfdf47722532d7b1",
+   "study": "5cd81e6e971f9ce36caa2ef2711a03e99e1188e9b64a5f5646892a7579e379ea",
+   "stop": "development"
+  },
+  "current": {
+   "diagnostic/data/manifest.jsonl": "0040555e012912173815c038d6a6b2f748c352d8d0fe1fd9c5b6deb23824255c"
+  },
+  "script": "5a606e5f3f39dc9394e28e3f1cf3b3f92220fe654262a321694e3eafd8eeddfc",
+  "dependencies": {
+   "score_vision_v40": "7c021873d84ffce6787f45f6ee4d4a1b3c8d5cec21dc2e2da67c4a139fc504a4",
+   "score_sequence_v39": "3fd777c6d858281d907dc03a2a05d65c3262c150aa0c6a83ad3af389cacc19c3",
+   "score_ticks_v38": "0327242be8d76799721d5a83df794a70a96059f82efa491732f0dadc9acf223c",
+   "transfer_splice_v37": "f0834f4839d241fd836a2893866963a306e752827c94d93d2fc25506a06f2bde",
+   "transfer_guard_v24": "21a3473b0a0e28d64000411424093cf18e09c127fbcf00c73bc1dd22d5d4154c",
+   "transfer_layout_v19": "ee53062b224f4d04671b4141122787331803172a996398252a5312685615f928",
+   "audit_triad_v23": "0fbf1850eaa947c7060f6804102982eeff28080b1860a04211639dce92eab66f"
+  }
+ },
+ "manifest": "8e637590008bb442c44cef0bcebf54bcf93d6803a84a01845d54a18f46c8c439",
+ "historical_pairs": 2891,
+ "new_pairs": 48,
+ "new_series": 16,
+ "seed": 241217,
+ "intervals": 21,
+ "attempts": [
+  {
+   "intervals": 10,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "distinct_pairs": 0,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 12,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "distinct_pairs": 0,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 14,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "distinct_pairs": 0,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 15,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "distinct_pairs": 0,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 16,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "distinct_pairs": 0,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 17,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "distinct_pairs": 0,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 18,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "distinct_pairs": 0,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 19,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "distinct_pairs": 5,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 20,
+   "scenes": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "counts": [
+    2,
+    4,
+    2,
+    2,
+    3
+   ],
+   "distinct_pairs": 10,
+   "required": 15,
+   "assigned": false
+  },
+  {
+   "intervals": 21,
+   "legal_triples": [
+    47,
+    7,
+    16,
+    10,
+    63,
+    38,
+    10,
+    11,
+    765,
+    763,
+    808,
+    778,
+    748,
+    761,
+    808,
+    773
+   ],
+   "assigned": true
+  }
+ ],
+ "changed_gaps": [
+  {
+   "scene": 1,
+   "role": "hl",
+   "before": 8,
+   "after": 7
+  },
+  {
+   "scene": 1,
+   "role": "hm",
+   "before": 1,
+   "after": 2
+  },
+  {
+   "scene": 1,
+   "role": "ml",
+   "before": 7,
+   "after": 5
+  },
+  {
+   "scene": 3,
+   "role": "hl",
+   "before": 17,
+   "after": 18
+  },
+  {
+   "scene": 3,
+   "role": "hm",
+   "before": 8,
+   "after": 9
+  },
+  {
+   "scene": 4,
+   "role": "hl",
+   "before": 11,
+   "after": 12
+  },
+  {
+   "scene": 4,
+   "role": "hm",
+   "before": 8,
+   "after": 9
+  },
+  {
+   "scene": 6,
+   "role": "hl",
+   "before": 4,
+   "after": 3
+  },
+  {
+   "scene": 6,
+   "role": "ml",
+   "before": 3,
+   "after": 2
+  },
+  {
+   "scene": 7,
+   "role": "hl",
+   "before": 13,
+   "after": 14
+  },
+  {
+   "scene": 7,
+   "role": "hm",
+   "before": 8,
+   "after": 7
+  },
+  {
+   "scene": 7,
+   "role": "ml",
+   "before": 5,
+   "after": 7
+  },
+  {
+   "scene": 8,
+   "role": "hl",
+   "before": 11,
+   "after": 12
+  },
+  {
+   "scene": 8,
+   "role": "hm",
+   "before": 9,
+   "after": 5
+  },
+  {
+   "scene": 8,
+   "role": "ml",
+   "before": 2,
+   "after": 7
+  },
+  {
+   "scene": 14,
+   "role": "hl",
+   "before": 18,
+   "after": 17
+  },
+  {
+   "scene": 14,
+   "role": "hm",
+   "before": 15,
+   "after": 14
+  },
+  {
+   "scene": 16,
+   "role": "hl",
+   "before": 32,
+   "after": 33
+  },
+  {
+   "scene": 16,
+   "role": "hm",
+   "before": 15,
+   "after": 16
+  }
+ ],
+ "changed_ranks": [],
+ "ranges": {
+  "before": {
+   "intervals": 20,
+   "reads_above_eight": 96
+  },
+  "after": {
+   "intervals": 21,
+   "reads_above_eight": 96
+  }
+ },
+ "training_cooccurrences": 0,
+ "protected_scope": "v4, v20, v27 and v29 training pools, v28 pilot, alternate and both reserved arms, v30 train and transfer, v31, v32 train, probe, annotated probe and transfer, v33 train, probe and transfer, v34 train, probe, transfer and extent, v35 train, axis diagnostic and transfer. v36 and v37 transfer and v37 pixel pairs, both v38 training arms, v38 diagnostics and movement, v39 train and diagnostic, v40 reused train and its new diagnostic. Also reject all older visible target pairs.",
+ "unique_inverse_points": 80,
+ "strict_blocked_pairs": 14354,
+ "blocked_pairs": 10019,
+ "previous_chart_cooccurrences": [],
+ "visible_pairs": 157,
+ "known_target_overlap": 0,
+ "overlap_scope": "Distinct numeric pairs from explicit chart values. Target pairs exclude distractors.",
+ "overlap_by_source": {
+  "results/2026-12-08/open-baseline/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-08/release/confirmation-manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-08/release/holdout-manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-08/release/train-manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-09/annotation-audit/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-10/offgrid-difference/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/diagnosis/inputs/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/dev/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/dev/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/holdout/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/holdout/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v2/data/train/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/fresh/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/fresh/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/train/control-aux.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/train/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-gap/data/train/operands-aux.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/distractor-01.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/distractor-02.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/distractor-03.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/distractor-04.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/palette-01.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/palette-02.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/palette-03.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-point-train/data/palette-04.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-points/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3-points/data/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/dev/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/dev/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/holdout/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/holdout/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/train/control-aux.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/train/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-14/v3/data/train/operands-aux.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/contrast/data/below.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/contrast/data/boundary.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/contrast/data/halves.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/contrast/data/uniform.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/density-v12/data/both.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/density-v12/data/control.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/density-v12/data/ten.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/density-v12/data/twenty.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/dual-v15/data/dual.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/dual-v15/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/dual-v15/data/repeat.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/fresh-v4/data/holdout/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/fresh-v4/data/holdout/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/fresh-v5/data/holdout/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/fresh-v5/data/holdout/probes.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/local-gaps-v8/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/mixed-v11/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/motion-v5/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/panel-v10/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/panel-v11/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/panel-v12/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/panel-v7/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/panel-v8/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/panel-v9/data/visual.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/data/difference.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/data/mixed.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/data/point.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/data/readback.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/point-v18/layout/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/prompt-v10/naming/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/ratio-v14/data/balanced.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/ratio-v14/data/control.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/ratio-v14/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/ratio-v14/swap/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/response-v4/data/half.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/response-v4/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/response-v4/neighbour/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/spread-v7/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/step-v17/data/paired.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/step-v17/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/step-v17/data/repeat.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/step-v17/shift/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/transfer-v6/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/trio/data/matched.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/views-v16/data/fixed.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/views-v16/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/views-v16/data/switch.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-16/views-v16/partial/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/axis-v26/data/axis.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/axis-v26/data/repeat.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/axis-v26/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/borrow-v33/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 7
+  },
+  "results/2026-12-17/borrow-v33/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-17/borrow-v33/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/digit-v27/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/digit-v27/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/guard-v24/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/half-v32/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 7
+  },
+  "results/2026-12-17/half-v32/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-17/half-v32/pixel/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-17/half-v32/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/layer-v21/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/layout-v19/data/repeat.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/layout-v19/data/shift.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/layout-v19/probe/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/margin-v30/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/margin-v30/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/pair-v20/data/pair.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/pair-v20/data/repeat.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/pair-v20/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/palette-v28/alternate/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/palette-v28/data/palette.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/palette-v28/data/plain.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/palette-v28/pilot/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/residual-v25/scale/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/residual-v25/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-17/shift-v31/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/teacher-v29/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-17/teacher-v29/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/triad-v23/data/cross.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/triad-v23/data/triad.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-17/triad-v23/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/balance-v36/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/paired-v34/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 3
+  },
+  "results/2026-12-18/paired-v34/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/paired-v34/extent/data/probe.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/paired-v34/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/ruler-v35/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/ruler-v35/range/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-18/ruler-v35/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/sequence-v39/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 2
+  },
+  "results/2026-12-18/sequence-v39/diagnostic/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 4
+  },
+  "results/2026-12-18/splice-v37/pixel-pair/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/splice-v37/transfer/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-18/ticks-v38/data/repeat.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/ticks-v38/data/ticks.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  },
+  "results/2026-12-18/ticks-v38/diagnostic/data/combined.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 1
+  },
+  "results/2026-12-18/ticks-v38/movement/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 4
+  },
+  "vision-v40/diagnostic/data/manifest.jsonl": {
+   "target_pairs": [],
+   "all_pairs_including_distractors": 0
+  }
+ },
+ "geometry": {
+  "canvas": [
+   752,
+   480
+  ],
+  "before": [
+   96,
+   120,
+   704,
+   400
+  ],
+  "plot": [
+   96,
+   120,
+   704,
+   414
+  ],
+  "metrics": {
+   "v3-bags": {
+    "kind": "bar",
+    "title": "各款箱包的发货量",
+    "unit": "个",
+    "labels": [
+     "书包",
+     "帆布包",
+     "腰包",
+     "挎包",
+     "登山包"
+    ],
+    "title_boxes": {
+     "mm": [
+      -128,
+      -14,
+      128,
+      18
+     ],
+     "lm": [
+      0,
+      -14,
+      256,
+      18
+     ]
+    },
+    "unit_box": [
+     0,
+     -9,
+     80,
+     11
+    ],
+    "label_boxes": [
+     [
+      -21,
+      -8,
+      21,
+      11
+     ],
+     [
+      -32,
+      -9,
+      31,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      13
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -32,
+      -8,
+      31,
+      11
+     ]
+    ]
+   },
+   "v3-cloth": {
+    "kind": "bar",
+    "title": "各类布样的寄出量",
+    "unit": "份",
+    "labels": [
+     "棉布",
+     "绸缎",
+     "亚麻",
+     "锦缎",
+     "绒布"
+    ],
+    "title_boxes": {
+     "mm": [
+      -128,
+      -14,
+      128,
+      18
+     ],
+     "lm": [
+      0,
+      -14,
+      256,
+      18
+     ]
+    },
+    "unit_box": [
+     0,
+     -8,
+     80,
+     11
+    ],
+    "label_boxes": [
+     [
+      -21,
+      -9,
+      21,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -21,
+      -9,
+      21,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -21,
+      -9,
+      21,
+      12
+     ]
+    ]
+   },
+   "v3-prints": {
+    "kind": "bar",
+    "title": "各款版画的印制量",
+    "unit": "张",
+    "labels": [
+     "群山",
+     "芦苇",
+     "古塔",
+     "云霞",
+     "竹林"
+    ],
+    "title_boxes": {
+     "mm": [
+      -128,
+      -14,
+      128,
+      17
+     ],
+     "lm": [
+      0,
+      -14,
+      256,
+      17
+     ]
+    },
+    "unit_box": [
+     0,
+     -8,
+     80,
+     11
+    ],
+    "label_boxes": [
+     [
+      -21,
+      -8,
+      21,
+      11
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -21,
+      -7,
+      21,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ]
+    ]
+   },
+   "v3-journey": {
+    "kind": "line",
+    "title": "各站上船的游客数",
+    "unit": "人",
+    "labels": [
+     "荷塘",
+     "水街",
+     "东堤",
+     "花港",
+     "石桥"
+    ],
+    "title_boxes": {
+     "mm": [
+      -128,
+      -15,
+      128,
+      18
+     ],
+     "lm": [
+      0,
+      -15,
+      256,
+      18
+     ]
+    },
+    "unit_box": [
+     0,
+     -8,
+     80,
+     11
+    ],
+    "label_boxes": [
+     [
+      -21,
+      -9,
+      21,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -21,
+      -9,
+      21,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ]
+    ]
+   },
+   "v3-shift": {
+    "kind": "line",
+    "title": "各时段的包裹揽收量",
+    "unit": "件",
+    "labels": [
+     "七点",
+     "九点",
+     "十一点",
+     "十三点",
+     "十五点"
+    ],
+    "title_boxes": {
+     "mm": [
+      -144,
+      -14,
+      144,
+      18
+     ],
+     "lm": [
+      0,
+      -14,
+      288,
+      18
+     ]
+    },
+    "unit_box": [
+     0,
+     -8,
+     80,
+     11
+    ],
+    "label_boxes": [
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -32,
+      -8,
+      31,
+      12
+     ],
+     [
+      -32,
+      -8,
+      31,
+      12
+     ],
+     [
+      -32,
+      -8,
+      31,
+      12
+     ]
+    ]
+   },
+   "v3-tasting": {
+    "kind": "line",
+    "title": "各轮发放的试吃装数量",
+    "unit": "盒",
+    "labels": [
+     "首轮",
+     "第二轮",
+     "第三轮",
+     "第四轮",
+     "第五轮"
+    ],
+    "title_boxes": {
+     "mm": [
+      -160,
+      -14,
+      160,
+      18
+     ],
+     "lm": [
+      0,
+      -14,
+      320,
+      18
+     ]
+    },
+    "unit_box": [
+     0,
+     -8,
+     80,
+     11
+    ],
+    "label_boxes": [
+     [
+      -21,
+      -8,
+      21,
+      12
+     ],
+     [
+      -32,
+      -9,
+      31,
+      12
+     ],
+     [
+      -32,
+      -9,
+      31,
+      12
+     ],
+     [
+      -32,
+      -9,
+      31,
+      12
+     ],
+     [
+      -32,
+      -9,
+      31,
+      12
+     ]
+    ]
+   }
+  },
+  "shifted_scenes": [],
+  "charts": {
+   "1": {
+    "points": [
+     [
+      157,
+      204
+     ],
+     [
+      278,
+      138
+     ],
+     [
+      400,
+      128
+     ],
+     [
+      522,
+      124
+     ],
+     [
+      643,
+      131
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      79,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      79,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 82,
+     "after": 82
+    },
+    "title": [
+     248,
+     31,
+     504,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      452
+     ],
+     [
+      246,
+      432,
+      309,
+      453
+     ],
+     [
+      379,
+      433,
+      421,
+      454
+     ],
+     [
+      501,
+      433,
+      543,
+      453
+     ],
+     [
+      611,
+      433,
+      674,
+      452
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      181,
+      174,
+      198
+     ],
+     [
+      261,
+      115,
+      295,
+      132
+     ],
+     [
+      383,
+      105,
+      417,
+      122
+     ],
+     [
+      505,
+      101,
+      539,
+      118
+     ],
+     [
+      626,
+      108,
+      660,
+      125
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "2": {
+    "points": [
+     [
+      157,
+      131
+     ],
+     [
+      278,
+      123
+     ],
+     [
+      400,
+      142
+     ],
+     [
+      522,
+      152
+     ],
+     [
+      643,
+      127
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 9,
+     "after": 9
+    },
+    "title": [
+     248,
+     31,
+     504,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      432,
+      178,
+      453
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      379,
+      432,
+      421,
+      453
+     ],
+     [
+      501,
+      433,
+      543,
+      453
+     ],
+     [
+      622,
+      432,
+      664,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      108,
+      174,
+      125
+     ],
+     [
+      261,
+      100,
+      295,
+      117
+     ],
+     [
+      383,
+      119,
+      417,
+      136
+     ],
+     [
+      505,
+      129,
+      539,
+      146
+     ],
+     [
+      626,
+      104,
+      660,
+      121
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "3": {
+    "points": [
+     [
+      157,
+      149
+     ],
+     [
+      278,
+      194
+     ],
+     [
+      400,
+      183
+     ],
+     [
+      522,
+      137
+     ],
+     [
+      643,
+      124
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 27,
+     "after": 27
+    },
+    "title": [
+     248,
+     30,
+     504,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      432,
+      178,
+      453
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      379,
+      433,
+      421,
+      453
+     ],
+     [
+      501,
+      432,
+      543,
+      453
+     ],
+     [
+      622,
+      433,
+      664,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      126,
+      174,
+      143
+     ],
+     [
+      261,
+      171,
+      295,
+      188
+     ],
+     [
+      383,
+      160,
+      417,
+      177
+     ],
+     [
+      505,
+      114,
+      539,
+      131
+     ],
+     [
+      626,
+      101,
+      660,
+      118
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "4": {
+    "points": [
+     [
+      157,
+      145
+     ],
+     [
+      278,
+      127
+     ],
+     [
+      400,
+      149
+     ],
+     [
+      522,
+      194
+     ],
+     [
+      643,
+      133
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 23,
+     "after": 23
+    },
+    "title": [
+     216,
+     31,
+     536,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      453
+     ],
+     [
+      246,
+      432,
+      309,
+      453
+     ],
+     [
+      368,
+      432,
+      431,
+      453
+     ],
+     [
+      490,
+      432,
+      553,
+      453
+     ],
+     [
+      611,
+      432,
+      674,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      122,
+      174,
+      139
+     ],
+     [
+      261,
+      104,
+      295,
+      121
+     ],
+     [
+      383,
+      126,
+      417,
+      143
+     ],
+     [
+      505,
+      171,
+      539,
+      188
+     ],
+     [
+      626,
+      110,
+      660,
+      127
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "5": {
+    "points": [
+     [
+      157,
+      124
+     ],
+     [
+      278,
+      148
+     ],
+     [
+      400,
+      135
+     ],
+     [
+      522,
+      127
+     ],
+     [
+      643,
+      130
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 2,
+     "after": 2
+    },
+    "title": [
+     248,
+     31,
+     504,
+     62
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      452
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      379,
+      433,
+      421,
+      453
+     ],
+     [
+      501,
+      434,
+      543,
+      453
+     ],
+     [
+      622,
+      433,
+      664,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      101,
+      174,
+      118
+     ],
+     [
+      261,
+      125,
+      295,
+      142
+     ],
+     [
+      383,
+      112,
+      417,
+      129
+     ],
+     [
+      505,
+      104,
+      539,
+      121
+     ],
+     [
+      626,
+      107,
+      660,
+      124
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 11
+   },
+   "6": {
+    "points": [
+     [
+      157,
+      152
+     ],
+     [
+      278,
+      191
+     ],
+     [
+      400,
+      193
+     ],
+     [
+      522,
+      176
+     ],
+     [
+      643,
+      196
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      79,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      79,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 30,
+     "after": 30
+    },
+    "title": [
+     248,
+     31,
+     504,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      452
+     ],
+     [
+      246,
+      432,
+      309,
+      453
+     ],
+     [
+      379,
+      433,
+      421,
+      454
+     ],
+     [
+      501,
+      433,
+      543,
+      453
+     ],
+     [
+      611,
+      433,
+      674,
+      452
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      129,
+      174,
+      146
+     ],
+     [
+      261,
+      168,
+      295,
+      185
+     ],
+     [
+      383,
+      170,
+      417,
+      187
+     ],
+     [
+      505,
+      153,
+      539,
+      170
+     ],
+     [
+      626,
+      173,
+      660,
+      190
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "7": {
+    "points": [
+     [
+      157,
+      137
+     ],
+     [
+      278,
+      123
+     ],
+     [
+      400,
+      147
+     ],
+     [
+      522,
+      127
+     ],
+     [
+      643,
+      256
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 15,
+     "after": 15
+    },
+    "title": [
+     232,
+     31,
+     520,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      453
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      368,
+      433,
+      431,
+      453
+     ],
+     [
+      490,
+      433,
+      553,
+      453
+     ],
+     [
+      611,
+      433,
+      674,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      114,
+      174,
+      131
+     ],
+     [
+      261,
+      100,
+      295,
+      117
+     ],
+     [
+      383,
+      124,
+      417,
+      141
+     ],
+     [
+      505,
+      104,
+      539,
+      121
+     ],
+     [
+      626,
+      233,
+      660,
+      250
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 11
+   },
+   "8": {
+    "points": [
+     [
+      157,
+      274
+     ],
+     [
+      278,
+      137
+     ],
+     [
+      400,
+      124
+     ],
+     [
+      522,
+      154
+     ],
+     [
+      643,
+      144
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 85,
+     "after": 85
+    },
+    "title": [
+     248,
+     30,
+     504,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      432,
+      178,
+      453
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      379,
+      433,
+      421,
+      453
+     ],
+     [
+      501,
+      432,
+      543,
+      453
+     ],
+     [
+      622,
+      433,
+      664,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      251,
+      174,
+      268
+     ],
+     [
+      261,
+      114,
+      295,
+      131
+     ],
+     [
+      383,
+      101,
+      417,
+      118
+     ],
+     [
+      505,
+      131,
+      539,
+      148
+     ],
+     [
+      626,
+      121,
+      660,
+      138
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "9": {
+    "points": [
+     [
+      157,
+      171
+     ],
+     [
+      278,
+      169
+     ],
+     [
+      400,
+      157
+     ],
+     [
+      522,
+      190
+     ],
+     [
+      643,
+      160
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      79,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      79,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 49,
+     "after": 49
+    },
+    "title": [
+     96,
+     31,
+     352,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      452
+     ],
+     [
+      246,
+      432,
+      309,
+      453
+     ],
+     [
+      379,
+      433,
+      421,
+      454
+     ],
+     [
+      501,
+      433,
+      543,
+      453
+     ],
+     [
+      611,
+      433,
+      674,
+      452
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      148,
+      174,
+      165
+     ],
+     [
+      261,
+      146,
+      295,
+      163
+     ],
+     [
+      383,
+      134,
+      417,
+      151
+     ],
+     [
+      505,
+      167,
+      539,
+      184
+     ],
+     [
+      626,
+      137,
+      660,
+      154
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "10": {
+    "points": [
+     [
+      157,
+      201
+     ],
+     [
+      278,
+      263
+     ],
+     [
+      400,
+      188
+     ],
+     [
+      522,
+      186
+     ],
+     [
+      643,
+      132
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 79,
+     "after": 79
+    },
+    "title": [
+     96,
+     31,
+     352,
+     62
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      452
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      379,
+      433,
+      421,
+      453
+     ],
+     [
+      501,
+      434,
+      543,
+      453
+     ],
+     [
+      622,
+      433,
+      664,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      178,
+      174,
+      195
+     ],
+     [
+      261,
+      240,
+      295,
+      257
+     ],
+     [
+      383,
+      165,
+      417,
+      182
+     ],
+     [
+      505,
+      163,
+      539,
+      180
+     ],
+     [
+      626,
+      109,
+      660,
+      126
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 11
+   },
+   "11": {
+    "points": [
+     [
+      157,
+      209
+     ],
+     [
+      278,
+      251
+     ],
+     [
+      400,
+      332
+     ],
+     [
+      522,
+      227
+     ],
+     [
+      643,
+      220
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 87,
+     "after": 87
+    },
+    "title": [
+     96,
+     31,
+     384,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      453
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      368,
+      433,
+      431,
+      453
+     ],
+     [
+      490,
+      433,
+      553,
+      453
+     ],
+     [
+      611,
+      433,
+      674,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      186,
+      174,
+      203
+     ],
+     [
+      261,
+      228,
+      295,
+      245
+     ],
+     [
+      383,
+      309,
+      417,
+      326
+     ],
+     [
+      505,
+      204,
+      539,
+      221
+     ],
+     [
+      626,
+      197,
+      660,
+      214
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 11
+   },
+   "12": {
+    "points": [
+     [
+      157,
+      179
+     ],
+     [
+      278,
+      134
+     ],
+     [
+      400,
+      167
+     ],
+     [
+      522,
+      361
+     ],
+     [
+      643,
+      188
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 57,
+     "after": 57
+    },
+    "title": [
+     96,
+     31,
+     416,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      453
+     ],
+     [
+      246,
+      432,
+      309,
+      453
+     ],
+     [
+      368,
+      432,
+      431,
+      453
+     ],
+     [
+      490,
+      432,
+      553,
+      453
+     ],
+     [
+      611,
+      432,
+      674,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      156,
+      174,
+      173
+     ],
+     [
+      261,
+      111,
+      295,
+      128
+     ],
+     [
+      383,
+      144,
+      417,
+      161
+     ],
+     [
+      510,
+      338,
+      534,
+      355
+     ],
+     [
+      626,
+      165,
+      660,
+      182
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "13": {
+    "points": [
+     [
+      157,
+      157
+     ],
+     [
+      278,
+      155
+     ],
+     [
+      400,
+      145
+     ],
+     [
+      522,
+      151
+     ],
+     [
+      643,
+      139
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 35,
+     "after": 35
+    },
+    "title": [
+     96,
+     31,
+     352,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      432,
+      178,
+      453
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      379,
+      432,
+      421,
+      453
+     ],
+     [
+      501,
+      433,
+      543,
+      453
+     ],
+     [
+      622,
+      432,
+      664,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      134,
+      174,
+      151
+     ],
+     [
+      261,
+      132,
+      295,
+      149
+     ],
+     [
+      383,
+      122,
+      417,
+      139
+     ],
+     [
+      505,
+      128,
+      539,
+      145
+     ],
+     [
+      626,
+      116,
+      660,
+      133
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   },
+   "14": {
+    "points": [
+     [
+      157,
+      169
+     ],
+     [
+      278,
+      181
+     ],
+     [
+      400,
+      186
+     ],
+     [
+      522,
+      148
+     ],
+     [
+      643,
+      179
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 47,
+     "after": 47
+    },
+    "title": [
+     96,
+     31,
+     352,
+     62
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      452
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      379,
+      433,
+      421,
+      453
+     ],
+     [
+      501,
+      434,
+      543,
+      453
+     ],
+     [
+      622,
+      433,
+      664,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      146,
+      174,
+      163
+     ],
+     [
+      261,
+      158,
+      295,
+      175
+     ],
+     [
+      383,
+      163,
+      417,
+      180
+     ],
+     [
+      505,
+      125,
+      539,
+      142
+     ],
+     [
+      626,
+      156,
+      660,
+      173
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 11
+   },
+   "15": {
+    "points": [
+     [
+      157,
+      225
+     ],
+     [
+      278,
+      216
+     ],
+     [
+      400,
+      220
+     ],
+     [
+      522,
+      207
+     ],
+     [
+      643,
+      199
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 94,
+     "after": 94
+    },
+    "title": [
+     96,
+     31,
+     384,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      453
+     ],
+     [
+      257,
+      433,
+      299,
+      453
+     ],
+     [
+      368,
+      433,
+      431,
+      453
+     ],
+     [
+      490,
+      433,
+      553,
+      453
+     ],
+     [
+      611,
+      433,
+      674,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      202,
+      174,
+      219
+     ],
+     [
+      261,
+      193,
+      295,
+      210
+     ],
+     [
+      383,
+      197,
+      417,
+      214
+     ],
+     [
+      505,
+      184,
+      539,
+      201
+     ],
+     [
+      626,
+      176,
+      660,
+      193
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 11
+   },
+   "16": {
+    "points": [
+     [
+      157,
+      199
+     ],
+     [
+      278,
+      188
+     ],
+     [
+      400,
+      143
+     ],
+     [
+      522,
+      211
+     ],
+     [
+      643,
+      257
+     ]
+    ],
+    "unit": {
+     "original": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "final": [
+      96,
+      80,
+      176,
+      99
+     ],
+     "dy": 0,
+     "before": 77,
+     "after": 77
+    },
+    "title": [
+     96,
+     31,
+     416,
+     63
+    ],
+    "labels": [
+     [
+      136,
+      433,
+      178,
+      453
+     ],
+     [
+      246,
+      432,
+      309,
+      453
+     ],
+     [
+      368,
+      432,
+      431,
+      453
+     ],
+     [
+      490,
+      432,
+      553,
+      453
+     ],
+     [
+      611,
+      432,
+      674,
+      453
+     ]
+    ],
+    "annotations": [
+     [
+      140,
+      176,
+      174,
+      193
+     ],
+     [
+      261,
+      165,
+      295,
+      182
+     ],
+     [
+      383,
+      120,
+      417,
+      137
+     ],
+     [
+      505,
+      188,
+      539,
+      205
+     ],
+     [
+      626,
+      234,
+      660,
+      251
+     ]
+    ],
+    "min_text_gap": 1,
+    "min_axis_data_gap": 10
+   }
+  }
+ },
+ "ticks": {
+  "10": {
+   "boxes": [
+    [
+     74,
+     408,
+     84,
+     421
+    ],
+    [
+     64,
+     394,
+     84,
+     407
+    ],
+    [
+     64,
+     380,
+     84,
+     393
+    ],
+    [
+     64,
+     366,
+     84,
+     379
+    ],
+    [
+     64,
+     352,
+     84,
+     365
+    ],
+    [
+     64,
+     338,
+     84,
+     351
+    ],
+    [
+     64,
+     324,
+     84,
+     337
+    ],
+    [
+     64,
+     310,
+     84,
+     323
+    ],
+    [
+     64,
+     296,
+     84,
+     309
+    ],
+    [
+     64,
+     282,
+     84,
+     295
+    ],
+    [
+     54,
+     268,
+     84,
+     281
+    ],
+    [
+     54,
+     254,
+     84,
+     267
+    ],
+    [
+     54,
+     240,
+     84,
+     253
+    ],
+    [
+     54,
+     226,
+     84,
+     239
+    ],
+    [
+     54,
+     212,
+     84,
+     225
+    ],
+    [
+     54,
+     198,
+     84,
+     211
+    ],
+    [
+     54,
+     184,
+     84,
+     197
+    ],
+    [
+     54,
+     170,
+     84,
+     183
+    ],
+    [
+     54,
+     156,
+     84,
+     169
+    ],
+    [
+     54,
+     142,
+     84,
+     155
+    ],
+    [
+     54,
+     128,
+     84,
+     141
+    ],
+    [
+     54,
+     114,
+     84,
+     127
+    ]
+   ],
+   "clearance": 1,
+   "min_spacing": 14
+  },
+  "20": {
+   "boxes": [
+    [
+     74,
+     408,
+     84,
+     421
+    ],
+    [
+     64,
+     394,
+     84,
+     407
+    ],
+    [
+     64,
+     380,
+     84,
+     393
+    ],
+    [
+     64,
+     366,
+     84,
+     379
+    ],
+    [
+     64,
+     352,
+     84,
+     365
+    ],
+    [
+     54,
+     338,
+     84,
+     351
+    ],
+    [
+     54,
+     324,
+     84,
+     337
+    ],
+    [
+     54,
+     310,
+     84,
+     323
+    ],
+    [
+     54,
+     296,
+     84,
+     309
+    ],
+    [
+     54,
+     282,
+     84,
+     295
+    ],
+    [
+     54,
+     268,
+     84,
+     281
+    ],
+    [
+     54,
+     254,
+     84,
+     267
+    ],
+    [
+     54,
+     240,
+     84,
+     253
+    ],
+    [
+     54,
+     226,
+     84,
+     239
+    ],
+    [
+     54,
+     212,
+     84,
+     225
+    ],
+    [
+     54,
+     198,
+     84,
+     211
+    ],
+    [
+     54,
+     184,
+     84,
+     197
+    ],
+    [
+     54,
+     170,
+     84,
+     183
+    ],
+    [
+     54,
+     156,
+     84,
+     169
+    ],
+    [
+     54,
+     142,
+     84,
+     155
+    ],
+    [
+     54,
+     128,
+     84,
+     141
+    ],
+    [
+     54,
+     114,
+     84,
+     127
+    ]
+   ],
+   "clearance": 1,
+   "min_spacing": 14
+  }
+ }
+}
