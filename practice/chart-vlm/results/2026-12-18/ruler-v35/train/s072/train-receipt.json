@@ -1,0 +1,1274 @@
+{
+ "arm": "s072",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "a03237002fed1e811828224ff5622207fb6255ce47045fbdff3d5ae75970519b",
+ "plan": "430fa64582278295ae41a725edaa1fe3c2ec637a83e750e0a6003e401a45d863",
+ "manifest_sha256": "d2f29bff05251f639c46376b0b08086e2a0e08915f6d66f3ed077393a3a91f64",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "67ee1a6c5bb68952d82fcdaa08e96db8320f9258b682c9026120fe410afaa032"
+ },
+ "seed": 608,
+ "training_cases": 144,
+ "steps": 72,
+ "supervised_tokens": 2582,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 3.5e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0,
+  "restarted": true
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "929d28ff795a75c9900732192625a9423674627baff4e0d14be80e7be45aa812",
+ "parameter_sha256_after": "37c1dddc29e796bebcf63a93be446b554ed0bb9531e7d3979085b58decbda339",
+ "cuda_peak_allocated_bytes": 5235881984,
+ "load_and_train_seconds": 42.806,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "46958bf889542fa79e43cc4053979464d266dc86f9192d104f012b2bbe40eb47"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-09-near",
+    "ruler-v35-09-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.010101891122758389,
+    0.0008142097503878176
+   ],
+   "gradient_norm_before_clip": 0.41038253903388977
+  },
+  {
+   "step": 2,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-09-point",
+    "ruler-v35-09-fine"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.0007763819303363562,
+    0.22237706184387207
+   ],
+   "gradient_norm_before_clip": 3.2109994888305664
+  },
+  {
+   "step": 3,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-09-rehearse",
+    "ruler-v35-09-labels"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.2455979883670807,
+    9.997215238399804e-05
+   ],
+   "gradient_norm_before_clip": 3.126228094100952
+  },
+  {
+   "step": 4,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-13-near",
+    "ruler-v35-13-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0022093940060585737,
+    0.018894223496317863
+   ],
+   "gradient_norm_before_clip": 1.9119380712509155
+  },
+  {
+   "step": 5,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-13-point",
+    "ruler-v35-13-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.000849439762532711,
+    0.08747183531522751
+   ],
+   "gradient_norm_before_clip": 3.490502119064331
+  },
+  {
+   "step": 6,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-13-rehearse",
+    "ruler-v35-13-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.045979466289281845,
+    4.668738984037191e-05
+   ],
+   "gradient_norm_before_clip": 3.370828866958618
+  },
+  {
+   "step": 7,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-03-near",
+    "ruler-v35-03-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.16019196808338165,
+    0.0011944728903472424
+   ],
+   "gradient_norm_before_clip": 2.5099711418151855
+  },
+  {
+   "step": 8,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-03-point",
+    "ruler-v35-03-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.07640659064054489,
+    0.16645707190036774
+   ],
+   "gradient_norm_before_clip": 3.8643856048583984
+  },
+  {
+   "step": 9,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-03-rehearse",
+    "ruler-v35-03-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.19448405504226685,
+    7.063601515255868e-05
+   ],
+   "gradient_norm_before_clip": 5.9604902267456055
+  },
+  {
+   "step": 10,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-17-near",
+    "ruler-v35-17-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0005195768899284303,
+    0.0011034724302589893
+   ],
+   "gradient_norm_before_clip": 0.07553243637084961
+  },
+  {
+   "step": 11,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-17-point",
+    "ruler-v35-17-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.04400715231895447,
+    0.23713737726211548
+   ],
+   "gradient_norm_before_clip": 3.041778802871704
+  },
+  {
+   "step": 12,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-17-rehearse",
+    "ruler-v35-17-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00045901729026809335,
+    4.7283345338655636e-05
+   ],
+   "gradient_norm_before_clip": 0.02697782963514328
+  },
+  {
+   "step": 13,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-24-near",
+    "ruler-v35-24-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.012338194996118546,
+    0.09804859012365341
+   ],
+   "gradient_norm_before_clip": 3.486673355102539
+  },
+  {
+   "step": 14,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-24-point",
+    "ruler-v35-24-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.0002550605859141797,
+    0.09398859739303589
+   ],
+   "gradient_norm_before_clip": 4.631683349609375
+  },
+  {
+   "step": 15,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-24-rehearse",
+    "ruler-v35-24-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.34242331981658936,
+    8.128058107104152e-05
+   ],
+   "gradient_norm_before_clip": 4.416372776031494
+  },
+  {
+   "step": 16,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-10-near",
+    "ruler-v35-10-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.2248312383890152,
+    0.005188012029975653
+   ],
+   "gradient_norm_before_clip": 3.9667797088623047
+  },
+  {
+   "step": 17,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-10-point",
+    "ruler-v35-10-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.0001838890602812171,
+    0.1935168206691742
+   ],
+   "gradient_norm_before_clip": 5.3253560066223145
+  },
+  {
+   "step": 18,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-10-rehearse",
+    "ruler-v35-10-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.22686535120010376,
+    5.865299317520112e-05
+   ],
+   "gradient_norm_before_clip": 6.418636322021484
+  },
+  {
+   "step": 19,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-04-near",
+    "ruler-v35-04-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0036356800701469183,
+    0.00010959554492728785
+   ],
+   "gradient_norm_before_clip": 0.21896611154079437
+  },
+  {
+   "step": 20,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-04-point",
+    "ruler-v35-04-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.001067410339601338,
+    0.07795841991901398
+   ],
+   "gradient_norm_before_clip": 4.081720352172852
+  },
+  {
+   "step": 21,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-04-rehearse",
+    "ruler-v35-04-labels"
+   ],
+   "tokens": [
+    18,
+    19
+   ],
+   "ce": [
+    0.2979024052619934,
+    0.00010220985859632492
+   ],
+   "gradient_norm_before_clip": 3.5387990474700928
+  },
+  {
+   "step": 22,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-19-near",
+    "ruler-v35-19-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00014191745140124112,
+    0.007264701649546623
+   ],
+   "gradient_norm_before_clip": 1.4347271919250488
+  },
+  {
+   "step": 23,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-19-point",
+    "ruler-v35-19-fine"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.00013100514479447156,
+    0.33605778217315674
+   ],
+   "gradient_norm_before_clip": 4.097206115722656
+  },
+  {
+   "step": 24,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-19-rehearse",
+    "ruler-v35-19-labels"
+   ],
+   "tokens": [
+    17,
+    18
+   ],
+   "ce": [
+    0.23364411294460297,
+    6.29416317678988e-05
+   ],
+   "gradient_norm_before_clip": 2.3954169750213623
+  },
+  {
+   "step": 25,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-02-near",
+    "ruler-v35-02-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.054211363196372986,
+    0.00025332518271170557
+   ],
+   "gradient_norm_before_clip": 2.763612747192383
+  },
+  {
+   "step": 26,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-02-point",
+    "ruler-v35-02-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.0019755058456212282,
+    0.02063569612801075
+   ],
+   "gradient_norm_before_clip": 0.9241108894348145
+  },
+  {
+   "step": 27,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-02-rehearse",
+    "ruler-v35-02-labels"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.02173776738345623,
+    0.040737513452768326
+   ],
+   "gradient_norm_before_clip": 2.4611473083496094
+  },
+  {
+   "step": 28,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-23-near",
+    "ruler-v35-23-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.021030042320489883,
+    0.005662989802658558
+   ],
+   "gradient_norm_before_clip": 1.522942066192627
+  },
+  {
+   "step": 29,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-23-point",
+    "ruler-v35-23-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.000484705698909238,
+    0.05056485906243324
+   ],
+   "gradient_norm_before_clip": 1.0881953239440918
+  },
+  {
+   "step": 30,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-23-rehearse",
+    "ruler-v35-23-labels"
+   ],
+   "tokens": [
+    17,
+    18
+   ],
+   "ce": [
+    3.288299194537103e-05,
+    0.0007924532983452082
+   ],
+   "gradient_norm_before_clip": 0.02707337774336338
+  },
+  {
+   "step": 31,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-08-near",
+    "ruler-v35-08-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0005821175873279572,
+    0.0005997966509312391
+   ],
+   "gradient_norm_before_clip": 0.07058554142713547
+  },
+  {
+   "step": 32,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-08-point",
+    "ruler-v35-08-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.20572605729103088,
+    0.1658274531364441
+   ],
+   "gradient_norm_before_clip": 4.979255676269531
+  },
+  {
+   "step": 33,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-08-rehearse",
+    "ruler-v35-08-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.023879624903202057,
+    8.672994590597227e-05
+   ],
+   "gradient_norm_before_clip": 0.24827046692371368
+  },
+  {
+   "step": 34,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-11-near",
+    "ruler-v35-11-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.04648612439632416,
+    0.005678886082023382
+   ],
+   "gradient_norm_before_clip": 4.609301567077637
+  },
+  {
+   "step": 35,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-11-point",
+    "ruler-v35-11-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0004857603635173291,
+    0.23984450101852417
+   ],
+   "gradient_norm_before_clip": 6.2791242599487305
+  },
+  {
+   "step": 36,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-11-rehearse",
+    "ruler-v35-11-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.2007228285074234,
+    4.835572326555848e-05
+   ],
+   "gradient_norm_before_clip": 2.835775852203369
+  },
+  {
+   "step": 37,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-01-near",
+    "ruler-v35-01-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0007269033812917769,
+    9.402195428265259e-05
+   ],
+   "gradient_norm_before_clip": 0.054736118763685226
+  },
+  {
+   "step": 38,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-01-point",
+    "ruler-v35-01-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00016261190467048436,
+    0.25239643454551697
+   ],
+   "gradient_norm_before_clip": 3.9105677604675293
+  },
+  {
+   "step": 39,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-01-rehearse",
+    "ruler-v35-01-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.14299549162387848,
+    0.00014940685650799423
+   ],
+   "gradient_norm_before_clip": 2.8863985538482666
+  },
+  {
+   "step": 40,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-14-near",
+    "ruler-v35-14-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.22624832391738892,
+    0.0028508210089057684
+   ],
+   "gradient_norm_before_clip": 3.7575278282165527
+  },
+  {
+   "step": 41,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-14-point",
+    "ruler-v35-14-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.00037752691423520446,
+    0.06023206561803818
+   ],
+   "gradient_norm_before_clip": 1.2759240865707397
+  },
+  {
+   "step": 42,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-14-rehearse",
+    "ruler-v35-14-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.14373265206813812,
+    0.00419226847589016
+   ],
+   "gradient_norm_before_clip": 4.737130165100098
+  },
+  {
+   "step": 43,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-21-near",
+    "ruler-v35-21-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.3078030049800873,
+    0.0026373628061264753
+   ],
+   "gradient_norm_before_clip": 5.498923301696777
+  },
+  {
+   "step": 44,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-21-point",
+    "ruler-v35-21-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00012101721949875355,
+    0.2267804741859436
+   ],
+   "gradient_norm_before_clip": 7.437555313110352
+  },
+  {
+   "step": 45,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-21-rehearse",
+    "ruler-v35-21-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00048343618982471526,
+    7.317226845771074e-05
+   ],
+   "gradient_norm_before_clip": 0.024869179353117943
+  },
+  {
+   "step": 46,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-06-near",
+    "ruler-v35-06-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.03862069547176361,
+    0.0027597714215517044
+   ],
+   "gradient_norm_before_clip": 3.9104666709899902
+  },
+  {
+   "step": 47,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-06-point",
+    "ruler-v35-06-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.00010272704821545631,
+    0.005888308864086866
+   ],
+   "gradient_norm_before_clip": 0.32213032245635986
+  },
+  {
+   "step": 48,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-06-rehearse",
+    "ruler-v35-06-labels"
+   ],
+   "tokens": [
+    17,
+    18
+   ],
+   "ce": [
+    0.0010983094107359648,
+    0.0001486122200731188
+   ],
+   "gradient_norm_before_clip": 0.26018258929252625
+  },
+  {
+   "step": 49,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-12-near",
+    "ruler-v35-12-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0006051880773156881,
+    0.0034366517793387175
+   ],
+   "gradient_norm_before_clip": 0.2515985071659088
+  },
+  {
+   "step": 50,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-12-point",
+    "ruler-v35-12-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.03283904492855072,
+    0.0009007162880152464
+   ],
+   "gradient_norm_before_clip": 1.5651406049728394
+  },
+  {
+   "step": 51,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-12-rehearse",
+    "ruler-v35-12-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.5417790412902832,
+    0.00012392332428134978
+   ],
+   "gradient_norm_before_clip": 5.104580402374268
+  },
+  {
+   "step": 52,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-18-near",
+    "ruler-v35-18-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.03917321562767029,
+    0.22189132869243622
+   ],
+   "gradient_norm_before_clip": 5.910331726074219
+  },
+  {
+   "step": 53,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-18-point",
+    "ruler-v35-18-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0003386197204235941,
+    0.04617984965443611
+   ],
+   "gradient_norm_before_clip": 2.3929970264434814
+  },
+  {
+   "step": 54,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-18-rehearse",
+    "ruler-v35-18-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.458579421043396,
+    0.00018010236090049148
+   ],
+   "gradient_norm_before_clip": 4.269295692443848
+  },
+  {
+   "step": 55,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-15-near",
+    "ruler-v35-15-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.17689268290996552,
+    0.1651473194360733
+   ],
+   "gradient_norm_before_clip": 8.106609344482422
+  },
+  {
+   "step": 56,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-15-point",
+    "ruler-v35-15-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.0008861054084263742,
+    0.14701995253562927
+   ],
+   "gradient_norm_before_clip": 3.7262301445007324
+  },
+  {
+   "step": 57,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-15-rehearse",
+    "ruler-v35-15-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.09779138118028641,
+    5.8182606153422967e-05
+   ],
+   "gradient_norm_before_clip": 4.439125061035156
+  },
+  {
+   "step": 58,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-20-near",
+    "ruler-v35-20-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0058376844972372055,
+    0.0008005602867342532
+   ],
+   "gradient_norm_before_clip": 0.2276633083820343
+  },
+  {
+   "step": 59,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-20-point",
+    "ruler-v35-20-fine"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.0016222639242187142,
+    0.23978392779827118
+   ],
+   "gradient_norm_before_clip": 6.770915508270264
+  },
+  {
+   "step": 60,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-20-rehearse",
+    "ruler-v35-20-labels"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.43431180715560913,
+    5.670516475220211e-05
+   ],
+   "gradient_norm_before_clip": 4.626711368560791
+  },
+  {
+   "step": 61,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-16-near",
+    "ruler-v35-16-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.01469567883759737,
+    0.005987565964460373
+   ],
+   "gradient_norm_before_clip": 0.8322493433952332
+  },
+  {
+   "step": 62,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-16-point",
+    "ruler-v35-16-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.054126620292663574,
+    0.2974005341529846
+   ],
+   "gradient_norm_before_clip": 2.0178093910217285
+  },
+  {
+   "step": 63,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-16-rehearse",
+    "ruler-v35-16-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.29450327157974243,
+    0.0001644931617192924
+   ],
+   "gradient_norm_before_clip": 2.7230305671691895
+  },
+  {
+   "step": 64,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-07-near",
+    "ruler-v35-07-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.04251277446746826,
+    0.07348018884658813
+   ],
+   "gradient_norm_before_clip": 5.022401809692383
+  },
+  {
+   "step": 65,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-07-point",
+    "ruler-v35-07-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.007409021258354187,
+    0.18529708683490753
+   ],
+   "gradient_norm_before_clip": 2.0461277961730957
+  },
+  {
+   "step": 66,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-07-rehearse",
+    "ruler-v35-07-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.22572848200798035,
+    8.286020602099597e-05
+   ],
+   "gradient_norm_before_clip": 2.7734811305999756
+  },
+  {
+   "step": 67,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-22-near",
+    "ruler-v35-22-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0926416888833046,
+    0.01712115854024887
+   ],
+   "gradient_norm_before_clip": 3.765410900115967
+  },
+  {
+   "step": 68,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-22-point",
+    "ruler-v35-22-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.06343705952167511,
+    0.0614459365606308
+   ],
+   "gradient_norm_before_clip": 3.14644455909729
+  },
+  {
+   "step": 69,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-22-rehearse",
+    "ruler-v35-22-labels"
+   ],
+   "tokens": [
+    17,
+    18
+   ],
+   "ce": [
+    0.00021188482060097158,
+    8.126572356559336e-05
+   ],
+   "gradient_norm_before_clip": 0.03351311385631561
+  },
+  {
+   "step": 70,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-05-near",
+    "ruler-v35-05-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.013939384371042252,
+    0.0329238586127758
+   ],
+   "gradient_norm_before_clip": 1.3856210708618164
+  },
+  {
+   "step": 71,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-05-point",
+    "ruler-v35-05-fine"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.001001556869596243,
+    0.4505198299884796
+   ],
+   "gradient_norm_before_clip": 4.0792694091796875
+  },
+  {
+   "step": 72,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-05-rehearse",
+    "ruler-v35-05-labels"
+   ],
+   "tokens": [
+    17,
+    18
+   ],
+   "ce": [
+    3.167727845720947e-05,
+    0.0010304442839697003
+   ],
+   "gradient_norm_before_clip": 0.035890184342861176
+  }
+ ]
+}
