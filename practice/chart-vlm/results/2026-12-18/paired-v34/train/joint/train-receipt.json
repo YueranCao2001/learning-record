@@ -1,0 +1,3025 @@
+{
+ "arm": "joint",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "3d0906bea80cb4eb1daa05a8109f6ed0cc2d6ec03d80c28900741e01fd6be2b2",
+ "plan": "879bcf0ee14abcffacb05939245c00de3140284836680969e25f387827707d6e",
+ "manifest_sha256": "a8a8ababbfe3ad241978e9076bab90208ccb07a9b62f7603bd1392986d0ce588",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "67ee1a6c5bb68952d82fcdaa08e96db8320f9258b682c9026120fe410afaa032"
+ },
+ "seed": 608,
+ "training_cases": 192,
+ "steps": 96,
+ "supervised_tokens": 10620,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 1.25e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0,
+  "restarted": true
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "929d28ff795a75c9900732192625a9423674627baff4e0d14be80e7be45aa812",
+ "parameter_sha256_after": "8b30e4f5c83ba298672e925435657128492c9ba592d3c1091c09faf305755cb7",
+ "cuda_peak_allocated_bytes": 6191531520,
+ "load_and_train_seconds": 119.335,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "782f155d7b7c9cb34de3743255aa5ec44a61eb5840ad957ed589171b363abaa2"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "epoch": 1,
+   "scene": 19,
+   "ids": [
+    [
+     "paired-v34-train-19-a-diff",
+     "paired-v34-train-19-b-diff"
+    ],
+    [
+     "paired-v34-train-19-a-high",
+     "paired-v34-train-19-b-high"
+    ],
+    [
+     "paired-v34-train-19-a-low",
+     "paired-v34-train-19-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.2124732881784439,
+    0.13424775004386902,
+    0.0018498472636565566
+   ],
+   "loss": 0.2805220868322067,
+   "gradient_norm_before_clip": 9.350364685058594
+  },
+  {
+   "step": 2,
+   "epoch": 1,
+   "scene": 5,
+   "ids": [
+    [
+     "paired-v34-train-05-a-diff",
+     "paired-v34-train-05-b-diff"
+    ],
+    [
+     "paired-v34-train-05-a-high",
+     "paired-v34-train-05-b-high"
+    ],
+    [
+     "paired-v34-train-05-a-low",
+     "paired-v34-train-05-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    36,
+    36
+   ],
+   "ce": [
+    0.12040343880653381,
+    0.0557934045791626,
+    0.20249004662036896
+   ],
+   "loss": 0.2495451644062996,
+   "gradient_norm_before_clip": 5.708907127380371
+  },
+  {
+   "step": 3,
+   "epoch": 1,
+   "scene": 32,
+   "ids": [
+    [
+     "paired-v34-train-32-a-diff",
+     "paired-v34-train-32-b-diff"
+    ],
+    [
+     "paired-v34-train-32-a-high",
+     "paired-v34-train-32-b-high"
+    ],
+    [
+     "paired-v34-train-32-a-low",
+     "paired-v34-train-32-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.1788732409477234,
+    0.3125734329223633,
+    0.12553323805332184
+   ],
+   "loss": 0.39792657643556595,
+   "gradient_norm_before_clip": 6.7866973876953125
+  },
+  {
+   "step": 4,
+   "epoch": 1,
+   "scene": 2,
+   "ids": [
+    [
+     "paired-v34-train-02-a-diff",
+     "paired-v34-train-02-b-diff"
+    ],
+    [
+     "paired-v34-train-02-a-high",
+     "paired-v34-train-02-b-high"
+    ],
+    [
+     "paired-v34-train-02-a-low",
+     "paired-v34-train-02-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.7258628606796265,
+    0.15924333035945892,
+    0.3800694942474365
+   ],
+   "loss": 0.9955192729830742,
+   "gradient_norm_before_clip": 12.08616828918457
+  },
+  {
+   "step": 5,
+   "epoch": 1,
+   "scene": 26,
+   "ids": [
+    [
+     "paired-v34-train-26-a-diff",
+     "paired-v34-train-26-b-diff"
+    ],
+    [
+     "paired-v34-train-26-a-high",
+     "paired-v34-train-26-b-high"
+    ],
+    [
+     "paired-v34-train-26-a-low",
+     "paired-v34-train-26-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.2979508936405182,
+    0.1501156985759735,
+    0.34797707200050354
+   ],
+   "loss": 0.5469972789287567,
+   "gradient_norm_before_clip": 8.91927433013916
+  },
+  {
+   "step": 6,
+   "epoch": 1,
+   "scene": 28,
+   "ids": [
+    [
+     "paired-v34-train-28-a-diff",
+     "paired-v34-train-28-b-diff"
+    ],
+    [
+     "paired-v34-train-28-a-high",
+     "paired-v34-train-28-b-high"
+    ],
+    [
+     "paired-v34-train-28-a-low",
+     "paired-v34-train-28-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.5001687407493591,
+    0.00018055392138194293,
+    0.026428040117025375
+   ],
+   "loss": 0.5134730377685628,
+   "gradient_norm_before_clip": 5.548510551452637
+  },
+  {
+   "step": 7,
+   "epoch": 1,
+   "scene": 14,
+   "ids": [
+    [
+     "paired-v34-train-14-a-diff",
+     "paired-v34-train-14-b-diff"
+    ],
+    [
+     "paired-v34-train-14-a-high",
+     "paired-v34-train-14-b-high"
+    ],
+    [
+     "paired-v34-train-14-a-low",
+     "paired-v34-train-14-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.07947095483541489,
+    0.6334846019744873,
+    0.07164452224969864
+   ],
+   "loss": 0.43203551694750786,
+   "gradient_norm_before_clip": 5.534770488739014
+  },
+  {
+   "step": 8,
+   "epoch": 1,
+   "scene": 3,
+   "ids": [
+    [
+     "paired-v34-train-03-a-diff",
+     "paired-v34-train-03-b-diff"
+    ],
+    [
+     "paired-v34-train-03-a-high",
+     "paired-v34-train-03-b-high"
+    ],
+    [
+     "paired-v34-train-03-a-low",
+     "paired-v34-train-03-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.0015089802909642458,
+    0.1359572410583496,
+    0.006244069430977106
+   ],
+   "loss": 0.0726096355356276,
+   "gradient_norm_before_clip": 3.634432315826416
+  },
+  {
+   "step": 9,
+   "epoch": 1,
+   "scene": 17,
+   "ids": [
+    [
+     "paired-v34-train-17-a-diff",
+     "paired-v34-train-17-b-diff"
+    ],
+    [
+     "paired-v34-train-17-a-high",
+     "paired-v34-train-17-b-high"
+    ],
+    [
+     "paired-v34-train-17-a-low",
+     "paired-v34-train-17-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.004300329834222794,
+    0.6526141166687012,
+    0.167168527841568
+   ],
+   "loss": 0.4141916520893574,
+   "gradient_norm_before_clip": 5.462754249572754
+  },
+  {
+   "step": 10,
+   "epoch": 1,
+   "scene": 10,
+   "ids": [
+    [
+     "paired-v34-train-10-a-diff",
+     "paired-v34-train-10-b-diff"
+    ],
+    [
+     "paired-v34-train-10-a-high",
+     "paired-v34-train-10-b-high"
+    ],
+    [
+     "paired-v34-train-10-a-low",
+     "paired-v34-train-10-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.013483456335961819,
+    0.22314533591270447,
+    0.03534500673413277
+   ],
+   "loss": 0.14272862765938044,
+   "gradient_norm_before_clip": 4.602736473083496
+  },
+  {
+   "step": 11,
+   "epoch": 1,
+   "scene": 25,
+   "ids": [
+    [
+     "paired-v34-train-25-a-diff",
+     "paired-v34-train-25-b-diff"
+    ],
+    [
+     "paired-v34-train-25-a-high",
+     "paired-v34-train-25-b-high"
+    ],
+    [
+     "paired-v34-train-25-a-low",
+     "paired-v34-train-25-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.04011818766593933,
+    0.3302573263645172,
+    0.3965322971343994
+   ],
+   "loss": 0.40351299941539764,
+   "gradient_norm_before_clip": 4.439352035522461
+  },
+  {
+   "step": 12,
+   "epoch": 1,
+   "scene": 8,
+   "ids": [
+    [
+     "paired-v34-train-08-a-diff",
+     "paired-v34-train-08-b-diff"
+    ],
+    [
+     "paired-v34-train-08-a-high",
+     "paired-v34-train-08-b-high"
+    ],
+    [
+     "paired-v34-train-08-a-low",
+     "paired-v34-train-08-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.23752152919769287,
+    0.5790876746177673,
+    0.12124872207641602
+   ],
+   "loss": 0.5876897275447845,
+   "gradient_norm_before_clip": 7.666935443878174
+  },
+  {
+   "step": 13,
+   "epoch": 1,
+   "scene": 30,
+   "ids": [
+    [
+     "paired-v34-train-30-a-diff",
+     "paired-v34-train-30-b-diff"
+    ],
+    [
+     "paired-v34-train-30-a-high",
+     "paired-v34-train-30-b-high"
+    ],
+    [
+     "paired-v34-train-30-a-low",
+     "paired-v34-train-30-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.42547842860221863,
+    0.05440520495176315,
+    0.08421826362609863
+   ],
+   "loss": 0.4947901628911495,
+   "gradient_norm_before_clip": 9.416868209838867
+  },
+  {
+   "step": 14,
+   "epoch": 1,
+   "scene": 21,
+   "ids": [
+    [
+     "paired-v34-train-21-a-diff",
+     "paired-v34-train-21-b-diff"
+    ],
+    [
+     "paired-v34-train-21-a-high",
+     "paired-v34-train-21-b-high"
+    ],
+    [
+     "paired-v34-train-21-a-low",
+     "paired-v34-train-21-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.0007628889288753271,
+    0.059940584003925323,
+    0.020829958841204643
+   ],
+   "loss": 0.04114816035144031,
+   "gradient_norm_before_clip": 3.2921252250671387
+  },
+  {
+   "step": 15,
+   "epoch": 1,
+   "scene": 24,
+   "ids": [
+    [
+     "paired-v34-train-24-a-diff",
+     "paired-v34-train-24-b-diff"
+    ],
+    [
+     "paired-v34-train-24-a-high",
+     "paired-v34-train-24-b-high"
+    ],
+    [
+     "paired-v34-train-24-a-low",
+     "paired-v34-train-24-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.06279256194829941,
+    0.20235979557037354,
+    0.09061678498983383
+   ],
+   "loss": 0.2092808522284031,
+   "gradient_norm_before_clip": 4.12232780456543
+  },
+  {
+   "step": 16,
+   "epoch": 1,
+   "scene": 4,
+   "ids": [
+    [
+     "paired-v34-train-04-a-diff",
+     "paired-v34-train-04-b-diff"
+    ],
+    [
+     "paired-v34-train-04-a-high",
+     "paired-v34-train-04-b-high"
+    ],
+    [
+     "paired-v34-train-04-a-low",
+     "paired-v34-train-04-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.11592008918523788,
+    0.22203528881072998,
+    0.6182519793510437
+   ],
+   "loss": 0.5360637232661247,
+   "gradient_norm_before_clip": 5.068353176116943
+  },
+  {
+   "step": 17,
+   "epoch": 1,
+   "scene": 13,
+   "ids": [
+    [
+     "paired-v34-train-13-a-diff",
+     "paired-v34-train-13-b-diff"
+    ],
+    [
+     "paired-v34-train-13-a-high",
+     "paired-v34-train-13-b-high"
+    ],
+    [
+     "paired-v34-train-13-a-low",
+     "paired-v34-train-13-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.23690688610076904,
+    0.20927883684635162,
+    0.4193945527076721
+   ],
+   "loss": 0.5512435808777809,
+   "gradient_norm_before_clip": 8.123047828674316
+  },
+  {
+   "step": 18,
+   "epoch": 1,
+   "scene": 27,
+   "ids": [
+    [
+     "paired-v34-train-27-a-diff",
+     "paired-v34-train-27-b-diff"
+    ],
+    [
+     "paired-v34-train-27-a-high",
+     "paired-v34-train-27-b-high"
+    ],
+    [
+     "paired-v34-train-27-a-low",
+     "paired-v34-train-27-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.010116981342434883,
+    0.31468576192855835,
+    0.38888102769851685
+   ],
+   "loss": 0.3619003761559725,
+   "gradient_norm_before_clip": 5.304192543029785
+  },
+  {
+   "step": 19,
+   "epoch": 1,
+   "scene": 1,
+   "ids": [
+    [
+     "paired-v34-train-01-a-diff",
+     "paired-v34-train-01-b-diff"
+    ],
+    [
+     "paired-v34-train-01-a-high",
+     "paired-v34-train-01-b-high"
+    ],
+    [
+     "paired-v34-train-01-a-low",
+     "paired-v34-train-01-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.3197208642959595,
+    0.005344834178686142,
+    0.0016594697954133153
+   ],
+   "loss": 0.3232230162830092,
+   "gradient_norm_before_clip": 8.48034954071045
+  },
+  {
+   "step": 20,
+   "epoch": 1,
+   "scene": 11,
+   "ids": [
+    [
+     "paired-v34-train-11-a-diff",
+     "paired-v34-train-11-b-diff"
+    ],
+    [
+     "paired-v34-train-11-a-high",
+     "paired-v34-train-11-b-high"
+    ],
+    [
+     "paired-v34-train-11-a-low",
+     "paired-v34-train-11-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.017291171476244926,
+    0.4099608063697815,
+    0.22400742769241333
+   ],
+   "loss": 0.33427528850734234,
+   "gradient_norm_before_clip": 3.855531930923462
+  },
+  {
+   "step": 21,
+   "epoch": 1,
+   "scene": 6,
+   "ids": [
+    [
+     "paired-v34-train-06-a-diff",
+     "paired-v34-train-06-b-diff"
+    ],
+    [
+     "paired-v34-train-06-a-high",
+     "paired-v34-train-06-b-high"
+    ],
+    [
+     "paired-v34-train-06-a-low",
+     "paired-v34-train-06-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.0015508894575759768,
+    0.0012199453776702285,
+    0.09470086544752121
+   ],
+   "loss": 0.049511294870171696,
+   "gradient_norm_before_clip": 4.243602275848389
+  },
+  {
+   "step": 22,
+   "epoch": 1,
+   "scene": 12,
+   "ids": [
+    [
+     "paired-v34-train-12-a-diff",
+     "paired-v34-train-12-b-diff"
+    ],
+    [
+     "paired-v34-train-12-a-high",
+     "paired-v34-train-12-b-high"
+    ],
+    [
+     "paired-v34-train-12-a-low",
+     "paired-v34-train-12-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.004143948666751385,
+    0.4291825592517853,
+    0.05230112001299858
+   ],
+   "loss": 0.24488578829914331,
+   "gradient_norm_before_clip": 5.182902812957764
+  },
+  {
+   "step": 23,
+   "epoch": 1,
+   "scene": 18,
+   "ids": [
+    [
+     "paired-v34-train-18-a-diff",
+     "paired-v34-train-18-b-diff"
+    ],
+    [
+     "paired-v34-train-18-a-high",
+     "paired-v34-train-18-b-high"
+    ],
+    [
+     "paired-v34-train-18-a-low",
+     "paired-v34-train-18-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.05164085701107979,
+    0.1937524527311325,
+    0.1997426152229309
+   ],
+   "loss": 0.2483883909881115,
+   "gradient_norm_before_clip": 5.7239508628845215
+  },
+  {
+   "step": 24,
+   "epoch": 1,
+   "scene": 15,
+   "ids": [
+    [
+     "paired-v34-train-15-a-diff",
+     "paired-v34-train-15-b-diff"
+    ],
+    [
+     "paired-v34-train-15-a-high",
+     "paired-v34-train-15-b-high"
+    ],
+    [
+     "paired-v34-train-15-a-low",
+     "paired-v34-train-15-b-low"
+    ]
+   ],
+   "tokens": [
+    38,
+    38,
+    36
+   ],
+   "ce": [
+    0.03616645932197571,
+    0.0012591653503477573,
+    0.018136559054255486
+   ],
+   "loss": 0.04586432152427733,
+   "gradient_norm_before_clip": 3.7047007083892822
+  },
+  {
+   "step": 25,
+   "epoch": 1,
+   "scene": 20,
+   "ids": [
+    [
+     "paired-v34-train-20-a-diff",
+     "paired-v34-train-20-b-diff"
+    ],
+    [
+     "paired-v34-train-20-a-high",
+     "paired-v34-train-20-b-high"
+    ],
+    [
+     "paired-v34-train-20-a-low",
+     "paired-v34-train-20-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    36,
+    36
+   ],
+   "ce": [
+    0.601449728012085,
+    0.5211008787155151,
+    0.49766916036605835
+   ],
+   "loss": 1.1108347475528717,
+   "gradient_norm_before_clip": 10.384953498840332
+  },
+  {
+   "step": 26,
+   "epoch": 1,
+   "scene": 31,
+   "ids": [
+    [
+     "paired-v34-train-31-a-diff",
+     "paired-v34-train-31-b-diff"
+    ],
+    [
+     "paired-v34-train-31-a-high",
+     "paired-v34-train-31-b-high"
+    ],
+    [
+     "paired-v34-train-31-a-low",
+     "paired-v34-train-31-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.7074335813522339,
+    0.31899070739746094,
+    0.1891121119260788
+   ],
+   "loss": 0.9614849910140038,
+   "gradient_norm_before_clip": 12.951794624328613
+  },
+  {
+   "step": 27,
+   "epoch": 1,
+   "scene": 16,
+   "ids": [
+    [
+     "paired-v34-train-16-a-diff",
+     "paired-v34-train-16-b-diff"
+    ],
+    [
+     "paired-v34-train-16-a-high",
+     "paired-v34-train-16-b-high"
+    ],
+    [
+     "paired-v34-train-16-a-low",
+     "paired-v34-train-16-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    36,
+    36
+   ],
+   "ce": [
+    0.5089711546897888,
+    0.2985628843307495,
+    0.3496071696281433
+   ],
+   "loss": 0.8330561816692352,
+   "gradient_norm_before_clip": 12.07169246673584
+  },
+  {
+   "step": 28,
+   "epoch": 1,
+   "scene": 23,
+   "ids": [
+    [
+     "paired-v34-train-23-a-diff",
+     "paired-v34-train-23-b-diff"
+    ],
+    [
+     "paired-v34-train-23-a-high",
+     "paired-v34-train-23-b-high"
+    ],
+    [
+     "paired-v34-train-23-a-low",
+     "paired-v34-train-23-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.21659845113754272,
+    0.41501864790916443,
+    0.24981747567653656
+   ],
+   "loss": 0.5490165129303932,
+   "gradient_norm_before_clip": 6.449421405792236
+  },
+  {
+   "step": 29,
+   "epoch": 1,
+   "scene": 7,
+   "ids": [
+    [
+     "paired-v34-train-07-a-diff",
+     "paired-v34-train-07-b-diff"
+    ],
+    [
+     "paired-v34-train-07-a-high",
+     "paired-v34-train-07-b-high"
+    ],
+    [
+     "paired-v34-train-07-a-low",
+     "paired-v34-train-07-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.36181941628456116,
+    0.3690710961818695,
+    0.1380351036787033
+   ],
+   "loss": 0.6153725162148476,
+   "gradient_norm_before_clip": 6.69608211517334
+  },
+  {
+   "step": 30,
+   "epoch": 1,
+   "scene": 29,
+   "ids": [
+    [
+     "paired-v34-train-29-a-diff",
+     "paired-v34-train-29-b-diff"
+    ],
+    [
+     "paired-v34-train-29-a-high",
+     "paired-v34-train-29-b-high"
+    ],
+    [
+     "paired-v34-train-29-a-low",
+     "paired-v34-train-29-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.060682639479637146,
+    0.0003829273337032646,
+    0.0004383524355944246
+   ],
+   "loss": 0.06109327936428599,
+   "gradient_norm_before_clip": 4.776516437530518
+  },
+  {
+   "step": 31,
+   "epoch": 1,
+   "scene": 22,
+   "ids": [
+    [
+     "paired-v34-train-22-a-diff",
+     "paired-v34-train-22-b-diff"
+    ],
+    [
+     "paired-v34-train-22-a-high",
+     "paired-v34-train-22-b-high"
+    ],
+    [
+     "paired-v34-train-22-a-low",
+     "paired-v34-train-22-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.5812652111053467,
+    0.23415301740169525,
+    0.2701002359390259
+   ],
+   "loss": 0.8333918377757072,
+   "gradient_norm_before_clip": 12.719383239746094
+  },
+  {
+   "step": 32,
+   "epoch": 1,
+   "scene": 9,
+   "ids": [
+    [
+     "paired-v34-train-09-a-diff",
+     "paired-v34-train-09-b-diff"
+    ],
+    [
+     "paired-v34-train-09-a-high",
+     "paired-v34-train-09-b-high"
+    ],
+    [
+     "paired-v34-train-09-a-low",
+     "paired-v34-train-09-b-low"
+    ]
+   ],
+   "tokens": [
+    38,
+    38,
+    36
+   ],
+   "ce": [
+    0.027232304215431213,
+    0.13071370124816895,
+    0.0008272773120552301
+   ],
+   "loss": 0.0930027934955433,
+   "gradient_norm_before_clip": 4.0853447914123535
+  },
+  {
+   "step": 33,
+   "epoch": 2,
+   "scene": 16,
+   "ids": [
+    [
+     "paired-v34-train-16-a-diff",
+     "paired-v34-train-16-b-diff"
+    ],
+    [
+     "paired-v34-train-16-a-high",
+     "paired-v34-train-16-b-high"
+    ],
+    [
+     "paired-v34-train-16-a-low",
+     "paired-v34-train-16-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    36,
+    36
+   ],
+   "ce": [
+    0.49661338329315186,
+    0.28650373220443726,
+    0.33006206154823303
+   ],
+   "loss": 0.804896280169487,
+   "gradient_norm_before_clip": 11.74854564666748
+  },
+  {
+   "step": 34,
+   "epoch": 2,
+   "scene": 6,
+   "ids": [
+    [
+     "paired-v34-train-06-a-diff",
+     "paired-v34-train-06-b-diff"
+    ],
+    [
+     "paired-v34-train-06-a-high",
+     "paired-v34-train-06-b-high"
+    ],
+    [
+     "paired-v34-train-06-a-low",
+     "paired-v34-train-06-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.0019176722271367908,
+    0.0015526009956374764,
+    0.10165717452764511
+   ],
+   "loss": 0.053522559988778085,
+   "gradient_norm_before_clip": 4.189689636230469
+  },
+  {
+   "step": 35,
+   "epoch": 2,
+   "scene": 24,
+   "ids": [
+    [
+     "paired-v34-train-24-a-diff",
+     "paired-v34-train-24-b-diff"
+    ],
+    [
+     "paired-v34-train-24-a-high",
+     "paired-v34-train-24-b-high"
+    ],
+    [
+     "paired-v34-train-24-a-low",
+     "paired-v34-train-24-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.06834885478019714,
+    0.19380028545856476,
+    0.09120071679353714
+   ],
+   "loss": 0.2108493559062481,
+   "gradient_norm_before_clip": 3.912940263748169
+  },
+  {
+   "step": 36,
+   "epoch": 2,
+   "scene": 4,
+   "ids": [
+    [
+     "paired-v34-train-04-a-diff",
+     "paired-v34-train-04-b-diff"
+    ],
+    [
+     "paired-v34-train-04-a-high",
+     "paired-v34-train-04-b-high"
+    ],
+    [
+     "paired-v34-train-04-a-low",
+     "paired-v34-train-04-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.11502661556005478,
+    0.2087813913822174,
+    0.5844563245773315
+   ],
+   "loss": 0.5116454735398293,
+   "gradient_norm_before_clip": 4.966317176818848
+  },
+  {
+   "step": 37,
+   "epoch": 2,
+   "scene": 10,
+   "ids": [
+    [
+     "paired-v34-train-10-a-diff",
+     "paired-v34-train-10-b-diff"
+    ],
+    [
+     "paired-v34-train-10-a-high",
+     "paired-v34-train-10-b-high"
+    ],
+    [
+     "paired-v34-train-10-a-low",
+     "paired-v34-train-10-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.013756203465163708,
+    0.20403197407722473,
+    0.03546931594610214
+   ],
+   "loss": 0.13350684847682714,
+   "gradient_norm_before_clip": 4.428609371185303
+  },
+  {
+   "step": 38,
+   "epoch": 2,
+   "scene": 8,
+   "ids": [
+    [
+     "paired-v34-train-08-a-diff",
+     "paired-v34-train-08-b-diff"
+    ],
+    [
+     "paired-v34-train-08-a-high",
+     "paired-v34-train-08-b-high"
+    ],
+    [
+     "paired-v34-train-08-a-low",
+     "paired-v34-train-08-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.21427461504936218,
+    0.513289749622345,
+    0.11251475661993027
+   ],
+   "loss": 0.5271768681704998,
+   "gradient_norm_before_clip": 7.382172107696533
+  },
+  {
+   "step": 39,
+   "epoch": 2,
+   "scene": 21,
+   "ids": [
+    [
+     "paired-v34-train-21-a-diff",
+     "paired-v34-train-21-b-diff"
+    ],
+    [
+     "paired-v34-train-21-a-high",
+     "paired-v34-train-21-b-high"
+    ],
+    [
+     "paired-v34-train-21-a-low",
+     "paired-v34-train-21-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.001262871315702796,
+    0.06138165295124054,
+    0.021919652819633484
+   ],
+   "loss": 0.04291352420113981,
+   "gradient_norm_before_clip": 3.2022783756256104
+  },
+  {
+   "step": 40,
+   "epoch": 2,
+   "scene": 23,
+   "ids": [
+    [
+     "paired-v34-train-23-a-diff",
+     "paired-v34-train-23-b-diff"
+    ],
+    [
+     "paired-v34-train-23-a-high",
+     "paired-v34-train-23-b-high"
+    ],
+    [
+     "paired-v34-train-23-a-low",
+     "paired-v34-train-23-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.215835839509964,
+    0.398311972618103,
+    0.22458811104297638
+   ],
+   "loss": 0.5272858813405037,
+   "gradient_norm_before_clip": 6.255400657653809
+  },
+  {
+   "step": 41,
+   "epoch": 2,
+   "scene": 7,
+   "ids": [
+    [
+     "paired-v34-train-07-a-diff",
+     "paired-v34-train-07-b-diff"
+    ],
+    [
+     "paired-v34-train-07-a-high",
+     "paired-v34-train-07-b-high"
+    ],
+    [
+     "paired-v34-train-07-a-low",
+     "paired-v34-train-07-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.34147125482559204,
+    0.3757184147834778,
+    0.12655282020568848
+   ],
+   "loss": 0.5926068723201752,
+   "gradient_norm_before_clip": 6.416870594024658
+  },
+  {
+   "step": 42,
+   "epoch": 2,
+   "scene": 12,
+   "ids": [
+    [
+     "paired-v34-train-12-a-diff",
+     "paired-v34-train-12-b-diff"
+    ],
+    [
+     "paired-v34-train-12-a-high",
+     "paired-v34-train-12-b-high"
+    ],
+    [
+     "paired-v34-train-12-a-low",
+     "paired-v34-train-12-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.005325906910002232,
+    0.3984663486480713,
+    0.057151224464178085
+   ],
+   "loss": 0.23313469346612692,
+   "gradient_norm_before_clip": 5.092289924621582
+  },
+  {
+   "step": 43,
+   "epoch": 2,
+   "scene": 1,
+   "ids": [
+    [
+     "paired-v34-train-01-a-diff",
+     "paired-v34-train-01-b-diff"
+    ],
+    [
+     "paired-v34-train-01-a-high",
+     "paired-v34-train-01-b-high"
+    ],
+    [
+     "paired-v34-train-01-a-low",
+     "paired-v34-train-01-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.29896581172943115,
+    0.006777039263397455,
+    0.002764388220384717
+   ],
+   "loss": 0.30373652547132224,
+   "gradient_norm_before_clip": 8.273818969726562
+  },
+  {
+   "step": 44,
+   "epoch": 2,
+   "scene": 31,
+   "ids": [
+    [
+     "paired-v34-train-31-a-diff",
+     "paired-v34-train-31-b-diff"
+    ],
+    [
+     "paired-v34-train-31-a-high",
+     "paired-v34-train-31-b-high"
+    ],
+    [
+     "paired-v34-train-31-a-low",
+     "paired-v34-train-31-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.6713821291923523,
+    0.3057178556919098,
+    0.17774678766727448
+   ],
+   "loss": 0.9131144508719444,
+   "gradient_norm_before_clip": 12.672470092773438
+  },
+  {
+   "step": 45,
+   "epoch": 2,
+   "scene": 28,
+   "ids": [
+    [
+     "paired-v34-train-28-a-diff",
+     "paired-v34-train-28-b-diff"
+    ],
+    [
+     "paired-v34-train-28-a-high",
+     "paired-v34-train-28-b-high"
+    ],
+    [
+     "paired-v34-train-28-a-low",
+     "paired-v34-train-28-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.4724735617637634,
+    0.00033716950565576553,
+    0.0346749871969223
+   ],
+   "loss": 0.48997964011505246,
+   "gradient_norm_before_clip": 5.48259973526001
+  },
+  {
+   "step": 46,
+   "epoch": 2,
+   "scene": 2,
+   "ids": [
+    [
+     "paired-v34-train-02-a-diff",
+     "paired-v34-train-02-b-diff"
+    ],
+    [
+     "paired-v34-train-02-a-high",
+     "paired-v34-train-02-b-high"
+    ],
+    [
+     "paired-v34-train-02-a-low",
+     "paired-v34-train-02-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.6569897532463074,
+    0.14265921711921692,
+    0.3299863040447235
+   ],
+   "loss": 0.8933125138282776,
+   "gradient_norm_before_clip": 11.734853744506836
+  },
+  {
+   "step": 47,
+   "epoch": 2,
+   "scene": 19,
+   "ids": [
+    [
+     "paired-v34-train-19-a-diff",
+     "paired-v34-train-19-b-diff"
+    ],
+    [
+     "paired-v34-train-19-a-high",
+     "paired-v34-train-19-b-high"
+    ],
+    [
+     "paired-v34-train-19-a-low",
+     "paired-v34-train-19-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.17462223768234253,
+    0.10279082506895065,
+    0.0036142899189144373
+   ],
+   "loss": 0.22782479517627507,
+   "gradient_norm_before_clip": 8.069740295410156
+  },
+  {
+   "step": 48,
+   "epoch": 2,
+   "scene": 27,
+   "ids": [
+    [
+     "paired-v34-train-27-a-diff",
+     "paired-v34-train-27-b-diff"
+    ],
+    [
+     "paired-v34-train-27-a-high",
+     "paired-v34-train-27-b-high"
+    ],
+    [
+     "paired-v34-train-27-a-low",
+     "paired-v34-train-27-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.011872867122292519,
+    0.28667792677879333,
+    0.33690109848976135
+   ],
+   "loss": 0.32366237975656986,
+   "gradient_norm_before_clip": 4.869241237640381
+  },
+  {
+   "step": 49,
+   "epoch": 2,
+   "scene": 29,
+   "ids": [
+    [
+     "paired-v34-train-29-a-diff",
+     "paired-v34-train-29-b-diff"
+    ],
+    [
+     "paired-v34-train-29-a-high",
+     "paired-v34-train-29-b-high"
+    ],
+    [
+     "paired-v34-train-29-a-low",
+     "paired-v34-train-29-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.04769636690616608,
+    0.00048723051440902054,
+    0.0005975278909318149
+   ],
+   "loss": 0.048238746108836494,
+   "gradient_norm_before_clip": 4.044872283935547
+  },
+  {
+   "step": 50,
+   "epoch": 2,
+   "scene": 32,
+   "ids": [
+    [
+     "paired-v34-train-32-a-diff",
+     "paired-v34-train-32-b-diff"
+    ],
+    [
+     "paired-v34-train-32-a-high",
+     "paired-v34-train-32-b-high"
+    ],
+    [
+     "paired-v34-train-32-a-low",
+     "paired-v34-train-32-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.16356295347213745,
+    0.28035709261894226,
+    0.09166644513607025
+   ],
+   "loss": 0.3495747223496437,
+   "gradient_norm_before_clip": 5.704405784606934
+  },
+  {
+   "step": 51,
+   "epoch": 2,
+   "scene": 25,
+   "ids": [
+    [
+     "paired-v34-train-25-a-diff",
+     "paired-v34-train-25-b-diff"
+    ],
+    [
+     "paired-v34-train-25-a-high",
+     "paired-v34-train-25-b-high"
+    ],
+    [
+     "paired-v34-train-25-a-low",
+     "paired-v34-train-25-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.048877980560064316,
+    0.2864237129688263,
+    0.35004088282585144
+   ],
+   "loss": 0.3671102784574032,
+   "gradient_norm_before_clip": 3.996579647064209
+  },
+  {
+   "step": 52,
+   "epoch": 2,
+   "scene": 11,
+   "ids": [
+    [
+     "paired-v34-train-11-a-diff",
+     "paired-v34-train-11-b-diff"
+    ],
+    [
+     "paired-v34-train-11-a-high",
+     "paired-v34-train-11-b-high"
+    ],
+    [
+     "paired-v34-train-11-a-low",
+     "paired-v34-train-11-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.02133282460272312,
+    0.36508479714393616,
+    0.19402362406253815
+   ],
+   "loss": 0.3008870352059603,
+   "gradient_norm_before_clip": 3.3479912281036377
+  },
+  {
+   "step": 53,
+   "epoch": 2,
+   "scene": 20,
+   "ids": [
+    [
+     "paired-v34-train-20-a-diff",
+     "paired-v34-train-20-b-diff"
+    ],
+    [
+     "paired-v34-train-20-a-high",
+     "paired-v34-train-20-b-high"
+    ],
+    [
+     "paired-v34-train-20-a-low",
+     "paired-v34-train-20-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    36,
+    36
+   ],
+   "ce": [
+    0.5669192671775818,
+    0.47252532839775085,
+    0.4567832350730896
+   ],
+   "loss": 1.031573548913002,
+   "gradient_norm_before_clip": 9.87217903137207
+  },
+  {
+   "step": 54,
+   "epoch": 2,
+   "scene": 5,
+   "ids": [
+    [
+     "paired-v34-train-05-a-diff",
+     "paired-v34-train-05-b-diff"
+    ],
+    [
+     "paired-v34-train-05-a-high",
+     "paired-v34-train-05-b-high"
+    ],
+    [
+     "paired-v34-train-05-a-low",
+     "paired-v34-train-05-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    36,
+    36
+   ],
+   "ce": [
+    0.08684185147285461,
+    0.05882694944739342,
+    0.149966299533844
+   ],
+   "loss": 0.19123847596347332,
+   "gradient_norm_before_clip": 4.228859901428223
+  },
+  {
+   "step": 55,
+   "epoch": 2,
+   "scene": 17,
+   "ids": [
+    [
+     "paired-v34-train-17-a-diff",
+     "paired-v34-train-17-b-diff"
+    ],
+    [
+     "paired-v34-train-17-a-high",
+     "paired-v34-train-17-b-high"
+    ],
+    [
+     "paired-v34-train-17-a-low",
+     "paired-v34-train-17-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.006814692169427872,
+    0.5960522294044495,
+    0.14476348459720612
+   ],
+   "loss": 0.37722254917025566,
+   "gradient_norm_before_clip": 5.060734748840332
+  },
+  {
+   "step": 56,
+   "epoch": 2,
+   "scene": 26,
+   "ids": [
+    [
+     "paired-v34-train-26-a-diff",
+     "paired-v34-train-26-b-diff"
+    ],
+    [
+     "paired-v34-train-26-a-high",
+     "paired-v34-train-26-b-high"
+    ],
+    [
+     "paired-v34-train-26-a-low",
+     "paired-v34-train-26-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.2535003125667572,
+    0.13241715729236603,
+    0.2986324429512024
+   ],
+   "loss": 0.4690251126885414,
+   "gradient_norm_before_clip": 7.807117462158203
+  },
+  {
+   "step": 57,
+   "epoch": 2,
+   "scene": 22,
+   "ids": [
+    [
+     "paired-v34-train-22-a-diff",
+     "paired-v34-train-22-b-diff"
+    ],
+    [
+     "paired-v34-train-22-a-high",
+     "paired-v34-train-22-b-high"
+    ],
+    [
+     "paired-v34-train-22-a-low",
+     "paired-v34-train-22-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.5164853930473328,
+    0.21718810498714447,
+    0.22494162619113922
+   ],
+   "loss": 0.7375502586364746,
+   "gradient_norm_before_clip": 11.982739448547363
+  },
+  {
+   "step": 58,
+   "epoch": 2,
+   "scene": 14,
+   "ids": [
+    [
+     "paired-v34-train-14-a-diff",
+     "paired-v34-train-14-b-diff"
+    ],
+    [
+     "paired-v34-train-14-a-high",
+     "paired-v34-train-14-b-high"
+    ],
+    [
+     "paired-v34-train-14-a-low",
+     "paired-v34-train-14-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.07851473242044449,
+    0.5666508078575134,
+    0.08127409219741821
+   ],
+   "loss": 0.4024771824479103,
+   "gradient_norm_before_clip": 5.3039140701293945
+  },
+  {
+   "step": 59,
+   "epoch": 2,
+   "scene": 30,
+   "ids": [
+    [
+     "paired-v34-train-30-a-diff",
+     "paired-v34-train-30-b-diff"
+    ],
+    [
+     "paired-v34-train-30-a-high",
+     "paired-v34-train-30-b-high"
+    ],
+    [
+     "paired-v34-train-30-a-low",
+     "paired-v34-train-30-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.33858785033226013,
+    0.04743953421711922,
+    0.08883468061685562
+   ],
+   "loss": 0.40672495774924755,
+   "gradient_norm_before_clip": 9.023309707641602
+  },
+  {
+   "step": 60,
+   "epoch": 2,
+   "scene": 9,
+   "ids": [
+    [
+     "paired-v34-train-09-a-diff",
+     "paired-v34-train-09-b-diff"
+    ],
+    [
+     "paired-v34-train-09-a-high",
+     "paired-v34-train-09-b-high"
+    ],
+    [
+     "paired-v34-train-09-a-low",
+     "paired-v34-train-09-b-low"
+    ]
+   ],
+   "tokens": [
+    38,
+    38,
+    36
+   ],
+   "ce": [
+    0.030963076278567314,
+    0.13081972301006317,
+    0.0014364556409418583
+   ],
+   "loss": 0.09709116560406983,
+   "gradient_norm_before_clip": 3.993837356567383
+  },
+  {
+   "step": 61,
+   "epoch": 2,
+   "scene": 18,
+   "ids": [
+    [
+     "paired-v34-train-18-a-diff",
+     "paired-v34-train-18-b-diff"
+    ],
+    [
+     "paired-v34-train-18-a-high",
+     "paired-v34-train-18-b-high"
+    ],
+    [
+     "paired-v34-train-18-a-low",
+     "paired-v34-train-18-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.049065254628658295,
+    0.15174679458141327,
+    0.17315363883972168
+   ],
+   "loss": 0.21151547133922577,
+   "gradient_norm_before_clip": 5.069951057434082
+  },
+  {
+   "step": 62,
+   "epoch": 2,
+   "scene": 13,
+   "ids": [
+    [
+     "paired-v34-train-13-a-diff",
+     "paired-v34-train-13-b-diff"
+    ],
+    [
+     "paired-v34-train-13-a-high",
+     "paired-v34-train-13-b-high"
+    ],
+    [
+     "paired-v34-train-13-a-low",
+     "paired-v34-train-13-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.21893297135829926,
+    0.190537691116333,
+    0.40706300735473633
+   ],
+   "loss": 0.5177333205938339,
+   "gradient_norm_before_clip": 7.860040187835693
+  },
+  {
+   "step": 63,
+   "epoch": 2,
+   "scene": 15,
+   "ids": [
+    [
+     "paired-v34-train-15-a-diff",
+     "paired-v34-train-15-b-diff"
+    ],
+    [
+     "paired-v34-train-15-a-high",
+     "paired-v34-train-15-b-high"
+    ],
+    [
+     "paired-v34-train-15-a-low",
+     "paired-v34-train-15-b-low"
+    ]
+   ],
+   "tokens": [
+    38,
+    38,
+    36
+   ],
+   "ce": [
+    0.040665775537490845,
+    0.002002658322453499,
+    0.02864990010857582
+   ],
+   "loss": 0.055992054753005505,
+   "gradient_norm_before_clip": 3.7372639179229736
+  },
+  {
+   "step": 64,
+   "epoch": 2,
+   "scene": 3,
+   "ids": [
+    [
+     "paired-v34-train-03-a-diff",
+     "paired-v34-train-03-b-diff"
+    ],
+    [
+     "paired-v34-train-03-a-high",
+     "paired-v34-train-03-b-high"
+    ],
+    [
+     "paired-v34-train-03-a-low",
+     "paired-v34-train-03-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.004166092723608017,
+    0.12390613555908203,
+    0.012281698174774647
+   ],
+   "loss": 0.07226000959053636,
+   "gradient_norm_before_clip": 3.320251703262329
+  },
+  {
+   "step": 65,
+   "epoch": 3,
+   "scene": 22,
+   "ids": [
+    [
+     "paired-v34-train-22-a-diff",
+     "paired-v34-train-22-b-diff"
+    ],
+    [
+     "paired-v34-train-22-a-high",
+     "paired-v34-train-22-b-high"
+    ],
+    [
+     "paired-v34-train-22-a-low",
+     "paired-v34-train-22-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.49755871295928955,
+    0.21089689433574677,
+    0.22981558740139008
+   ],
+   "loss": 0.717914953827858,
+   "gradient_norm_before_clip": 12.023967742919922
+  },
+  {
+   "step": 66,
+   "epoch": 3,
+   "scene": 14,
+   "ids": [
+    [
+     "paired-v34-train-14-a-diff",
+     "paired-v34-train-14-b-diff"
+    ],
+    [
+     "paired-v34-train-14-a-high",
+     "paired-v34-train-14-b-high"
+    ],
+    [
+     "paired-v34-train-14-a-low",
+     "paired-v34-train-14-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.07483132183551788,
+    0.5571168661117554,
+    0.0857621431350708
+   ],
+   "loss": 0.39627082645893097,
+   "gradient_norm_before_clip": 5.301506996154785
+  },
+  {
+   "step": 67,
+   "epoch": 3,
+   "scene": 13,
+   "ids": [
+    [
+     "paired-v34-train-13-a-diff",
+     "paired-v34-train-13-b-diff"
+    ],
+    [
+     "paired-v34-train-13-a-high",
+     "paired-v34-train-13-b-high"
+    ],
+    [
+     "paired-v34-train-13-a-low",
+     "paired-v34-train-13-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.19927328824996948,
+    0.17740613222122192,
+    0.39731132984161377
+   ],
+   "loss": 0.48663201928138733,
+   "gradient_norm_before_clip": 7.644542217254639
+  },
+  {
+   "step": 68,
+   "epoch": 3,
+   "scene": 23,
+   "ids": [
+    [
+     "paired-v34-train-23-a-diff",
+     "paired-v34-train-23-b-diff"
+    ],
+    [
+     "paired-v34-train-23-a-high",
+     "paired-v34-train-23-b-high"
+    ],
+    [
+     "paired-v34-train-23-a-low",
+     "paired-v34-train-23-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.20293524861335754,
+    0.37755560874938965,
+    0.22822999954223633
+   ],
+   "loss": 0.5058280527591705,
+   "gradient_norm_before_clip": 5.82187557220459
+  },
+  {
+   "step": 69,
+   "epoch": 3,
+   "scene": 3,
+   "ids": [
+    [
+     "paired-v34-train-03-a-diff",
+     "paired-v34-train-03-b-diff"
+    ],
+    [
+     "paired-v34-train-03-a-high",
+     "paired-v34-train-03-b-high"
+    ],
+    [
+     "paired-v34-train-03-a-low",
+     "paired-v34-train-03-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.004464450292289257,
+    0.13594606518745422,
+    0.011781325563788414
+   ],
+   "loss": 0.07832814566791058,
+   "gradient_norm_before_clip": 3.409583568572998
+  },
+  {
+   "step": 70,
+   "epoch": 3,
+   "scene": 8,
+   "ids": [
+    [
+     "paired-v34-train-08-a-diff",
+     "paired-v34-train-08-b-diff"
+    ],
+    [
+     "paired-v34-train-08-a-high",
+     "paired-v34-train-08-b-high"
+    ],
+    [
+     "paired-v34-train-08-a-low",
+     "paired-v34-train-08-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.19854719936847687,
+    0.4475092589855194,
+    0.10730858892202377
+   ],
+   "loss": 0.47595612332224846,
+   "gradient_norm_before_clip": 7.201340675354004
+  },
+  {
+   "step": 71,
+   "epoch": 3,
+   "scene": 27,
+   "ids": [
+    [
+     "paired-v34-train-27-a-diff",
+     "paired-v34-train-27-b-diff"
+    ],
+    [
+     "paired-v34-train-27-a-high",
+     "paired-v34-train-27-b-high"
+    ],
+    [
+     "paired-v34-train-27-a-low",
+     "paired-v34-train-27-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.014235051348805428,
+    0.2688913643360138,
+    0.3049755096435547
+   ],
+   "loss": 0.30116848833858967,
+   "gradient_norm_before_clip": 4.296152114868164
+  },
+  {
+   "step": 72,
+   "epoch": 3,
+   "scene": 4,
+   "ids": [
+    [
+     "paired-v34-train-04-a-diff",
+     "paired-v34-train-04-b-diff"
+    ],
+    [
+     "paired-v34-train-04-a-high",
+     "paired-v34-train-04-b-high"
+    ],
+    [
+     "paired-v34-train-04-a-low",
+     "paired-v34-train-04-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.11875322461128235,
+    0.18981428444385529,
+    0.5234410166740417
+   ],
+   "loss": 0.47538087517023087,
+   "gradient_norm_before_clip": 4.777835845947266
+  },
+  {
+   "step": 73,
+   "epoch": 3,
+   "scene": 16,
+   "ids": [
+    [
+     "paired-v34-train-16-a-diff",
+     "paired-v34-train-16-b-diff"
+    ],
+    [
+     "paired-v34-train-16-a-high",
+     "paired-v34-train-16-b-high"
+    ],
+    [
+     "paired-v34-train-16-a-low",
+     "paired-v34-train-16-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    36,
+    36
+   ],
+   "ce": [
+    0.4667019248008728,
+    0.22387364506721497,
+    0.28893956542015076
+   ],
+   "loss": 0.7231085300445557,
+   "gradient_norm_before_clip": 10.523516654968262
+  },
+  {
+   "step": 74,
+   "epoch": 3,
+   "scene": 30,
+   "ids": [
+    [
+     "paired-v34-train-30-a-diff",
+     "paired-v34-train-30-b-diff"
+    ],
+    [
+     "paired-v34-train-30-a-high",
+     "paired-v34-train-30-b-high"
+    ],
+    [
+     "paired-v34-train-30-a-low",
+     "paired-v34-train-30-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.31301698088645935,
+    0.047825366258621216,
+    0.09932126849889755
+   ],
+   "loss": 0.38659029826521873,
+   "gradient_norm_before_clip": 8.260025024414062
+  },
+  {
+   "step": 75,
+   "epoch": 3,
+   "scene": 19,
+   "ids": [
+    [
+     "paired-v34-train-19-a-diff",
+     "paired-v34-train-19-b-diff"
+    ],
+    [
+     "paired-v34-train-19-a-high",
+     "paired-v34-train-19-b-high"
+    ],
+    [
+     "paired-v34-train-19-a-low",
+     "paired-v34-train-19-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.15237732231616974,
+    0.08525512367486954,
+    0.004874236881732941
+   ],
+   "loss": 0.19744200259447098,
+   "gradient_norm_before_clip": 7.218023300170898
+  },
+  {
+   "step": 76,
+   "epoch": 3,
+   "scene": 11,
+   "ids": [
+    [
+     "paired-v34-train-11-a-diff",
+     "paired-v34-train-11-b-diff"
+    ],
+    [
+     "paired-v34-train-11-a-high",
+     "paired-v34-train-11-b-high"
+    ],
+    [
+     "paired-v34-train-11-a-low",
+     "paired-v34-train-11-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.025674862787127495,
+    0.3450894057750702,
+    0.16927079856395721
+   ],
+   "loss": 0.2828549649566412,
+   "gradient_norm_before_clip": 3.1227774620056152
+  },
+  {
+   "step": 77,
+   "epoch": 3,
+   "scene": 2,
+   "ids": [
+    [
+     "paired-v34-train-02-a-diff",
+     "paired-v34-train-02-b-diff"
+    ],
+    [
+     "paired-v34-train-02-a-high",
+     "paired-v34-train-02-b-high"
+    ],
+    [
+     "paired-v34-train-02-a-low",
+     "paired-v34-train-02-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.5933114886283875,
+    0.12357646226882935,
+    0.28663280606269836
+   ],
+   "loss": 0.7984161227941513,
+   "gradient_norm_before_clip": 11.211193084716797
+  },
+  {
+   "step": 78,
+   "epoch": 3,
+   "scene": 6,
+   "ids": [
+    [
+     "paired-v34-train-06-a-diff",
+     "paired-v34-train-06-b-diff"
+    ],
+    [
+     "paired-v34-train-06-a-high",
+     "paired-v34-train-06-b-high"
+    ],
+    [
+     "paired-v34-train-06-a-low",
+     "paired-v34-train-06-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.0043272580951452255,
+    0.0037885205820202827,
+    0.11256907135248184
+   ],
+   "loss": 0.06250605406239629,
+   "gradient_norm_before_clip": 3.9394731521606445
+  },
+  {
+   "step": 79,
+   "epoch": 3,
+   "scene": 21,
+   "ids": [
+    [
+     "paired-v34-train-21-a-diff",
+     "paired-v34-train-21-b-diff"
+    ],
+    [
+     "paired-v34-train-21-a-high",
+     "paired-v34-train-21-b-high"
+    ],
+    [
+     "paired-v34-train-21-a-low",
+     "paired-v34-train-21-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.002417351119220257,
+    0.051767513155937195,
+    0.02666541188955307
+   ],
+   "loss": 0.04163381364196539,
+   "gradient_norm_before_clip": 3.1248538494110107
+  },
+  {
+   "step": 80,
+   "epoch": 3,
+   "scene": 12,
+   "ids": [
+    [
+     "paired-v34-train-12-a-diff",
+     "paired-v34-train-12-b-diff"
+    ],
+    [
+     "paired-v34-train-12-a-high",
+     "paired-v34-train-12-b-high"
+    ],
+    [
+     "paired-v34-train-12-a-low",
+     "paired-v34-train-12-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.009164838120341301,
+    0.3661695718765259,
+    0.0504867285490036
+   ],
+   "loss": 0.21749298833310604,
+   "gradient_norm_before_clip": 4.583451747894287
+  },
+  {
+   "step": 81,
+   "epoch": 3,
+   "scene": 25,
+   "ids": [
+    [
+     "paired-v34-train-25-a-diff",
+     "paired-v34-train-25-b-diff"
+    ],
+    [
+     "paired-v34-train-25-a-high",
+     "paired-v34-train-25-b-high"
+    ],
+    [
+     "paired-v34-train-25-a-low",
+     "paired-v34-train-25-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.05676785111427307,
+    0.2477891594171524,
+    0.32204142212867737
+   ],
+   "loss": 0.34168314188718796,
+   "gradient_norm_before_clip": 3.530958414077759
+  },
+  {
+   "step": 82,
+   "epoch": 3,
+   "scene": 15,
+   "ids": [
+    [
+     "paired-v34-train-15-a-diff",
+     "paired-v34-train-15-b-diff"
+    ],
+    [
+     "paired-v34-train-15-a-high",
+     "paired-v34-train-15-b-high"
+    ],
+    [
+     "paired-v34-train-15-a-low",
+     "paired-v34-train-15-b-low"
+    ]
+   ],
+   "tokens": [
+    38,
+    38,
+    36
+   ],
+   "ce": [
+    0.032573722302913666,
+    0.003122677793726325,
+    0.0349155068397522
+   ],
+   "loss": 0.05159281461965293,
+   "gradient_norm_before_clip": 3.2618472576141357
+  },
+  {
+   "step": 83,
+   "epoch": 3,
+   "scene": 7,
+   "ids": [
+    [
+     "paired-v34-train-07-a-diff",
+     "paired-v34-train-07-b-diff"
+    ],
+    [
+     "paired-v34-train-07-a-high",
+     "paired-v34-train-07-b-high"
+    ],
+    [
+     "paired-v34-train-07-a-low",
+     "paired-v34-train-07-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.31103625893592834,
+    0.3044709265232086,
+    0.11437314748764038
+   ],
+   "loss": 0.5204582959413528,
+   "gradient_norm_before_clip": 5.679643630981445
+  },
+  {
+   "step": 84,
+   "epoch": 3,
+   "scene": 26,
+   "ids": [
+    [
+     "paired-v34-train-26-a-diff",
+     "paired-v34-train-26-b-diff"
+    ],
+    [
+     "paired-v34-train-26-a-high",
+     "paired-v34-train-26-b-high"
+    ],
+    [
+     "paired-v34-train-26-a-low",
+     "paired-v34-train-26-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.23474198579788208,
+    0.12349000573158264,
+    0.2693803608417511
+   ],
+   "loss": 0.43117716908454895,
+   "gradient_norm_before_clip": 6.164311408996582
+  },
+  {
+   "step": 85,
+   "epoch": 3,
+   "scene": 18,
+   "ids": [
+    [
+     "paired-v34-train-18-a-diff",
+     "paired-v34-train-18-b-diff"
+    ],
+    [
+     "paired-v34-train-18-a-high",
+     "paired-v34-train-18-b-high"
+    ],
+    [
+     "paired-v34-train-18-a-low",
+     "paired-v34-train-18-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    38,
+    38
+   ],
+   "ce": [
+    0.05820348486304283,
+    0.12575311958789825,
+    0.17542462050914764
+   ],
+   "loss": 0.20879235491156578,
+   "gradient_norm_before_clip": 4.783763885498047
+  },
+  {
+   "step": 86,
+   "epoch": 3,
+   "scene": 20,
+   "ids": [
+    [
+     "paired-v34-train-20-a-diff",
+     "paired-v34-train-20-b-diff"
+    ],
+    [
+     "paired-v34-train-20-a-high",
+     "paired-v34-train-20-b-high"
+    ],
+    [
+     "paired-v34-train-20-a-low",
+     "paired-v34-train-20-b-low"
+    ]
+   ],
+   "tokens": [
+    34,
+    36,
+    36
+   ],
+   "ce": [
+    0.5265974998474121,
+    0.41698870062828064,
+    0.39575889706611633
+   ],
+   "loss": 0.9329712986946106,
+   "gradient_norm_before_clip": 9.383014678955078
+  },
+  {
+   "step": 87,
+   "epoch": 3,
+   "scene": 5,
+   "ids": [
+    [
+     "paired-v34-train-05-a-diff",
+     "paired-v34-train-05-b-diff"
+    ],
+    [
+     "paired-v34-train-05-a-high",
+     "paired-v34-train-05-b-high"
+    ],
+    [
+     "paired-v34-train-05-a-low",
+     "paired-v34-train-05-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    36,
+    36
+   ],
+   "ce": [
+    0.08996915817260742,
+    0.06439865380525589,
+    0.12330637872219086
+   ],
+   "loss": 0.1838216744363308,
+   "gradient_norm_before_clip": 3.8369078636169434
+  },
+  {
+   "step": 88,
+   "epoch": 3,
+   "scene": 31,
+   "ids": [
+    [
+     "paired-v34-train-31-a-diff",
+     "paired-v34-train-31-b-diff"
+    ],
+    [
+     "paired-v34-train-31-a-high",
+     "paired-v34-train-31-b-high"
+    ],
+    [
+     "paired-v34-train-31-a-low",
+     "paired-v34-train-31-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.5771551728248596,
+    0.2567591369152069,
+    0.16075097024440765
+   ],
+   "loss": 0.7859102264046669,
+   "gradient_norm_before_clip": 12.151429176330566
+  },
+  {
+   "step": 89,
+   "epoch": 3,
+   "scene": 9,
+   "ids": [
+    [
+     "paired-v34-train-09-a-diff",
+     "paired-v34-train-09-b-diff"
+    ],
+    [
+     "paired-v34-train-09-a-high",
+     "paired-v34-train-09-b-high"
+    ],
+    [
+     "paired-v34-train-09-a-low",
+     "paired-v34-train-09-b-low"
+    ]
+   ],
+   "tokens": [
+    38,
+    38,
+    36
+   ],
+   "ce": [
+    0.02312522940337658,
+    0.12547218799591064,
+    0.002332943258807063
+   ],
+   "loss": 0.08702779503073543,
+   "gradient_norm_before_clip": 3.3440823554992676
+  },
+  {
+   "step": 90,
+   "epoch": 3,
+   "scene": 32,
+   "ids": [
+    [
+     "paired-v34-train-32-a-diff",
+     "paired-v34-train-32-b-diff"
+    ],
+    [
+     "paired-v34-train-32-a-high",
+     "paired-v34-train-32-b-high"
+    ],
+    [
+     "paired-v34-train-32-a-low",
+     "paired-v34-train-32-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.15641899406909943,
+    0.23736266791820526,
+    0.08991940319538116
+   ],
+   "loss": 0.32006002962589264,
+   "gradient_norm_before_clip": 4.99898099899292
+  },
+  {
+   "step": 91,
+   "epoch": 3,
+   "scene": 29,
+   "ids": [
+    [
+     "paired-v34-train-29-a-diff",
+     "paired-v34-train-29-b-diff"
+    ],
+    [
+     "paired-v34-train-29-a-high",
+     "paired-v34-train-29-b-high"
+    ],
+    [
+     "paired-v34-train-29-a-low",
+     "paired-v34-train-29-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.04826079308986664,
+    0.0006436968105845153,
+    0.0009838667465373874
+   ],
+   "loss": 0.04907457486842759,
+   "gradient_norm_before_clip": 3.708731174468994
+  },
+  {
+   "step": 92,
+   "epoch": 3,
+   "scene": 28,
+   "ids": [
+    [
+     "paired-v34-train-28-a-diff",
+     "paired-v34-train-28-b-diff"
+    ],
+    [
+     "paired-v34-train-28-a-high",
+     "paired-v34-train-28-b-high"
+    ],
+    [
+     "paired-v34-train-28-a-low",
+     "paired-v34-train-28-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.4449334144592285,
+    0.0005591894732788205,
+    0.04916784539818764
+   ],
+   "loss": 0.46979693189496174,
+   "gradient_norm_before_clip": 5.551248073577881
+  },
+  {
+   "step": 93,
+   "epoch": 3,
+   "scene": 17,
+   "ids": [
+    [
+     "paired-v34-train-17-a-diff",
+     "paired-v34-train-17-b-diff"
+    ],
+    [
+     "paired-v34-train-17-a-high",
+     "paired-v34-train-17-b-high"
+    ],
+    [
+     "paired-v34-train-17-a-low",
+     "paired-v34-train-17-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.009092536754906178,
+    0.5362848043441772,
+    0.12086496502161026
+   ],
+   "loss": 0.33766742143779993,
+   "gradient_norm_before_clip": 4.788569450378418
+  },
+  {
+   "step": 94,
+   "epoch": 3,
+   "scene": 1,
+   "ids": [
+    [
+     "paired-v34-train-01-a-diff",
+     "paired-v34-train-01-b-diff"
+    ],
+    [
+     "paired-v34-train-01-a-high",
+     "paired-v34-train-01-b-high"
+    ],
+    [
+     "paired-v34-train-01-a-low",
+     "paired-v34-train-01-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.25774139165878296,
+    0.00855048093944788,
+    0.008507398888468742
+   ],
+   "loss": 0.26627033157274127,
+   "gradient_norm_before_clip": 7.716924667358398
+  },
+  {
+   "step": 95,
+   "epoch": 3,
+   "scene": 24,
+   "ids": [
+    [
+     "paired-v34-train-24-a-diff",
+     "paired-v34-train-24-b-diff"
+    ],
+    [
+     "paired-v34-train-24-a-high",
+     "paired-v34-train-24-b-high"
+    ],
+    [
+     "paired-v34-train-24-a-low",
+     "paired-v34-train-24-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    36
+   ],
+   "ce": [
+    0.06998267769813538,
+    0.17098820209503174,
+    0.09937699139118195
+   ],
+   "loss": 0.20516527444124222,
+   "gradient_norm_before_clip": 3.387622594833374
+  },
+  {
+   "step": 96,
+   "epoch": 3,
+   "scene": 10,
+   "ids": [
+    [
+     "paired-v34-train-10-a-diff",
+     "paired-v34-train-10-b-diff"
+    ],
+    [
+     "paired-v34-train-10-a-high",
+     "paired-v34-train-10-b-high"
+    ],
+    [
+     "paired-v34-train-10-a-low",
+     "paired-v34-train-10-b-low"
+    ]
+   ],
+   "tokens": [
+    36,
+    38,
+    38
+   ],
+   "ce": [
+    0.019629502668976784,
+    0.186360165476799,
+    0.039673373103141785
+   ],
+   "loss": 0.13264627195894718,
+   "gradient_norm_before_clip": 4.089099407196045
+  }
+ ]
+}
