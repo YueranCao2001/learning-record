@@ -1,0 +1,254 @@
+{
+ "arm": "s012",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "a03237002fed1e811828224ff5622207fb6255ce47045fbdff3d5ae75970519b",
+ "plan": "430fa64582278295ae41a725edaa1fe3c2ec637a83e750e0a6003e401a45d863",
+ "manifest_sha256": "d2f29bff05251f639c46376b0b08086e2a0e08915f6d66f3ed077393a3a91f64",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "67ee1a6c5bb68952d82fcdaa08e96db8320f9258b682c9026120fe410afaa032"
+ },
+ "seed": 608,
+ "training_cases": 24,
+ "steps": 12,
+ "supervised_tokens": 432,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 3.5e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0,
+  "restarted": true
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "929d28ff795a75c9900732192625a9423674627baff4e0d14be80e7be45aa812",
+ "parameter_sha256_after": "708313ccb0e631289ba9e15d8c95e65fe04502426c801719877cedee22b7b70f",
+ "cuda_peak_allocated_bytes": 5233930752,
+ "load_and_train_seconds": 11.602,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "2caa39f206b93c84d0f59ccafcc478e7f6a54452883c87fc32f60e145b499622"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-09-near",
+    "ruler-v35-09-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.010101891122758389,
+    0.0008142097503878176
+   ],
+   "gradient_norm_before_clip": 0.41038253903388977
+  },
+  {
+   "step": 2,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-09-point",
+    "ruler-v35-09-fine"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.0007763819303363562,
+    0.22237706184387207
+   ],
+   "gradient_norm_before_clip": 3.2109994888305664
+  },
+  {
+   "step": 3,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-09-rehearse",
+    "ruler-v35-09-labels"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.2455979883670807,
+    9.997215238399804e-05
+   ],
+   "gradient_norm_before_clip": 3.126228094100952
+  },
+  {
+   "step": 4,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-13-near",
+    "ruler-v35-13-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0022093940060585737,
+    0.018894223496317863
+   ],
+   "gradient_norm_before_clip": 1.9119380712509155
+  },
+  {
+   "step": 5,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-13-point",
+    "ruler-v35-13-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.000849439762532711,
+    0.08747183531522751
+   ],
+   "gradient_norm_before_clip": 3.490502119064331
+  },
+  {
+   "step": 6,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-13-rehearse",
+    "ruler-v35-13-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.045979466289281845,
+    4.668738984037191e-05
+   ],
+   "gradient_norm_before_clip": 3.370828866958618
+  },
+  {
+   "step": 7,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-03-near",
+    "ruler-v35-03-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.16019196808338165,
+    0.0011944728903472424
+   ],
+   "gradient_norm_before_clip": 2.5099711418151855
+  },
+  {
+   "step": 8,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-03-point",
+    "ruler-v35-03-fine"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.07640659064054489,
+    0.16645707190036774
+   ],
+   "gradient_norm_before_clip": 3.8643856048583984
+  },
+  {
+   "step": 9,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-03-rehearse",
+    "ruler-v35-03-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.19448405504226685,
+    7.063601515255868e-05
+   ],
+   "gradient_norm_before_clip": 5.9604902267456055
+  },
+  {
+   "step": 10,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-17-near",
+    "ruler-v35-17-far"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0005195768899284303,
+    0.0011034724302589893
+   ],
+   "gradient_norm_before_clip": 0.07553243637084961
+  },
+  {
+   "step": 11,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-17-point",
+    "ruler-v35-17-fine"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.04400715231895447,
+    0.23713737726211548
+   ],
+   "gradient_norm_before_clip": 3.041778802871704
+  },
+  {
+   "step": 12,
+   "epoch": 1,
+   "ids": [
+    "ruler-v35-17-rehearse",
+    "ruler-v35-17-labels"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00045901729026809335,
+    4.7283345338655636e-05
+   ],
+   "gradient_norm_before_clip": 0.02697782963514328
+  }
+ ]
+}
