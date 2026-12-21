@@ -1,0 +1,185 @@
+{
+ "arm": "s008",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "61c563a3e825814c77a7a2a4fc8d4c4043deff7ebc65e67ad55534919c6e20ad",
+ "plan": "18714b0f5626f94bbdc941e36be3665898f51e74f27c889756f50c04daf01816",
+ "manifest_sha256": "09b898db0d92d20edb77764d376ecfc5b3762736d140928de7cca9d091c29629",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "6d2757adcd6ea1190ce124204dbe075e7833c018fcfb2b569480a56b13bec7b9"
+ },
+ "seed": 608,
+ "training_cases": 16,
+ "steps": 8,
+ "supervised_tokens": 293,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 8e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "9cd27a8e3284d91106af21de48e3beed91cd78162a410df953a3ea066ed610f7",
+ "parameter_sha256_after": "cc85eb64453cf11f2d2e50032b62f10212ab89c27dd09c9571f393e45f28176b",
+ "cuda_peak_allocated_bytes": 5238499840,
+ "load_and_train_seconds": 9.258,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "24afafbf1f3964ef4c78b08813f79ae012275a80b7eaca5a8a319efe2e755e5b"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "ids": [
+    "pairs-v49-21-original-a-high",
+    "pairs-v49-21-original-a-low"
+   ],
+   "ce": [
+    5.629126462736167e-06,
+    0.001047444879077375
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "loss": 0.0005265370027700556,
+   "gradient_norm_before_clip": 0.08857745677232742
+  },
+  {
+   "step": 2,
+   "ids": [
+    "pairs-v49-01-original-a-high",
+    "pairs-v49-01-original-a-low"
+   ],
+   "ce": [
+    0.45812371373176575,
+    0.026736177504062653
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "loss": 0.2424299456179142,
+   "gradient_norm_before_clip": 4.976894378662109
+  },
+  {
+   "step": 3,
+   "ids": [
+    "pairs-v49-10-original-a-high",
+    "pairs-v49-10-original-a-low"
+   ],
+   "ce": [
+    0.11379977315664291,
+    0.3079136908054352
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "loss": 0.21085673198103905,
+   "gradient_norm_before_clip": 7.626303672790527
+  },
+  {
+   "step": 4,
+   "ids": [
+    "pairs-v49-02-original-a-high",
+    "pairs-v49-02-original-a-low"
+   ],
+   "ce": [
+    0.002867963630706072,
+    0.11701443791389465
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "loss": 0.05994120077230036,
+   "gradient_norm_before_clip": 3.586688280105591
+  },
+  {
+   "step": 5,
+   "ids": [
+    "pairs-v49-24-original-a-high",
+    "pairs-v49-24-original-a-low"
+   ],
+   "ce": [
+    0.009761292487382889,
+    0.00012662477092817426
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "loss": 0.0049439586291555315,
+   "gradient_norm_before_clip": 0.36179959774017334
+  },
+  {
+   "step": 6,
+   "ids": [
+    "pairs-v49-04-original-a-high",
+    "pairs-v49-04-original-a-low"
+   ],
+   "ce": [
+    0.002569083822891116,
+    0.03723043575882912
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "loss": 0.019899759790860116,
+   "gradient_norm_before_clip": 1.8793284893035889
+  },
+  {
+   "step": 7,
+   "ids": [
+    "pairs-v49-11-original-a-high",
+    "pairs-v49-11-original-a-low"
+   ],
+   "ce": [
+    0.0004826373187825084,
+    0.0007978589273989201
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "loss": 0.0006402481230907142,
+   "gradient_norm_before_clip": 0.08959732949733734
+  },
+  {
+   "step": 8,
+   "ids": [
+    "pairs-v49-03-original-a-high",
+    "pairs-v49-03-original-a-low"
+   ],
+   "ce": [
+    0.3622586727142334,
+    0.11947981268167496
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "loss": 0.24086924269795418,
+   "gradient_norm_before_clip": 4.7323808670043945
+  }
+ ]
+}
