@@ -47,7 +47,7 @@ def verify(root, weights_root=None):
     facts.update(checkpoint=dev["checkpoint"],artifact_sha256=adapter)
     if not records[1][1].exists():
         return stop(1,"pending")
-    import transfer_range_v63 as tool
+    import grid_range_v63 as tool
     frozen=tool.panel(root)
     transfer=tool.score(root,frozen,True)
     check(transfer["adapter"]==adapter,"transfer weights differ")
