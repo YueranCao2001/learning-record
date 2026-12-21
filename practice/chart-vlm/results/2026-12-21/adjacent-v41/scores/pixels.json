@@ -1,0 +1,1902 @@
+{
+ "program": "59df43d73e9f560e01033fa553ede424a88070ea360fec69bc725c3de057aea7",
+ "manifest": "5737f6e5eb044c3701772e75f2131cf2608d81465858b6968c4511ce7080ef8d",
+ "scope": "CPU image processor, one representative prompt per chart. BF16 input differences only. Replay checks trace and summary; regeneration needs PNGs and original model snapshot.",
+ "summary": {
+  "points": 360,
+  "interventions": 48,
+  "displacement_px": [
+   1,
+   17
+  ],
+  "one_pixel": 8,
+  "changed_rows_range": [
+   5,
+   41
+  ]
+ },
+ "environment": {
+  "pillow": "11.3.0",
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "transformers": "4.57.1"
+ },
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "processor": {
+  "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+ },
+ "trace": [
+  {
+   "image_id": "adjacent-v41-01-anchor",
+   "variant": "anchor",
+   "scene": 1,
+   "centers": [
+    273,
+    198,
+    195,
+    290,
+    174
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "bd6ff104a583781237e45513ccf56e7af44fad9e4d2bdc57dbce76e30f599174",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-01-high",
+   "variant": "high",
+   "scene": 1,
+   "centers": [
+    273,
+    198,
+    188,
+    290,
+    174
+   ],
+   "delta_rows": [
+    0,
+    0,
+    7,
+    0,
+    0
+   ],
+   "changed_patch_rows": 10,
+   "tensor_sha256": "afa6a2a13cb53b2a71f07b9be390f21167b1dcde0b4f5d4d0d18ee8afa148107",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-01-low",
+   "variant": "low",
+   "scene": 1,
+   "centers": [
+    273,
+    205,
+    195,
+    290,
+    174
+   ],
+   "delta_rows": [
+    0,
+    -7,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "0004805d9846a6a429c869172a76b333f77e4433d354b154699e4b5ad123dcf1",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-02-anchor",
+   "variant": "anchor",
+   "scene": 2,
+   "centers": [
+    174,
+    178,
+    355,
+    293,
+    307
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "9a834b001b4741b2af9eafc366008c134e78e7d4bf4aedfaff47847903968753",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-02-high",
+   "variant": "high",
+   "scene": 2,
+   "centers": [
+    168,
+    178,
+    355,
+    293,
+    307
+   ],
+   "delta_rows": [
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 18,
+   "tensor_sha256": "f2d1c183e79c763d9f144447245f85cb31625cdbbba795002b624a67d527322b",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-02-low",
+   "variant": "low",
+   "scene": 2,
+   "centers": [
+    174,
+    185,
+    355,
+    293,
+    307
+   ],
+   "delta_rows": [
+    0,
+    -7,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 41,
+   "tensor_sha256": "bbe4e2a59c46222d012e0367e80c5179e131b9ff5a968f821011f64eebcf534e",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-03-anchor",
+   "variant": "anchor",
+   "scene": 3,
+   "centers": [
+    188,
+    208,
+    249,
+    256,
+    280
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "7a0ebb1dda361151e9a76264aa92c4b6531b6a177fa5788f5063b6f2481b4a27",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-03-high",
+   "variant": "high",
+   "scene": 3,
+   "centers": [
+    188,
+    208,
+    246,
+    256,
+    280
+   ],
+   "delta_rows": [
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "cd079de9abd74169e08fe26011d191f5c87df8bf4332c3fa8a95ae93e1ca5464",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-03-low",
+   "variant": "low",
+   "scene": 3,
+   "centers": [
+    188,
+    208,
+    249,
+    259,
+    280
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -3,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "454dc3477510b4887849420d83e7025b71e35f4aabd51bf4912f850b92484e45",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-04-anchor",
+   "variant": "anchor",
+   "scene": 4,
+   "centers": [
+    229,
+    276,
+    270,
+    341,
+    355
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "8b54da32d8460e4b2a18bbd41c6c10354df9e097e484b1e3275297a8abf4e2d6",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-04-high",
+   "variant": "high",
+   "scene": 4,
+   "centers": [
+    229,
+    276,
+    266,
+    341,
+    355
+   ],
+   "delta_rows": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "changed_patch_rows": 29,
+   "tensor_sha256": "2de50dc3ba717e8fe63f78eff3941a211243fa124badd765f002c9628f91fabc",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-04-low",
+   "variant": "low",
+   "scene": 4,
+   "centers": [
+    229,
+    280,
+    270,
+    341,
+    355
+   ],
+   "delta_rows": [
+    0,
+    -4,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 26,
+   "tensor_sha256": "e52da58b02e43a884d0cd189f4b5bf6e00dd5ff0337b673af7dabc68e524e6b6",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-05-anchor",
+   "variant": "anchor",
+   "scene": 5,
+   "centers": [
+    239,
+    365,
+    341,
+    195,
+    188
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "347030a7b3ba816a232be3d39455a4bc8f341a9da72cd042c10089d1c596bc8d",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-05-high",
+   "variant": "high",
+   "scene": 5,
+   "centers": [
+    239,
+    365,
+    341,
+    195,
+    171
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    17
+   ],
+   "changed_patch_rows": 12,
+   "tensor_sha256": "f778f5afb85e6c41508ec1734935b28400f5abf70f7ed8cbe3ca149df2522bb0",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-05-low",
+   "variant": "low",
+   "scene": 5,
+   "centers": [
+    239,
+    365,
+    341,
+    212,
+    188
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -17,
+    0
+   ],
+   "changed_patch_rows": 10,
+   "tensor_sha256": "7f5ff8380d2c462cfd06ec160c5e5669d193b2e0cf480684f01bca402780489f",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-06-anchor",
+   "variant": "anchor",
+   "scene": 6,
+   "centers": [
+    154,
+    290,
+    215,
+    222,
+    372
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "6d544701a5b237088fb3e42ef18673bcaeee622ed041b3fa90e05af2afaabba6",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-06-high",
+   "variant": "high",
+   "scene": 6,
+   "centers": [
+    154,
+    290,
+    198,
+    222,
+    372
+   ],
+   "delta_rows": [
+    0,
+    0,
+    17,
+    0,
+    0
+   ],
+   "changed_patch_rows": 32,
+   "tensor_sha256": "90ae71a5e234a01e1314a134d2a61a0f233ef822762659574e3a633b7ed7515d",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-06-low",
+   "variant": "low",
+   "scene": 6,
+   "centers": [
+    154,
+    290,
+    215,
+    239,
+    372
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -17,
+    0
+   ],
+   "changed_patch_rows": 39,
+   "tensor_sha256": "8eb7472e5b98fed03c66e5dc9c572bc4297208ec7af7c071ec78e779aa2c96d2",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-07-anchor",
+   "variant": "anchor",
+   "scene": 7,
+   "centers": [
+    222,
+    246,
+    185,
+    147,
+    304
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "d7f7e1c6070f437f10de96c114df5e9646179ebdb12b96dc6265bf8f90163ad4",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-07-high",
+   "variant": "high",
+   "scene": 7,
+   "centers": [
+    219,
+    246,
+    185,
+    147,
+    304
+   ],
+   "delta_rows": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 6,
+   "tensor_sha256": "c224b4da4e7364cbd90b83a7607c92f703ca435ae873899d494299c282864e82",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-07-low",
+   "variant": "low",
+   "scene": 7,
+   "centers": [
+    222,
+    249,
+    185,
+    147,
+    304
+   ],
+   "delta_rows": [
+    0,
+    -3,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "4cb6f5e4ad4b953ea3c03ab2ad8b2fbdf2a9025a9586cabbd02a4eef80ceab20",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-08-anchor",
+   "variant": "anchor",
+   "scene": 8,
+   "centers": [
+    157,
+    188,
+    300,
+    358,
+    334
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "e295cba19e69df8cfb8d77c6ad674aeeaff0e12052eb43dcb9f787090bf7c292",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-08-high",
+   "variant": "high",
+   "scene": 8,
+   "centers": [
+    157,
+    188,
+    300,
+    358,
+    331
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "changed_patch_rows": 14,
+   "tensor_sha256": "fc04a0088bd7595f3a4fb0040014673a83e2f4e83bcfd3dfbcaf21756a30b755",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-08-low",
+   "variant": "low",
+   "scene": 8,
+   "centers": [
+    157,
+    188,
+    300,
+    361,
+    334
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -3,
+    0
+   ],
+   "changed_patch_rows": 26,
+   "tensor_sha256": "3c105cd715a0faf5378b97ab7c9af108a7b07f37b8e178751edc6460a966802c",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-09-anchor",
+   "variant": "anchor",
+   "scene": 9,
+   "centers": [
+    181,
+    254,
+    253,
+    198,
+    214
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "bff599dfc759cd3e072a420792c9f2133fd7908976efdfd28c6a513d4ab30e36",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-09-high",
+   "variant": "high",
+   "scene": 9,
+   "centers": [
+    181,
+    254,
+    249,
+    198,
+    214
+   ],
+   "delta_rows": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "9ef039bc58f4668a15b2481f6b36b1a2544ce524f01d977ee7c0a63bab711c31",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-09-low",
+   "variant": "low",
+   "scene": 9,
+   "centers": [
+    181,
+    258,
+    253,
+    198,
+    214
+   ],
+   "delta_rows": [
+    0,
+    -4,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 10,
+   "tensor_sha256": "5a7116d3cba809efe2155213a14a6c9d617db300997ecbfef823bd9437bba6e7",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-10-anchor",
+   "variant": "anchor",
+   "scene": 10,
+   "centers": [
+    246,
+    248,
+    183,
+    173,
+    196
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "a0c2e7861501c86dafea9576fc8e6836bedfafed30353104c6a6e37c847de149",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-10-high",
+   "variant": "high",
+   "scene": 10,
+   "centers": [
+    242,
+    248,
+    183,
+    173,
+    196
+   ],
+   "delta_rows": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 10,
+   "tensor_sha256": "77dc16151aa2e591a7a1534ad2aa006e96059f8b8646db33da2b65a66b667995",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-10-low",
+   "variant": "low",
+   "scene": 10,
+   "centers": [
+    246,
+    251,
+    183,
+    173,
+    196
+   ],
+   "delta_rows": [
+    0,
+    -3,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 24,
+   "tensor_sha256": "f0d0249158f6686ed779c0eae485a7f2645d0de92c972b27c360e98c3560c603",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-11-anchor",
+   "variant": "anchor",
+   "scene": 11,
+   "centers": [
+    373,
+    185,
+    168,
+    171,
+    360
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "931460197833eaad025012f99463f1268a8232d17126a16c8db722d7b32fb693",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-11-high",
+   "variant": "high",
+   "scene": 11,
+   "centers": [
+    373,
+    185,
+    166,
+    171,
+    360
+   ],
+   "delta_rows": [
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "8240d85f134afbb48ec56a6838354419e39c7d6da81e55d5c3bed856ba67b8c1",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-11-low",
+   "variant": "low",
+   "scene": 11,
+   "centers": [
+    373,
+    185,
+    168,
+    173,
+    360
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -2,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "1fb7c4b198ee650c51c8e5f054f0ba6a37604901155db22bcd4ca37026f505b4",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-12-anchor",
+   "variant": "anchor",
+   "scene": 12,
+   "centers": [
+    169,
+    147,
+    144,
+    363,
+    288
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "76888fc1d208c6de9fc24212606fb414f7040c9eda9f1eb6b65e37a204f66d8d",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-12-high",
+   "variant": "high",
+   "scene": 12,
+   "centers": [
+    169,
+    147,
+    142,
+    363,
+    288
+   ],
+   "delta_rows": [
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "changed_patch_rows": 38,
+   "tensor_sha256": "bb40405f3aca104c9fefe75153e62dca1a2216e56a847c28a17ffab366df33d4",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-12-low",
+   "variant": "low",
+   "scene": 12,
+   "centers": [
+    169,
+    149,
+    144,
+    363,
+    288
+   ],
+   "delta_rows": [
+    0,
+    -2,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 23,
+   "tensor_sha256": "40c34aacdef3e7ff4345b2bad9058fd6116dad0c6c73229d5cf917fca78d0ddd",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-13-anchor",
+   "variant": "anchor",
+   "scene": 13,
+   "centers": [
+    270,
+    332,
+    297,
+    249,
+    246
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "ca231c36af2d7c9156557579a52135ac077be625001fa71501f992a6848b61d1",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-13-high",
+   "variant": "high",
+   "scene": 13,
+   "centers": [
+    270,
+    332,
+    297,
+    249,
+    237
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    9
+   ],
+   "changed_patch_rows": 12,
+   "tensor_sha256": "1239bebba948c4020c7a881ac38d706fdc2da272f6b0682b48831d8d9f663f9e",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-13-low",
+   "variant": "low",
+   "scene": 13,
+   "centers": [
+    270,
+    332,
+    297,
+    258,
+    246
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -9,
+    0
+   ],
+   "changed_patch_rows": 10,
+   "tensor_sha256": "930ff5e7fd92a92a63de18ffb1b04fd78110d7b34333fe3b4ebc947017848db3",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-14-anchor",
+   "variant": "anchor",
+   "scene": 14,
+   "centers": [
+    312,
+    339,
+    208,
+    212,
+    164
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "e54865bc5c2e84460dd1ad6202bbb7170072a449bc9a49f98e7c0bf6b8fbb213",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-14-high",
+   "variant": "high",
+   "scene": 14,
+   "centers": [
+    312,
+    339,
+    200,
+    212,
+    164
+   ],
+   "delta_rows": [
+    0,
+    0,
+    8,
+    0,
+    0
+   ],
+   "changed_patch_rows": 32,
+   "tensor_sha256": "374fde842b4fb42d3b55a5b527bd1229ea44d5567a46c7c37950d9e1564d164e",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-14-low",
+   "variant": "low",
+   "scene": 14,
+   "centers": [
+    312,
+    339,
+    208,
+    220,
+    164
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -8,
+    0
+   ],
+   "changed_patch_rows": 26,
+   "tensor_sha256": "61296a56a83469993f87f9f33d561fea488000e6d6aab5301de692988e49ea82",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-15-anchor",
+   "variant": "anchor",
+   "scene": 15,
+   "centers": [
+    256,
+    268,
+    137,
+    185,
+    365
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "14b9829ab3b4f9c11add71e060d291cf9ab5ac5d46f08ac93a7fd27c1f956f3d",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-15-high",
+   "variant": "high",
+   "scene": 15,
+   "centers": [
+    254,
+    268,
+    137,
+    185,
+    365
+   ],
+   "delta_rows": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 6,
+   "tensor_sha256": "ca6d438146af3f4753094f00802f5da2eebc7a707f3fb506280422e9d1bbd8f0",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-15-low",
+   "variant": "low",
+   "scene": 15,
+   "centers": [
+    256,
+    270,
+    137,
+    185,
+    365
+   ],
+   "delta_rows": [
+    0,
+    -2,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "022f985261278f85c48b1d64674ba89ab93b536bb28822b6cad9529bc2040010",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-16-anchor",
+   "variant": "anchor",
+   "scene": 16,
+   "centers": [
+    224,
+    312,
+    361,
+    244,
+    232
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "cb21e8c2eedad1bc9bf95e67f7a7452ae123f8cb680f11f6671f82e3477a86b2",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-16-high",
+   "variant": "high",
+   "scene": 16,
+   "centers": [
+    224,
+    312,
+    361,
+    244,
+    230
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "changed_patch_rows": 13,
+   "tensor_sha256": "d8af5545bee41eb8ce4b0db8fe1ccfdb95b18906e5c38ccb7e061bd31a0b5032",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-16-low",
+   "variant": "low",
+   "scene": 16,
+   "centers": [
+    224,
+    312,
+    361,
+    246,
+    232
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -2,
+    0
+   ],
+   "changed_patch_rows": 27,
+   "tensor_sha256": "02a10a4eb449077b9d108b92f797679cc50476578ee7c2feb9cd31574b29b7ed",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-17-anchor",
+   "variant": "anchor",
+   "scene": 17,
+   "centers": [
+    319,
+    249,
+    248,
+    327,
+    152
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "b051949654ff1a50ce3c6ce6ee0d133a5c3f4e0ec9f347354165dec6874706c3",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-17-high",
+   "variant": "high",
+   "scene": 17,
+   "centers": [
+    319,
+    249,
+    246,
+    327,
+    152
+   ],
+   "delta_rows": [
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "97fb4cc952b94b78208c80749617c7844cedd693d78fb4666ac688a5d71eb8bb",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-17-low",
+   "variant": "low",
+   "scene": 17,
+   "centers": [
+    319,
+    251,
+    248,
+    327,
+    152
+   ],
+   "delta_rows": [
+    0,
+    -2,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "abcd53816bba704c3f3ba90500a8ba0b9c4801daa2ff9f65bdcb095498d0e29a",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-18-anchor",
+   "variant": "anchor",
+   "scene": 18,
+   "centers": [
+    153,
+    154,
+    179,
+    349,
+    370
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "bc6879adcf1d3f3604d4d4819489fba6e8f626b5d04a641aa4fbfb395fd9dd17",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-18-high",
+   "variant": "high",
+   "scene": 18,
+   "centers": [
+    151,
+    154,
+    179,
+    349,
+    370
+   ],
+   "delta_rows": [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 7,
+   "tensor_sha256": "5ce7346787459fe6c76f62915000a1d8a20874a77aed7cf28677924ee28b837d",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-18-low",
+   "variant": "low",
+   "scene": 18,
+   "centers": [
+    153,
+    156,
+    179,
+    349,
+    370
+   ],
+   "delta_rows": [
+    0,
+    -2,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 20,
+   "tensor_sha256": "f4938e3c6bf40b6771ba28c3929328e4099e817e9fec13d1f5a6e371af245042",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-19-anchor",
+   "variant": "anchor",
+   "scene": 19,
+   "centers": [
+    187,
+    221,
+    148,
+    151,
+    247
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "edca95ae8121c6e12a3b334aaaa5cebef381868bac7dd789948495b4b5775db3",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-19-high",
+   "variant": "high",
+   "scene": 19,
+   "centers": [
+    187,
+    221,
+    147,
+    151,
+    247
+   ],
+   "delta_rows": [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "35c875007d69a436f1d1cdcb719c69297e19fe78ff3e01ba8216a9e215ace8d6",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-19-low",
+   "variant": "low",
+   "scene": 19,
+   "centers": [
+    187,
+    221,
+    148,
+    152,
+    247
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -1,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "3941260a6c27ecb19a97a191483d6c82ec16a424a87fb7ea266143516fb1ea1f",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-20-anchor",
+   "variant": "anchor",
+   "scene": 20,
+   "centers": [
+    322,
+    147,
+    145,
+    198,
+    263
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "06b2e6441da6ea22b9a2b86a7c5e8d19bfb6edc744dc7e4e6f5810c310de68cd",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-20-high",
+   "variant": "high",
+   "scene": 20,
+   "centers": [
+    322,
+    147,
+    144,
+    198,
+    263
+   ],
+   "delta_rows": [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "changed_patch_rows": 23,
+   "tensor_sha256": "832ccaf1eeb50618c7496a72f03a8afac2e90a9f3d5b75a7086159a416fc7e6d",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-20-low",
+   "variant": "low",
+   "scene": 20,
+   "centers": [
+    322,
+    148,
+    145,
+    198,
+    263
+   ],
+   "delta_rows": [
+    0,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 31,
+   "tensor_sha256": "d1df2419255fe6a698d520f2006015983ba90df18cccf04a808862e9b4e2d9b0",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-21-anchor",
+   "variant": "anchor",
+   "scene": 21,
+   "centers": [
+    147,
+    359,
+    331,
+    172,
+    170
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "52340cc2267fc10ae186286bcf2e26d2665920975c1ac9035a07172b276adb64",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-21-high",
+   "variant": "high",
+   "scene": 21,
+   "centers": [
+    147,
+    359,
+    331,
+    172,
+    164
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    6
+   ],
+   "changed_patch_rows": 6,
+   "tensor_sha256": "eaeb6a9c2a486612a0cabeaf69f9b0a675a03fa590872d0273027a6a634634d4",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-21-low",
+   "variant": "low",
+   "scene": 21,
+   "centers": [
+    147,
+    359,
+    331,
+    178,
+    170
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -6,
+    0
+   ],
+   "changed_patch_rows": 10,
+   "tensor_sha256": "cae38793e0b3ab9cd6a0a5fd73edbc5dd684520add6f11cfe821505bef96d642",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-22-anchor",
+   "variant": "anchor",
+   "scene": 22,
+   "centers": [
+    225,
+    321,
+    147,
+    149,
+    309
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "d06c4a4532af82860c71440966466eb03ba10a5b546a4d922042577b2422eaeb",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-22-high",
+   "variant": "high",
+   "scene": 22,
+   "centers": [
+    225,
+    321,
+    142,
+    149,
+    309
+   ],
+   "delta_rows": [
+    0,
+    0,
+    5,
+    0,
+    0
+   ],
+   "changed_patch_rows": 36,
+   "tensor_sha256": "cbbbf6368bf6ebfcdc0d57e09d4e8f7ff4eaa5fc5283e3020c070cf5567e1fc3",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-22-low",
+   "variant": "low",
+   "scene": 22,
+   "centers": [
+    225,
+    321,
+    147,
+    155,
+    309
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -6,
+    0
+   ],
+   "changed_patch_rows": 31,
+   "tensor_sha256": "fdd3f4c2931df39cc3100f8171659b7b93decd201542033454c9f8513aaa7b04",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-23-anchor",
+   "variant": "anchor",
+   "scene": 23,
+   "centers": [
+    148,
+    156,
+    361,
+    244,
+    308
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "4f05a7f2f037c80bc2f42940b6d7fa690a5bfcdc35eb13a128bc12c1392f30b6",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-23-high",
+   "variant": "high",
+   "scene": 23,
+   "centers": [
+    147,
+    156,
+    361,
+    244,
+    308
+   ],
+   "delta_rows": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 6,
+   "tensor_sha256": "cb4800a82eb28e1f41a7b3c14a3fc61ae84c14b2a5e80eb78708915716d951d8",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-23-low",
+   "variant": "low",
+   "scene": 23,
+   "centers": [
+    148,
+    157,
+    361,
+    244,
+    308
+   ],
+   "delta_rows": [
+    0,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 5,
+   "tensor_sha256": "defc16eb07c0605b09acd85cc3d03de0616c3529e6a5b3bfefc5d4201b04cff9",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-24-anchor",
+   "variant": "anchor",
+   "scene": 24,
+   "centers": [
+    318,
+    258,
+    310,
+    148,
+    140
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "changed_patch_rows": 0,
+   "tensor_sha256": "19cb29007d8454c744a14c4f2554af1d1f81291d166c789f23b40390166965ef",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-24-high",
+   "variant": "high",
+   "scene": 24,
+   "centers": [
+    318,
+    258,
+    310,
+    148,
+    139
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "changed_patch_rows": 15,
+   "tensor_sha256": "95cd5b3407215216df3e0e0dc5d99dab5f7dbae90da324ecda9458445dee1130",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  },
+  {
+   "image_id": "adjacent-v41-24-low",
+   "variant": "low",
+   "scene": 24,
+   "centers": [
+    318,
+    258,
+    310,
+    149,
+    140
+   ],
+   "delta_rows": [
+    0,
+    0,
+    0,
+    -1,
+    0
+   ],
+   "changed_patch_rows": 31,
+   "tensor_sha256": "628e279e2ab7ed3873e315ea1aeeca010790a864c229f83d11b44a4f721ed463",
+   "grid": [
+    1,
+    30,
+    48
+   ]
+  }
+ ]
+}
