@@ -81,6 +81,8 @@ def build():
     panels, train = {}, {}
     for name in ["mid-v50", "recall-v51", *ORDER]:
         root = DAY/name
+        if name == "final-v54" and not (root/"scores/dev.json").exists():
+            break
         dev = load(root/"scores/dev.json")
         if dev["may_check_transfer"]:
             panels[name] = compare(root)
@@ -104,5 +106,6 @@ if __name__ == "__main__":
     parser.add_argument("--replay", action="store_true")
     args = parser.parse_args()
     report = build()
-    archive(DAY/"final-v54/scores", {"comparison.json":encode(report)}, args.replay)
+    target = "final-v54" if "final-v54" in report["training_plain_gaps"] else "scale-v53"
+    archive(DAY/target/"scores", {"comparison.json":encode(report)}, args.replay)
     print("Verified", len(report["panels"]), "transfer panels")

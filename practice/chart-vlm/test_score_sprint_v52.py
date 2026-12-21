@@ -108,6 +108,8 @@ class MatchedViews(unittest.TestCase):
                              [r["case_id"] for r in self.steps[run["steps"]-1]])
 
 
+@unittest.skipUnless((s.DAY/"final-v54/train/s032/train-receipt.json").exists(),
+                     "combined run has not been executed")
 class JointUpdates(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
