@@ -1,0 +1,292 @@
+{
+ "arm": "s008",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "9b7f00987868a614cb3fab361c1e85051c6014517e231c84034c6b7633689b46",
+ "plan": "3bc8fc34412ede6f0fdf9d39d51ae46d334e6ac9c0e7252ea86f4de92619089a",
+ "manifest_sha256": "683fbbc76c468c0f7d66859db311ade603ea9d1b343082c5a5ca8736dec6699f",
+ "parent": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "a3256c58e73cfd07a2630a840cb2fec802779afbe44fdac179552f415e35abf0"
+ },
+ "seed": 608,
+ "training_cases": 48,
+ "steps": 8,
+ "supervised_tokens": 862,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 5e-05,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 196608,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "(?:model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)|model\\.visual\\.(?:merger|deepstack_merger_list\\.[0-2])\\.linear_fc2)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 6,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "e485f96db6951d531d40b1d8c041b95944b7c2533952154befe634494ae1c66f",
+ "parameter_sha256_after": "f4086ba2eb958e0bf6ef7448220e267e8efb57298711dc18b46ed27b178d5b72",
+ "factors_before": {
+  "language": "c149ef6da1630d7c1d42ec8d3ad85ab4c7b74fe5715b1926fdb8297737c19cfb",
+  "vision": "ca6b44a40cf2c120afb52b872b2d3b54af7c65d27103df1423eef35f89e3a9c4",
+  "all": "e485f96db6951d531d40b1d8c041b95944b7c2533952154befe634494ae1c66f"
+ },
+ "factors_after": {
+  "language": "c149ef6da1630d7c1d42ec8d3ad85ab4c7b74fe5715b1926fdb8297737c19cfb",
+  "vision": "cec4cbe4507ef554e84238cc2cec0d934325565cc79b72bbd6db903c32602570",
+  "all": "f4086ba2eb958e0bf6ef7448220e267e8efb57298711dc18b46ed27b178d5b72"
+ },
+ "first_step_visual_gradient_check": true,
+ "cuda_peak_allocated_bytes": 5224004096,
+ "load_and_train_seconds": 16.507,
+ "artifact_sha256": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "f47c27697b56225ce224dffa53eff0823a191440a68c0eb3f59d2147bfe95d38"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "ids": [
+    "pairs-v49-11-original-a-highest",
+    "pairs-v49-11-original-a-low",
+    "ruler-v35-07-near",
+    "pairs-v49-30-shifted-b-diff-other",
+    "ruler-v35-07-near-high",
+    "ruler-v35-07-near-low"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17,
+    18,
+    18
+   ],
+   "ce": [
+    0.002877439372241497,
+    0.014186250045895576,
+    0.059064075350761414,
+    0.08432675153017044,
+    0.0034323232248425484,
+    0.009156938642263412
+   ],
+   "loss": 0.033349829446524384,
+   "gradient_norm_before_clip": 0.14510545134544373
+  },
+  {
+   "step": 2,
+   "ids": [
+    "pairs-v49-22-original-a-highest",
+    "pairs-v49-22-original-a-low",
+    "ruler-v35-02-near",
+    "pairs-v49-18-original-b-diff",
+    "ruler-v35-02-near-high",
+    "ruler-v35-02-near-low"
+   ],
+   "tokens": [
+    17,
+    19,
+    18,
+    18,
+    19,
+    19
+   ],
+   "ce": [
+    0.0005651027895510197,
+    0.0004819422902073711,
+    0.06336665898561478,
+    0.00011616385017987341,
+    0.013399133458733559,
+    0.0008056804072111845
+   ],
+   "loss": 0.014326454969705082,
+   "gradient_norm_before_clip": 0.1711733490228653
+  },
+  {
+   "step": 3,
+   "ids": [
+    "pairs-v49-55-original-a-highest",
+    "pairs-v49-55-original-a-low",
+    "ruler-v35-01-near",
+    "pairs-v49-60-original-a-diff-other",
+    "ruler-v35-01-near-high",
+    "ruler-v35-01-near-low"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    17,
+    18,
+    18
+   ],
+   "ce": [
+    0.004923574160784483,
+    0.0001757810969138518,
+    0.0037322735879570246,
+    0.29751360416412354,
+    0.0013931785942986608,
+    0.0005381300579756498
+   ],
+   "loss": 0.06146217746718321,
+   "gradient_norm_before_clip": 0.10501426458358765
+  },
+  {
+   "step": 4,
+   "ids": [
+    "pairs-v49-14-original-a-highest",
+    "pairs-v49-14-original-a-low",
+    "ruler-v35-03-near",
+    "pairs-v49-08-original-a-diff-other",
+    "ruler-v35-03-near-high",
+    "ruler-v35-03-near-low"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17,
+    19,
+    18
+   ],
+   "ce": [
+    0.0006212470470927656,
+    0.01078827865421772,
+    0.14983393251895905,
+    0.019924059510231018,
+    0.0061797648668289185,
+    0.04475903511047363
+   ],
+   "loss": 0.041327383543830365,
+   "gradient_norm_before_clip": 0.11104585230350494
+  },
+  {
+   "step": 5,
+   "ids": [
+    "pairs-v49-12-original-a-highest",
+    "pairs-v49-12-original-a-low",
+    "ruler-v35-11-far",
+    "pairs-v49-45-shifted-b-diff-other",
+    "ruler-v35-11-far-high",
+    "ruler-v35-11-far-low"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17,
+    18,
+    18
+   ],
+   "ce": [
+    0.0034853266552090645,
+    8.40687716845423e-05,
+    0.0035844689700752497,
+    0.005160447675734758,
+    0.0035558631643652916,
+    0.00117938790936023
+   ],
+   "loss": 0.002936387521913275,
+   "gradient_norm_before_clip": 0.02108563669025898
+  },
+  {
+   "step": 6,
+   "ids": [
+    "pairs-v49-64-original-a-highest",
+    "pairs-v49-64-original-a-low",
+    "ruler-v35-23-far",
+    "pairs-v49-30-shifted-a-diff-other",
+    "ruler-v35-23-far-high",
+    "ruler-v35-23-far-low"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17,
+    18,
+    18
+   ],
+   "ce": [
+    0.004317326936870813,
+    0.0027633095160126686,
+    0.04433964192867279,
+    0.03190382570028305,
+    0.01020219549536705,
+    0.0014877760550007224
+   ],
+   "loss": 0.017833817971404643,
+   "gradient_norm_before_clip": 0.10601214319467545
+  },
+  {
+   "step": 7,
+   "ids": [
+    "pairs-v49-05-original-a-highest",
+    "pairs-v49-05-original-a-low",
+    "ruler-v35-05-far",
+    "pairs-v49-08-shifted-a-diff-other",
+    "ruler-v35-05-far-high",
+    "ruler-v35-05-far-low"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17,
+    19,
+    18
+   ],
+   "ce": [
+    0.00024541470338590443,
+    0.008202518336474895,
+    0.04439103230834007,
+    0.2010607272386551,
+    0.004244669806212187,
+    0.019007854163646698
+   ],
+   "loss": 0.05310519091435709,
+   "gradient_norm_before_clip": 0.11752783507108688
+  },
+  {
+   "step": 8,
+   "ids": [
+    "pairs-v49-63-original-a-highest",
+    "pairs-v49-63-original-a-low",
+    "ruler-v35-08-far",
+    "pairs-v49-18-original-a-diff",
+    "ruler-v35-08-far-high",
+    "ruler-v35-08-far-low"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    18,
+    19,
+    18
+   ],
+   "ce": [
+    3.6148263461655006e-05,
+    0.21949225664138794,
+    0.0004480703209992498,
+    0.00014268181985244155,
+    0.10061750560998917,
+    0.14542178809642792
+   ],
+   "loss": 0.06862776077978197,
+   "gradient_norm_before_clip": 0.29929983615875244
+  }
+ ]
+}
