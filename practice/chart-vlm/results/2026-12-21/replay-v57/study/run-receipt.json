@@ -1,0 +1,41 @@
+{
+ "scope": "Post hoc. Fixed last training step for every arm. No effect on gates or ranking.",
+ "adapters": {
+  "v48": {
+   "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+   "adapter_model.safetensors": "a3256c58e73cfd07a2630a840cb2fec802779afbe44fdac179552f415e35abf0"
+  },
+  "v55": {
+   "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+   "adapter_model.safetensors": "6da5a0cfc12a307aeab3f71e8173ddcfdfd36ef50066b571cc398dbde0820ce0"
+  },
+  "v56": {
+   "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+   "adapter_model.safetensors": "7a098d016dbe2d312c2964add311a0467025a8012186f218d1adb5631f5ed9a8"
+  },
+  "v57": {
+   "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+   "adapter_model.safetensors": "aabe04f3906b8f57ea14c5fb7f2c7a337d200874cb62575d0a8ab20908d24887"
+  }
+ },
+ "program": "5d67e91d46267391b417c6c160bcb9cb0f13c2bef012975de4f14982b4eb6971",
+ "control": "de5db693f40b221338de6ef01b262b03372cd008173dcfabe789a86ca24c7221",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "model_config": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1
+ },
+ "generation": {
+  "do_sample": false,
+  "use_model_defaults": false,
+  "max_new_tokens": 64,
+  "system_prompt": "根据图表回答问题。只输出一个 JSON 对象，包含 answer 和 unit 两个键。数值答案用整数，类别答案用图上的原文字符串。数值的单位使用图中的中文单位；类别答案的 unit 为 null。不要添加 Markdown 围栏或解释。"
+ },
+ "cases": 128,
+ "torch": "2.7.1+cu128",
+ "peft": "0.17.1",
+ "predictions": "7125df2089ddbae0230aa40d5e4bc20c26fbcb48c8b28e302cd870d4f67d85db"
+}
