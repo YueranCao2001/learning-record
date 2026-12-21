@@ -1,0 +1,309 @@
+{
+ "arm": "s008",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "c2e1f1bb5be95f54733601e7cfee3248042abcdc21e2c34f11835905bb7b1b67",
+ "plan": "317e11a22cf67713529dec0f0896dcde2aaca4bb226c7c5ac1f068749956986d",
+ "manifest_sha256": {
+  "gap": "0a8fd3fa33ad95548ffe669d0f92f98580aa5c1d70c4559df41af81851b635be",
+  "dense": "feff6c81b358e24a9ac318ab8e95abe058f45b225207db90dbe7bfc04e246e79"
+ },
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "87c8bb7ff24a3b334b6133ab953b55fa5eeaf6bfb55bcea24171639693ac11c9"
+ },
+ "seed": 2047,
+ "training_cases": 32,
+ "steps": 8,
+ "supervised_tokens": 577,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 3e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0,
+  "restarted": true
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 4,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "c149ef6da1630d7c1d42ec8d3ad85ab4c7b74fe5715b1926fdb8297737c19cfb",
+ "parameter_sha256_after": "fbbb4a6fe6a4bb451ee2afbc475af80e0b2b5fca2fb057b97e3c65b0f92f9487",
+ "cuda_peak_allocated_bytes": 5535056384,
+ "load_and_train_seconds": 29.728,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "e20091bda7b1d7152378bee6353cf2a2dc2d2587b4e8b3409520060201757e18"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "epoch": 1,
+   "ids": [
+    "gap-v43-20-plain",
+    "gap-v43-20-marked",
+    "dense-v44-10-original",
+    "dense-v44-10-moved"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.017597423866391182,
+    7.235639350255951e-05,
+    0.07715485990047455,
+    0.026509245857596397
+   ],
+   "gradient_norm_before_clip": 1.6801968812942505,
+   "anchor_kl": [
+    5.010759029921985e-10,
+    0.0
+   ],
+   "teacher_sha256": [
+    "65026e43d1676347d2d6ba1e673bdb79e845709dc2350dce198cd451acbf9ea7",
+    "998bd93ecf4b8d05531484fb2a49d34dcd4b0fa3082bc0c31227a5a4ff43918a"
+   ],
+   "loss": 0.027020387799712827
+  },
+  {
+   "step": 2,
+   "epoch": 1,
+   "ids": [
+    "gap-v43-09-plain",
+    "gap-v43-09-marked",
+    "dense-v44-17-original",
+    "dense-v44-17-moved"
+   ],
+   "tokens": [
+    17,
+    17,
+    19,
+    19
+   ],
+   "ce": [
+    0.0392247773706913,
+    0.10699032247066498,
+    0.14008904993534088,
+    0.144764706492424
+   ],
+   "gradient_norm_before_clip": 1.79766047000885,
+   "anchor_kl": [
+    0.0006934009725227952,
+    0.000167130448971875
+   ],
+   "teacher_sha256": [
+    "d410ca136b7698fbc4959cc0b702cb18af078452832bd48f2136c984a79f3e0c",
+    "2734ff3b5bbddd5fa9a7d1e2e830499b3ef332defffa9b8afdeffaf44f2cbb90"
+   ],
+   "loss": 0.08051323248855624
+  },
+  {
+   "step": 3,
+   "epoch": 1,
+   "ids": [
+    "gap-v43-56-plain",
+    "gap-v43-56-marked",
+    "dense-v44-46-original",
+    "dense-v44-46-moved"
+   ],
+   "tokens": [
+    18,
+    18,
+    19,
+    19
+   ],
+   "ce": [
+    0.10799383372068405,
+    0.0011026456486433744,
+    0.5066066384315491,
+    0.12247054278850555
+   ],
+   "gradient_norm_before_clip": 2.057199478149414,
+   "anchor_kl": [
+    0.00026848691049963236,
+    3.368356919963844e-05
+   ],
+   "teacher_sha256": [
+    "c745df277aee15dd8285b33d6562b3ff03758fc5db5f5284b8f1d7804b2c24f1",
+    "e699ec30870a08832c57f8a6e004cf8a8e04a726776c2e45c66bf8a86f10e659"
+   ],
+   "loss": 0.16414448223054023
+  },
+  {
+   "step": 4,
+   "epoch": 1,
+   "ids": [
+    "gap-v43-48-plain",
+    "gap-v43-48-marked",
+    "dense-v44-26-original",
+    "dense-v44-26-moved"
+   ],
+   "tokens": [
+    17,
+    17,
+    19,
+    18
+   ],
+   "ce": [
+    0.09661532938480377,
+    0.3687947392463684,
+    0.12178722023963928,
+    0.1628507375717163
+   ],
+   "gradient_norm_before_clip": 2.1668190956115723,
+   "anchor_kl": [
+    0.0001141069587902166,
+    6.178777312015882e-06
+   ],
+   "teacher_sha256": [
+    "794a6fec8a073632df69196c65733b669c3935aaf3abc02454c665ca6bdf7f21",
+    "81b21aadeb3164f423077d143e2eb3adc5f156b3710f061d4d7ef986c42b7216"
+   ],
+   "loss": 0.10027017231780633
+  },
+  {
+   "step": 5,
+   "epoch": 1,
+   "ids": [
+    "gap-v43-57-plain",
+    "gap-v43-57-marked",
+    "dense-v44-38-original",
+    "dense-v44-38-moved"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.0016515316674485803,
+    0.007150515913963318,
+    0.12146168202161789,
+    0.0009647098486311734
+   ],
+   "gradient_norm_before_clip": 1.4262077808380127,
+   "anchor_kl": [
+    4.2010575270978734e-05,
+    0.0005622003809548914
+   ],
+   "teacher_sha256": [
+    "e2b824442d82d4ad355cb9f5ee4034ae8ad252b67a84942eb171309763c56f15",
+    "f276b4285c4b88dfaf3499ac6da577226133d63407f3f795ae76ae5beb6317ad"
+   ],
+   "loss": 0.03127001549569286
+  },
+  {
+   "step": 6,
+   "epoch": 1,
+   "ids": [
+    "gap-v43-27-plain",
+    "gap-v43-27-marked",
+    "dense-v44-52-original",
+    "dense-v44-52-moved"
+   ],
+   "tokens": [
+    18,
+    18,
+    19,
+    19
+   ],
+   "ce": [
+    0.1272362321615219,
+    6.663817475782707e-05,
+    0.09853799641132355,
+    0.37333717942237854
+   ],
+   "gradient_norm_before_clip": 1.711959719657898,
+   "anchor_kl": [
+    0.0003385133750271052,
+    2.6631562377588125e-06
+   ],
+   "teacher_sha256": [
+    "ba4020b9ff36ab01918d8748e244572d77c9962f16e36a76398ace2cd2e2ff92",
+    "e1f287a678b7e7b55684b52c198a9636a696dbcdec313c33825de3c9741b5b93"
+   ],
+   "loss": 0.12598919395405517
+  },
+  {
+   "step": 7,
+   "epoch": 1,
+   "ids": [
+    "gap-v43-33-plain",
+    "gap-v43-33-marked",
+    "dense-v44-02-original",
+    "dense-v44-02-moved"
+   ],
+   "tokens": [
+    17,
+    17,
+    18,
+    18
+   ],
+   "ce": [
+    0.38702982664108276,
+    0.0003692086902447045,
+    0.005124253686517477,
+    0.001307352096773684
+   ],
+   "gradient_norm_before_clip": 0.5460408329963684,
+   "anchor_kl": [
+    0.00039761350490152836,
+    4.112016540602781e-05
+   ],
+   "teacher_sha256": [
+    "0b380d41b6ea277e29700eaa713e0c2ea96825dabc37e85c55e1519dad00961d",
+    "c63acada38263f58775ac763f13bec57f0c39bfbf4884ac50c601ab40040bbed"
+   ],
+   "loss": 0.025902603717213424
+  },
+  {
+   "step": 8,
+   "epoch": 1,
+   "ids": [
+    "gap-v43-12-plain",
+    "gap-v43-12-marked",
+    "dense-v44-58-original",
+    "dense-v44-58-moved"
+   ],
+   "tokens": [
+    17,
+    17,
+    19,
+    19
+   ],
+   "ce": [
+    0.10284584015607834,
+    0.003160412423312664,
+    0.21560093760490417,
+    0.10284773260354996
+   ],
+   "gradient_norm_before_clip": 0.9244694113731384,
+   "anchor_kl": [
+    0.0005130047793500125,
+    8.091196264103928e-07
+   ],
+   "teacher_sha256": [
+    "639a05fed721cd1370de830e8fb4d1babeecadeedade4159f8ad185cf8051a29",
+    "90993b332facc0fcf84785dbadfc18d68f1a8273bf98463b7fa309e482b482a8"
+   ],
+   "loss": 0.08633389844438355
+  }
+ ]
+}
