@@ -1,0 +1,493 @@
+{
+ "arm": "s016",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "97b403af7147b5133af4187702cf33ba45e32b088207f153c594d7753b2cba4d",
+ "plan": "3bfd2d66afd5f11cb66cd42e300eb1159e3fe9ed5e0dc02def4e746479277471",
+ "manifest_sha256": "feff6c81b358e24a9ac318ab8e95abe058f45b225207db90dbe7bfc04e246e79",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "87c8bb7ff24a3b334b6133ab953b55fa5eeaf6bfb55bcea24171639693ac11c9"
+ },
+ "seed": 608,
+ "training_cases": 32,
+ "steps": 16,
+ "supervised_tokens": 591,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 5e-05,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0,
+  "restarted": true
+ },
+ "trainable_parameters": 196608,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "(?:model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)|model\\.visual\\.(?:merger|deepstack_merger_list\\.[0-2])\\.linear_fc2)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "4de9c4e68246c11ea46d6bf744122c54c9c2d59ee2d16a06b5b2e2087ce1649c",
+ "parameter_sha256_after": "e485f96db6951d531d40b1d8c041b95944b7c2533952154befe634494ae1c66f",
+ "factors_before": {
+  "language": "c149ef6da1630d7c1d42ec8d3ad85ab4c7b74fe5715b1926fdb8297737c19cfb",
+  "vision": "f2c5ffc197b6a4d4e9614f50a7713e5dfd3df9f79f7885ff6a8183650c369f6a",
+  "all": "4de9c4e68246c11ea46d6bf744122c54c9c2d59ee2d16a06b5b2e2087ce1649c"
+ },
+ "factors_after": {
+  "language": "c149ef6da1630d7c1d42ec8d3ad85ab4c7b74fe5715b1926fdb8297737c19cfb",
+  "vision": "ca6b44a40cf2c120afb52b872b2d3b54af7c65d27103df1423eef35f89e3a9c4",
+  "all": "e485f96db6951d531d40b1d8c041b95944b7c2533952154befe634494ae1c66f"
+ },
+ "first_step_visual_gradient_check": true,
+ "cuda_peak_allocated_bytes": 5500493312,
+ "load_and_train_seconds": 19.365,
+ "artifact_sha256": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "a3256c58e73cfd07a2630a840cb2fec802779afbe44fdac179552f415e35abf0"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-31-original",
+    "dense-v44-31-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.35434526205062866,
+    0.14114245772361755
+   ],
+   "gradient_norm_before_clip": 0.5047336220741272,
+   "token_index": 6,
+   "choices": [
+    19,
+    23
+   ],
+   "logit_gap": [
+    9.125,
+    17.375
+   ],
+   "loss": 0.24775202572345734
+  },
+  {
+   "step": 2,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-52-original",
+    "dense-v44-52-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.09769537299871445,
+    0.38924336433410645
+   ],
+   "gradient_norm_before_clip": 0.32537901401519775,
+   "token_index": 6,
+   "choices": [
+    18,
+    17
+   ],
+   "logit_gap": [
+    7.5,
+    9.0
+   ],
+   "loss": 0.2435200922191143
+  },
+  {
+   "step": 3,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-15-original",
+    "dense-v44-15-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0007458665641024709,
+    0.0030437586829066277
+   ],
+   "gradient_norm_before_clip": 0.014745249412953854,
+   "token_index": 6,
+   "choices": [
+    17,
+    18
+   ],
+   "logit_gap": [
+    14.5,
+    14.875
+   ],
+   "loss": 0.0018948764191009104
+  },
+  {
+   "step": 4,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-62-original",
+    "dense-v44-62-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.033895235508680344,
+    0.708893358707428
+   ],
+   "gradient_norm_before_clip": 0.4410211145877838,
+   "token_index": 7,
+   "choices": [
+    20,
+    18
+   ],
+   "logit_gap": [
+    8.125,
+    1.5
+   ],
+   "loss": 0.38652249053120613
+  },
+  {
+   "step": 5,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-33-original",
+    "dense-v44-33-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.34339529275894165,
+    0.00983705185353756
+   ],
+   "gradient_norm_before_clip": 2.050440549850464,
+   "token_index": 7,
+   "choices": [
+    18,
+    19
+   ],
+   "logit_gap": [
+    -5.0,
+    15.5
+   ],
+   "loss": 0.5521198157221079
+  },
+  {
+   "step": 6,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-01-original",
+    "dense-v44-01-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.011329594999551773,
+    0.008059724234044552
+   ],
+   "gradient_norm_before_clip": 0.12672869861125946,
+   "token_index": 7,
+   "choices": [
+    16,
+    24
+   ],
+   "logit_gap": [
+    18.0,
+    10.875
+   ],
+   "loss": 0.009696079883724451
+  },
+  {
+   "step": 7,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-47-original",
+    "dense-v44-47-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.3123775124549866,
+    0.2758730947971344
+   ],
+   "gradient_norm_before_clip": 0.42200618982315063,
+   "token_index": 7,
+   "choices": [
+    19,
+    20
+   ],
+   "logit_gap": [
+    11.375,
+    11.375
+   ],
+   "loss": 0.29412703216075897
+  },
+  {
+   "step": 8,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-18-original",
+    "dense-v44-18-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.05337036773562431,
+    0.24284964799880981
+   ],
+   "gradient_norm_before_clip": 0.5522452592849731,
+   "token_index": 6,
+   "choices": [
+    24,
+    22
+   ],
+   "logit_gap": [
+    17.125,
+    22.125
+   ],
+   "loss": 0.1481100097298622
+  },
+  {
+   "step": 9,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-30-original",
+    "dense-v44-30-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.08258349448442459,
+    0.046781025826931
+   ],
+   "gradient_norm_before_clip": 0.059311460703611374,
+   "token_index": 6,
+   "choices": [
+    21,
+    17
+   ],
+   "logit_gap": [
+    13.75,
+    16.125
+   ],
+   "loss": 0.06468234583735466
+  },
+  {
+   "step": 10,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-17-original",
+    "dense-v44-17-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.110171377658844,
+    0.15735621750354767
+   ],
+   "gradient_norm_before_clip": 0.4830648899078369,
+   "token_index": 7,
+   "choices": [
+    16,
+    19
+   ],
+   "logit_gap": [
+    20.125,
+    16.875
+   ],
+   "loss": 0.13376379758119583
+  },
+  {
+   "step": 11,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-44-original",
+    "dense-v44-44-moved"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.07664910703897476,
+    0.09353567659854889
+   ],
+   "gradient_norm_before_clip": 0.9219741225242615,
+   "token_index": 6,
+   "choices": [
+    16,
+    20
+   ],
+   "logit_gap": [
+    8.625,
+    -1.25
+   ],
+   "loss": 0.19775055348873138
+  },
+  {
+   "step": 12,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-10-original",
+    "dense-v44-10-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.07827442139387131,
+    0.02650752104818821
+   ],
+   "gradient_norm_before_clip": 0.5161445140838623,
+   "token_index": 6,
+   "choices": [
+    21,
+    19
+   ],
+   "logit_gap": [
+    15.625,
+    17.625
+   ],
+   "loss": 0.0523909842595458
+  },
+  {
+   "step": 13,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-61-original",
+    "dense-v44-61-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.4439968168735504,
+    0.42355290055274963
+   ],
+   "gradient_norm_before_clip": 2.045393466949463,
+   "token_index": 7,
+   "choices": [
+    18,
+    19
+   ],
+   "logit_gap": [
+    -5.75,
+    5.375
+   ],
+   "loss": 0.8656096905469894
+  },
+  {
+   "step": 14,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-50-original",
+    "dense-v44-50-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.005226260982453823,
+    0.03261056914925575
+   ],
+   "gradient_norm_before_clip": 0.2886802852153778,
+   "token_index": 7,
+   "choices": [
+    22,
+    21
+   ],
+   "logit_gap": [
+    2.375,
+    3.75
+   ],
+   "loss": 0.027332285419106483
+  },
+  {
+   "step": 15,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-07-original",
+    "dense-v44-07-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00022913748398423195,
+    0.0020151049830019474
+   ],
+   "gradient_norm_before_clip": 0.01893092319369316,
+   "token_index": 6,
+   "choices": [
+    19,
+    20
+   ],
+   "logit_gap": [
+    15.5,
+    18.375
+   ],
+   "loss": 0.0011221359673072584
+  },
+  {
+   "step": 16,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-34-original",
+    "dense-v44-34-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.25438207387924194,
+    0.10011293739080429
+   ],
+   "gradient_norm_before_clip": 0.42330461740493774,
+   "token_index": 7,
+   "choices": [
+    21,
+    20
+   ],
+   "logit_gap": [
+    11.25,
+    14.125
+   ],
+   "loss": 0.1772485300898552
+  }
+ ]
+}
