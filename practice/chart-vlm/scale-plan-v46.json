@@ -1,0 +1,72 @@
+{
+ "version": 46,
+ "seed": 461221,
+ "scope": "Input diagnostic only. Frozen v43 gap s064. Never select an adapter, change a gate, train, or release on these results.",
+ "design": "Eight paired scenes, four native views per scene. Fix bounds 0..160 and pixel positions within each scale. 8 or 20 equal intervals imply steps 20 or 8. Native 768x512 and 1536x1024. The effect of interval count includes changes in tick labels and tick step.",
+ "pairs": [
+  [
+   71,
+   70
+  ],
+  [
+   107,
+   106
+  ],
+  [
+   117,
+   115
+  ],
+  [
+   85,
+   83
+  ],
+  [
+   78,
+   61
+  ],
+  [
+   122,
+   105
+  ],
+  [
+   113,
+   92
+  ],
+  [
+   87,
+   66
+  ]
+ ],
+ "exclusions": "Exclude all v1 through v44 visible pairs from direct targets including earlier queried or protected pairs. V45 used the existing v43 and v44 pools. Log distractor coincidences separately. Use disjoint category names, image hashes, and unordered series.",
+ "score": "Three independent answers. Keep direct gap and endpoint accuracy separate. Pair s2-s1, d2-d1, d1-s1 and d2-s2, and summarize correctness across all four views. Count scene-level changes and leave one complete scene out. No gate.",
+ "inputs": {
+  "adjacent-plan-v41.json": "b6b677c1ed008914887389eb82826f509dda5477d937bdd16de32ed5cb4bb087",
+  "history_v41.py": "af463fb226a2144a56bbd9b83757ec4b0eb736f3aa9e69f09e3b1e9c2720b5e6",
+  "transfer_layout_v19.py": "ee53062b224f4d04671b4141122787331803172a996398252a5312685615f928",
+  "score_adjacent_v41.py": "3307e4fa5ebea558dc267d326bb5e05d74531f0a7a006fc6d57aba6e796b59b4",
+  "score_prompt_v10.py": "2c94203d421802b5c32be1cde961f6fc2ea186a6310af392623f344920f601a6",
+  "score_transfer_v6.py": "47082242cfc87fe8821871882de4cf0c2265658f7414f7b5044b83be31efdae7",
+  "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "score_dev.py": "79780a438bd14fe4a12f77db485e99bdf95c3905dd44f3db1b3d8b2a602bee1b",
+  "format_chart_output.py": "abdfd6f3e93569813ab13849504ea21d71a5855d10d95c8f0ae692306f5c8a1e",
+  "build_sequence_v39.py": "6d12b54be7270b16eec41fd64ea6bf89e66f434ec09de085027cfdbd01780cb7",
+  "point_overlap_v40.py": "7fbf0cfeff476f663ab766c467eb7e51938003819a8db6e4da307c12a0900a26",
+  "results/2026-12-21/adjacent-v41/data/manifest.jsonl": "5737f6e5eb044c3701772e75f2131cf2608d81465858b6968c4511ce7080ef8d",
+  "results/2026-12-21/evidence-v42/data/manifest.jsonl": "35d4e81b2d44661a374c1a006b0184431f24c8b9ec8fb559dabc0d28cab3fc78",
+  "results/2026-12-21/gap-v43/data/manifest.jsonl": "0a8fd3fa33ad95548ffe669d0f92f98580aa5c1d70c4559df41af81851b635be",
+  "results/2026-12-21/gap-v43/transfer/data/combined.jsonl": "b362f935e0404a303f260b6b9a594e734c347ce34f194d530500225cfe8a25cb",
+  "results/2026-12-21/dense-v44/data/manifest.jsonl": "feff6c81b358e24a9ac318ab8e95abe058f45b225207db90dbe7bfc04e246e79",
+  "results/2026-12-21/adjacent-v41/data/audit.json": "2d0b405622f414f81df0d19f3cb0df33358de9cc98a21a9cae9b0ae19953b0b8",
+  "results/2026-12-21/gap-v43/scores/dev.json": "4cc7980a4eb54121cc6749bf4fc8d6c5359dd46ddde4bfdc8a49ddc66ecb85c0",
+  "results/2026-12-21/gap-v43/train/gap/train-receipt.json": "cbafc2dadb0d42577d3a49b8e1bfc3cec2a63e02f1bd29568e4f69cef3ae838b"
+ },
+ "builder": "7b6d7cddc9e2883267b8009939bbd194949057fec6b9cc0e10719b49ddae9748",
+ "render": {
+  "font": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+  "pillow": "13.0.0"
+ },
+ "adapter": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "87c8bb7ff24a3b334b6133ab953b55fa5eeaf6bfb55bcea24171639693ac11c9"
+ }
+}
