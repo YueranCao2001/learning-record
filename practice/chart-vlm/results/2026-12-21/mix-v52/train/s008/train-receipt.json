@@ -1,0 +1,209 @@
+{
+ "arm": "s008",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "7204be5dbe2cb7a1e01c84a90812fc00ce31d27bf918bddb2f33bd7128970ff4",
+ "plan": "6c165192da855e72673b1c15271270ff5e7964757dce5668f43a9b300ef1dc90",
+ "manifest_sha256": "7e1b8c13bf2a49189e243b8f8216485182b46bc0e0a2d733f7ca6da1a64c94ad",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "ac9e5826a330de7dd1a2026cda5a9b861e21b80501c20319a53b33574218117e"
+ },
+ "seed": 608,
+ "training_cases": 24,
+ "steps": 8,
+ "supervised_tokens": 425,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 8e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 3,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "d3d6b68efffbd572ae76ae26033077490ac11d5fec514c25827e598656a84d00",
+ "parameter_sha256_after": "2d36089f41a3993397f761acd8a2c07b44cd4f1e44a53d0e64169837bf55c3c7",
+ "cuda_peak_allocated_bytes": 5250352128,
+ "load_and_train_seconds": 17.752,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "0f7eef8403659d4a98f9f13c98f345cb0f4e981c2ffaa205ee99ad5c34acc810"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "ids": [
+    "pairs-v49-44-shifted-b-low",
+    "pairs-v49-12-original-b-diff",
+    "balanced-bar-00-0"
+   ],
+   "tokens": [
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.004395655356347561,
+    8.185550541384146e-06,
+    0.003375123953446746
+   ],
+   "loss": 0.0026049080735901955,
+   "gradient_norm_before_clip": 0.2574915885925293
+  },
+  {
+   "step": 2,
+   "ids": [
+    "pairs-v49-31-original-a-low",
+    "pairs-v49-26-original-a-diff",
+    "balanced-bar-06-0"
+   ],
+   "tokens": [
+    19,
+    18,
+    17
+   ],
+   "ce": [
+    7.54133998270845e-06,
+    0.361223042011261,
+    0.022886961698532104
+   ],
+   "loss": 0.13215282166456743,
+   "gradient_norm_before_clip": 1.9624152183532715
+  },
+  {
+   "step": 3,
+   "ids": [
+    "pairs-v49-49-original-a-high",
+    "pairs-v49-35-original-b-diff-other",
+    "balanced-line-11-0-replay"
+   ],
+   "tokens": [
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    1.4085723705647979e-05,
+    0.08860944956541061,
+    0.008031590841710567
+   ],
+   "loss": 0.033026839347803615,
+   "gradient_norm_before_clip": 2.0885190963745117
+  },
+  {
+   "step": 4,
+   "ids": [
+    "pairs-v49-20-original-a-high",
+    "pairs-v49-06-shifted-b-diff-other",
+    "balanced-line-05-0-replay"
+   ],
+   "tokens": [
+    19,
+    18,
+    17
+   ],
+   "ce": [
+    0.0011568503687158227,
+    0.0018497428391128778,
+    0.17369665205478668
+   ],
+   "loss": 0.04453431315487251,
+   "gradient_norm_before_clip": 0.6288125514984131
+  },
+  {
+   "step": 5,
+   "ids": [
+    "pairs-v49-39-shifted-a-low",
+    "pairs-v49-60-shifted-b-diff-other",
+    "balanced-bar-11-0-replay"
+   ],
+   "tokens": [
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    6.965058128116652e-05,
+    0.003884481266140938,
+    0.0005391181330196559
+   ],
+   "loss": 0.0015222082089167087,
+   "gradient_norm_before_clip": 0.11709629744291306
+  },
+  {
+   "step": 6,
+   "ids": [
+    "pairs-v49-22-shifted-a-low",
+    "pairs-v49-09-original-a-diff-other",
+    "balanced-bar-13-0"
+   ],
+   "tokens": [
+    19,
+    18,
+    17
+   ],
+   "ce": [
+    2.016369762714021e-05,
+    1.576797330926638e-05,
+    0.018627529963850975
+   ],
+   "loss": 0.004670466760671843,
+   "gradient_norm_before_clip": 0.26378828287124634
+  },
+  {
+   "step": 7,
+   "ids": [
+    "pairs-v49-47-shifted-b-high",
+    "pairs-v49-33-shifted-b-diff-other",
+    "balanced-line-03-0"
+   ],
+   "tokens": [
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.11826760321855545,
+    3.2432802981929854e-05,
+    0.016642972826957703
+   ],
+   "loss": 0.05147913597520529,
+   "gradient_norm_before_clip": 2.3106560707092285
+  },
+  {
+   "step": 8,
+   "ids": [
+    "pairs-v49-05-original-b-low",
+    "pairs-v49-07-shifted-a-diff",
+    "balanced-line-13-0-replay"
+   ],
+   "tokens": [
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.0005302822100929916,
+    0.21609123051166534,
+    0.1064695343375206
+   ],
+   "loss": 0.1024614271475002,
+   "gradient_norm_before_clip": 2.09857439994812
+  }
+ ]
+}
