@@ -67,5 +67,72 @@ class Mixture(unittest.TestCase):
             self.assertEqual(list(s.STOPS[name].values()),sorted(s.STOPS[name].values(),reverse=True))
 
 
+class MatchedViews(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root=s.DAY/"scale-v53"
+        cls.plan,cls.rows,cls.initial=s.inputs(cls.root)
+        cls.steps=s.groups(cls.rows,cls.root.name)
+
+    def test_order_and_alignment(self):
+        self.assertEqual(len(self.steps),64)
+        for a,b in zip(self.steps[::2],self.steps[1::2],strict=True):
+            self.assertEqual({a[0]["view"],b[0]["view"]},{"coarse","dense"})
+            self.assertEqual(len({row["scene"] for row in a+b}),1)
+            for left,right in zip(a,b,strict=True):
+                for key in ("task","values","indices","labels","expected","question","top_tick"):
+                    self.assertEqual(left[key],right[key])
+                self.assertNotEqual(left["image_sha256"],right["image_sha256"])
+
+    def test_missing_pair_is_rejected(self):
+        corrupt=copy.deepcopy(self.rows)
+        corrupt[3]["scene"]+=1
+        with self.assertRaisesRegex(ValueError,"unpaired scale"):
+            s.groups(corrupt,self.root.name)
+
+    def test_text_is_not_a_training_input(self):
+        probes=s.read(self.root/"data/text.jsonl")
+        self.assertEqual(len(probes),32)
+        self.assertTrue({q["case_id"] for q in probes}.isdisjoint(q["case_id"] for q in self.rows))
+        for i,q in enumerate(probes):
+            high,low,diff=self.rows[6*i:6*i+3]
+            self.assertEqual(q["operands"],[high["expected"],low["expected"]])
+            self.assertEqual(q["expected"],high["expected"]-low["expected"])
+            self.assertEqual(q["expected"],diff["expected"])
+
+    def test_prefixes_start_from_the_same_parent(self):
+        for arm in s.STOPS[self.root.name]:
+            run=s.receipt(self.root,arm,self.plan,self.rows,self.initial,True)
+            self.assertEqual(run["training_cases"],3*run["steps"])
+            self.assertEqual(run["step_logs"][-1]["ids"],
+                             [r["case_id"] for r in self.steps[run["steps"]-1]])
+
+
+class JointUpdates(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root=s.DAY/"final-v54"
+        cls.plan,cls.rows,cls.initial=s.inputs(cls.root)
+        cls.steps=s.groups(cls.rows,cls.root.name)
+
+    def test_fourth_read_is_dense(self):
+        self.assertEqual(len(self.steps),32)
+        seen=set()
+        for a,b,c,d in self.steps:
+            self.assertEqual((d["view"],d["task"],d["value_labels"]),("dense","read",False))
+            self.assertEqual(len({(r["chart_type"],r["tick_step"]) for r in (a,b,c,d)}),1)
+            self.assertNotIn(d["image_sha256"],seen)
+            seen.add(d["image_sha256"])
+
+    def test_early_and_late_are_balanced(self):
+        for arm,n in s.STOPS[self.root.name].items():
+            run=s.receipt(self.root,arm,self.plan,self.rows,self.initial,True)
+            self.assertEqual(run["training_cases"],4*n)
+            self.assertEqual(run["parent"],self.initial["artifact_sha256"])
+            for stream in zip(*self.steps[:n],strict=True):
+                counts=Counter((q["chart_type"],q["tick_step"]) for q in stream)
+                self.assertEqual(sorted(counts.values()),[n//4]*4)
+
+
 if __name__=="__main__":
     unittest.main()
