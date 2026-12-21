@@ -1,0 +1,813 @@
+{
+ "arm": "s064",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "74c157d3f16847cca79f101713b9470957622f1a00be929b0c0001ad67f70f4f",
+ "plan": "53df5efe4a611fb2d4d5114a3a1e1312496585fb1c7e5209688f6fc95bfb91f0",
+ "manifest_sha256": "73f53079b35e2a6bce0ab786b0953a64d7e6cfa2ad237fc1d10a2ddda1df72e1",
+ "parent": null,
+ "seed": 608,
+ "training_cases": 128,
+ "steps": 64,
+ "supervised_tokens": 2302,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 3.5e-05,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "1112a93fe713e08e9f66df7fdb8bee9e34a959c79da216ef81f6da5eeab763a2",
+ "parameter_sha256_after": "8d33979840451efa0fe18a1a8c9d486a722c4365480667d52abc62d2446fec93",
+ "cuda_peak_allocated_bytes": 4624138752,
+ "load_and_train_seconds": 30.997,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "1dd0bb0e8b33f1bde1017e1ca267a9ae87852f80866852a4bfd4e74e15e5e5a3"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "ids": [
+    "pairs-v49-39-original-a-high",
+    "pairs-v49-39-original-b-high"
+   ],
+   "tokens": 18,
+   "ce": 0.5816898345947266,
+   "js": 4.873873695032671e-05,
+   "loss": 0.5816956758499146,
+   "gradient_norm_before_clip": 9.054107666015625
+  },
+  {
+   "step": 2,
+   "ids": [
+    "pairs-v49-46-shifted-a-diff",
+    "pairs-v49-46-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.33607107400894165,
+   "js": 7.848666427889839e-05,
+   "loss": 0.33608049154281616,
+   "gradient_norm_before_clip": 6.340609550476074
+  },
+  {
+   "step": 3,
+   "ids": [
+    "pairs-v49-15-shifted-a-high",
+    "pairs-v49-15-shifted-b-high"
+   ],
+   "tokens": 18,
+   "ce": 0.26296326518058777,
+   "js": 0.0002936634700745344,
+   "loss": 0.26299849152565,
+   "gradient_norm_before_clip": 7.758927345275879
+  },
+  {
+   "step": 4,
+   "ids": [
+    "pairs-v49-20-original-a-diff",
+    "pairs-v49-20-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.9922078251838684,
+   "js": 9.932498505804688e-05,
+   "loss": 0.9922197461128235,
+   "gradient_norm_before_clip": 7.543209075927734
+  },
+  {
+   "step": 5,
+   "ids": [
+    "pairs-v49-08-original-a-diff",
+    "pairs-v49-08-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.33429133892059326,
+   "js": 0.01848464272916317,
+   "loss": 0.33650949597358704,
+   "gradient_norm_before_clip": 8.348207473754883
+  },
+  {
+   "step": 6,
+   "ids": [
+    "pairs-v49-28-shifted-a-low",
+    "pairs-v49-28-shifted-b-low"
+   ],
+   "tokens": 19,
+   "ce": 0.1493089348077774,
+   "js": 0.00040286671719513834,
+   "loss": 0.14935727417469025,
+   "gradient_norm_before_clip": 5.318166732788086
+  },
+  {
+   "step": 7,
+   "ids": [
+    "pairs-v49-61-shifted-a-high",
+    "pairs-v49-61-shifted-b-high"
+   ],
+   "tokens": 19,
+   "ce": 0.10520252585411072,
+   "js": 0.0002538654371164739,
+   "loss": 0.10523299127817154,
+   "gradient_norm_before_clip": 5.0722575187683105
+  },
+  {
+   "step": 8,
+   "ids": [
+    "pairs-v49-43-original-a-diff",
+    "pairs-v49-43-original-b-diff"
+   ],
+   "tokens": 17,
+   "ce": 1.3223381042480469,
+   "js": 6.85297391100903e-06,
+   "loss": 1.3223389387130737,
+   "gradient_norm_before_clip": 8.196074485778809
+  },
+  {
+   "step": 9,
+   "ids": [
+    "pairs-v49-10-original-a-highest",
+    "pairs-v49-10-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.00439769122749567,
+   "js": 2.3208804122987203e-05,
+   "loss": 0.004400476347655058,
+   "gradient_norm_before_clip": 0.23457853496074677
+  },
+  {
+   "step": 10,
+   "ids": [
+    "pairs-v49-56-shifted-a-low",
+    "pairs-v49-56-shifted-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.013435748405754566,
+   "js": 1.1589791938604321e-05,
+   "loss": 0.013437138870358467,
+   "gradient_norm_before_clip": 0.7636563181877136
+  },
+  {
+   "step": 11,
+   "ids": [
+    "pairs-v49-60-shifted-a-low",
+    "pairs-v49-60-shifted-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.01617366075515747,
+   "js": 1.1962219105043914e-05,
+   "loss": 0.016175096854567528,
+   "gradient_norm_before_clip": 0.8646253943443298
+  },
+  {
+   "step": 12,
+   "ids": [
+    "pairs-v49-27-original-a-diff",
+    "pairs-v49-27-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.2985653281211853,
+   "js": 8.527610771125183e-05,
+   "loss": 0.2985755503177643,
+   "gradient_norm_before_clip": 8.299443244934082
+  },
+  {
+   "step": 13,
+   "ids": [
+    "pairs-v49-52-shifted-a-diff",
+    "pairs-v49-52-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.12963515520095825,
+   "js": 0.0006207607802934945,
+   "loss": 0.1297096461057663,
+   "gradient_norm_before_clip": 4.162344455718994
+  },
+  {
+   "step": 14,
+   "ids": [
+    "pairs-v49-62-original-a-diff",
+    "pairs-v49-62-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.019766679033637047,
+   "js": 0.0003388212062418461,
+   "loss": 0.01980733685195446,
+   "gradient_norm_before_clip": 5.717798709869385
+  },
+  {
+   "step": 15,
+   "ids": [
+    "pairs-v49-62-shifted-a-diff",
+    "pairs-v49-62-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.019551116973161697,
+   "js": 0.005140411201864481,
+   "loss": 0.020167965441942215,
+   "gradient_norm_before_clip": 4.153561115264893
+  },
+  {
+   "step": 16,
+   "ids": [
+    "pairs-v49-03-original-a-diff",
+    "pairs-v49-03-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.0014188340865075588,
+   "js": 1.7877859136206098e-05,
+   "loss": 0.0014209793880581856,
+   "gradient_norm_before_clip": 0.05143589898943901
+  },
+  {
+   "step": 17,
+   "ids": [
+    "pairs-v49-55-shifted-a-highest",
+    "pairs-v49-55-shifted-b-highest"
+   ],
+   "tokens": 17,
+   "ce": 0.3096134662628174,
+   "js": 4.19847935972939e-07,
+   "loss": 0.30961352586746216,
+   "gradient_norm_before_clip": 13.658720970153809
+  },
+  {
+   "step": 18,
+   "ids": [
+    "pairs-v49-60-original-a-low",
+    "pairs-v49-60-original-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.0011498233070597053,
+   "js": 2.4245799068012275e-05,
+   "loss": 0.001152732758782804,
+   "gradient_norm_before_clip": 0.0770159512758255
+  },
+  {
+   "step": 19,
+   "ids": [
+    "pairs-v49-52-original-a-low",
+    "pairs-v49-52-original-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.0006810837658122182,
+   "js": 4.450418600754347e-06,
+   "loss": 0.0006816178211010993,
+   "gradient_norm_before_clip": 0.03428542986512184
+  },
+  {
+   "step": 20,
+   "ids": [
+    "pairs-v49-52-shifted-a-highest",
+    "pairs-v49-52-shifted-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.015379336662590504,
+   "js": 0.0011770646087825298,
+   "loss": 0.015520584769546986,
+   "gradient_norm_before_clip": 2.8507819175720215
+  },
+  {
+   "step": 21,
+   "ids": [
+    "pairs-v49-62-original-a-highest",
+    "pairs-v49-62-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.0001383511844323948,
+   "js": 9.21377477425267e-07,
+   "loss": 0.00013846174988429993,
+   "gradient_norm_before_clip": 0.0087581193074584
+  },
+  {
+   "step": 22,
+   "ids": [
+    "pairs-v49-33-original-a-low",
+    "pairs-v49-33-original-b-low"
+   ],
+   "tokens": 17,
+   "ce": 0.07278680801391602,
+   "js": 9.879087883746251e-05,
+   "loss": 0.07279866188764572,
+   "gradient_norm_before_clip": 6.21939754486084
+  },
+  {
+   "step": 23,
+   "ids": [
+    "pairs-v49-19-shifted-a-diff",
+    "pairs-v49-19-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.21518610417842865,
+   "js": 0.00026058178627863526,
+   "loss": 0.21521736681461334,
+   "gradient_norm_before_clip": 1.609744906425476
+  },
+  {
+   "step": 24,
+   "ids": [
+    "pairs-v49-54-shifted-a-highest",
+    "pairs-v49-54-shifted-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.05256785824894905,
+   "js": 0.0025012632831931114,
+   "loss": 0.052868008613586426,
+   "gradient_norm_before_clip": 8.31047248840332
+  },
+  {
+   "step": 25,
+   "ids": [
+    "pairs-v49-42-original-a-highest",
+    "pairs-v49-42-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.00015719719522166997,
+   "js": 7.939196393635939e-07,
+   "loss": 0.0001572924666106701,
+   "gradient_norm_before_clip": 0.017221862450242043
+  },
+  {
+   "step": 26,
+   "ids": [
+    "pairs-v49-39-shifted-a-high",
+    "pairs-v49-39-shifted-b-high"
+   ],
+   "tokens": 18,
+   "ce": 0.299211710691452,
+   "js": 5.2287989092292264e-05,
+   "loss": 0.29921799898147583,
+   "gradient_norm_before_clip": 6.652112007141113
+  },
+  {
+   "step": 27,
+   "ids": [
+    "pairs-v49-49-original-a-highest",
+    "pairs-v49-49-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.008773391135036945,
+   "js": 0.0015962898032739758,
+   "loss": 0.008964945562183857,
+   "gradient_norm_before_clip": 2.086172342300415
+  },
+  {
+   "step": 28,
+   "ids": [
+    "pairs-v49-24-shifted-a-high",
+    "pairs-v49-24-shifted-b-high"
+   ],
+   "tokens": 18,
+   "ce": 0.0014368114061653614,
+   "js": 1.0634612408466637e-05,
+   "loss": 0.0014380875509232283,
+   "gradient_norm_before_clip": 0.173955500125885
+  },
+  {
+   "step": 29,
+   "ids": [
+    "pairs-v49-01-shifted-a-high",
+    "pairs-v49-01-shifted-b-high"
+   ],
+   "tokens": 19,
+   "ce": 0.2257048487663269,
+   "js": 3.967672455473803e-05,
+   "loss": 0.22570961713790894,
+   "gradient_norm_before_clip": 4.297918319702148
+  },
+  {
+   "step": 30,
+   "ids": [
+    "pairs-v49-23-original-a-highest",
+    "pairs-v49-23-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 8.129183697747067e-05,
+   "js": 7.410408784380706e-07,
+   "loss": 8.138076373143122e-05,
+   "gradient_norm_before_clip": 0.004393815528601408
+  },
+  {
+   "step": 31,
+   "ids": [
+    "pairs-v49-55-original-a-diff",
+    "pairs-v49-55-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.5345872044563293,
+   "js": 3.594939335016534e-05,
+   "loss": 0.5345914959907532,
+   "gradient_norm_before_clip": 12.3336181640625
+  },
+  {
+   "step": 32,
+   "ids": [
+    "pairs-v49-31-original-a-diff",
+    "pairs-v49-31-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.2063480168581009,
+   "js": 0.0002171995147364214,
+   "loss": 0.20637407898902893,
+   "gradient_norm_before_clip": 4.509764671325684
+  },
+  {
+   "step": 33,
+   "ids": [
+    "pairs-v49-23-original-a-diff",
+    "pairs-v49-23-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.02966422215104103,
+   "js": 0.000639626057818532,
+   "loss": 0.02974097803235054,
+   "gradient_norm_before_clip": 1.9816162586212158
+  },
+  {
+   "step": 34,
+   "ids": [
+    "pairs-v49-52-shifted-a-high",
+    "pairs-v49-52-shifted-b-high"
+   ],
+   "tokens": 18,
+   "ce": 0.02405882626771927,
+   "js": 0.0005017461953684688,
+   "loss": 0.02411903627216816,
+   "gradient_norm_before_clip": 2.8043508529663086
+  },
+  {
+   "step": 35,
+   "ids": [
+    "pairs-v49-09-shifted-a-highest",
+    "pairs-v49-09-shifted-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 6.920255691511557e-05,
+   "js": 4.2596437310749025e-07,
+   "loss": 6.92536705173552e-05,
+   "gradient_norm_before_clip": 0.0032301852479577065
+  },
+  {
+   "step": 36,
+   "ids": [
+    "pairs-v49-13-original-a-highest",
+    "pairs-v49-13-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.00010552024468779564,
+   "js": 2.955374895918794e-07,
+   "loss": 0.00010555570770520717,
+   "gradient_norm_before_clip": 0.006440746132284403
+  },
+  {
+   "step": 37,
+   "ids": [
+    "pairs-v49-33-original-a-highest",
+    "pairs-v49-33-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.0029548730235546827,
+   "js": 0.0004374325799290091,
+   "loss": 0.0030073649249970913,
+   "gradient_norm_before_clip": 0.3790743350982666
+  },
+  {
+   "step": 38,
+   "ids": [
+    "pairs-v49-31-shifted-a-diff",
+    "pairs-v49-31-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.09037333726882935,
+   "js": 0.0003464742621872574,
+   "loss": 0.09041491150856018,
+   "gradient_norm_before_clip": 1.5338488817214966
+  },
+  {
+   "step": 39,
+   "ids": [
+    "pairs-v49-25-shifted-a-low",
+    "pairs-v49-25-shifted-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.0394112654030323,
+   "js": 0.0015869252383708954,
+   "loss": 0.03960169479250908,
+   "gradient_norm_before_clip": 2.859126567840576
+  },
+  {
+   "step": 40,
+   "ids": [
+    "pairs-v49-03-original-a-low",
+    "pairs-v49-03-original-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.13812439143657684,
+   "js": 9.063225297722965e-05,
+   "loss": 0.13813526928424835,
+   "gradient_norm_before_clip": 3.0959596633911133
+  },
+  {
+   "step": 41,
+   "ids": [
+    "pairs-v49-39-original-a-low",
+    "pairs-v49-39-original-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.00014497216034214944,
+   "js": 1.5593908528899192e-06,
+   "loss": 0.000145159283420071,
+   "gradient_norm_before_clip": 0.006769001949578524
+  },
+  {
+   "step": 42,
+   "ids": [
+    "pairs-v49-05-original-a-diff",
+    "pairs-v49-05-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.12120313197374344,
+   "js": 3.211650255252607e-05,
+   "loss": 0.12120698392391205,
+   "gradient_norm_before_clip": 1.0234500169754028
+  },
+  {
+   "step": 43,
+   "ids": [
+    "pairs-v49-22-shifted-a-highest",
+    "pairs-v49-22-shifted-b-highest"
+   ],
+   "tokens": 17,
+   "ce": 0.00032378282048739493,
+   "js": 2.6499251362110954e-06,
+   "loss": 0.0003241008089389652,
+   "gradient_norm_before_clip": 0.033534977585077286
+  },
+  {
+   "step": 44,
+   "ids": [
+    "pairs-v49-58-shifted-a-low",
+    "pairs-v49-58-shifted-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.001570246764458716,
+   "js": 1.1913420166820288e-05,
+   "loss": 0.0015716763446107507,
+   "gradient_norm_before_clip": 0.1284312605857849
+  },
+  {
+   "step": 45,
+   "ids": [
+    "pairs-v49-60-shifted-a-diff",
+    "pairs-v49-60-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 6.354159995680675e-05,
+   "js": 1.1471558991615893e-06,
+   "loss": 6.36792610748671e-05,
+   "gradient_norm_before_clip": 0.002808414399623871
+  },
+  {
+   "step": 46,
+   "ids": [
+    "pairs-v49-46-shifted-a-low",
+    "pairs-v49-46-shifted-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.08973267674446106,
+   "js": 7.953226304380223e-05,
+   "loss": 0.08974222093820572,
+   "gradient_norm_before_clip": 3.781268358230591
+  },
+  {
+   "step": 47,
+   "ids": [
+    "pairs-v49-08-shifted-a-high",
+    "pairs-v49-08-shifted-b-high"
+   ],
+   "tokens": 18,
+   "ce": 0.00016780183068476617,
+   "js": 5.826211690873606e-06,
+   "loss": 0.00016850097745191306,
+   "gradient_norm_before_clip": 0.013021019287407398
+  },
+  {
+   "step": 48,
+   "ids": [
+    "pairs-v49-64-original-a-diff",
+    "pairs-v49-64-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.12922072410583496,
+   "js": 0.0006246440461836755,
+   "loss": 0.12929567694664001,
+   "gradient_norm_before_clip": 1.607740044593811
+  },
+  {
+   "step": 49,
+   "ids": [
+    "pairs-v49-36-shifted-a-high",
+    "pairs-v49-36-shifted-b-high"
+   ],
+   "tokens": 18,
+   "ce": 0.0025624926201999187,
+   "js": 0.00012472757953219116,
+   "loss": 0.002577459905296564,
+   "gradient_norm_before_clip": 0.3686392903327942
+  },
+  {
+   "step": 50,
+   "ids": [
+    "pairs-v49-50-shifted-a-diff",
+    "pairs-v49-50-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.03508599102497101,
+   "js": 0.00020960690744686872,
+   "loss": 0.03511114418506622,
+   "gradient_norm_before_clip": 3.4178168773651123
+  },
+  {
+   "step": 51,
+   "ids": [
+    "pairs-v49-17-original-a-highest",
+    "pairs-v49-17-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.15670037269592285,
+   "js": 0.00038998242234811187,
+   "loss": 0.15674717724323273,
+   "gradient_norm_before_clip": 12.084267616271973
+  },
+  {
+   "step": 52,
+   "ids": [
+    "pairs-v49-64-original-a-highest",
+    "pairs-v49-64-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.0031706858426332474,
+   "js": 6.685397238470614e-05,
+   "loss": 0.003178708255290985,
+   "gradient_norm_before_clip": 0.26294320821762085
+  },
+  {
+   "step": 53,
+   "ids": [
+    "pairs-v49-07-shifted-a-diff",
+    "pairs-v49-07-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.03677934408187866,
+   "js": 0.002526052761822939,
+   "loss": 0.03708247095346451,
+   "gradient_norm_before_clip": 2.711825370788574
+  },
+  {
+   "step": 54,
+   "ids": [
+    "pairs-v49-05-shifted-a-highest",
+    "pairs-v49-05-shifted-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.00027794655761681497,
+   "js": 2.1677078620996326e-06,
+   "loss": 0.00027820668765343726,
+   "gradient_norm_before_clip": 0.032742127776145935
+  },
+  {
+   "step": 55,
+   "ids": [
+    "pairs-v49-62-shifted-a-low",
+    "pairs-v49-62-shifted-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.42342254519462585,
+   "js": 0.0008036222425289452,
+   "loss": 0.42351898550987244,
+   "gradient_norm_before_clip": 6.335748672485352
+  },
+  {
+   "step": 56,
+   "ids": [
+    "pairs-v49-50-shifted-a-highest",
+    "pairs-v49-50-shifted-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.03898768872022629,
+   "js": 0.0004307391063775867,
+   "loss": 0.03903937712311745,
+   "gradient_norm_before_clip": 5.7147932052612305
+  },
+  {
+   "step": 57,
+   "ids": [
+    "pairs-v49-11-original-a-highest",
+    "pairs-v49-11-original-b-highest"
+   ],
+   "tokens": 18,
+   "ce": 0.0004031846474390477,
+   "js": 6.403944553312613e-06,
+   "loss": 0.00040395313408225775,
+   "gradient_norm_before_clip": 0.054193589836359024
+  },
+  {
+   "step": 58,
+   "ids": [
+    "pairs-v49-02-shifted-a-high",
+    "pairs-v49-02-shifted-b-high"
+   ],
+   "tokens": 19,
+   "ce": 0.005242308601737022,
+   "js": 2.949418922071345e-05,
+   "loss": 0.0052458480931818485,
+   "gradient_norm_before_clip": 0.3549969792366028
+  },
+  {
+   "step": 59,
+   "ids": [
+    "pairs-v49-02-shifted-a-diff",
+    "pairs-v49-02-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.0438610315322876,
+   "js": 0.0027584729250520468,
+   "loss": 0.04419204965233803,
+   "gradient_norm_before_clip": 1.2776495218276978
+  },
+  {
+   "step": 60,
+   "ids": [
+    "pairs-v49-25-original-a-high",
+    "pairs-v49-25-original-b-high"
+   ],
+   "tokens": 18,
+   "ce": 0.003970451653003693,
+   "js": 0.00039054558146744967,
+   "loss": 0.004017317201942205,
+   "gradient_norm_before_clip": 0.4743179976940155
+  },
+  {
+   "step": 61,
+   "ids": [
+    "pairs-v49-47-shifted-a-diff",
+    "pairs-v49-47-shifted-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.16489164531230927,
+   "js": 0.0005480850813910365,
+   "loss": 0.1649574190378189,
+   "gradient_norm_before_clip": 2.783292293548584
+  },
+  {
+   "step": 62,
+   "ids": [
+    "pairs-v49-12-shifted-a-low",
+    "pairs-v49-12-shifted-b-low"
+   ],
+   "tokens": 18,
+   "ce": 0.0002011901087826118,
+   "js": 4.305794846004574e-06,
+   "loss": 0.0002017068036366254,
+   "gradient_norm_before_clip": 0.015147838741540909
+  },
+  {
+   "step": 63,
+   "ids": [
+    "pairs-v49-38-original-a-diff",
+    "pairs-v49-38-original-b-diff"
+   ],
+   "tokens": 18,
+   "ce": 0.0007410179823637009,
+   "js": 7.544406980741769e-05,
+   "loss": 0.0007500712526962161,
+   "gradient_norm_before_clip": 0.07938084006309509
+  },
+  {
+   "step": 64,
+   "ids": [
+    "pairs-v49-36-original-a-highest",
+    "pairs-v49-36-original-b-highest"
+   ],
+   "tokens": 17,
+   "ce": 0.00012232549488544464,
+   "js": 5.193916763346351e-07,
+   "loss": 0.00012238782073836774,
+   "gradient_norm_before_clip": 0.007656252942979336
+  }
+ ]
+}
