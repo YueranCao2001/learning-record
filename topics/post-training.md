@@ -108,7 +108,7 @@ v38 两组开发均通过 7/7。刻度组新图格内读数 0/16，未进入迁�
 
 v40 开发 7/7，新图诊断通过，迁移 2/3。无标注求差 1/48，低于底模的 2/48。项目继续，权重未发布。同一批迁移图上，底模、v35 和 v40 均没有同时读准过一对无标注求差所需的数。唯一新增读对的单点“花港 198”在本轮训练中出现过。以后既要查求差数对，也要查单点标签和真值的重合，分开报告无标注与有标注结果。
 
-12 月 21 日图表 LoRA 更新至 v65。v63 通过 v3 和 v4，止于 v5。v65 在今天的试验中首次同时达到开发 7/7、无标注求差 6/6 和读数 7/8，新图迁移仅通过 1/3。项目未结项，权重未发布。[当日笔记](../daily/2026/12/2026-12-21-chart-vlm-adjacent.md) · [v41 相邻点实验](../practice/chart-vlm/adjacent-v41.md) · [逐组对照图](../practice/chart-vlm/results/2026-12-21/adjacent-v41/scores/responses.svg) · [v42 至 v45 训练与验收](../practice/chart-vlm/gap-v43.md) · [v48 验收](../practice/chart-vlm/contrast-v48.md) · [v49 至 v51 训练与验收](../practice/chart-vlm/mid-v50.md) · [v52 至 v54 联合训练与回归](../practice/chart-vlm/sprint-v52.md) · [v55 至 v60 类别与数量验收](../practice/chart-vlm/binding-v55.md) · [v61 至 v65 读数与差值对照](../practice/chart-vlm/endpoints-v61.md)
+12 月 21 日图表 LoRA 更新至 v67。v66 和 v67 均通过开发 7/7，新图迁移均为 2/3。两版无标注求差都低于同图底模，未进入重载和独立验收。项目未结项，权重未发布。[当日笔记](../daily/2026/12/2026-12-21-chart-vlm-adjacent.md) · [v41 相邻点实验](../practice/chart-vlm/adjacent-v41.md) · [逐组对照图](../practice/chart-vlm/results/2026-12-21/adjacent-v41/scores/responses.svg) · [v42 至 v45 训练与验收](../practice/chart-vlm/gap-v43.md) · [v48 验收](../practice/chart-vlm/contrast-v48.md) · [v49 至 v51 训练与验收](../practice/chart-vlm/mid-v50.md) · [v52 至 v54 联合训练与回归](../practice/chart-vlm/sprint-v52.md) · [v55 至 v60 类别与数量验收](../practice/chart-vlm/binding-v55.md) · [v61 至 v65 读数与差值对照](../practice/chart-vlm/endpoints-v61.md) · [刻度与换点实验](../practice/chart-vlm/shift-summary-v66.md)
 
 同一张图上，需要分开检查两个点是否分别读对、差值是否正确、求差结果是否跟随点位变化。v35 与 v40 都有 13/48 张图分别读对两个点，直接求差从 5/48 降到 4/48。读数相减命中由 17/48 增至 24/48，其中误差抵消由 4 次增至 11 次。
 
