@@ -1,0 +1,785 @@
+{
+ "arm": "s032",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "482acf066448eaf81e662736d5cc712f56b8b106c7b75139d698034f41aa1968",
+ "plan": "227ae61b12c0c39bb28635fe9e0fc437eb64dcf041ce445676b9bca77bf568f8",
+ "manifest_sha256": "7b729dd7751822015558e321767cb283dda77471a5e588f63405805609170ed2",
+ "parent": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "f70f344d157f1bbf3dd64b58ef7aa13ff428c3f1f120b627c1aca5e45d2d2dfc"
+ },
+ "seed": 608,
+ "training_cases": 128,
+ "steps": 32,
+ "supervised_tokens": 2269,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 4e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3407872,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "(?:model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)|model\\.visual\\.(?:merger|deepstack_merger_list\\.[0-2])\\.linear_fc2)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 4,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "6308744df4d4c6c565683a7edbd9965fbca7703787eb1d6442b08c54b8d11b5a",
+ "parameter_sha256_after": "2f85aab4075e4e2f3176bb6a7b4b3ba4eb24ebf546d3bec13687fe6e6b9dffdc",
+ "cuda_peak_allocated_bytes": 5266826240,
+ "load_and_train_seconds": 46.676,
+ "artifact_sha256": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "22a86cf02f7b316f135442ccf759c2f415e665fa73cc8489538a60aa90454f76"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "ids": [
+    "pairs-v49-62-original-a-highest",
+    "pairs-v49-62-original-a-high",
+    "balanced-bar-14-0",
+    "pairs-v49-18-shifted-b-diff"
+   ],
+   "tokens": [
+    18,
+    19,
+    17,
+    18
+   ],
+   "ce": [
+    2.503208816051483e-05,
+    0.057821109890937805,
+    0.032433923333883286,
+    0.0004298347048461437
+   ],
+   "loss": 0.022677475004456937,
+   "gradient_norm_before_clip": 0.8797801733016968
+  },
+  {
+   "step": 2,
+   "ids": [
+    "pairs-v49-30-original-a-highest",
+    "pairs-v49-30-original-a-high",
+    "balanced-line-11-0",
+    "pairs-v49-35-shifted-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    0.0028546738903969526,
+    3.97315998270642e-05,
+    0.02373547852039337,
+    0.00015772217011544853
+   ],
+   "loss": 0.006696901545183209,
+   "gradient_norm_before_clip": 0.6386551260948181
+  },
+  {
+   "step": 3,
+   "ids": [
+    "pairs-v49-24-original-a-highest",
+    "pairs-v49-24-original-a-high",
+    "balanced-bar-00-0",
+    "pairs-v49-60-original-b-diff-other"
+   ],
+   "tokens": [
+    17,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    0.00032657620613463223,
+    0.0177338644862175,
+    0.015745114535093307,
+    0.27739807963371277
+   ],
+   "loss": 0.07780090871528955,
+   "gradient_norm_before_clip": 1.6566578149795532
+  },
+  {
+   "step": 4,
+   "ids": [
+    "pairs-v49-06-original-a-highest",
+    "pairs-v49-06-original-a-high",
+    "balanced-line-15-0",
+    "pairs-v49-06-original-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    19,
+    17,
+    18
+   ],
+   "ce": [
+    0.07826312631368637,
+    4.0626200643600896e-05,
+    0.0473615825176239,
+    0.00014245783677324653
+   ],
+   "loss": 0.03145194821718178,
+   "gradient_norm_before_clip": 2.187560558319092
+  },
+  {
+   "step": 5,
+   "ids": [
+    "pairs-v49-04-original-a-highest",
+    "pairs-v49-04-original-a-low",
+    "balanced-bar-07-3",
+    "pairs-v49-18-shifted-a-diff"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.007095216773450375,
+    0.21620014309883118,
+    0.004778050817549229,
+    0.0010794653790071607
+   ],
+   "loss": 0.057288219017209485,
+   "gradient_norm_before_clip": 1.959800124168396
+  },
+  {
+   "step": 6,
+   "ids": [
+    "pairs-v49-28-original-a-highest",
+    "pairs-v49-28-original-a-low",
+    "balanced-line-06-3",
+    "pairs-v49-06-shifted-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    19,
+    18,
+    18
+   ],
+   "ce": [
+    6.338133243843913e-05,
+    0.002712684217840433,
+    0.0019993693567812443,
+    0.0009333793423138559
+   ],
+   "loss": 0.001427203562343493,
+   "gradient_norm_before_clip": 0.10846773535013199
+  },
+  {
+   "step": 7,
+   "ids": [
+    "pairs-v49-17-original-a-highest",
+    "pairs-v49-17-original-a-low",
+    "balanced-bar-10-3",
+    "pairs-v49-45-original-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.002723286859691143,
+    4.039339910377748e-05,
+    0.00161751639097929,
+    0.25374266505241394
+   ],
+   "loss": 0.06453096542554704,
+   "gradient_norm_before_clip": 1.0394201278686523
+  },
+  {
+   "step": 8,
+   "ids": [
+    "pairs-v49-13-original-a-highest",
+    "pairs-v49-13-original-a-low",
+    "balanced-line-08-3",
+    "pairs-v49-15-original-a-diff"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    7.077958434820175e-05,
+    0.0016061910428106785,
+    0.06014849618077278,
+    0.0059859873726964
+   ],
+   "loss": 0.016952863545157015,
+   "gradient_norm_before_clip": 0.7959566712379456
+  },
+  {
+   "step": 9,
+   "ids": [
+    "pairs-v49-46-original-a-highest",
+    "pairs-v49-46-original-a-high",
+    "balanced-line-02-0",
+    "pairs-v49-30-original-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    9.071146632777527e-05,
+    0.006778390612453222,
+    0.018922241404652596,
+    0.1540013700723648
+   ],
+   "loss": 0.0449481783889496,
+   "gradient_norm_before_clip": 0.5542773008346558
+  },
+  {
+   "step": 10,
+   "ids": [
+    "pairs-v49-26-original-a-highest",
+    "pairs-v49-26-original-a-high",
+    "balanced-bar-13-0",
+    "pairs-v49-56-original-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    19,
+    17,
+    18
+   ],
+   "ce": [
+    2.3111808332032524e-05,
+    2.885242247430142e-05,
+    0.030749281868338585,
+    6.699221557937562e-05
+   ],
+   "loss": 0.007717059578681074,
+   "gradient_norm_before_clip": 0.7322516441345215
+  },
+  {
+   "step": 11,
+   "ids": [
+    "pairs-v49-42-original-a-highest",
+    "pairs-v49-42-original-a-high",
+    "balanced-bar-11-0",
+    "pairs-v49-60-shifted-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    2.394604052824434e-05,
+    0.0013918937183916569,
+    0.005283068865537643,
+    0.003954018000513315
+   ],
+   "loss": 0.002663231656242715,
+   "gradient_norm_before_clip": 0.33633488416671753
+  },
+  {
+   "step": 12,
+   "ids": [
+    "pairs-v49-59-original-a-highest",
+    "pairs-v49-59-original-a-high",
+    "balanced-line-05-0",
+    "pairs-v49-07-original-a-diff"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    18
+   ],
+   "ce": [
+    7.877845200709999e-05,
+    0.07628509402275085,
+    0.1589285135269165,
+    0.08034226298332214
+   ],
+   "loss": 0.07890866224624915,
+   "gradient_norm_before_clip": 0.8044983744621277
+  },
+  {
+   "step": 13,
+   "ids": [
+    "pairs-v49-11-original-a-highest",
+    "pairs-v49-11-original-a-low",
+    "balanced-line-10-4",
+    "pairs-v49-30-shifted-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.0013550366275012493,
+    0.011291146278381348,
+    0.0014346414245665073,
+    0.10515027493238449
+   ],
+   "loss": 0.0298077748157084,
+   "gradient_norm_before_clip": 1.3313690423965454
+  },
+  {
+   "step": 14,
+   "ids": [
+    "pairs-v49-22-original-a-highest",
+    "pairs-v49-22-original-a-low",
+    "balanced-bar-04-4",
+    "pairs-v49-18-original-b-diff"
+   ],
+   "tokens": [
+    17,
+    19,
+    18,
+    18
+   ],
+   "ce": [
+    0.00010208317689830437,
+    0.0001316441921517253,
+    0.0006855697138234973,
+    7.766189810354263e-05
+   ],
+   "loss": 0.0002492397452442674,
+   "gradient_norm_before_clip": 0.020609594881534576
+  },
+  {
+   "step": 15,
+   "ids": [
+    "pairs-v49-55-original-a-highest",
+    "pairs-v49-55-original-a-low",
+    "balanced-bar-08-4",
+    "pairs-v49-60-original-a-diff-other"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.00041616198723204434,
+    8.525419980287552e-05,
+    0.004375651013106108,
+    0.22961880266666412
+   ],
+   "loss": 0.05862396746670129,
+   "gradient_norm_before_clip": 1.2391654253005981
+  },
+  {
+   "step": 16,
+   "ids": [
+    "pairs-v49-14-original-a-highest",
+    "pairs-v49-14-original-a-low",
+    "balanced-line-13-4",
+    "pairs-v49-08-original-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.0005848628934472799,
+    0.007016268093138933,
+    0.0012561052571982145,
+    0.01936906948685646
+   ],
+   "loss": 0.007056576432660222,
+   "gradient_norm_before_clip": 0.45454302430152893
+  },
+  {
+   "step": 17,
+   "ids": [
+    "pairs-v49-07-original-a-highest",
+    "pairs-v49-07-original-a-high",
+    "balanced-line-12-0",
+    "pairs-v49-08-original-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    19,
+    17,
+    17
+   ],
+   "ce": [
+    0.0013234000653028488,
+    4.196334703010507e-05,
+    0.07523681968450546,
+    0.024672389030456543
+   ],
+   "loss": 0.02531864303182374,
+   "gradient_norm_before_clip": 0.9381254315376282
+  },
+  {
+   "step": 18,
+   "ids": [
+    "pairs-v49-31-original-a-highest",
+    "pairs-v49-31-original-a-high",
+    "balanced-bar-05-0",
+    "pairs-v49-26-original-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    19,
+    17,
+    17
+   ],
+   "ce": [
+    3.087291770498268e-05,
+    0.003133126301690936,
+    0.04911225661635399,
+    0.3027137815952301
+   ],
+   "loss": 0.088747509357745,
+   "gradient_norm_before_clip": 1.2409895658493042
+  },
+  {
+   "step": 19,
+   "ids": [
+    "pairs-v49-33-original-a-highest",
+    "pairs-v49-33-original-a-high",
+    "balanced-line-00-0",
+    "pairs-v49-35-original-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    0.0001404916401952505,
+    5.368136044126004e-05,
+    0.0399617925286293,
+    0.08864050358533859
+   ],
+   "loss": 0.0321991172786511,
+   "gradient_norm_before_clip": 2.013875961303711
+  },
+  {
+   "step": 20,
+   "ids": [
+    "pairs-v49-39-original-a-highest",
+    "pairs-v49-39-original-a-high",
+    "balanced-bar-03-0",
+    "pairs-v49-12-shifted-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    3.40702390531078e-05,
+    0.1184607446193695,
+    0.01300877146422863,
+    0.04700315743684769
+   ],
+   "loss": 0.04462668593987473,
+   "gradient_norm_before_clip": 2.33500599861145
+  },
+  {
+   "step": 21,
+   "ids": [
+    "pairs-v49-16-original-a-highest",
+    "pairs-v49-16-original-a-low",
+    "balanced-bar-15-3",
+    "pairs-v49-56-original-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    2.7223290089750662e-05,
+    0.0008055003709159791,
+    0.00048204127233475447,
+    7.258571713464335e-05
+   ],
+   "loss": 0.0003468376626187819,
+   "gradient_norm_before_clip": 0.023756319656968117
+  },
+  {
+   "step": 22,
+   "ids": [
+    "pairs-v49-51-original-a-highest",
+    "pairs-v49-51-original-a-low",
+    "balanced-bar-01-3",
+    "pairs-v49-17-original-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    5.3540665248874575e-05,
+    0.0006493321270681918,
+    0.21680109202861786,
+    0.01595933735370636
+   ],
+   "loss": 0.05836582554366032,
+   "gradient_norm_before_clip": 1.130067229270935
+  },
+  {
+   "step": 23,
+   "ids": [
+    "pairs-v49-49-original-a-highest",
+    "pairs-v49-49-original-a-low",
+    "balanced-line-03-3",
+    "pairs-v49-15-shifted-a-diff"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    7.233698852360249e-05,
+    0.0019806651398539543,
+    0.3002104163169861,
+    0.013468237593770027
+   ],
+   "loss": 0.07893291400978342,
+   "gradient_norm_before_clip": 1.0917457342147827
+  },
+  {
+   "step": 24,
+   "ids": [
+    "pairs-v49-61-original-a-highest",
+    "pairs-v49-61-original-a-low",
+    "balanced-line-04-3",
+    "pairs-v49-06-shifted-a-diff"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.0008555398089811206,
+    0.13497182726860046,
+    0.036511290818452835,
+    0.011155431158840656
+   ],
+   "loss": 0.04587352226371877,
+   "gradient_norm_before_clip": 1.1201812028884888
+  },
+  {
+   "step": 25,
+   "ids": [
+    "pairs-v49-58-original-a-highest",
+    "pairs-v49-58-original-a-high",
+    "balanced-line-09-0",
+    "pairs-v49-15-original-b-diff"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    1.9953240553149953e-05,
+    0.10038920491933823,
+    0.006258219946175814,
+    0.006166879087686539
+   ],
+   "loss": 0.028208564298438432,
+   "gradient_norm_before_clip": 1.3370295763015747
+  },
+  {
+   "step": 26,
+   "ids": [
+    "pairs-v49-18-original-a-highest",
+    "pairs-v49-18-original-a-high",
+    "balanced-bar-12-0",
+    "pairs-v49-56-shifted-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    0.00708564929664135,
+    0.0001818135497160256,
+    0.006707614753395319,
+    0.15008161962032318
+   ],
+   "loss": 0.04101417430501897,
+   "gradient_norm_before_clip": 1.0460141897201538
+  },
+  {
+   "step": 27,
+   "ids": [
+    "pairs-v49-50-original-a-highest",
+    "pairs-v49-50-original-a-high",
+    "balanced-bar-09-0",
+    "pairs-v49-12-shifted-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    17,
+    17
+   ],
+   "ce": [
+    3.4229757147841156e-05,
+    7.931718573672697e-05,
+    0.0007233194774016738,
+    0.03849142789840698
+   ],
+   "loss": 0.009832073579673306,
+   "gradient_norm_before_clip": 0.9895208477973938
+  },
+  {
+   "step": 28,
+   "ids": [
+    "pairs-v49-02-original-a-highest",
+    "pairs-v49-02-original-a-high",
+    "balanced-line-14-0",
+    "pairs-v49-37-shifted-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    19,
+    17,
+    17
+   ],
+   "ce": [
+    3.324982026242651e-05,
+    0.0070848604664206505,
+    0.03729534521698952,
+    0.05092707648873329
+   ],
+   "loss": 0.02383513299810147,
+   "gradient_norm_before_clip": 0.7600249648094177
+  },
+  {
+   "step": 29,
+   "ids": [
+    "pairs-v49-12-original-a-highest",
+    "pairs-v49-12-original-a-low",
+    "balanced-bar-02-4",
+    "pairs-v49-45-shifted-b-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.00031458199373446405,
+    3.948025914723985e-05,
+    0.0017384772654622793,
+    0.003201830666512251
+   ],
+   "loss": 0.0013235925462140585,
+   "gradient_norm_before_clip": 0.15952488780021667
+  },
+  {
+   "step": 30,
+   "ids": [
+    "pairs-v49-64-original-a-highest",
+    "pairs-v49-64-original-a-low",
+    "balanced-line-01-4",
+    "pairs-v49-30-shifted-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.005146191921085119,
+    0.0021497977431863546,
+    0.0028793811798095703,
+    0.05231055989861488
+   ],
+   "loss": 0.015621482685673982,
+   "gradient_norm_before_clip": 0.8122433423995972
+  },
+  {
+   "step": 31,
+   "ids": [
+    "pairs-v49-05-original-a-highest",
+    "pairs-v49-05-original-a-low",
+    "balanced-line-07-4",
+    "pairs-v49-08-shifted-a-diff-other"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    17
+   ],
+   "ce": [
+    0.000196000502910465,
+    0.0037049916572868824,
+    0.0028067785315215588,
+    0.21326103806495667
+   ],
+   "loss": 0.05499220218916889,
+   "gradient_norm_before_clip": 0.9753773808479309
+  },
+  {
+   "step": 32,
+   "ids": [
+    "pairs-v49-63-original-a-highest",
+    "pairs-v49-63-original-a-low",
+    "balanced-bar-06-4",
+    "pairs-v49-18-original-a-diff"
+   ],
+   "tokens": [
+    18,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    1.6681600754964165e-05,
+    0.16210024058818817,
+    7.744917093077675e-05,
+    9.906577906804159e-05
+   ],
+   "loss": 0.04057335928473549,
+   "gradient_norm_before_clip": 1.816601037979126
+  }
+ ]
+}
