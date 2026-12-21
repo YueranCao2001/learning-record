@@ -1,0 +1,25 @@
+{
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "adapter_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "ac9e5826a330de7dd1a2026cda5a9b861e21b80501c20319a53b33574218117e"
+ },
+ "generation": {
+  "do_sample": false,
+  "use_model_defaults": false,
+  "max_new_tokens": 64,
+  "system_prompt": "根据图表回答问题。只输出一个 JSON 对象，包含 answer 和 unit 两个键。数值答案用整数，类别答案用图上的原文字符串。数值的单位使用图中的中文单位；类别答案的 unit 为 null。不要添加 Markdown 围栏或解释。"
+ },
+ "model_config": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1
+ },
+ "manifest_sha256": "de5db693f40b221338de6ef01b262b03372cd008173dcfabe789a86ca24c7221",
+ "cases": 64,
+ "predictions_sha256": "e6648566761aa6a147c19f913700f0567aac98ae6972511ba9079fb91cbe212b",
+ "runner_sha256": "9c8ab622c50211dce26a7b814e680a6681658758f0634216801d81c90101ce45",
+ "control_receipt": "63f6ed784cff8ac681976b70ed5728ed76c4354e69be7e35b35ca81a24331416"
+}

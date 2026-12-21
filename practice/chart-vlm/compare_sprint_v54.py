@@ -74,6 +74,67 @@ def compare(root):
     return report
 
 
+def common_outputs(left, right):
+    """Compare output strings, ignoring timings. The manifest and ordered IDs must match."""
+    a, b = (load(folder/"run-receipt.json") for folder in (left,right))
+    for key in ("model_id","revision","manifest_sha256","generation","runner_sha256","cases"):
+        check(a[key] == b[key], "mismatched comparison: "+key)
+    check(a["adapter_sha256"] != b["adapter_sha256"], "expected different adapters")
+    xs, ys = (read(folder/"predictions.jsonl") for folder in (left,right))
+    check(len(xs) == len(ys) == a["cases"] == len({q["case_id"] for q in xs}),
+          "partial or duplicated run")
+    changed = []
+    for x,y in zip(xs,ys,strict=True):
+        check(x["case_id"] == y["case_id"], "misaligned prompts")
+        if x["output"] != y["output"]:
+            changed.append(x["case_id"])
+    return dict(total=len(xs), same=len(xs)-len(changed), changed=changed,
+                manifest=a["manifest_sha256"],
+                weights=[r["adapter_sha256"]["adapter_model.safetensors"] for r in (a,b)])
+
+
+def development_answers():
+    answers = {}
+    expected = {}
+    for root in (DAY/name for name in ("mid-v50","recall-v51",*ORDER)):
+        result = root/"scores/checkpoints.json"
+        if not result.exists():
+            continue
+        arm = load(result)["selected"]
+        if arm is None:
+            continue
+        qs = subset(read(root/"scores/checkpoints.jsonl"), "difference", False)
+        truth = {q["case_id"]:q["expected"] for q in qs}
+        check(len(truth) == 6 and (not expected or expected == truth), "changed development problems")
+        expected = truth
+        answers[root.name] = {q["case_id"]:q["outputs"][arm]["answer"] for q in qs}
+    return dict(truth=expected, selected_answers=answers)
+
+
+def named_errors():
+    """A wrong value matching another pair is compatible with misselection, not proof of it."""
+    from itertools import combinations
+    folder = DAY/"scale-v53"
+    inputs = read(folder/"data/manifest.jsonl")
+    paired = read(folder/"named/parent/comparison.jsonl")
+    check(len(paired) == 32 and len(inputs) == 192, "incomplete named comparisons")
+    rows = []
+    for i, q in enumerate(paired):
+        source = inputs[6*i+2]
+        check(q["scene"] == source["scene"] and q["operands"] == source["operands"], "wrong scene")
+        if q["five"]["status"] == "correct":
+            continue
+        observed = q["five"]["observed"]
+        candidates = [list(pair) for pair in combinations(source["values"],2)
+                      if abs(pair[0]-pair[1]) == observed]
+        rows.append(dict(scene=q["scene"],truth=q["difference"],observed=observed,
+                         compatible_pairs=candidates,
+                         both_charts_wrong=all(q[v]["direct"]["formatted"]["status"]!="correct"
+                                               for v in ("coarse","dense"))))
+    return dict(misses=len(rows), outside_all_pairs=sum(not r["compatible_pairs"] for r in rows),
+                both_charts_wrong=sum(r["both_charts_wrong"] for r in rows), examples=rows)
+
+
 def build():
     old = DAY.parent/"2026-12-16"
     reference = {name:profile(read(root/"data/holdout/manifest.jsonl"))
@@ -96,7 +157,15 @@ def build():
         flags = tuple(q[k]["direct"]["formatted"]["status"] == "correct" for k in ("coarse", "dense"))
         diff[("both" if flags[1] else "coarse_only") if flags[0]
              else ("dense_only" if flags[1] else "neither")] += 1
-    return dict(scope="Post-hoc diagnostic only. No checkpoint selection or change to any gate.",
+    aligned = {}
+    for panel in ("dev", "regression/v3"):
+        left, right = DAY/"scale-v53"/panel, DAY/"final-v54"/panel
+        if panel == "dev":
+            left, right = left/"scale", right/"final"
+        if all((folder/"run-receipt.json").exists() for folder in (left, right)):
+            aligned[panel] = common_outputs(left,right)
+    return dict(development=development_answers(), aligned=aligned,
+                scope="Post-hoc diagnostic only. No checkpoint selection or change to any gate.",
                 reference=reference, panels=panels, training_plain_gaps=train,
                 direct_pairs=dict(diff), paired={v:density(paired, v) for v in ("coarse", "dense")})
 

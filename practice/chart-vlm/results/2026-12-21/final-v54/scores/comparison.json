@@ -1,0 +1,343 @@
+{
+ "development": {
+  "truth": {
+   "v3-dev-01-a": 10,
+   "v3-dev-01-b": 20,
+   "v3-dev-03-a": 50,
+   "v3-dev-03-b": 50,
+   "v3-dev-05-a": 9,
+   "v3-dev-05-b": 9
+  },
+  "selected_answers": {
+   "mid-v50": {
+    "v3-dev-01-a": 9,
+    "v3-dev-01-b": 20,
+    "v3-dev-03-a": 50,
+    "v3-dev-03-b": 50,
+    "v3-dev-05-a": 9,
+    "v3-dev-05-b": 9
+   },
+   "recall-v51": {
+    "v3-dev-01-a": 9,
+    "v3-dev-01-b": 20,
+    "v3-dev-03-a": 50,
+    "v3-dev-03-b": 50,
+    "v3-dev-05-a": 9,
+    "v3-dev-05-b": 9
+   },
+   "mix-v52": {
+    "v3-dev-01-a": 9,
+    "v3-dev-01-b": 20,
+    "v3-dev-03-a": 50,
+    "v3-dev-03-b": 50,
+    "v3-dev-05-a": 9,
+    "v3-dev-05-b": 9
+   },
+   "scale-v53": {
+    "v3-dev-01-a": 9,
+    "v3-dev-01-b": 20,
+    "v3-dev-03-a": 50,
+    "v3-dev-03-b": 50,
+    "v3-dev-05-a": 9,
+    "v3-dev-05-b": 9
+   },
+   "final-v54": {
+    "v3-dev-01-a": 9,
+    "v3-dev-01-b": 20,
+    "v3-dev-03-a": 50,
+    "v3-dev-03-b": 50,
+    "v3-dev-05-a": 9,
+    "v3-dev-05-b": 9
+   }
+  }
+ },
+ "aligned": {
+  "dev": {
+   "total": 48,
+   "same": 43,
+   "changed": [
+    "v3-dev-07-b",
+    "v3-dev-09-a",
+    "v3-dev-03-a-high",
+    "v3-dev-03-b-high",
+    "v3-dev-03-b-low"
+   ],
+   "manifest": "fdb5b11006eb9fbb6a9e99d4b9bc5514a132edc5d56ad5e7ec5561e5b3cfeec8",
+   "weights": [
+    "46c19d574189a4aac59594a14235c6b38b046bcc7e8ee8f058ef503c9376f012",
+    "b39d64ba031d0a63835fee53f3feddd0cc28251e8a5d25129c6079b001de06ae"
+   ]
+  },
+  "regression/v3": {
+   "total": 80,
+   "same": 80,
+   "changed": [],
+   "manifest": "31d056cd58c743b08509a06a6a4efb4e1024678fdd152e8ba6fb1ed22a2306c2",
+   "weights": [
+    "46c19d574189a4aac59594a14235c6b38b046bcc7e8ee8f058ef503c9376f012",
+    "b39d64ba031d0a63835fee53f3feddd0cc28251e8a5d25129c6079b001de06ae"
+   ]
+  }
+ },
+ "scope": "Post-hoc diagnostic only. No checkpoint selection or change to any gate.",
+ "reference": {
+  "v3": {
+   "questions": 8,
+   "images": 8,
+   "low": 19,
+   "high": 134,
+   "below_tick": 0
+  },
+  "v4": {
+   "questions": 8,
+   "images": 8,
+   "low": 15,
+   "high": 135,
+   "below_tick": 3
+  },
+  "v5": {
+   "questions": 8,
+   "images": 8,
+   "low": 15,
+   "high": 105,
+   "below_tick": 3
+  }
+ },
+ "panels": {
+  "mid-v50": {
+   "score_sha256": "0ddd984fb01b9bd7625ee7304cf1254d563431400d7f2400d473126124e3e264",
+   "profile": {
+    "questions": 48,
+    "images": 16,
+    "low": 215,
+    "high": 463,
+    "below_tick": 38
+   },
+   "on_tick": 0,
+   "reads": {
+    "base": {
+     "plain": 2,
+     "marked": 48
+    },
+    "mid": {
+     "plain": 2,
+     "marked": 48
+    }
+   },
+   "labelled": {
+    "base": {
+     "truth_four": 3,
+     "answered_four": 5,
+     "false_four": 3,
+     "lost_to_four": 0,
+     "all_three": 0,
+     "all_same": 0
+    },
+    "mid": {
+     "truth_four": 3,
+     "answered_four": 21,
+     "false_four": 19,
+     "lost_to_four": 4,
+     "all_three": 0,
+     "all_same": 3
+    }
+   }
+  },
+  "recall-v51": {
+   "score_sha256": "47311a5576b3f797d4ae7d8a6bc9712db9fa92995f201acf3e32da80fa99ea4c",
+   "profile": {
+    "questions": 48,
+    "images": 16,
+    "low": 225,
+    "high": 487,
+    "below_tick": 38
+   },
+   "on_tick": 0,
+   "reads": {
+    "base": {
+     "plain": 1,
+     "marked": 48
+    },
+    "recall": {
+     "plain": 0,
+     "marked": 48
+    }
+   },
+   "labelled": {
+    "base": {
+     "truth_four": 1,
+     "answered_four": 4,
+     "false_four": 3,
+     "lost_to_four": 0,
+     "all_three": 1,
+     "all_same": 0
+    },
+    "recall": {
+     "truth_four": 1,
+     "answered_four": 14,
+     "false_four": 13,
+     "lost_to_four": 1,
+     "all_three": 0,
+     "all_same": 1
+    }
+   }
+  },
+  "mix-v52": {
+   "score_sha256": "3c1fd9a21597164fbae577605d5bd8ec064501ca72e01dc93a390b250618309f",
+   "profile": {
+    "questions": 48,
+    "images": 16,
+    "low": 224,
+    "high": 464,
+    "below_tick": 38
+   },
+   "on_tick": 0,
+   "reads": {
+    "base": {
+     "plain": 3,
+     "marked": 48
+    },
+    "mix": {
+     "plain": 2,
+     "marked": 48
+    }
+   },
+   "labelled": {
+    "base": {
+     "truth_four": 5,
+     "answered_four": 4,
+     "false_four": 2,
+     "lost_to_four": 0,
+     "all_three": 1,
+     "all_same": 0
+    },
+    "mix": {
+     "truth_four": 5,
+     "answered_four": 20,
+     "false_four": 16,
+     "lost_to_four": 8,
+     "all_three": 1,
+     "all_same": 2
+    }
+   }
+  },
+  "scale-v53": {
+   "score_sha256": "53332957799fa7f33e47bb8820ddb233ad1a71eabedcff7e0c07c6de9dd5ea90",
+   "profile": {
+    "questions": 48,
+    "images": 16,
+    "low": 177,
+    "high": 490,
+    "below_tick": 38
+   },
+   "on_tick": 0,
+   "reads": {
+    "base": {
+     "plain": 1,
+     "marked": 48
+    },
+    "scale": {
+     "plain": 1,
+     "marked": 48
+    }
+   },
+   "labelled": {
+    "base": {
+     "truth_four": 2,
+     "answered_four": 2,
+     "false_four": 2,
+     "lost_to_four": 0,
+     "all_three": 0,
+     "all_same": 0
+    },
+    "scale": {
+     "truth_four": 2,
+     "answered_four": 13,
+     "false_four": 12,
+     "lost_to_four": 4,
+     "all_three": 2,
+     "all_same": 1
+    }
+   }
+  },
+  "final-v54": {
+   "score_sha256": "47fca42bb35a1587a78677e9e2b69bda6f450cdcb1e1cb4a5eb8d71415d72372",
+   "profile": {
+    "questions": 48,
+    "images": 16,
+    "low": 227,
+    "high": 507,
+    "below_tick": 38
+   },
+   "on_tick": 0,
+   "reads": {
+    "base": {
+     "plain": 2,
+     "marked": 48
+    },
+    "final": {
+     "plain": 2,
+     "marked": 48
+    }
+   },
+   "labelled": {
+    "base": {
+     "truth_four": 3,
+     "answered_four": 2,
+     "false_four": 1,
+     "lost_to_four": 0,
+     "all_three": 2,
+     "all_same": 0
+    },
+    "final": {
+     "truth_four": 3,
+     "answered_four": 15,
+     "false_four": 13,
+     "lost_to_four": 3,
+     "all_three": 1,
+     "all_same": 1
+    }
+   }
+  }
+ },
+ "training_plain_gaps": {
+  "mix-v52": {
+   "4": 16,
+   "9": 16
+  },
+  "scale-v53": {
+   "3": 6,
+   "4": 6,
+   "5": 8,
+   "6": 4,
+   "7": 2,
+   "8": 2,
+   "9": 4,
+   "10": 10,
+   "13": 4,
+   "16": 2,
+   "17": 2,
+   "20": 14
+  },
+  "final-v54": {
+   "4": 16,
+   "9": 16
+  }
+ },
+ "direct_pairs": {
+  "both": 7,
+  "neither": 22,
+  "dense_only": 1,
+  "coarse_only": 2
+ },
+ "paired": {
+  "coarse": {
+   "all_three": 4,
+   "right_without_both": 5
+  },
+  "dense": {
+   "all_three": 2,
+   "right_without_both": 6
+  }
+ }
+}
