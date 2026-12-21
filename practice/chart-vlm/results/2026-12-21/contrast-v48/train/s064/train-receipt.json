@@ -1,0 +1,1789 @@
+{
+ "arm": "s064",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "97b403af7147b5133af4187702cf33ba45e32b088207f153c594d7753b2cba4d",
+ "plan": "3bfd2d66afd5f11cb66cd42e300eb1159e3fe9ed5e0dc02def4e746479277471",
+ "manifest_sha256": "feff6c81b358e24a9ac318ab8e95abe058f45b225207db90dbe7bfc04e246e79",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "87c8bb7ff24a3b334b6133ab953b55fa5eeaf6bfb55bcea24171639693ac11c9"
+ },
+ "seed": 608,
+ "training_cases": 128,
+ "steps": 64,
+ "supervised_tokens": 2356,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 5e-05,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0,
+  "restarted": true
+ },
+ "trainable_parameters": 196608,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "(?:model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)|model\\.visual\\.(?:merger|deepstack_merger_list\\.[0-2])\\.linear_fc2)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "4de9c4e68246c11ea46d6bf744122c54c9c2d59ee2d16a06b5b2e2087ce1649c",
+ "parameter_sha256_after": "fb35e492380b573f73470a4b8e31e99aadc746db9dedabcd098ef19ecbe8b7a9",
+ "factors_before": {
+  "language": "c149ef6da1630d7c1d42ec8d3ad85ab4c7b74fe5715b1926fdb8297737c19cfb",
+  "vision": "f2c5ffc197b6a4d4e9614f50a7713e5dfd3df9f79f7885ff6a8183650c369f6a",
+  "all": "4de9c4e68246c11ea46d6bf744122c54c9c2d59ee2d16a06b5b2e2087ce1649c"
+ },
+ "factors_after": {
+  "language": "c149ef6da1630d7c1d42ec8d3ad85ab4c7b74fe5715b1926fdb8297737c19cfb",
+  "vision": "62accca518cc0c6eac217e1ddd33e0259d68be6290a9f1314c5e93a8df263d7d",
+  "all": "fb35e492380b573f73470a4b8e31e99aadc746db9dedabcd098ef19ecbe8b7a9"
+ },
+ "first_step_visual_gradient_check": true,
+ "cuda_peak_allocated_bytes": 5500493312,
+ "load_and_train_seconds": 56.376,
+ "artifact_sha256": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "c1dde8b2769472d47f7c821cc04b0a87c386d8c0a338eef3921417c6b133a0ba"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-31-original",
+    "dense-v44-31-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.35434526205062866,
+    0.14114245772361755
+   ],
+   "gradient_norm_before_clip": 0.5047336220741272,
+   "token_index": 6,
+   "choices": [
+    19,
+    23
+   ],
+   "logit_gap": [
+    9.125,
+    17.375
+   ],
+   "loss": 0.24775202572345734
+  },
+  {
+   "step": 2,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-52-original",
+    "dense-v44-52-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.09769537299871445,
+    0.38924336433410645
+   ],
+   "gradient_norm_before_clip": 0.32537901401519775,
+   "token_index": 6,
+   "choices": [
+    18,
+    17
+   ],
+   "logit_gap": [
+    7.5,
+    9.0
+   ],
+   "loss": 0.2435200922191143
+  },
+  {
+   "step": 3,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-15-original",
+    "dense-v44-15-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0007458665641024709,
+    0.0030437586829066277
+   ],
+   "gradient_norm_before_clip": 0.014745249412953854,
+   "token_index": 6,
+   "choices": [
+    17,
+    18
+   ],
+   "logit_gap": [
+    14.5,
+    14.875
+   ],
+   "loss": 0.0018948764191009104
+  },
+  {
+   "step": 4,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-62-original",
+    "dense-v44-62-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.033895235508680344,
+    0.708893358707428
+   ],
+   "gradient_norm_before_clip": 0.4410211145877838,
+   "token_index": 7,
+   "choices": [
+    20,
+    18
+   ],
+   "logit_gap": [
+    8.125,
+    1.5
+   ],
+   "loss": 0.38652249053120613
+  },
+  {
+   "step": 5,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-33-original",
+    "dense-v44-33-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.34339529275894165,
+    0.00983705185353756
+   ],
+   "gradient_norm_before_clip": 2.050440549850464,
+   "token_index": 7,
+   "choices": [
+    18,
+    19
+   ],
+   "logit_gap": [
+    -5.0,
+    15.5
+   ],
+   "loss": 0.5521198157221079
+  },
+  {
+   "step": 6,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-01-original",
+    "dense-v44-01-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.011329594999551773,
+    0.008059724234044552
+   ],
+   "gradient_norm_before_clip": 0.12672869861125946,
+   "token_index": 7,
+   "choices": [
+    16,
+    24
+   ],
+   "logit_gap": [
+    18.0,
+    10.875
+   ],
+   "loss": 0.009696079883724451
+  },
+  {
+   "step": 7,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-47-original",
+    "dense-v44-47-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.3123775124549866,
+    0.2758730947971344
+   ],
+   "gradient_norm_before_clip": 0.42200618982315063,
+   "token_index": 7,
+   "choices": [
+    19,
+    20
+   ],
+   "logit_gap": [
+    11.375,
+    11.375
+   ],
+   "loss": 0.29412703216075897
+  },
+  {
+   "step": 8,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-18-original",
+    "dense-v44-18-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.05337036773562431,
+    0.24284964799880981
+   ],
+   "gradient_norm_before_clip": 0.5522452592849731,
+   "token_index": 6,
+   "choices": [
+    24,
+    22
+   ],
+   "logit_gap": [
+    17.125,
+    22.125
+   ],
+   "loss": 0.1481100097298622
+  },
+  {
+   "step": 9,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-30-original",
+    "dense-v44-30-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.08258349448442459,
+    0.046781025826931
+   ],
+   "gradient_norm_before_clip": 0.059311460703611374,
+   "token_index": 6,
+   "choices": [
+    21,
+    17
+   ],
+   "logit_gap": [
+    13.75,
+    16.125
+   ],
+   "loss": 0.06468234583735466
+  },
+  {
+   "step": 10,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-17-original",
+    "dense-v44-17-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.110171377658844,
+    0.15735621750354767
+   ],
+   "gradient_norm_before_clip": 0.4830648899078369,
+   "token_index": 7,
+   "choices": [
+    16,
+    19
+   ],
+   "logit_gap": [
+    20.125,
+    16.875
+   ],
+   "loss": 0.13376379758119583
+  },
+  {
+   "step": 11,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-44-original",
+    "dense-v44-44-moved"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.07664910703897476,
+    0.09353567659854889
+   ],
+   "gradient_norm_before_clip": 0.9219741225242615,
+   "token_index": 6,
+   "choices": [
+    16,
+    20
+   ],
+   "logit_gap": [
+    8.625,
+    -1.25
+   ],
+   "loss": 0.19775055348873138
+  },
+  {
+   "step": 12,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-10-original",
+    "dense-v44-10-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.07827442139387131,
+    0.02650752104818821
+   ],
+   "gradient_norm_before_clip": 0.5161445140838623,
+   "token_index": 6,
+   "choices": [
+    21,
+    19
+   ],
+   "logit_gap": [
+    15.625,
+    17.625
+   ],
+   "loss": 0.0523909842595458
+  },
+  {
+   "step": 13,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-61-original",
+    "dense-v44-61-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.4439968168735504,
+    0.42355290055274963
+   ],
+   "gradient_norm_before_clip": 2.045393466949463,
+   "token_index": 7,
+   "choices": [
+    18,
+    19
+   ],
+   "logit_gap": [
+    -5.75,
+    5.375
+   ],
+   "loss": 0.8656096905469894
+  },
+  {
+   "step": 14,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-50-original",
+    "dense-v44-50-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.005226260982453823,
+    0.03261056914925575
+   ],
+   "gradient_norm_before_clip": 0.2886802852153778,
+   "token_index": 7,
+   "choices": [
+    22,
+    21
+   ],
+   "logit_gap": [
+    2.375,
+    3.75
+   ],
+   "loss": 0.027332285419106483
+  },
+  {
+   "step": 15,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-07-original",
+    "dense-v44-07-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00022913748398423195,
+    0.0020151049830019474
+   ],
+   "gradient_norm_before_clip": 0.01893092319369316,
+   "token_index": 6,
+   "choices": [
+    19,
+    20
+   ],
+   "logit_gap": [
+    15.5,
+    18.375
+   ],
+   "loss": 0.0011221359673072584
+  },
+  {
+   "step": 16,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-34-original",
+    "dense-v44-34-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.25438207387924194,
+    0.10011293739080429
+   ],
+   "gradient_norm_before_clip": 0.42330461740493774,
+   "token_index": 7,
+   "choices": [
+    21,
+    20
+   ],
+   "logit_gap": [
+    11.25,
+    14.125
+   ],
+   "loss": 0.1772485300898552
+  },
+  {
+   "step": 17,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-38-original",
+    "dense-v44-38-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.12149747461080551,
+    0.0009941868484020233
+   ],
+   "gradient_norm_before_clip": 0.4798508286476135,
+   "token_index": 6,
+   "choices": [
+    18,
+    17
+   ],
+   "logit_gap": [
+    9.0,
+    12.25
+   ],
+   "loss": 0.06125544325914234
+  },
+  {
+   "step": 18,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-64-original",
+    "dense-v44-64-moved"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.1647198498249054,
+    0.3293595016002655
+   ],
+   "gradient_norm_before_clip": 0.5742257237434387,
+   "token_index": 6,
+   "choices": [
+    16,
+    22
+   ],
+   "logit_gap": [
+    10.375,
+    6.25
+   ],
+   "loss": 0.24718666076660156
+  },
+  {
+   "step": 19,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-46-original",
+    "dense-v44-46-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.4931836426258087,
+    0.1153692826628685
+   ],
+   "gradient_norm_before_clip": 0.9301961064338684,
+   "token_index": 7,
+   "choices": [
+    16,
+    15
+   ],
+   "logit_gap": [
+    5.0,
+    8.875
+   ],
+   "loss": 0.30479059368371964
+  },
+  {
+   "step": 20,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-08-original",
+    "dense-v44-08-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.000806122028734535,
+    0.00019657805387396365
+   ],
+   "gradient_norm_before_clip": 0.006438893731683493,
+   "token_index": 6,
+   "choices": [
+    17,
+    16
+   ],
+   "logit_gap": [
+    12.125,
+    13.0
+   ],
+   "loss": 0.0005019262316636741
+  },
+  {
+   "step": 21,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-25-original",
+    "dense-v44-25-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.14557591080665588,
+    0.09887770563364029
+   ],
+   "gradient_norm_before_clip": 0.8999984264373779,
+   "token_index": 6,
+   "choices": [
+    16,
+    19
+   ],
+   "logit_gap": [
+    14.125,
+    15.5
+   ],
+   "loss": 0.12222687527537346
+  },
+  {
+   "step": 22,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-14-original",
+    "dense-v44-14-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0025635180063545704,
+    0.0009389473125338554
+   ],
+   "gradient_norm_before_clip": 0.15611718595027924,
+   "token_index": 6,
+   "choices": [
+    17,
+    16
+   ],
+   "logit_gap": [
+    3.25,
+    12.75
+   ],
+   "loss": 0.004604553076205775
+  },
+  {
+   "step": 23,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-54-original",
+    "dense-v44-54-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.1808992624282837,
+    0.3951866626739502
+   ],
+   "gradient_norm_before_clip": 1.08015775680542,
+   "token_index": 6,
+   "choices": [
+    17,
+    16
+   ],
+   "logit_gap": [
+    12.375,
+    11.25
+   ],
+   "loss": 0.2880442515015602
+  },
+  {
+   "step": 24,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-19-original",
+    "dense-v44-19-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.079713836312294,
+    0.11124975234270096
+   ],
+   "gradient_norm_before_clip": 0.8521820306777954,
+   "token_index": 6,
+   "choices": [
+    21,
+    22
+   ],
+   "logit_gap": [
+    20.5,
+    19.875
+   ],
+   "loss": 0.09548179432749748
+  },
+  {
+   "step": 25,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-40-original",
+    "dense-v44-40-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.12371015548706055,
+    0.18139590322971344
+   ],
+   "gradient_norm_before_clip": 0.9650813341140747,
+   "token_index": 7,
+   "choices": [
+    21,
+    20
+   ],
+   "logit_gap": [
+    13.5,
+    4.0
+   ],
+   "loss": 0.15391437709331512
+  },
+  {
+   "step": 26,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-60-original",
+    "dense-v44-60-moved"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.1499258428812027,
+    0.04157107323408127
+   ],
+   "gradient_norm_before_clip": 0.4119836390018463,
+   "token_index": 6,
+   "choices": [
+    16,
+    23
+   ],
+   "logit_gap": [
+    7.5,
+    8.375
+   ],
+   "loss": 0.09580721706151962
+  },
+  {
+   "step": 27,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-05-original",
+    "dense-v44-05-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.026547973975539207,
+    0.0009420603164471686
+   ],
+   "gradient_norm_before_clip": 0.4548477828502655,
+   "token_index": 6,
+   "choices": [
+    16,
+    18
+   ],
+   "logit_gap": [
+    15.0,
+    15.125
+   ],
+   "loss": 0.013745060685323551
+  },
+  {
+   "step": 28,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-29-original",
+    "dense-v44-29-moved"
+   ],
+   "tokens": [
+    18,
+    19
+   ],
+   "ce": [
+    0.01582735776901245,
+    0.05965734273195267
+   ],
+   "gradient_norm_before_clip": 0.10141845047473907,
+   "token_index": 6,
+   "choices": [
+    24,
+    16
+   ],
+   "logit_gap": [
+    10.375,
+    13.0
+   ],
+   "loss": 0.03774486016482115
+  },
+  {
+   "step": 29,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-56-original",
+    "dense-v44-56-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.10658909380435944,
+    0.0440579317510128
+   ],
+   "gradient_norm_before_clip": 0.6767595410346985,
+   "token_index": 7,
+   "choices": [
+    20,
+    16
+   ],
+   "logit_gap": [
+    14.375,
+    10.625
+   ],
+   "loss": 0.07532537914812565
+  },
+  {
+   "step": 30,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-13-original",
+    "dense-v44-13-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.017709653824567795,
+    0.011469337157905102
+   ],
+   "gradient_norm_before_clip": 0.14406758546829224,
+   "token_index": 6,
+   "choices": [
+    20,
+    21
+   ],
+   "logit_gap": [
+    14.0,
+    15.75
+   ],
+   "loss": 0.014589568600058556
+  },
+  {
+   "step": 31,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-41-original",
+    "dense-v44-41-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.6983863711357117,
+    0.4109483063220978
+   ],
+   "gradient_norm_before_clip": 3.573516607284546,
+   "token_index": 7,
+   "choices": [
+    18,
+    19
+   ],
+   "logit_gap": [
+    -12.0,
+    11.75
+   ],
+   "loss": 1.4546684175729752
+  },
+  {
+   "step": 32,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-24-original",
+    "dense-v44-24-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.029865840449929237,
+    0.021511012688279152
+   ],
+   "gradient_norm_before_clip": 0.41760149598121643,
+   "token_index": 6,
+   "choices": [
+    23,
+    20
+   ],
+   "logit_gap": [
+    14.875,
+    17.625
+   ],
+   "loss": 0.025688454508781433
+  },
+  {
+   "step": 33,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-36-original",
+    "dense-v44-36-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.06749699264764786,
+    0.09627304971218109
+   ],
+   "gradient_norm_before_clip": 0.8318837285041809,
+   "token_index": 6,
+   "choices": [
+    18,
+    17
+   ],
+   "logit_gap": [
+    10.75,
+    13.25
+   ],
+   "loss": 0.08188676089048386
+  },
+  {
+   "step": 34,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-53-original",
+    "dense-v44-53-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.22251443564891815,
+    0.28409841656684875
+   ],
+   "gradient_norm_before_clip": 0.9864070415496826,
+   "token_index": 7,
+   "choices": [
+    16,
+    18
+   ],
+   "logit_gap": [
+    4.25,
+    10.875
+   ],
+   "loss": 0.2543701007962227
+  },
+  {
+   "step": 35,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-04-original",
+    "dense-v44-04-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.007288800552487373,
+    0.0009478612919338048
+   ],
+   "gradient_norm_before_clip": 0.13557209074497223,
+   "token_index": 6,
+   "choices": [
+    20,
+    19
+   ],
+   "logit_gap": [
+    15.625,
+    17.125
+   ],
+   "loss": 0.004118345997994766
+  },
+  {
+   "step": 36,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-12-original",
+    "dense-v44-12-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.03989744931459427,
+    0.02823980711400509
+   ],
+   "gradient_norm_before_clip": 0.6022147536277771,
+   "token_index": 6,
+   "choices": [
+    20,
+    18
+   ],
+   "logit_gap": [
+    13.375,
+    13.0
+   ],
+   "loss": 0.03406891506165266
+  },
+  {
+   "step": 37,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-21-original",
+    "dense-v44-21-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.040369704365730286,
+    0.0008027818985283375
+   ],
+   "gradient_norm_before_clip": 0.09641669690608978,
+   "token_index": 6,
+   "choices": [
+    19,
+    23
+   ],
+   "logit_gap": [
+    17.5,
+    12.125
+   ],
+   "loss": 0.020586651662597433
+  },
+  {
+   "step": 38,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-42-original",
+    "dense-v44-42-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.16083161532878876,
+    0.04801686108112335
+   ],
+   "gradient_norm_before_clip": 0.6445834040641785,
+   "token_index": 6,
+   "choices": [
+    20,
+    19
+   ],
+   "logit_gap": [
+    8.125,
+    2.0
+   ],
+   "loss": 0.11396604031324387
+  },
+  {
+   "step": 39,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-28-original",
+    "dense-v44-28-moved"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.049797527492046356,
+    0.1276238113641739
+   ],
+   "gradient_norm_before_clip": 0.6142846941947937,
+   "token_index": 6,
+   "choices": [
+    16,
+    22
+   ],
+   "logit_gap": [
+    14.75,
+    14.875
+   ],
+   "loss": 0.0887107215821743
+  },
+  {
+   "step": 40,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-59-original",
+    "dense-v44-59-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.4027717411518097,
+    0.45948880910873413
+   ],
+   "gradient_norm_before_clip": 6.617025375366211,
+   "token_index": 6,
+   "choices": [
+    16,
+    17
+   ],
+   "logit_gap": [
+    -4.25,
+    12.0
+   ],
+   "loss": 0.7509430199861526
+  },
+  {
+   "step": 41,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-57-original",
+    "dense-v44-57-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.0023324238136410713,
+    0.2764756679534912
+   ],
+   "gradient_norm_before_clip": 0.8019071221351624,
+   "token_index": 6,
+   "choices": [
+    17,
+    18
+   ],
+   "logit_gap": [
+    11.75,
+    5.0
+   ],
+   "loss": 0.13990828196983784
+  },
+  {
+   "step": 42,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-22-original",
+    "dense-v44-22-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.2234828621149063,
+    0.03972003236413002
+   ],
+   "gradient_norm_before_clip": 1.650965929031372,
+   "token_index": 7,
+   "choices": [
+    19,
+    16
+   ],
+   "logit_gap": [
+    14.625,
+    16.375
+   ],
+   "loss": 0.131601482629776
+  },
+  {
+   "step": 43,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-48-original",
+    "dense-v44-48-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.23271618783473969,
+    0.0799662172794342
+   ],
+   "gradient_norm_before_clip": 0.973232626914978,
+   "token_index": 6,
+   "choices": [
+    21,
+    19
+   ],
+   "logit_gap": [
+    17.75,
+    13.375
+   ],
+   "loss": 0.1563413180410862
+  },
+  {
+   "step": 44,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-02-original",
+    "dense-v44-02-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.003590150037780404,
+    0.0013961949152871966
+   ],
+   "gradient_norm_before_clip": 0.07547194510698318,
+   "token_index": 6,
+   "choices": [
+    17,
+    16
+   ],
+   "logit_gap": [
+    9.25,
+    11.375
+   ],
+   "loss": 0.002501241338904947
+  },
+  {
+   "step": 45,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-35-original",
+    "dense-v44-35-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.18589086830615997,
+    0.4347738027572632
+   ],
+   "gradient_norm_before_clip": 10.946718215942383,
+   "token_index": 8,
+   "choices": [
+    15,
+    20
+   ],
+   "logit_gap": [
+    10.625,
+    -8.25
+   ],
+   "loss": 0.9291038066148758
+  },
+  {
+   "step": 46,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-49-original",
+    "dense-v44-49-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.20740750432014465,
+    0.3597621023654938
+   ],
+   "gradient_norm_before_clip": 1.459651231765747,
+   "token_index": 7,
+   "choices": [
+    19,
+    22
+   ],
+   "logit_gap": [
+    10.875,
+    11.625
+   ],
+   "loss": 0.28358689695596695
+  },
+  {
+   "step": 47,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-26-original",
+    "dense-v44-26-moved"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.052686333656311035,
+    0.09195901453495026
+   ],
+   "gradient_norm_before_clip": 0.6024579405784607,
+   "token_index": 6,
+   "choices": [
+    16,
+    23
+   ],
+   "logit_gap": [
+    16.125,
+    12.375
+   ],
+   "loss": 0.07232299819588661
+  },
+  {
+   "step": 48,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-09-original",
+    "dense-v44-09-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0036836962681263685,
+    0.038891781121492386
+   ],
+   "gradient_norm_before_clip": 0.428732305765152,
+   "token_index": 6,
+   "choices": [
+    16,
+    17
+   ],
+   "logit_gap": [
+    14.25,
+    10.125
+   ],
+   "loss": 0.02129079168662429
+  },
+  {
+   "step": 49,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-45-original",
+    "dense-v44-45-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.1507607400417328,
+    0.12429025769233704
+   ],
+   "gradient_norm_before_clip": 1.2852473258972168,
+   "token_index": 6,
+   "choices": [
+    22,
+    23
+   ],
+   "logit_gap": [
+    10.375,
+    11.5
+   ],
+   "loss": 0.13752859830856323
+  },
+  {
+   "step": 50,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-16-original",
+    "dense-v44-16-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.01795266941189766,
+    0.0478510744869709
+   ],
+   "gradient_norm_before_clip": 0.5824689269065857,
+   "token_index": 7,
+   "choices": [
+    24,
+    16
+   ],
+   "logit_gap": [
+    8.5,
+    11.5
+   ],
+   "loss": 0.03291789069771767
+  },
+  {
+   "step": 51,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-58-original",
+    "dense-v44-58-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.1467575579881668,
+    0.14139330387115479
+   ],
+   "gradient_norm_before_clip": 0.7820583581924438,
+   "token_index": 7,
+   "choices": [
+    17,
+    16
+   ],
+   "logit_gap": [
+    5.875,
+    5.0
+   ],
+   "loss": 0.1447894498705864
+  },
+  {
+   "step": 52,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-27-original",
+    "dense-v44-27-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.13742172718048096,
+    0.25170841813087463
+   ],
+   "gradient_norm_before_clip": 2.3809924125671387,
+   "token_index": 7,
+   "choices": [
+    18,
+    19
+   ],
+   "logit_gap": [
+    13.75,
+    11.75
+   ],
+   "loss": 0.19456575065851212
+  },
+  {
+   "step": 53,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-06-original",
+    "dense-v44-06-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0027810875326395035,
+    0.006226963829249144
+   ],
+   "gradient_norm_before_clip": 0.05783449113368988,
+   "token_index": 6,
+   "choices": [
+    18,
+    17
+   ],
+   "logit_gap": [
+    13.375,
+    14.375
+   ],
+   "loss": 0.004504185053519905
+  },
+  {
+   "step": 54,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-20-original",
+    "dense-v44-20-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0888667181134224,
+    0.07749044895172119
+   ],
+   "gradient_norm_before_clip": 1.4470173120498657,
+   "token_index": 6,
+   "choices": [
+    18,
+    17
+   ],
+   "logit_gap": [
+    12.25,
+    13.5
+   ],
+   "loss": 0.0831790454685688
+  },
+  {
+   "step": 55,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-37-original",
+    "dense-v44-37-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.16507799923419952,
+    0.05845005810260773
+   ],
+   "gradient_norm_before_clip": 1.303293228149414,
+   "token_index": 7,
+   "choices": [
+    18,
+    19
+   ],
+   "logit_gap": [
+    11.125,
+    15.125
+   ],
+   "loss": 0.11176515184342861
+  },
+  {
+   "step": 56,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-51-original",
+    "dense-v44-51-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.22100704908370972,
+    0.06113617122173309
+   ],
+   "gradient_norm_before_clip": 0.8184306025505066,
+   "token_index": 6,
+   "choices": [
+    16,
+    17
+   ],
+   "logit_gap": [
+    7.5,
+    11.875
+   ],
+   "loss": 0.14111360162496567
+  },
+  {
+   "step": 57,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-32-original",
+    "dense-v44-32-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.051382385194301605,
+    0.06975545734167099
+   ],
+   "gradient_norm_before_clip": 0.754666805267334,
+   "token_index": 6,
+   "choices": [
+    21,
+    19
+   ],
+   "logit_gap": [
+    18.625,
+    14.5
+   ],
+   "loss": 0.06056895852088928
+  },
+  {
+   "step": 58,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-63-original",
+    "dense-v44-63-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.044363804161548615,
+    0.2479057013988495
+   ],
+   "gradient_norm_before_clip": 1.0204248428344727,
+   "token_index": 6,
+   "choices": [
+    16,
+    17
+   ],
+   "logit_gap": [
+    1.25,
+    3.25
+   ],
+   "loss": 0.1678825467824936
+  },
+  {
+   "step": 59,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-23-original",
+    "dense-v44-23-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.2106567919254303,
+    0.0856630727648735
+   ],
+   "gradient_norm_before_clip": 2.3301327228546143,
+   "token_index": 6,
+   "choices": [
+    22,
+    23
+   ],
+   "logit_gap": [
+    20.25,
+    13.25
+   ],
+   "loss": 0.14816006273031235
+  },
+  {
+   "step": 60,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-39-original",
+    "dense-v44-39-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.03839079663157463,
+    0.10234888643026352
+   ],
+   "gradient_norm_before_clip": 0.7209855318069458,
+   "token_index": 6,
+   "choices": [
+    20,
+    22
+   ],
+   "logit_gap": [
+    16.25,
+    14.75
+   ],
+   "loss": 0.07036987878382206
+  },
+  {
+   "step": 61,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-55-original",
+    "dense-v44-55-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.2423335462808609,
+    0.05644107609987259
+   ],
+   "gradient_norm_before_clip": 0.6924723386764526,
+   "token_index": 6,
+   "choices": [
+    16,
+    19
+   ],
+   "logit_gap": [
+    5.25,
+    9.25
+   ],
+   "loss": 0.1497870534658432
+  },
+  {
+   "step": 62,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-11-original",
+    "dense-v44-11-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.03316570818424225,
+    0.01953832060098648
+   ],
+   "gradient_norm_before_clip": 0.24834921956062317,
+   "token_index": 6,
+   "choices": [
+    21,
+    22
+   ],
+   "logit_gap": [
+    9.375,
+    8.875
+   ],
+   "loss": 0.026368862949311733
+  },
+  {
+   "step": 63,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-03-original",
+    "dense-v44-03-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0009259717189706862,
+    0.0040690223686397076
+   ],
+   "gradient_norm_before_clip": 0.06895068287849426,
+   "token_index": 7,
+   "choices": [
+    15,
+    20
+   ],
+   "logit_gap": [
+    12.125,
+    13.625
+   ],
+   "loss": 0.002497994515579194
+  },
+  {
+   "step": 64,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-43-original",
+    "dense-v44-43-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.08789621293544769,
+    0.3914377689361572
+   ],
+   "gradient_norm_before_clip": 2.3639838695526123,
+   "token_index": 7,
+   "choices": [
+    16,
+    17
+   ],
+   "logit_gap": [
+    3.125,
+    9.375
+   ],
+   "loss": 0.24289828538894653
+  }
+ ]
+}
