@@ -1,0 +1,233 @@
+{
+ "arm": "s008",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "31047729a0428d29a0fa41b42a91c506dd677793e13f935615bedfe5b7e73672",
+ "plan": "28bbdb3b31e93c0d12c12c04c1b5cea767e0bfbdbe14288132805a4632094b27",
+ "manifest_sha256": "66586493bd7c4ac9d2b2e64a3353106b951114bb28747e75de5550aa1d55cc5e",
+ "parent": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "a3256c58e73cfd07a2630a840cb2fec802779afbe44fdac179552f415e35abf0"
+ },
+ "seed": 608,
+ "training_cases": 32,
+ "steps": 8,
+ "supervised_tokens": 568,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 5e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3407872,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "(?:model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)|model\\.visual\\.(?:merger|deepstack_merger_list\\.[0-2])\\.linear_fc2)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 4,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "e485f96db6951d531d40b1d8c041b95944b7c2533952154befe634494ae1c66f",
+ "parameter_sha256_after": "de82ddc927c52412179b4ca8bda8487fac6c17faf713a265ed53bd8001ede073",
+ "cuda_peak_allocated_bytes": 5260616704,
+ "load_and_train_seconds": 11.723,
+ "artifact_sha256": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "23b265bef59feeee405f743a69c1766790b890fff1f786cfd6b85bb0f6eadaca"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "ids": [
+    "balanced-bar-00-0",
+    "balanced-bar-00-3",
+    "balanced-bar-00-0-read",
+    "balanced-bar-00-3-read"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.03792610019445419,
+    0.1688789576292038,
+    0.004941198509186506,
+    0.001838045776821673
+   ],
+   "loss": 0.05339607552741654,
+   "gradient_norm_before_clip": 1.9128602743148804
+  },
+  {
+   "step": 2,
+   "ids": [
+    "balanced-bar-10-0",
+    "balanced-bar-10-4",
+    "balanced-bar-10-0-read",
+    "balanced-bar-10-4-read"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.011840257793664932,
+    0.007707276381552219,
+    0.0011272390838712454,
+    0.004685173276811838
+   ],
+   "loss": 0.006339986633975059,
+   "gradient_norm_before_clip": 0.6788152456283569
+  },
+  {
+   "step": 3,
+   "ids": [
+    "balanced-line-00-0",
+    "balanced-line-00-4",
+    "balanced-line-00-0-read",
+    "balanced-line-00-4-read"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.08087582141160965,
+    0.0018019904382526875,
+    0.0037252604961395264,
+    0.005204164423048496
+   ],
+   "loss": 0.02290180919226259,
+   "gradient_norm_before_clip": 0.8984320163726807
+  },
+  {
+   "step": 4,
+   "ids": [
+    "balanced-line-13-0",
+    "balanced-line-13-4",
+    "balanced-line-13-0-read",
+    "balanced-line-13-4-read"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.11474554240703583,
+    0.002662453567609191,
+    0.023002659901976585,
+    0.015168913640081882
+   ],
+   "loss": 0.03889489237917587,
+   "gradient_norm_before_clip": 1.5846434831619263
+  },
+  {
+   "step": 5,
+   "ids": [
+    "balanced-bar-05-0",
+    "balanced-bar-05-4",
+    "balanced-bar-05-0-read",
+    "balanced-bar-05-4-read"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.06323591619729996,
+    0.13069143891334534,
+    0.0017937363591045141,
+    0.004570137243717909
+   ],
+   "loss": 0.05007280717836693,
+   "gradient_norm_before_clip": 5.382863521575928
+  },
+  {
+   "step": 6,
+   "ids": [
+    "balanced-bar-14-0",
+    "balanced-bar-14-3",
+    "balanced-bar-14-0-read",
+    "balanced-bar-14-3-read"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.034569256007671356,
+    0.030870407819747925,
+    0.005862376652657986,
+    0.003682071575894952
+   ],
+   "loss": 0.018746028013993055,
+   "gradient_norm_before_clip": 1.2896538972854614
+  },
+  {
+   "step": 7,
+   "ids": [
+    "balanced-line-01-0",
+    "balanced-line-01-3",
+    "balanced-line-01-0-read",
+    "balanced-line-01-3-read"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.06761907786130905,
+    0.07487671822309494,
+    0.009106866084039211,
+    0.003830799600109458
+   ],
+   "loss": 0.038858365442138165,
+   "gradient_norm_before_clip": 1.2847930192947388
+  },
+  {
+   "step": 8,
+   "ids": [
+    "balanced-line-14-0",
+    "balanced-line-14-3",
+    "balanced-line-14-0-read",
+    "balanced-line-14-3-read"
+   ],
+   "tokens": [
+    17,
+    18,
+    18,
+    18
+   ],
+   "ce": [
+    0.05370205268263817,
+    0.008218363858759403,
+    0.0019779871217906475,
+    0.0027258957270532846
+   ],
+   "loss": 0.016656074847560376,
+   "gradient_norm_before_clip": 0.7720954418182373
+  }
+ ]
+}
