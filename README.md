@@ -41,7 +41,7 @@
 
 12 月 18 日图表 LoRA v40 开发 7/7，新图诊断通过，迁移 2/3。无标注求差 1/48，低于底模的 2/48。项目继续，权重未发布。[v40 视觉投影](practice/chart-vlm/vision-v40.md) · [v39 连续点位](practice/chart-vlm/sequence-v39.md) · [v38 局部刻度与移动点](practice/chart-vlm/ticks-v38.md) · [当日笔记](daily/2026/12/2026-12-18-chart-vlm-paired.md) · [v37 投影移植](practice/chart-vlm/splice-v37.md) · [v36 注意力投影校准](practice/chart-vlm/balance-v36.md) · [v35 纵轴与求差](practice/chart-vlm/ruler-v35.md) · [v34 读数与配色一致性](practice/chart-vlm/paired-v34.md) · [v33 借位、列式与历史回归](practice/chart-vlm/borrow-v33.md) · [v32 半格训练与同图验收](practice/chart-vlm/half-v32.md) · [v31 平移与刻度翻倍对照](practice/chart-vlm/shift-v31.md) · [配对差值训练与读数误差](practice/chart-vlm/margin-v30.md) · [文字教师与看图求差](practice/chart-vlm/teacher-v29.md) · [末位保护与回归定位](practice/chart-vlm/digit-v27.md) · [四色复测与读数对照](practice/chart-vlm/palette-v28.md)
 
-12 月 21 日图表 LoRA v48 通过开发 7/7、迁移 3/3 和重载 48/48。历史回归通过 v3、v4，停在 v5。尚未开启新独立集，未发布权重。[当日笔记](daily/2026/12/2026-12-21-chart-vlm-adjacent.md) · [v41 相邻点实验](practice/chart-vlm/adjacent-v41.md) · [逐组对照图](practice/chart-vlm/results/2026-12-21/adjacent-v41/scores/responses.svg) · [v42 至 v45 训练与验收](practice/chart-vlm/gap-v43.md) · [最新发布验收](practice/chart-vlm/contrast-v48.md)
+12 月 21 日图表 LoRA v51 开发 7/7，迁移 2/3。无标注读数 0/48，未进入后续回归。v48 最远到 v5 回归，仍未达标。权重未发布。[当日笔记](daily/2026/12/2026-12-21-chart-vlm-adjacent.md) · [v41 相邻点实验](practice/chart-vlm/adjacent-v41.md) · [逐组对照图](practice/chart-vlm/results/2026-12-21/adjacent-v41/scores/responses.svg) · [v42 至 v45 训练与验收](practice/chart-vlm/gap-v43.md) · [v48 验收](practice/chart-vlm/contrast-v48.md) · [v49 至 v51 训练与验收](practice/chart-vlm/mid-v50.md)
 
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
