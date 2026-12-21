@@ -1,0 +1,321 @@
+{
+ "arm": "s016",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "400ceb217cfbb246bebf4ec7d204c1eb0f1abf64cfb0a30784fc226d50947d25",
+ "plan": "3e725d9ef3e2ae7c8e9a6ae8fb5bc202a6abd7d525d5fba4110aefb5557065a6",
+ "manifest_sha256": "e55de728dd3e01d14d6694050752beb2b777852604adc716f0b0794da7d7a73b",
+ "parent": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "aabe04f3906b8f57ea14c5fb7f2c7a337d200874cb62575d0a8ab20908d24887"
+ },
+ "seed": 608,
+ "training_cases": 32,
+ "steps": 16,
+ "supervised_tokens": 578,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 3e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3407872,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "(?:model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)|model\\.visual\\.(?:merger|deepstack_merger_list\\.[0-2])\\.linear_fc2)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "29736df7d637f4006c8645245f0fe58fe75c16fa439ad5f10918d7b43bb168dc",
+ "parameter_sha256_after": "6308744df4d4c6c565683a7edbd9965fbca7703787eb1d6442b08c54b8d11b5a",
+ "cuda_peak_allocated_bytes": 5257034752,
+ "load_and_train_seconds": 32.417,
+ "artifact_sha256": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "f70f344d157f1bbf3dd64b58ef7aa13ff428c3f1f120b627c1aca5e45d2d2dfc"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "ids": [
+    "pairs-v49-45-original-a-highest",
+    "pairs-v49-45-original-a-high"
+   ],
+   "tokens": [
+    17,
+    18
+   ],
+   "ce": [
+    0.011870714835822582,
+    3.1977499020285904e-05
+   ],
+   "loss": 0.005951346167421434,
+   "gradient_norm_before_clip": 1.7201331853866577
+  },
+  {
+   "step": 2,
+   "ids": [
+    "pairs-v49-56-original-a-highest",
+    "pairs-v49-56-original-a-low"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.23694273829460144,
+    2.5666755391284823e-05
+   ],
+   "loss": 0.11848420252499636,
+   "gradient_norm_before_clip": 9.827975273132324
+  },
+  {
+   "step": 3,
+   "ids": [
+    "pairs-v49-25-original-a-highest",
+    "pairs-v49-25-original-a-high"
+   ],
+   "tokens": [
+    17,
+    18
+   ],
+   "ce": [
+    0.021177271381020546,
+    0.017670638859272003
+   ],
+   "loss": 0.019423955120146275,
+   "gradient_norm_before_clip": 3.09736704826355
+  },
+  {
+   "step": 4,
+   "ids": [
+    "pairs-v49-37-original-a-highest",
+    "pairs-v49-37-original-a-low"
+   ],
+   "tokens": [
+    18,
+    19
+   ],
+   "ce": [
+    0.130727618932724,
+    3.832511356449686e-05
+   ],
+   "loss": 0.06538297202314425,
+   "gradient_norm_before_clip": 9.334172248840332
+  },
+  {
+   "step": 5,
+   "ids": [
+    "pairs-v49-44-original-a-highest",
+    "pairs-v49-44-original-a-low"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.07301033288240433,
+    0.006506035570055246
+   ],
+   "loss": 0.03975818422622979,
+   "gradient_norm_before_clip": 12.862754821777344
+  },
+  {
+   "step": 6,
+   "ids": [
+    "pairs-v49-48-original-a-highest",
+    "pairs-v49-48-original-a-high"
+   ],
+   "tokens": [
+    18,
+    19
+   ],
+   "ce": [
+    0.1182195320725441,
+    0.07519929856061935
+   ],
+   "loss": 0.09670941531658173,
+   "gradient_norm_before_clip": 8.845659255981445
+  },
+  {
+   "step": 7,
+   "ids": [
+    "pairs-v49-10-original-a-highest",
+    "pairs-v49-10-original-a-low"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00016618390509393066,
+    0.024169370532035828
+   ],
+   "loss": 0.01216777721856488,
+   "gradient_norm_before_clip": 0.6803269982337952
+  },
+  {
+   "step": 8,
+   "ids": [
+    "pairs-v49-20-original-a-highest",
+    "pairs-v49-20-original-a-high"
+   ],
+   "tokens": [
+    18,
+    19
+   ],
+   "ce": [
+    0.0009371956111863256,
+    0.009140154346823692
+   ],
+   "loss": 0.005038674979005009,
+   "gradient_norm_before_clip": 0.310188889503479
+  },
+  {
+   "step": 9,
+   "ids": [
+    "pairs-v49-21-original-a-highest",
+    "pairs-v49-21-original-a-high"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0003987347590737045,
+    4.4293268729234114e-05
+   ],
+   "loss": 0.0002215140139014693,
+   "gradient_norm_before_clip": 0.06154489889740944
+  },
+  {
+   "step": 10,
+   "ids": [
+    "pairs-v49-29-original-a-highest",
+    "pairs-v49-29-original-a-low"
+   ],
+   "tokens": [
+    17,
+    19
+   ],
+   "ce": [
+    0.0019508791156113148,
+    0.0005130673525854945
+   ],
+   "loss": 0.0012319732340984046,
+   "gradient_norm_before_clip": 0.2844153046607971
+  },
+  {
+   "step": 11,
+   "ids": [
+    "pairs-v49-35-original-a-highest",
+    "pairs-v49-35-original-a-high"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    6.717007636325434e-05,
+    2.691236113605555e-05
+   ],
+   "loss": 4.7041218749654945e-05,
+   "gradient_norm_before_clip": 0.009323954582214355
+  },
+  {
+   "step": 12,
+   "ids": [
+    "pairs-v49-57-original-a-highest",
+    "pairs-v49-57-original-a-low"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0006937707075849175,
+    0.05575132369995117
+   ],
+   "loss": 0.028222547203768045,
+   "gradient_norm_before_clip": 1.8095847368240356
+  },
+  {
+   "step": 13,
+   "ids": [
+    "pairs-v49-52-original-a-highest",
+    "pairs-v49-52-original-a-low"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.00016237550880759954,
+    9.654157474869862e-05
+   ],
+   "loss": 0.00012945854177814908,
+   "gradient_norm_before_clip": 0.023912135511636734
+  },
+  {
+   "step": 14,
+   "ids": [
+    "pairs-v49-01-original-a-highest",
+    "pairs-v49-01-original-a-high"
+   ],
+   "tokens": [
+    17,
+    19
+   ],
+   "ce": [
+    0.0012435269309207797,
+    0.26563146710395813
+   ],
+   "loss": 0.13343749701743945,
+   "gradient_norm_before_clip": 3.478144407272339
+  },
+  {
+   "step": 15,
+   "ids": [
+    "pairs-v49-32-original-a-highest",
+    "pairs-v49-32-original-a-low"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.002174400957301259,
+    4.645363878807984e-05
+   ],
+   "loss": 0.0011104272980446694,
+   "gradient_norm_before_clip": 0.05570325255393982
+  },
+  {
+   "step": 16,
+   "ids": [
+    "pairs-v49-23-original-a-highest",
+    "pairs-v49-23-original-a-high"
+   ],
+   "tokens": [
+    18,
+    19
+   ],
+   "ce": [
+    0.00010054207086795941,
+    0.06706436723470688
+   ],
+   "loss": 0.03358245465278742,
+   "gradient_norm_before_clip": 2.014556646347046
+  }
+ ]
+}
