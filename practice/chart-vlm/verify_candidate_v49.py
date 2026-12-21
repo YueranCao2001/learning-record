@@ -10,7 +10,7 @@ from score_pairs_v49 import verify_saved, load, check, P
 from verify_candidate_v48 import result, validate_order
 
 DAY=P/"results/2026-12-21"
-TRIALS={"pairs-v49":"pairs_v49","mid-v50":"mid_v50"}
+TRIALS={"pairs-v49":"pairs_v49","mid-v50":"mid_v50","recall-v51":"recall_v51"}
 
 
 def verify(root, weights_root=None):

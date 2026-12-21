@@ -1,0 +1,69 @@
+{
+ "candidate": "recall",
+ "date": "2026-12-21",
+ "arms": [
+  "s128",
+  "s064",
+  "s032",
+  "s016"
+ ],
+ "stops": {
+  "s128": 128,
+  "s064": 64,
+  "s032": 32,
+  "s016": 16
+ },
+ "seed": 608,
+ "steps": 128,
+ "lr": 1.2e-05,
+ "epochs": 1,
+ "training_cases": 128,
+ "initialization": "Use only the frozen v50 step 132 winner. Parent identifies the fixed v48 comparison only.",
+ "schedule": "Shuffle the 128 direct questions once. Two questions per labelled v49 chart. Keep the two original colour views. AdamW and assistant-only cross entropy.",
+ "selection": "Original seven development gates, raw schema >= 23 and retain highest. Use the original six rank fields, then the listed order. Select at most once. Keep v48 out of the ranking.",
+ "gates": [
+  "No decrease against same-panel base for either direct difference stratum or for reads on the unseen transfer panel.",
+  "Identical raw development responses on reload (48).",
+  "Historical v3, v4, v5 vetoes in order, then v1 9/9 and v2 7/7 on an unused set, reload 80/80.",
+  "Private Hub commit-pinned download and replay."
+ ],
+ "parent": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "a3256c58e73cfd07a2630a840cb2fec802779afbe44fdac179552f415e35abf0"
+ },
+ "initial": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "ac9e5826a330de7dd1a2026cda5a9b861e21b80501c20319a53b33574218117e"
+ },
+ "manifest": "22bd0f7c0e6b782c7efab81957009801b3c27771fa648be1a63ef4bcec23d9a0",
+ "audit": "03af03a98a43a864a2a6d31c9896150088d2f39e1e17a522132b4ca7d75a42d4",
+ "inputs": {
+  "build_mid_v50.py": "73f0da5422b205bdad76c7b9be384d4acd4d68999ca57c8f9d0e208d07c6766b",
+  "score_mid_v50.py": "c93520436da65d25ebdb7b86a45e80d5e274a8b89bba017a8caba0eb96f75efc",
+  "score_recall_v51.py": "54387e8201278772a982b5fe64a06b6f3fa68b2b403242063c326f2ff70ca381",
+  "score_pairs_v49.py": "74c157d3f16847cca79f101713b9470957622f1a00be929b0c0001ad67f70f4f",
+  "train_lora.py": "0fadc497e82b9efa421e5a5ece311ada0f69137ee85e6bda6f4cd084ad251ac3",
+  "train_response_v4.py": "8c4c95279323b717b0616778ca31cf9b5a7d55b44c9789e4000f138ea192477d",
+  "train_triad_v23.py": "c633c51c831a1e73ad9c725ef21e4bfa32940e6021e3c80639d693193fdf0a6b",
+  "train_anchor_v4.py": "e26077452806f34593620b0916cc0993b9b933ad200763b0f0449f5e65e52799",
+  "score_response_v4.py": "029f44fbf45ef9fe71bc5571950d2ff96b5a948e90ad9508c206261ab42b0f04",
+  "response-plan-v4.json": "d5f67d7f6baaa5a1322cd944d07087a52fc5c54785c173405305c4ca16b878e2",
+  "difference-protocol-v2.json": "f83790e6fd237e6cf0574753ab545e92c2a1da7a8bdb52233bea5533903be6f9",
+  "release-protocol-v1.json": "2d1fb91ea284eb5e3fc62f3afc02f129abe2f07dda5daff7a60cdc6b66ecd406",
+  "run_baseline.py": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "select_difference_v3.py": "4f8d0c154008e84cc625c2e375c69b620f1c8b9febf16030ac40d0a69760f7d0",
+  "history_v41.py": "af463fb226a2144a56bbd9b83757ec4b0eb736f3aa9e69f09e3b1e9c2720b5e6",
+  "transfer_layout_v19.py": "ee53062b224f4d04671b4141122787331803172a996398252a5312685615f928",
+  "results/2026-12-21/mid-v50/train/mid/train-receipt.json": "183d32da930a8793de2bfe3b9a52dce158ae8553fea71ad9bfb552661b332f37",
+  "results/2026-12-21/contrast-v48/train/contrast/train-receipt.json": "5deb14d6e76d5f032aaf2a228930be00ad90bd5afb2b6cd16074b74232cfc88e",
+  "results/2026-12-21/contrast-v48/scores/dev.json": "4619b676b5298f8bc65af4786a99bf35f8e9dc48c8d39fb45b010cd4b287518b",
+  "results/2026-12-21/contrast-v48/scores/regression.json": "9c82800ad1ee91007c958753c93c1d3241a7376fe036c1ae4fdc67edd4802d2a",
+  "results/2026-12-21/pairs-v49/scores/dev.json": "84fd6733150d35b5942776d104db74ebb8ad8059ead797e7573b94e0e29dd3fa",
+  "results/2026-12-21/pairs-v49/scores/checkpoints.json": "ab3c121f18e981f3b4ef6e3308bb0319fb61ea9cac5a6f2510b0a82f13c283ab",
+  "results/2026-12-21/mid-v50/scores/transfer.json": "c0e3c610b9297cd97afd69cc7291b6dd81e747e5e90bd4c1fc04eb0fdbe0a2bd",
+  "results/2026-12-21/mid-v50/transfer/data/combined.jsonl": "6eebcbde7f515274588f6bea2a29ed984b26e4ef7c32ee0398ec03a2a20c54df",
+  "results/2026-12-21/mid-v50/scores/dev.json": "013dde0632d2f7ed9f7712d5bab7271537af7ad7f081de86030b40a269edac5d",
+  "results/2026-12-21/mid-v50/scores/checkpoints.json": "e39023a5bfee8e38130bb80d8114633632d524e2c7e5703e8f21a70e59bc3d27",
+  "results/2026-12-21/pairs-v49/data/manifest.jsonl": "73f53079b35e2a6bce0ab786b0953a64d7e6cfa2ad237fc1d10a2ddda1df72e1"
+ }
+}
