@@ -1,0 +1,216 @@
+{
+ "scope": "Transfer veto for the frozen visual contrast adapter only. No selection or release.",
+ "audit": "be3f61a47d9ae4ce967b33e56a09baed9c4fb171df5e276d9f94c51c9a1aae24",
+ "adapter": {
+  "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+  "adapter_model.safetensors": "a3256c58e73cfd07a2630a840cb2fec802779afbe44fdac179552f415e35abf0"
+ },
+ "candidate": "contrast",
+ "runs": {
+  "base": {
+   "receipt": "aff0fffd534cf7612a8d5496d47f3a4024492a609d35943347ea7b02acf5f0ff",
+   "predictions": "1ffb54136223cb75391c63b401d0ddfb3ed999252102106622099cefa10429ea",
+   "n": 192
+  },
+  "contrast": {
+   "receipt": "f2d6da5e7124472e9bbf3b5ad17178d4ae33d7360868f96ce63774c3c335a2f9",
+   "predictions": "c52cbbd17240162536a48c7b13365625afd57e6c8882f963585d15dd08d25f51",
+   "n": 192
+  }
+ },
+ "metrics": {
+  "axis": {
+   "n": 48,
+   "formatted": {
+    "correct": {
+     "base": 1,
+     "contrast": 2
+    },
+    "changes": {
+     "n": 48,
+     "kept": 0,
+     "gained": 2,
+     "lost": 1,
+     "missed": 45,
+     "gained_ids": [
+      "triangle-v48-06-a-ml",
+      "triangle-v48-08-a-hm"
+     ],
+     "lost_ids": [
+      "triangle-v48-11-a-ml"
+     ]
+    }
+   },
+   "raw": {
+    "correct": {
+     "base": 0,
+     "contrast": 2
+    },
+    "changes": {
+     "n": 48,
+     "kept": 0,
+     "gained": 2,
+     "lost": 0,
+     "missed": 46,
+     "gained_ids": [
+      "triangle-v48-06-a-ml",
+      "triangle-v48-08-a-hm"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "labels": {
+   "n": 48,
+   "formatted": {
+    "correct": {
+     "base": 15,
+     "contrast": 15
+    },
+    "changes": {
+     "n": 48,
+     "kept": 12,
+     "gained": 3,
+     "lost": 3,
+     "missed": 30,
+     "gained_ids": [
+      "triangle-v48-01-b-hm",
+      "triangle-v48-01-b-ml",
+      "triangle-v48-16-b-hl"
+     ],
+     "lost_ids": [
+      "triangle-v48-01-b-hl",
+      "triangle-v48-02-b-hm",
+      "triangle-v48-11-b-ml"
+     ]
+    }
+   },
+   "raw": {
+    "correct": {
+     "base": 0,
+     "contrast": 15
+    },
+    "changes": {
+     "n": 48,
+     "kept": 0,
+     "gained": 15,
+     "lost": 0,
+     "missed": 33,
+     "gained_ids": [
+      "triangle-v48-01-b-hm",
+      "triangle-v48-01-b-ml",
+      "triangle-v48-02-b-hl",
+      "triangle-v48-05-b-hm",
+      "triangle-v48-05-b-ml",
+      "triangle-v48-06-b-hl",
+      "triangle-v48-06-b-hm",
+      "triangle-v48-06-b-ml",
+      "triangle-v48-07-b-hl",
+      "triangle-v48-07-b-hm",
+      "triangle-v48-08-b-hl",
+      "triangle-v48-09-b-hl",
+      "triangle-v48-09-b-ml",
+      "triangle-v48-14-b-hl",
+      "triangle-v48-16-b-hl"
+     ],
+     "lost_ids": []
+    }
+   }
+  },
+  "probes": {
+   "n": 96,
+   "formatted": {
+    "correct": {
+     "base": 50,
+     "contrast": 52
+    },
+    "changes": {
+     "n": 96,
+     "kept": 50,
+     "gained": 2,
+     "lost": 0,
+     "missed": 44,
+     "gained_ids": [
+      "triangle-v48-13-a-l",
+      "triangle-v48-16-a-l"
+     ],
+     "lost_ids": []
+    }
+   },
+   "raw": {
+    "correct": {
+     "base": 0,
+     "contrast": 52
+    },
+    "changes": {
+     "n": 96,
+     "kept": 0,
+     "gained": 52,
+     "lost": 0,
+     "missed": 44,
+     "gained_ids": [
+      "triangle-v48-01-b-h",
+      "triangle-v48-01-b-m",
+      "triangle-v48-01-b-l",
+      "triangle-v48-02-b-h",
+      "triangle-v48-02-b-m",
+      "triangle-v48-02-b-l",
+      "triangle-v48-03-b-h",
+      "triangle-v48-03-b-m",
+      "triangle-v48-03-b-l",
+      "triangle-v48-04-b-h",
+      "triangle-v48-04-b-m",
+      "triangle-v48-04-b-l",
+      "triangle-v48-05-b-h",
+      "triangle-v48-05-b-m",
+      "triangle-v48-05-b-l",
+      "triangle-v48-06-b-h",
+      "triangle-v48-06-b-m",
+      "triangle-v48-06-b-l",
+      "triangle-v48-07-a-m",
+      "triangle-v48-07-b-h",
+      "triangle-v48-07-b-m",
+      "triangle-v48-07-b-l",
+      "triangle-v48-08-b-h",
+      "triangle-v48-08-b-m",
+      "triangle-v48-08-b-l",
+      "triangle-v48-09-b-h",
+      "triangle-v48-09-b-m",
+      "triangle-v48-09-b-l",
+      "triangle-v48-10-b-h",
+      "triangle-v48-10-b-m",
+      "triangle-v48-10-b-l",
+      "triangle-v48-11-b-h",
+      "triangle-v48-11-b-m",
+      "triangle-v48-11-b-l",
+      "triangle-v48-12-a-m",
+      "triangle-v48-12-b-h",
+      "triangle-v48-12-b-m",
+      "triangle-v48-12-b-l",
+      "triangle-v48-13-a-l",
+      "triangle-v48-13-b-h",
+      "triangle-v48-13-b-m",
+      "triangle-v48-13-b-l",
+      "triangle-v48-14-b-h",
+      "triangle-v48-14-b-m",
+      "triangle-v48-14-b-l",
+      "triangle-v48-15-b-h",
+      "triangle-v48-15-b-m",
+      "triangle-v48-15-b-l",
+      "triangle-v48-16-a-l",
+      "triangle-v48-16-b-h",
+      "triangle-v48-16-b-m",
+      "triangle-v48-16-b-l"
+     ],
+     "lost_ids": []
+    }
+   }
+  }
+ },
+ "transfer_checks": {
+  "axis": true,
+  "labels": true,
+  "probes": true
+ },
+ "may_check_reload": true
+}

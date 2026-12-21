@@ -1,0 +1,37 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "manifest_sha256": "ce87781db4482c5245716d4e4b6a628f296737cff3a6e9e52d9be1e8c273fa78",
+  "runner_sha256": "1b9a838e8fff6f4d74088731dc671c8cafe1b455eb53eb7ef89f5e9118bc3860",
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "transformers": "4.57.1",
+    "pillow": "11.3.0",
+    "torch_cuda": "12.8"
+  },
+  "model_config": {
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "batch_size": 1
+  },
+  "generation": {
+    "do_sample": false,
+    "use_model_defaults": false,
+    "max_new_tokens": 64,
+    "system_prompt": "根据图表回答问题。只输出一个 JSON 对象，包含 answer 和 unit 两个键。数值答案用整数，类别答案用图上的原文字符串。数值的单位使用图中的中文单位；类别答案的 unit 为 null。不要添加 Markdown 围栏或解释。"
+  },
+  "cases": 192,
+  "model_load_seconds": 4.4533,
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "gpu_total_bytes": 12820480000,
+  "cuda_peak_allocated_bytes": 4404683776,
+  "cuda_peak_reserved_bytes": 4431282176,
+  "memory_interval": "after CPU processor initialization, from before CUDA model load through final generation",
+  "adapter_sha256": {
+    "adapter_config.json": "65720c32b1839176e5872db7308f37cb58aa50373d54b13af85051fcb20aac3d",
+    "adapter_model.safetensors": "a3256c58e73cfd07a2630a840cb2fec802779afbe44fdac179552f415e35abf0"
+  }
+}
