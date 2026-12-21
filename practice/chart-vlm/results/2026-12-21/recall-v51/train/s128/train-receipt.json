@@ -1,0 +1,944 @@
+{
+ "arm": "s128",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "54387e8201278772a982b5fe64a06b6f3fa68b2b403242063c326f2ff70ca381",
+ "plan": "4bfe5cd7b4d00b3658a8c79bdc52609b0733b9f03ca5fde515208addeb612deb",
+ "manifest_sha256": "22bd0f7c0e6b782c7efab81957009801b3c27771fa648be1a63ef4bcec23d9a0",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "ac9e5826a330de7dd1a2026cda5a9b861e21b80501c20319a53b33574218117e"
+ },
+ "seed": 608,
+ "training_cases": 128,
+ "steps": 128,
+ "supervised_tokens": 2266,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 1.2e-05,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "d3d6b68efffbd572ae76ae26033077490ac11d5fec514c25827e598656a84d00",
+ "parameter_sha256_after": "d03e5fd9026547aa400a26e04ed5ec9d205b86dcfd5f6f5f60bf78845ea500ce",
+ "cuda_peak_allocated_bytes": 5237506560,
+ "load_and_train_seconds": 38.646,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "5772c57aa53a3189ab32f4dbb43f4a605eb20c8449b2d999567a40d275262100"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "case_id": "pairs-v49-07-shifted-b-diff",
+   "loss": 0.1716076135635376,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 6.599944591522217
+  },
+  {
+   "step": 2,
+   "case_id": "pairs-v49-26-shifted-b-diff-other",
+   "loss": 2.2548238121089526e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0010896455496549606
+  },
+  {
+   "step": 3,
+   "case_id": "pairs-v49-30-original-b-diff",
+   "loss": 0.00010626887524267659,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.00839034840464592
+  },
+  {
+   "step": 4,
+   "case_id": "pairs-v49-15-shifted-a-diff-other",
+   "loss": 1.1986872777924873e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.000603438529651612
+  },
+  {
+   "step": 5,
+   "case_id": "pairs-v49-07-original-a-diff",
+   "loss": 0.12380114197731018,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 2.795584201812744
+  },
+  {
+   "step": 6,
+   "case_id": "pairs-v49-37-shifted-a-diff-other",
+   "loss": 0.03530042618513107,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 1.2112796306610107
+  },
+  {
+   "step": 7,
+   "case_id": "pairs-v49-09-shifted-a-diff",
+   "loss": 9.918489377014339e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.010544508695602417
+  },
+  {
+   "step": 8,
+   "case_id": "pairs-v49-15-original-a-diff-other",
+   "loss": 0.0010220014955848455,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.11970509588718414
+  },
+  {
+   "step": 9,
+   "case_id": "pairs-v49-18-shifted-b-diff",
+   "loss": 0.0013341453159227967,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.21359993517398834
+  },
+  {
+   "step": 10,
+   "case_id": "pairs-v49-17-original-a-diff",
+   "loss": 0.14712406694889069,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 14.588536262512207
+  },
+  {
+   "step": 11,
+   "case_id": "pairs-v49-33-original-a-diff",
+   "loss": 0.010762686841189861,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 1.1235038042068481
+  },
+  {
+   "step": 12,
+   "case_id": "pairs-v49-17-shifted-b-diff-other",
+   "loss": 0.08600663393735886,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 9.210387229919434
+  },
+  {
+   "step": 13,
+   "case_id": "pairs-v49-37-original-a-diff-other",
+   "loss": 8.408250141656026e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.006165333092212677
+  },
+  {
+   "step": 14,
+   "case_id": "pairs-v49-08-shifted-b-diff-other",
+   "loss": 0.18689171969890594,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 4.758225440979004
+  },
+  {
+   "step": 15,
+   "case_id": "pairs-v49-06-shifted-a-diff",
+   "loss": 0.000958940654527396,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.12012330442667007
+  },
+  {
+   "step": 16,
+   "case_id": "pairs-v49-26-shifted-a-diff-other",
+   "loss": 2.795770160446409e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0013625707942992449
+  },
+  {
+   "step": 17,
+   "case_id": "pairs-v49-09-original-b-diff",
+   "loss": 0.002160003874450922,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.5311662554740906
+  },
+  {
+   "step": 18,
+   "case_id": "pairs-v49-06-shifted-b-diff",
+   "loss": 0.0015065181069076061,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.22612954676151276
+  },
+  {
+   "step": 19,
+   "case_id": "pairs-v49-56-original-b-diff-other",
+   "loss": 2.1648324036505073e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0015485372859984636
+  },
+  {
+   "step": 20,
+   "case_id": "pairs-v49-30-shifted-b-diff-other",
+   "loss": 0.10338156670331955,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 4.114046573638916
+  },
+  {
+   "step": 21,
+   "case_id": "pairs-v49-35-original-a-diff",
+   "loss": 1.599321694811806e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0010449894471094012
+  },
+  {
+   "step": 22,
+   "case_id": "pairs-v49-08-shifted-b-diff",
+   "loss": 0.21002750098705292,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 5.957546234130859
+  },
+  {
+   "step": 23,
+   "case_id": "pairs-v49-33-original-b-diff-other",
+   "loss": 4.15196263929829e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0027295248582959175
+  },
+  {
+   "step": 24,
+   "case_id": "pairs-v49-07-shifted-a-diff",
+   "loss": 0.04611210897564888,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 1.552231788635254
+  },
+  {
+   "step": 25,
+   "case_id": "pairs-v49-35-original-b-diff",
+   "loss": 1.105308547266759e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.000597249367274344
+  },
+  {
+   "step": 26,
+   "case_id": "pairs-v49-18-original-a-diff",
+   "loss": 4.383836130728014e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0028328653424978256
+  },
+  {
+   "step": 27,
+   "case_id": "pairs-v49-17-original-b-diff",
+   "loss": 0.013123085722327232,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 2.394082546234131
+  },
+  {
+   "step": 28,
+   "case_id": "pairs-v49-26-shifted-b-diff",
+   "loss": 6.022171146469191e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.008447808213531971
+  },
+  {
+   "step": 29,
+   "case_id": "pairs-v49-33-shifted-b-diff",
+   "loss": 0.28769466280937195,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 3.3130757808685303
+  },
+  {
+   "step": 30,
+   "case_id": "pairs-v49-12-shifted-a-diff-other",
+   "loss": 0.002318072598427534,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.34803640842437744
+  },
+  {
+   "step": 31,
+   "case_id": "pairs-v49-17-shifted-b-diff",
+   "loss": 4.5221760956337675e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.004187803715467453
+  },
+  {
+   "step": 32,
+   "case_id": "pairs-v49-35-shifted-b-diff",
+   "loss": 6.0135913372505456e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.005630411207675934
+  },
+  {
+   "step": 33,
+   "case_id": "pairs-v49-35-original-b-diff-other",
+   "loss": 0.018534095957875252,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 3.316518783569336
+  },
+  {
+   "step": 34,
+   "case_id": "pairs-v49-60-original-a-diff-other",
+   "loss": 0.28359493613243103,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 5.094128131866455
+  },
+  {
+   "step": 35,
+   "case_id": "pairs-v49-56-shifted-a-diff-other",
+   "loss": 0.14179065823554993,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 2.8743982315063477
+  },
+  {
+   "step": 36,
+   "case_id": "pairs-v49-18-shifted-b-diff-other",
+   "loss": 6.32098235655576e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0052034552209079266
+  },
+  {
+   "step": 37,
+   "case_id": "pairs-v49-15-shifted-a-diff",
+   "loss": 0.0019274621736258268,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.15434785187244415
+  },
+  {
+   "step": 38,
+   "case_id": "pairs-v49-12-original-a-diff",
+   "loss": 8.066298505582381e-06,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0004128526197746396
+  },
+  {
+   "step": 39,
+   "case_id": "pairs-v49-56-shifted-b-diff",
+   "loss": 0.011200987733900547,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 1.6840219497680664
+  },
+  {
+   "step": 40,
+   "case_id": "pairs-v49-18-original-b-diff",
+   "loss": 3.314232162665576e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.002070821588858962
+  },
+  {
+   "step": 41,
+   "case_id": "pairs-v49-07-original-b-diff-other",
+   "loss": 0.17417189478874207,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 5.37512731552124
+  },
+  {
+   "step": 42,
+   "case_id": "pairs-v49-60-original-b-diff",
+   "loss": 9.708608558867127e-06,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0004911302821710706
+  },
+  {
+   "step": 43,
+   "case_id": "pairs-v49-26-shifted-a-diff",
+   "loss": 5.9923837397946045e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.008372402749955654
+  },
+  {
+   "step": 44,
+   "case_id": "pairs-v49-07-original-a-diff-other",
+   "loss": 0.12287191301584244,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 5.956807613372803
+  },
+  {
+   "step": 45,
+   "case_id": "pairs-v49-08-original-b-diff-other",
+   "loss": 0.0031459382735192776,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.30089864134788513
+  },
+  {
+   "step": 46,
+   "case_id": "pairs-v49-18-original-b-diff-other",
+   "loss": 0.001347250654362142,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.24006345868110657
+  },
+  {
+   "step": 47,
+   "case_id": "pairs-v49-12-shifted-a-diff",
+   "loss": 7.953735803312156e-06,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.00041182502172887325
+  },
+  {
+   "step": 48,
+   "case_id": "pairs-v49-06-original-a-diff-other",
+   "loss": 5.787135523860343e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.00583503395318985
+  },
+  {
+   "step": 49,
+   "case_id": "pairs-v49-18-original-a-diff-other",
+   "loss": 0.00107311992906034,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.19647233188152313
+  },
+  {
+   "step": 50,
+   "case_id": "pairs-v49-08-original-a-diff-other",
+   "loss": 0.002396819880232215,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.22661828994750977
+  },
+  {
+   "step": 51,
+   "case_id": "pairs-v49-33-original-a-diff-other",
+   "loss": 8.511998748872429e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.005520702805370092
+  },
+  {
+   "step": 52,
+   "case_id": "pairs-v49-08-original-b-diff",
+   "loss": 0.0024341957177966833,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.25658702850341797
+  },
+  {
+   "step": 53,
+   "case_id": "pairs-v49-45-original-b-diff",
+   "loss": 3.2128318707691506e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0029341697227209806
+  },
+  {
+   "step": 54,
+   "case_id": "pairs-v49-35-shifted-b-diff-other",
+   "loss": 0.00011066973092965782,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.008147547021508217
+  },
+  {
+   "step": 55,
+   "case_id": "pairs-v49-35-shifted-a-diff-other",
+   "loss": 0.00010147872671950608,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.007933813147246838
+  },
+  {
+   "step": 56,
+   "case_id": "pairs-v49-60-original-a-diff",
+   "loss": 9.006684194901027e-06,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0004412016423884779
+  },
+  {
+   "step": 57,
+   "case_id": "pairs-v49-18-shifted-a-diff",
+   "loss": 4.2602561734383926e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0029411367140710354
+  },
+  {
+   "step": 58,
+   "case_id": "pairs-v49-30-original-a-diff-other",
+   "loss": 0.18159155547618866,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 1.9528053998947144
+  },
+  {
+   "step": 59,
+   "case_id": "pairs-v49-30-shifted-a-diff",
+   "loss": 0.2251194268465042,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 13.754250526428223
+  },
+  {
+   "step": 60,
+   "case_id": "pairs-v49-06-original-b-diff-other",
+   "loss": 8.438943768851459e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.01071793120354414
+  },
+  {
+   "step": 61,
+   "case_id": "pairs-v49-09-original-a-diff-other",
+   "loss": 1.115901795856189e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0008613952086307108
+  },
+  {
+   "step": 62,
+   "case_id": "pairs-v49-07-shifted-b-diff-other",
+   "loss": 4.521037044469267e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0031649619340896606
+  },
+  {
+   "step": 63,
+   "case_id": "pairs-v49-17-original-a-diff-other",
+   "loss": 0.006198293063789606,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.4893017113208771
+  },
+  {
+   "step": 64,
+   "case_id": "pairs-v49-26-original-b-diff-other",
+   "loss": 0.33069008588790894,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 2.3967771530151367
+  },
+  {
+   "step": 65,
+   "case_id": "pairs-v49-12-shifted-b-diff-other",
+   "loss": 0.002859340747818351,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.4229740798473358
+  },
+  {
+   "step": 66,
+   "case_id": "pairs-v49-30-original-a-diff",
+   "loss": 0.00019160512601956725,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.01661854423582554
+  },
+  {
+   "step": 67,
+   "case_id": "pairs-v49-06-original-b-diff",
+   "loss": 0.19856072962284088,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 1.9879482984542847
+  },
+  {
+   "step": 68,
+   "case_id": "pairs-v49-08-shifted-a-diff-other",
+   "loss": 0.11555589735507965,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 2.625363349914551
+  },
+  {
+   "step": 69,
+   "case_id": "pairs-v49-35-original-a-diff-other",
+   "loss": 0.0014349088305607438,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.262804239988327
+  },
+  {
+   "step": 70,
+   "case_id": "pairs-v49-09-original-a-diff",
+   "loss": 0.0007385780336335301,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.1460917890071869
+  },
+  {
+   "step": 71,
+   "case_id": "pairs-v49-30-shifted-b-diff",
+   "loss": 0.21094545722007751,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 11.767804145812988
+  },
+  {
+   "step": 72,
+   "case_id": "pairs-v49-17-original-b-diff-other",
+   "loss": 0.007937118411064148,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.649015486240387
+  },
+  {
+   "step": 73,
+   "case_id": "pairs-v49-06-shifted-a-diff-other",
+   "loss": 0.0003820681304205209,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.022657444700598717
+  },
+  {
+   "step": 74,
+   "case_id": "pairs-v49-08-original-a-diff",
+   "loss": 0.014300127513706684,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 1.9567934274673462
+  },
+  {
+   "step": 75,
+   "case_id": "pairs-v49-60-original-b-diff-other",
+   "loss": 0.1970498412847519,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 5.234238147735596
+  },
+  {
+   "step": 76,
+   "case_id": "pairs-v49-08-shifted-a-diff",
+   "loss": 0.03264244645833969,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 2.810289144515991
+  },
+  {
+   "step": 77,
+   "case_id": "pairs-v49-12-shifted-b-diff",
+   "loss": 9.748404409037903e-06,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0005069646285846829
+  },
+  {
+   "step": 78,
+   "case_id": "pairs-v49-33-shifted-a-diff",
+   "loss": 0.2380646914243698,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 4.054050445556641
+  },
+  {
+   "step": 79,
+   "case_id": "pairs-v49-26-original-a-diff-other",
+   "loss": 0.29638156294822693,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 2.377894639968872
+  },
+  {
+   "step": 80,
+   "case_id": "pairs-v49-12-original-b-diff",
+   "loss": 1.1072854249505326e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0005798714119009674
+  },
+  {
+   "step": 81,
+   "case_id": "pairs-v49-06-shifted-b-diff-other",
+   "loss": 0.0003363163268659264,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.019584324210882187
+  },
+  {
+   "step": 82,
+   "case_id": "pairs-v49-45-shifted-a-diff",
+   "loss": 0.000434303394285962,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.047833021730184555
+  },
+  {
+   "step": 83,
+   "case_id": "pairs-v49-45-shifted-b-diff",
+   "loss": 0.0002022370754275471,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.018735824152827263
+  },
+  {
+   "step": 84,
+   "case_id": "pairs-v49-37-original-a-diff",
+   "loss": 0.010973792523145676,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 1.91440749168396
+  },
+  {
+   "step": 85,
+   "case_id": "pairs-v49-26-original-a-diff",
+   "loss": 0.3335004448890686,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 6.232325553894043
+  },
+  {
+   "step": 86,
+   "case_id": "pairs-v49-45-original-a-diff-other",
+   "loss": 0.23921950161457062,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 2.721285820007324
+  },
+  {
+   "step": 87,
+   "case_id": "pairs-v49-33-shifted-a-diff-other",
+   "loss": 4.371412069303915e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.00265692500397563
+  },
+  {
+   "step": 88,
+   "case_id": "pairs-v49-56-shifted-a-diff",
+   "loss": 0.0006271775346249342,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.10237972438335419
+  },
+  {
+   "step": 89,
+   "case_id": "pairs-v49-07-original-b-diff",
+   "loss": 0.039056167006492615,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 2.7670419216156006
+  },
+  {
+   "step": 90,
+   "case_id": "pairs-v49-56-shifted-b-diff-other",
+   "loss": 0.1194344013929367,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 2.2488327026367188
+  },
+  {
+   "step": 91,
+   "case_id": "pairs-v49-37-shifted-a-diff",
+   "loss": 0.09469476342201233,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 5.502671718597412
+  },
+  {
+   "step": 92,
+   "case_id": "pairs-v49-15-original-b-diff",
+   "loss": 0.0015935624251142144,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.09230400621891022
+  },
+  {
+   "step": 93,
+   "case_id": "pairs-v49-60-shifted-b-diff-other",
+   "loss": 0.0016534553142264485,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.13401100039482117
+  },
+  {
+   "step": 94,
+   "case_id": "pairs-v49-56-original-a-diff-other",
+   "loss": 7.966862904140726e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0055323075503110886
+  },
+  {
+   "step": 95,
+   "case_id": "pairs-v49-18-shifted-a-diff-other",
+   "loss": 0.0001469344279030338,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.008786872029304504
+  },
+  {
+   "step": 96,
+   "case_id": "pairs-v49-15-original-a-diff",
+   "loss": 0.0014819803182035685,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.07545670866966248
+  },
+  {
+   "step": 97,
+   "case_id": "pairs-v49-09-shifted-a-diff-other",
+   "loss": 1.2649033124034759e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0005632990505546331
+  },
+  {
+   "step": 98,
+   "case_id": "pairs-v49-09-shifted-b-diff-other",
+   "loss": 1.2827909813495353e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0005762416985817254
+  },
+  {
+   "step": 99,
+   "case_id": "pairs-v49-45-original-a-diff",
+   "loss": 0.00015842224820517004,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.012439927086234093
+  },
+  {
+   "step": 100,
+   "case_id": "pairs-v49-45-shifted-b-diff-other",
+   "loss": 0.005503405816853046,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.43310385942459106
+  },
+  {
+   "step": 101,
+   "case_id": "pairs-v49-30-original-b-diff-other",
+   "loss": 0.12910793721675873,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 1.1028822660446167
+  },
+  {
+   "step": 102,
+   "case_id": "pairs-v49-12-original-b-diff-other",
+   "loss": 8.026179420994595e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.00577247841283679
+  },
+  {
+   "step": 103,
+   "case_id": "pairs-v49-56-original-a-diff",
+   "loss": 1.7072692571673542e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0019007500959560275
+  },
+  {
+   "step": 104,
+   "case_id": "pairs-v49-37-shifted-b-diff",
+   "loss": 0.032344166189432144,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 2.6645472049713135
+  },
+  {
+   "step": 105,
+   "case_id": "pairs-v49-37-shifted-b-diff-other",
+   "loss": 0.0681600496172905,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 1.1724159717559814
+  },
+  {
+   "step": 106,
+   "case_id": "pairs-v49-09-shifted-b-diff",
+   "loss": 8.48394920467399e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.006161680910736322
+  },
+  {
+   "step": 107,
+   "case_id": "pairs-v49-37-original-b-diff",
+   "loss": 0.0036853961646556854,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.5226133465766907
+  },
+  {
+   "step": 108,
+   "case_id": "pairs-v49-60-shifted-b-diff",
+   "loss": 3.3996602724073455e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0020161927677690983
+  },
+  {
+   "step": 109,
+   "case_id": "pairs-v49-12-original-a-diff-other",
+   "loss": 0.0001719673309708014,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.018480265513062477
+  },
+  {
+   "step": 110,
+   "case_id": "pairs-v49-06-original-a-diff",
+   "loss": 0.14318156242370605,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 1.2897534370422363
+  },
+  {
+   "step": 111,
+   "case_id": "pairs-v49-33-shifted-b-diff-other",
+   "loss": 7.584418926853687e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.004514399450272322
+  },
+  {
+   "step": 112,
+   "case_id": "pairs-v49-33-original-b-diff",
+   "loss": 0.0010432970011606812,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.07408737391233444
+  },
+  {
+   "step": 113,
+   "case_id": "pairs-v49-15-shifted-b-diff",
+   "loss": 0.004836877807974815,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.3065493106842041
+  },
+  {
+   "step": 114,
+   "case_id": "pairs-v49-60-shifted-a-diff-other",
+   "loss": 0.0034669898450374603,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.2593423128128052
+  },
+  {
+   "step": 115,
+   "case_id": "pairs-v49-30-shifted-a-diff-other",
+   "loss": 0.022469939664006233,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 1.0625288486480713
+  },
+  {
+   "step": 116,
+   "case_id": "pairs-v49-35-shifted-a-diff",
+   "loss": 0.00014544207078870386,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.011417217552661896
+  },
+  {
+   "step": 117,
+   "case_id": "pairs-v49-07-shifted-a-diff-other",
+   "loss": 0.00014411019219551235,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.007872256450355053
+  },
+  {
+   "step": 118,
+   "case_id": "pairs-v49-56-original-b-diff",
+   "loss": 1.1807951523223892e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0005894835339859128
+  },
+  {
+   "step": 119,
+   "case_id": "pairs-v49-45-shifted-a-diff-other",
+   "loss": 0.001154148019850254,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 0.13552187383174896
+  },
+  {
+   "step": 120,
+   "case_id": "pairs-v49-09-original-b-diff-other",
+   "loss": 2.1098854631418362e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.001154322293587029
+  },
+  {
+   "step": 121,
+   "case_id": "pairs-v49-45-original-b-diff-other",
+   "loss": 0.22489775717258453,
+   "supervised_tokens": 17,
+   "gradient_norm_before_clip": 2.5636606216430664
+  },
+  {
+   "step": 122,
+   "case_id": "pairs-v49-15-shifted-b-diff-other",
+   "loss": 3.410243516555056e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0020770460832864046
+  },
+  {
+   "step": 123,
+   "case_id": "pairs-v49-60-shifted-a-diff",
+   "loss": 3.1573570595355704e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.0017617103876546025
+  },
+  {
+   "step": 124,
+   "case_id": "pairs-v49-17-shifted-a-diff-other",
+   "loss": 0.0006167893880046904,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.06875507533550262
+  },
+  {
+   "step": 125,
+   "case_id": "pairs-v49-17-shifted-a-diff",
+   "loss": 7.104534597601742e-05,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.004509115591645241
+  },
+  {
+   "step": 126,
+   "case_id": "pairs-v49-37-original-b-diff-other",
+   "loss": 0.00022232286573853344,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.01295863464474678
+  },
+  {
+   "step": 127,
+   "case_id": "pairs-v49-15-original-b-diff-other",
+   "loss": 0.0007438370957970619,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 0.06180095300078392
+  },
+  {
+   "step": 128,
+   "case_id": "pairs-v49-26-original-b-diff",
+   "loss": 0.26442089676856995,
+   "supervised_tokens": 18,
+   "gradient_norm_before_clip": 8.115424156188965
+  }
+ ]
+}
