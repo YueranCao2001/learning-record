@@ -136,5 +136,27 @@ class JointUpdates(unittest.TestCase):
                 self.assertEqual(sorted(counts.values()),[n//4]*4)
 
 
+class Comparisons(unittest.TestCase):
+    def test_profile_excludes_labelled_and_read(self):
+        from compare_sprint_v54 import profile
+        rows = s.read(s.DAY/"mix-v52/transfer/data/combined.jsonl")
+        result = profile(rows)
+        self.assertEqual((result["images"],result["questions"],result["below_tick"]),(16,48,38))
+
+    def test_unchanged_number_is_not_automatically_correct(self):
+        from compare_sprint_v54 import compare
+        rec = compare(s.DAY/"mix-v52")
+        labels = rec["labelled"]["mix"]
+        self.assertEqual((labels["truth_four"],labels["answered_four"],labels["false_four"]),(5,20,16))
+        self.assertEqual(labels["lost_to_four"],8)
+
+    def test_triangle_completeness(self):
+        from compare_sprint_v54 import bias, subset
+        rows = s.read(s.DAY/"mix-v52/scores/transfer.jsonl")
+        marked = subset(rows,"difference",True)
+        with self.assertRaisesRegex(ValueError,"missing triangle"):
+            bias(marked[1:],"mix")
+
+
 if __name__=="__main__":
     unittest.main()
