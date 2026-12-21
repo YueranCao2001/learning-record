@@ -41,6 +41,8 @@
 
 12 月 18 日图表 LoRA v40 开发 7/7，新图诊断通过，迁移 2/3。无标注求差 1/48，低于底模的 2/48。项目继续，权重未发布。[v40 视觉投影](practice/chart-vlm/vision-v40.md) · [v39 连续点位](practice/chart-vlm/sequence-v39.md) · [v38 局部刻度与移动点](practice/chart-vlm/ticks-v38.md) · [当日笔记](daily/2026/12/2026-12-18-chart-vlm-paired.md) · [v37 投影移植](practice/chart-vlm/splice-v37.md) · [v36 注意力投影校准](practice/chart-vlm/balance-v36.md) · [v35 纵轴与求差](practice/chart-vlm/ruler-v35.md) · [v34 读数与配色一致性](practice/chart-vlm/paired-v34.md) · [v33 借位、列式与历史回归](practice/chart-vlm/borrow-v33.md) · [v32 半格训练与同图验收](practice/chart-vlm/half-v32.md) · [v31 平移与刻度翻倍对照](practice/chart-vlm/shift-v31.md) · [配对差值训练与读数误差](practice/chart-vlm/margin-v30.md) · [文字教师与看图求差](practice/chart-vlm/teacher-v29.md) · [末位保护与回归定位](practice/chart-vlm/digit-v27.md) · [四色复测与读数对照](practice/chart-vlm/palette-v28.md)
 
+12 月 21 日图表 LoRA v41 完成相邻点移动对照。主组 48 张图中，v40 有 13 张同时读对两个点，直接求差 4/48，三问全对 0/48。暂不扩大视觉微调。[当日笔记](daily/2026/12/2026-12-21-chart-vlm-adjacent.md) · [实验报告](practice/chart-vlm/adjacent-v41.md) · [逐组对照图](practice/chart-vlm/results/2026-12-21/adjacent-v41/scores/responses.svg)
+
 - 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
 - 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
 - 解释当天新增了什么、哪项理解需要修正，以及修正依据。个人经历和掌握程度只记录已确认的信息，不代替作者编造。
@@ -166,6 +168,7 @@
 - [图表 LoRA 刻度密度与读数误差对照](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md)
 - [图表 LoRA 分层缩放与新数列迁移验收](daily/2026/12/2026-12-17-chart-vlm-transfer.md)
 - [图表 LoRA 无标注读数与配色一致性](daily/2026/12/2026-12-18-chart-vlm-paired.md)
+- [图表 LoRA 相邻点移动与等差对照](daily/2026/12/2026-12-21-chart-vlm-adjacent.md)
 
 ## 提交约定
 
