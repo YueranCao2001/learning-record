@@ -27,7 +27,7 @@ def validate_order(paths):
         missing |= not exists
 
 
-def verify(root,local_weights=False):
+def verify(root,local_weights=False,weights_root=None):
     folder=root/"scores"
     records=[(name,folder/(name+".json")) for name in ("dev","transfer","reload","regression")]
     records.append(("independent",root/"independent/decision.json"))
@@ -48,12 +48,12 @@ def verify(root,local_weights=False):
     check(dev["candidate"]==ARM,"invalid selected branch")
     adapter=dev["adapters"][ARM]
     facts.update(checkpoint=dev["checkpoint"],artifact_sha256=adapter)
-    if local_weights:
+    if local_weights or weights_root is not None:
         from score_contrast_v48 import load
         for name in (dev["checkpoint"],ARM):
-            src=root/"train"/name
+            src=(weights_root or root)/"train"/name
             check(all(sha(src/"adapter"/k)==digest for k,digest in adapter.items()),"weight digest drift")
-            check(saved_hashes(src/"adapter")==load(src/"train-receipt.json")["factors_after"],
+            check(saved_hashes(src/"adapter")==load(root/"train"/name/"train-receipt.json")["factors_after"],
                   "weight tensor mismatch")
         facts["local_weights_verified"]=True
     if not records[1][1].exists():
@@ -95,10 +95,11 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(allow_abbrev=False,description=__doc__)
     cli.add_argument("--root",type=Path,default=DAY/"contrast-v48")
     cli.add_argument("--local-weights",action="store_true")
+    cli.add_argument("--weights-root",type=Path,help="Separate runtime root containing train/*/adapter")
     cli.add_argument("--require-local-pass",action="store_true")
     args=cli.parse_args()
     with contextlib.redirect_stdout(io.StringIO()):
-        report=verify(args.root,args.local_weights)
+        report=verify(args.root,args.local_weights,args.weights_root)
     print(json.dumps(report,indent=2))
     if args.require_local_pass and not report["local_pass"]:
         raise SystemExit(2)

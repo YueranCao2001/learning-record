@@ -40,6 +40,18 @@ class ReleaseProgress(unittest.TestCase):
         self.assertEqual(report["stop"],"transfer")
         self.assertFalse(report["local_pass"])
 
+    def test_external_weight_path_does_not_change_progress_root(self):
+        self.add("dev")
+        dest=self.root/"separate"
+        with patch.object(progress,"sha",return_value="value") as digest, \
+             patch.object(progress,"saved_hashes",return_value={"valid":True}), \
+             patch("score_contrast_v48.load",return_value={"factors_after":{"valid":True}}) as load:
+            record=progress.verify(self.root,weights_root=dest)
+        self.assertTrue(record["local_weights_verified"])
+        self.assertFalse(record["local_pass"])
+        digest.assert_called_with(dest/"train/contrast/adapter/fixture")
+        load.assert_called_with(self.root/"train/contrast/train-receipt.json")
+
     def test_missing_predecessor_rejected(self):
         self.add("dev","reload")
         with self.assertRaises((ValueError,RuntimeError,AssertionError)):
