@@ -1,0 +1,594 @@
+{
+ "arm": "s032",
+ "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+ "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+ "trainer_sha256": "a2b2129d2b7fc0ba18d05ae4c810ed40d48d28b7a1364284e8dc2589607d0880",
+ "plan": "399d8073f3f3d71fd30eecb0d4e8a35a97e7f8063105407be17f8f37784194be",
+ "manifest_sha256": "feff6c81b358e24a9ac318ab8e95abe058f45b225207db90dbe7bfc04e246e79",
+ "parent": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "87c8bb7ff24a3b334b6133ab953b55fa5eeaf6bfb55bcea24171639693ac11c9"
+ },
+ "seed": 608,
+ "training_cases": 64,
+ "steps": 32,
+ "supervised_tokens": 1180,
+ "optimizer": {
+  "name": "AdamW",
+  "lr": 5e-06,
+  "weight_decay": 0,
+  "clip_grad_norm": 1.0,
+  "restarted": true
+ },
+ "trainable_parameters": 3211264,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)"
+ },
+ "execution": {
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "accumulation": 2,
+  "gradient_checkpointing": "non-reentrant",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5070"
+ },
+ "parameter_sha256_before": "c149ef6da1630d7c1d42ec8d3ad85ab4c7b74fe5715b1926fdb8297737c19cfb",
+ "parameter_sha256_after": "00da65283b97338cd4619db1120b79591f63f7d74e4b9eab6548f1d55d52f856",
+ "cuda_peak_allocated_bytes": 5230029312,
+ "load_and_train_seconds": 23.212,
+ "artifact_sha256": {
+  "adapter_config.json": "15a6cfd0ded4ecd7500b1aa0ea0b12464a80a4d7acbc718a688c60fe6489fa40",
+  "adapter_model.safetensors": "736926817d575516dde4293419d13369403ba09f1573821b43060919fbe777cd"
+ },
+ "step_logs": [
+  {
+   "step": 1,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-31-original",
+    "dense-v44-31-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.35434526205062866,
+    0.14114245772361755
+   ],
+   "gradient_norm_before_clip": 5.356762886047363
+  },
+  {
+   "step": 2,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-52-original",
+    "dense-v44-52-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.10122740268707275,
+    0.3663194477558136
+   ],
+   "gradient_norm_before_clip": 3.1249632835388184
+  },
+  {
+   "step": 3,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-15-original",
+    "dense-v44-15-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0012879703426733613,
+    0.003877954324707389
+   ],
+   "gradient_norm_before_clip": 0.22487150132656097
+  },
+  {
+   "step": 4,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-62-original",
+    "dense-v44-62-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.033918317407369614,
+    0.6812102794647217
+   ],
+   "gradient_norm_before_clip": 3.322171926498413
+  },
+  {
+   "step": 5,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-33-original",
+    "dense-v44-33-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.2986149489879608,
+    0.012479322962462902
+   ],
+   "gradient_norm_before_clip": 4.631108283996582
+  },
+  {
+   "step": 6,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-01-original",
+    "dense-v44-01-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.01417714823037386,
+    0.015760578215122223
+   ],
+   "gradient_norm_before_clip": 1.6195354461669922
+  },
+  {
+   "step": 7,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-47-original",
+    "dense-v44-47-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.2817067503929138,
+    0.24794471263885498
+   ],
+   "gradient_norm_before_clip": 3.26206374168396
+  },
+  {
+   "step": 8,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-18-original",
+    "dense-v44-18-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.04775838926434517,
+    0.18085205554962158
+   ],
+   "gradient_norm_before_clip": 4.190586566925049
+  },
+  {
+   "step": 9,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-30-original",
+    "dense-v44-30-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0774354487657547,
+    0.042034849524497986
+   ],
+   "gradient_norm_before_clip": 0.6636254191398621
+  },
+  {
+   "step": 10,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-17-original",
+    "dense-v44-17-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.07391137629747391,
+    0.13551576435565948
+   ],
+   "gradient_norm_before_clip": 2.5546348094940186
+  },
+  {
+   "step": 11,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-44-original",
+    "dense-v44-44-moved"
+   ],
+   "tokens": [
+    18,
+    17
+   ],
+   "ce": [
+    0.06953362375497818,
+    0.08574189245700836
+   ],
+   "gradient_norm_before_clip": 2.092750072479248
+  },
+  {
+   "step": 12,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-10-original",
+    "dense-v44-10-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.08789768815040588,
+    0.0322435088455677
+   ],
+   "gradient_norm_before_clip": 3.363316297531128
+  },
+  {
+   "step": 13,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-61-original",
+    "dense-v44-61-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.3810378313064575,
+    0.38889986276626587
+   ],
+   "gradient_norm_before_clip": 4.828690052032471
+  },
+  {
+   "step": 14,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-50-original",
+    "dense-v44-50-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.006208150647580624,
+    0.028745487332344055
+   ],
+   "gradient_norm_before_clip": 0.8249605298042297
+  },
+  {
+   "step": 15,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-07-original",
+    "dense-v44-07-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.000345798849593848,
+    0.0036587028298527002
+   ],
+   "gradient_norm_before_clip": 0.2199726551771164
+  },
+  {
+   "step": 16,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-34-original",
+    "dense-v44-34-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.20631805062294006,
+    0.08636754751205444
+   ],
+   "gradient_norm_before_clip": 2.316592216491699
+  },
+  {
+   "step": 17,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-38-original",
+    "dense-v44-38-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.08898680657148361,
+    0.0021668800618499517
+   ],
+   "gradient_norm_before_clip": 2.2505173683166504
+  },
+  {
+   "step": 18,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-64-original",
+    "dense-v44-64-moved"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.14425867795944214,
+    0.27204346656799316
+   ],
+   "gradient_norm_before_clip": 2.9533352851867676
+  },
+  {
+   "step": 19,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-46-original",
+    "dense-v44-46-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.3753364086151123,
+    0.10074423998594284
+   ],
+   "gradient_norm_before_clip": 3.8608438968658447
+  },
+  {
+   "step": 20,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-08-original",
+    "dense-v44-08-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.0015127514488995075,
+    0.0002922627027146518
+   ],
+   "gradient_norm_before_clip": 0.09077154844999313
+  },
+  {
+   "step": 21,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-25-original",
+    "dense-v44-25-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.11516431719064713,
+    0.14873343706130981
+   ],
+   "gradient_norm_before_clip": 4.441092491149902
+  },
+  {
+   "step": 22,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-14-original",
+    "dense-v44-14-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.004406813532114029,
+    0.0014967520255595446
+   ],
+   "gradient_norm_before_clip": 0.2919321060180664
+  },
+  {
+   "step": 23,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-54-original",
+    "dense-v44-54-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.13508562743663788,
+    0.3302730619907379
+   ],
+   "gradient_norm_before_clip": 4.2679877281188965
+  },
+  {
+   "step": 24,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-19-original",
+    "dense-v44-19-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.06986333429813385,
+    0.1111987978219986
+   ],
+   "gradient_norm_before_clip": 3.5685811042785645
+  },
+  {
+   "step": 25,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-40-original",
+    "dense-v44-40-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.08389168232679367,
+    0.18277262151241302
+   ],
+   "gradient_norm_before_clip": 3.147162437438965
+  },
+  {
+   "step": 26,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-60-original",
+    "dense-v44-60-moved"
+   ],
+   "tokens": [
+    19,
+    18
+   ],
+   "ce": [
+    0.12640663981437683,
+    0.044263578951358795
+   ],
+   "gradient_norm_before_clip": 1.1666176319122314
+  },
+  {
+   "step": 27,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-05-original",
+    "dense-v44-05-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.026657389476895332,
+    0.001219485537149012
+   ],
+   "gradient_norm_before_clip": 1.5262036323547363
+  },
+  {
+   "step": 28,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-29-original",
+    "dense-v44-29-moved"
+   ],
+   "tokens": [
+    18,
+    19
+   ],
+   "ce": [
+    0.022629432380199432,
+    0.052281711250543594
+   ],
+   "gradient_norm_before_clip": 0.5109153389930725
+  },
+  {
+   "step": 29,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-56-original",
+    "dense-v44-56-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.0729990303516388,
+    0.052690837532281876
+   ],
+   "gradient_norm_before_clip": 1.2642701864242554
+  },
+  {
+   "step": 30,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-13-original",
+    "dense-v44-13-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.01166650652885437,
+    0.02206653356552124
+   ],
+   "gradient_norm_before_clip": 0.6790730953216553
+  },
+  {
+   "step": 31,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-41-original",
+    "dense-v44-41-moved"
+   ],
+   "tokens": [
+    19,
+    19
+   ],
+   "ce": [
+    0.6197072863578796,
+    0.38760432600975037
+   ],
+   "gradient_norm_before_clip": 5.375013828277588
+  },
+  {
+   "step": 32,
+   "epoch": 1,
+   "ids": [
+    "dense-v44-24-original",
+    "dense-v44-24-moved"
+   ],
+   "tokens": [
+    18,
+    18
+   ],
+   "ce": [
+    0.04238107427954674,
+    0.01715644635260105
+   ],
+   "gradient_norm_before_clip": 1.6869227886199951
+  }
+ ]
+}
