@@ -2,6 +2,10 @@
 
 检索、证据、引用、评估、安全和运行治理。当前实践主线是将已有局部练习收拢到同一个可运行的小项目。
 
+## 2026 年 12 月 22 日验收结果
+
+12 月 22 日，离线 RAG 合成设备政策问答结项。在最终 24 道新题上，自由生成有 13 条同时通过答案和引用审查，结构化方案 24 条全部通过。12 组改写均合格，保留两次未通过记录及旧入口默认提示。 当前证据只覆盖合成问答和独立 AI 复核。下方 10 月的暂存表保留当时的状态。[完整验收报告](../practice/rag-baseline/closeout-20261222.md)
+
 ## 日期笔记
 
 - 2026-09-27 [检索增强生成：检索、证据组织与引用核验](../daily/2026/09/2026-09-27-rag-retrieval-evidence-citations.md)
@@ -32,6 +36,7 @@
 - 2026-12-03 [工业设备手册问答：BM25 检索、引用与拒答基线](../daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
 - 2026-12-04 [工业设备手册问答：拒答格式与批次复现](../daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
 - 2026-12-07 [工业设备手册问答逐项引用与现场记录拒答](../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
+- 2026-12-22 [离线 RAG 的日期选版、引用补全与拒答验收](../daily/2026/12/2026-12-22-rag-closeout.md)
 
 工业设备手册问答已完成两版手册的本地验收和结项复跑。[工业适配结项报告](../practice/industrial-maintenance/stage-report.md#双版次手册问答验收)
 

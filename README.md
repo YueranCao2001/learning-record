@@ -41,6 +41,8 @@
 
 12 月 18 日图表 LoRA v40 开发 7/7，新图诊断通过，迁移 2/3。无标注求差 1/48，低于底模的 2/48。项目继续，权重未发布。[v40 视觉投影](practice/chart-vlm/vision-v40.md) · [v39 连续点位](practice/chart-vlm/sequence-v39.md) · [v38 局部刻度与移动点](practice/chart-vlm/ticks-v38.md) · [当日笔记](daily/2026/12/2026-12-18-chart-vlm-paired.md) · [v37 投影移植](practice/chart-vlm/splice-v37.md) · [v36 注意力投影校准](practice/chart-vlm/balance-v36.md) · [v35 纵轴与求差](practice/chart-vlm/ruler-v35.md) · [v34 读数与配色一致性](practice/chart-vlm/paired-v34.md) · [v33 借位、列式与历史回归](practice/chart-vlm/borrow-v33.md) · [v32 半格训练与同图验收](practice/chart-vlm/half-v32.md) · [v31 平移与刻度翻倍对照](practice/chart-vlm/shift-v31.md) · [配对差值训练与读数误差](practice/chart-vlm/margin-v30.md) · [文字教师与看图求差](practice/chart-vlm/teacher-v29.md) · [末位保护与回归定位](practice/chart-vlm/digit-v27.md) · [四色复测与读数对照](practice/chart-vlm/palette-v28.md)
 
+12 月 22 日，离线 RAG 合成设备政策问答结项。在最终 24 道新题上，自由生成有 13 条同时通过答案和引用审查，结构化方案 24 条全部通过。12 组改写均合格，保留两次未通过记录及旧入口默认提示。 [离线 RAG 的日期选版、引用补全与拒答验收](daily/2026/12/2026-12-22-rag-closeout.md) · [验收报告](practice/rag-baseline/closeout-20261222.md)
+
 12 月 22 日，中文通知抽取 LoRA 以私有实验版结项。历史回归从 8/11 提升到 11/11。新编合成通知上，整条正确从旧 DPO 的 40/64 提升到 59/64，28 个缺失字段全部留空。固定版本下载复跑 64/64 一致，独立人工复核待完成。 [中文通知抽取 LoRA 的缺失字段修复与独立验收](daily/2026/12/2026-12-22-extraction-closeout.md) · [验收报告](practice/sft-extraction/closeout-20261222.md)
 
 **12 月 22 日，中文图表 LoRA 按私有研究版标准结项。v48 的独立验收通过原始 9/9 和求差补充 7/7，统一格式后主问题从 35/48 提升到 44/48。固定版本下载复验 80/80 一致。历史 v5 回归仍未通过。** [12 月 22 日学习笔记](daily/2026/12/2026-12-22-chart-vlm-closeout.md) · [验收明细](practice/chart-vlm/closeout-v68.md)
@@ -175,6 +177,7 @@
 - [图表 LoRA 小差值求差、密集刻度读数与联合训练](daily/2026/12/2026-12-21-chart-vlm-adjacent.md)
 - [图表 LoRA 单点移动实验与独立验收](daily/2026/12/2026-12-22-chart-vlm-closeout.md)
 - [中文通知抽取 LoRA 的缺失字段修复与独立验收](daily/2026/12/2026-12-22-extraction-closeout.md)
+- [离线 RAG 的日期选版、引用补全与拒答验收](daily/2026/12/2026-12-22-rag-closeout.md)
 
 ## 提交约定
 
