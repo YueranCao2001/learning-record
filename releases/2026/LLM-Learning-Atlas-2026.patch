@@ -1,0 +1,1553 @@
+diff --git a/README.md b/README.md
+index c7458105e04b583cc55ce7cb5eec210d1f1e0f95..33492d0cf7eb13fa924675a1323c8dcfeee58852 100644
+--- a/README.md
++++ b/README.md
+@@ -1,198 +1,194 @@
+ # Learning Record
+ 
+-这里记录我在大模型微调、多模态评估、检索问答和推理服务上的实践。项目介绍按问题组织，日常实验保留在日期目录中。
++从注意力机制到模型微调、检索问答与推理压测，我把 111 篇笔记整理为 6 个基础专题和 6 个工程项目。
++
++[按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)
+ 
+ ## 大模型项目
+ 
+-[六个项目总览](practice/README.md)按工程问题介绍每个项目。点击项目名可以直接查看技术方案、代表性错例、对照数据和实现代码。以下均为个人离线实验。
++[![2026 大模型工程项目集 · 模型微调、检索问答与推理服务](practice/portfolio.svg)](practice/README.md)
++
++[六个项目总览](practice/README.md) · [复算实验结果](practice/README.md#离线复核)
++
++点击项目名看方案、实测图和一个具体案例。工程文档收录输入输出约束、架构取舍、故障分析和复验命令。以下数据来自个人离线实验。
+ 
+ | 项目 | 我做的工作 | 代表性结果 |
+ | --- | --- | --- |
+-| [中文图表问答](practice/chart-vlm/overview.md) | 用 LoRA 微调视觉语言模型，分别测读数和求差 | 统一格式后，48 道独立主问题从答对 35 道到 44 道 |
+-| [英语客服路由](practice/intent-routing/overview.md) | 用难负例改进 11 类意图识别，单测域外误接 | 域内宏 F1 从 95.60% 到 98.34%，域外多误接 2 条 |
+-| [中文通知抽取](practice/sft-extraction/overview.md) | 对比 DPO 和监督补训，检查缺失字段 | 合成通知整条正确 40/64 → 59/64，公开讲座改写 14/24 |
+-| [工业维修适配](practice/industrial-maintenance/overview.md) | 分离计划与已执行动作，按版次核对手册 | 留出设备工单整条正确 38/64 → 41/64，手册新题 22/22 |
+-| [售后政策问答](practice/rag-baseline/overview.md) | 检索条款，校验适用日期、引文和拒答依据 | 合成新题答案与引用同时合格 13/24 → 24/24 |
+-| [本地推理压测](practice/local-inference/overview.md) | 复现突发排队、断开取消和过载恢复 | 核对 1,432 次提交，新实例通过 5 项验收 |
+-
+-[2026 年度技术复盘 · 六个大模型工程项目](annual/2026.md)涵盖发布状态、历史失败、公开数据对照及迁机边界。
++| [中文图表问答](practice/chart-vlm/overview.md) · [工程文档](practice/chart-vlm/engineering.md) | 用 LoRA 微调视觉语言模型，分别测读数和求差 | 统一格式后，48 道独立主问题从答对 35 道到 44 道 |
++| [英语客服路由](practice/intent-routing/overview.md) · [工程文档](practice/intent-routing/engineering.md) | 用难负例改进 11 类意图识别，单测域外误接 | 域内宏 F1 从 95.60% 到 98.34%，域外多误接 2 条 |
++| [中文通知抽取](practice/sft-extraction/overview.md) · [工程文档](practice/sft-extraction/engineering.md) | 对比 DPO 和监督补训，检查缺失字段 | 合成通知整条正确 40/64 → 59/64，公开讲座改写 14/24 |
++| [工业维修适配](practice/industrial-maintenance/overview.md) · [工程文档](practice/industrial-maintenance/engineering.md) | 分离计划与已执行动作，按版次核对手册 | 留出设备工单整条正确 38/64 → 41/64，手册新题 22/22 |
++| [售后政策问答](practice/rag-baseline/overview.md) · [工程文档](practice/rag-baseline/engineering.md) | 检索条款，校验适用日期、引文和拒答依据 | 合成新题答案与引用同时合格 13/24 → 24/24 |
++| [本地推理压测](practice/local-inference/overview.md) · [工程文档](practice/local-inference/engineering.md) | 复现突发排队、断开取消和过载恢复 | 核对 1,432 次提交，新实例通过 5 项验收 |
+ 
+ ## 使用方式
+ 
+ 1. 每天在 `daily/YYYY/MM/` 下新增一篇记录。
+ 2. 记录当天的学习目标、核心概念、练习结果和遗留问题。
+-3. 在 [topics 主题索引](topics/README.md) 中按内容分类，原笔记保留日期路径。
++3. 在[主题索引](topics/README.md#维护方式)选择一个主分类，保留原始日期路径。
+ 4. 每周回顾一次，补充理解并删除错误结论。
+ 
+ ## 内容推进原则
+ 
+ 每日记录沿用六个栏目。把当前工程判断和适用范围放在开头，随后给出对照条件、可复查的结果和下一步验收。复杂实验可按需要加表格、命令和日志链接。[笔记模板](templates/daily-template.md) · [维护约定](AGENTS.md)
+ 
+-围绕一个项目连续推进，先检查已有结果和未完成项，再确定当天要解决的问题。[最小 RAG 项目](topics/rag.md) 于 2026 年 10 月 21 日阶段收尾。10 月 22 日起进行 [大模型微调实践](topics/post-training.md)，完成 SFT 和小规模 DPO 阶段。11 月 23 日完成 [本地大模型推理服务与压测第一阶段](practice/local-inference/stage-report.md)，归档性能基线和五项回归验收。
+-
+-11 月 27 日完成 [本地推理容量与过载恢复验收](practice/local-inference/stage-report.md#第二阶段容量与过载恢复验收)，归档三天的指标复核和独立实例短回归。
+-
+-11 月 30 日启动客服意图路由微调，12 月 1 日完成 v2 确认验收、私有模型发布及下载回读。[意图路由项目](practice/intent-routing/README.md)
+-
+-12 月 2 日完成工业维修工单抽取的设备隔离对照与独立验收。12 月 3 日建立手册问答检索与引用基线，12 月 4 日复现批次宽度引起的格式差异并完成两种拒答修复的配对对照。12 月 7 日完成工单和双版次手册问答的结项复跑。[工业适配项目](practice/industrial-maintenance/README.md) · [结项报告](practice/industrial-maintenance/stage-report.md)
+-
+-12 月 8 日完成中文图表理解项目的基线、LoRA 对照和双留出验收。基座加输出格式化通过 9/9，发布代码与评测摘要，LoRA 权重留在本地。[图表阶段报告](practice/chart-vlm/stage-report.md)
+-
+-12 月 8 日将工业维修、本地推理和 RAG 三个阶段的聚合评测整理到 Hugging Face 私有归档，并完成固定提交回读。[评估归档说明](releases/hf-evaluation-archive/README.md) · [发布校验](releases/hf-evaluation-archive/release.json)
+-
+-12 月 8 日完成工业维修工单 QLoRA 的补充验收与实际权重发布，发布门槛 4/4，从 Hugging Face 下载后在本机逐条复现 112 条输出。[工单权重发布报告](practice/industrial-maintenance/work-order-release-report.md)
+-
+-12 月 9 日完成图表数值标注配对诊断。同图加入数值标签后，直接差值从 6/12 提升到 12/12。无标注时单点读数仍为 24/24。[当日笔记](daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
+-
+-12 月 10 日用 16 张无标签图实测刻度间读数。直接差值 5/16，两次读数加程序相减 10/16，非中点的两道正确差值均由读数误差抵消。[当日笔记](daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
+-
+-12 月 11 日完成图表项目的阶段复验，核对 Hugging Face 固定发布和 GitHub 归档，重放 48 条已归档回复并真机抽查，复现本地 LoRA 的已知差值退化。[阶段验收笔记](daily/2026/12/2026-12-11-chart-vlm-closure.md) · [五天计划](practice/chart-vlm/README.md#下一轮-lora-计划)
+-
+-12 月 14 日完成图表 LoRA 的回答前缀对照。预填 JSON 能改善部分单点读数，直接差值没有提升。原开发筛选仍为 5/7，新独立留出集继续封存。[当日笔记](daily/2026/12/2026-12-14-chart-vlm-difference-v2.md) · [前缀对照与复核](practice/chart-vlm/README.md#v3-回答前缀对照)
+-
+-12 月 15 日实测图表模型在生成时纠正引号的效果。去掉雨伞图后，三组各从 9/56 提到 12/56。另测 4 个场景仍出现固定点误变，保留原推理方式。[当日笔记](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#32-实际解码能复现离线估算吗) · [补测](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md#34-换四个场景还会误改固定点吗) · [复算方法](practice/chart-vlm/live-switch-study.md)
+-
+-12 月 16 日完成图表 LoRA 单点读数与整图平移实验。开发 5/7，移动点读数改善，直接求差未达标。[v18 完整报告](practice/chart-vlm/point-v18.md) · [v17 完整报告](practice/chart-vlm/step-v17.md) · [v16 实验报告](practice/chart-vlm/views-v16.md) · [v15 实验报告](practice/chart-vlm/dual-v15.md) · [v14 同图换问与换图复测](practice/chart-vlm/ratio-v14.md) · [v13 报告](practice/chart-vlm/origin-v13.md) · [v12 实验与逐题核对](practice/chart-vlm/density-v12.md) · [v11 实验与复算](practice/chart-vlm/triangle-v11.md) · [当日笔记](daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 问句与轮次名称对照](practice/chart-vlm/prompt-v10.md) · [v9 读数与求差对照](practice/chart-vlm/operand-v9.md) · [v8 实验与逐组图示](practice/chart-vlm/halfstep-v8.md)
+-
+-12 月 18 日图表 LoRA v40 开发 7/7，新图诊断通过，迁移 2/3。无标注求差 1/48，低于底模的 2/48。项目继续，权重未发布。[v40 视觉投影](practice/chart-vlm/vision-v40.md) · [v39 连续点位](practice/chart-vlm/sequence-v39.md) · [v38 局部刻度与移动点](practice/chart-vlm/ticks-v38.md) · [当日笔记](daily/2026/12/2026-12-18-chart-vlm-paired.md) · [v37 投影移植](practice/chart-vlm/splice-v37.md) · [v36 注意力投影校准](practice/chart-vlm/balance-v36.md) · [v35 纵轴与求差](practice/chart-vlm/ruler-v35.md) · [v34 读数与配色一致性](practice/chart-vlm/paired-v34.md) · [v33 借位、列式与历史回归](practice/chart-vlm/borrow-v33.md) · [v32 半格训练与同图验收](practice/chart-vlm/half-v32.md) · [v31 平移与刻度翻倍对照](practice/chart-vlm/shift-v31.md) · [配对差值训练与读数误差](practice/chart-vlm/margin-v30.md) · [文字教师与看图求差](practice/chart-vlm/teacher-v29.md) · [末位保护与回归定位](practice/chart-vlm/digit-v27.md) · [四色复测与读数对照](practice/chart-vlm/palette-v28.md)
+-
+-12 月 22 日，离线 RAG 合成设备政策问答结项。在最终 24 道新题上，自由生成有 13 条同时通过答案和引用审查，结构化方案 24 条全部通过。12 组改写均合格，保留两次未通过记录及旧入口默认提示。 [离线 RAG 的日期选版、引用补全与拒答验收](daily/2026/12/2026-12-22-rag-closeout.md) · [验收报告](practice/rag-baseline/closeout-20261222.md)
+-
+-12 月 22 日，中文通知抽取 LoRA 以私有实验版结项。历史回归从 8/11 提升到 11/11。新编合成通知上，整条正确从旧 DPO 的 40/64 提升到 59/64，28 个缺失字段全部留空。固定版本下载复跑 64/64 一致，独立人工复核待完成。 [中文通知抽取 LoRA 的缺失字段修复与独立验收](daily/2026/12/2026-12-22-extraction-closeout.md) · [验收报告](practice/sft-extraction/closeout-20261222.md)
+-
+-**12 月 22 日，中文图表 LoRA 按私有研究版标准结项。v48 的独立验收通过原始 9/9 和求差补充 7/7，统一格式后主问题从 35/48 提升到 44/48。固定版本下载复验 80/80 一致。历史 v5 回归仍未通过。** [12 月 22 日学习笔记](daily/2026/12/2026-12-22-chart-vlm-closeout.md) · [验收明细](practice/chart-vlm/closeout-v68.md)
+-
+-12 月 21 日历史记录 · [当日笔记](daily/2026/12/2026-12-21-chart-vlm-adjacent.md) · [v41 相邻点实验](practice/chart-vlm/adjacent-v41.md) · [逐组对照图](practice/chart-vlm/results/2026-12-21/adjacent-v41/scores/responses.svg) · [v42 至 v45 训练与验收](practice/chart-vlm/gap-v43.md) · [v48 验收](practice/chart-vlm/contrast-v48.md) · [v49 至 v51 训练与验收](practice/chart-vlm/mid-v50.md) · [v52 至 v54 联合训练与回归](practice/chart-vlm/sprint-v52.md) · [v55 至 v60 类别与数量验收](practice/chart-vlm/binding-v55.md) · [v61 至 v65 读数与差值对照](practice/chart-vlm/endpoints-v61.md) · [刻度与换点实验](practice/chart-vlm/shift-summary-v66.md)
+-
+-- 练习记录实际输入、运行方式、输出与失败案例；没有运行的任务明确列为待完成。
+-- 区分合成测试、真实数据实验和真实模型实验，不把局部断言通过写成系统或能力提升。
+-- 解释当天新增了什么、哪项理解需要修正，以及修正依据。个人经历和掌握程度只记录已确认的信息，不代替作者编造。
+-- 新内容优先来自当前项目的问题；回顾旧主题时说明新增证据或修正点，避免重复生成相近教程。
+-- 每个阶段形成一次结果复盘，未完成项继续保留；没有改善的实验也属于有效学习记录。
+-
+ ## 主题分类
+ 
+-- [Transformer 基础与生成](topics/transformer-foundations.md)
+-- [训练与数据工程](topics/training-engineering.md)
+-- [后训练与偏好优化](topics/post-training.md)
+-- [评估与实验方法](topics/evaluation-experiments.md)
+-- [推理部署与工具执行](topics/inference-tools.md)
+-- [RAG 检索与应用工程](topics/rag.md)
++[学习地图与阅读路线](topics/README.md)按问题串联原理、实验和失败案例。
++
++| 基础与方法 · 46 篇 | 工程实作 · 65 篇 |
++| --- | --- |
++| [Transformer 与生成](topics/foundations.md#模型结构) · 8 | [中文图表问答](practice/chart-vlm/engineering.md#实验索引) · 11 |
++| [训练与数据工程](topics/foundations.md#训练系统) · 8 | [工业维修领域适配](practice/industrial-maintenance/engineering.md#实验索引) · 5 |
++| [后训练与偏好优化](topics/foundations.md#后训练) · 6 | [中文通知信息抽取](practice/sft-extraction/engineering.md#实验索引) · 27 |
++| [评估与实验方法](topics/foundations.md#评估方法) · 5 | [英语客服意图路由](practice/intent-routing/engineering.md#实验索引) · 3 |
++| [推理部署与工具执行](topics/foundations.md#推理与工具) · 7 | [本地推理服务压测](practice/local-inference/engineering.md#实验索引) · 5 |
++| [检索增强与应用工程](topics/foundations.md#检索与问答) · 12 | [售后政策检索问答](practice/rag-baseline/engineering.md#实验索引) · 14 |
+ 
+ ## 当前主题
+ 
+-- [Attention：从直觉到公式](daily/2026/08/2026-08-03-attention.md)
+-- [Attention：从公式到最小实现](daily/2026/08/2026-08-04-attention-implementation.md)
+-- [Multi-Head Attention：多头拆分、计算与合并](daily/2026/08/2026-08-05-multi-head-attention.md)
+-- [位置编码：让 Attention 理解顺序](daily/2026/08/2026-08-10-positional-encoding.md)
+-- [RoPE：用旋转编码相对位置](daily/2026/08/2026-08-11-rope.md)
+-- [Transformer 解码器块：串起完整前向传播](daily/2026/08/2026-08-12-transformer-decoder-block.md)
+-- [KV Cache：从显存公式到 MQA 与 GQA](daily/2026/08/2026-08-18-kv-cache-mqa-gqa.md)
+-- [从 Logits 到 Token：Temperature、Top-k 与 Top-p](daily/2026/08/2026-08-24-logits-sampling.md)
+-- [语言模型训练目标：Label Shift、Cross-Entropy 与 Perplexity](daily/2026/08/2026-08-25-next-token-training.md)
+-- [稳定训练一步：反向传播、AdamW、梯度裁剪与 Warmup](daily/2026/08/2026-08-26-backprop-adamw-training-step.md)
+-- [训练显存拆解：Activation Checkpointing、ZeRO 与 FSDP](daily/2026/08/2026-08-27-training-memory-fsdp-zero.md)
+-- [大模型并行全景：DP、TP、PP、SP 与 EP](daily/2026/08/2026-08-28-distributed-parallelism-collectives.md)
+-- [训练性能诊断：FLOPs、MFU、Roofline 与 Profiling](daily/2026/08/2026-08-31-training-performance-roofline-mfu.md)
+-- [训练数据流水线：Packing、Shuffling、Prefetch 与可恢复采样](daily/2026/09/2026-09-01-training-data-pipeline.md)
+-- [训练数据治理：质量过滤、去重、污染检测、Provenance 与数据混合](daily/2026/09/2026-09-02-data-quality-dedup-contamination.md)
+-- [训练异常诊断：Loss Spike、梯度范数、NaN/Inf 与 Checkpoint Rollback](daily/2026/09/2026-09-03-training-instability-loss-spike-nan-recovery.md)
+-- [Checkpoint 评估：Validation Loss、任务指标、Calibration 与 Evaluation Harness](daily/2026/09/2026-09-04-checkpoint-evaluation-harness.md)
+-- [Supervised Fine-Tuning：Chat Template、Assistant-only Loss、Packing 与 LoRA](daily/2026/09/2026-09-07-supervised-fine-tuning-chat-template-lora.md)
+-- [Direct Preference Optimization：偏好对、Reference Model、DPO Loss 与长度偏差](daily/2026/09/2026-09-08-direct-preference-optimization.md)
+-
+-- [在线强化学习后训练：Rollout、Advantage、PPO 与 GRPO](daily/2026/09/2026-09-09-online-rl-ppo-grpo.md)
+-- [RL Rollout 工程：权重同步、采样 Log Probability、异步队列与 Policy Staleness](daily/2026/09/2026-09-10-rl-rollout-engineering.md)
+-- [可验证奖励与评估器工程：答案抽取、容差、失败分类与 Reward Hacking](daily/2026/09/2026-09-11-verifiable-rewards-evaluator.md)
+-- [后训练链路复盘：SFT、DPO、PPO/GRPO 的统一实验协议与验收](daily/2026/09/2026-09-14-post-training-end-to-end-review.md)
+-- [小模型后训练实验设计：固定 Baseline、数据切分、一步训练与恢复对照](daily/2026/09/2026-09-15-small-model-experiment-design.md)
+-- [评估结果的统计解释：配对比较、分组 Bootstrap 与选择偏差](daily/2026/09/2026-09-16-paired-evaluation-group-bootstrap.md)
+-- [错误分析与消融实验：从失败案例到可检验的改进假设](daily/2026/09/2026-09-17-error-analysis-ablation-experiments.md)
+-- [实验追踪与可复现报告：Run Manifest、内容指纹与结果重算](daily/2026/09/2026-09-18-experiment-tracking-reproducible-reports.md)
+-- [推理部署验收：延迟、吞吐、显存与失败率](daily/2026/09/2026-09-20-inference-serving-acceptance.md)
+-- [连续批处理与请求调度：Prefill、Decode 和 KV 容量](daily/2026/09/2026-09-21-continuous-batching-request-scheduling.md)
+-- [PagedAttention 与 KV 块管理：映射、共享、写时复制和释放](daily/2026/09/2026-09-22-paged-attention-kv-block-management.md)
+-- [推理量化：权重、KV Cache、Scale 与质量验收](daily/2026/09/2026-09-23-inference-weight-kv-quantization.md)
+-- [投机解码：草稿、目标验证与拒绝采样](daily/2026/09/2026-09-24-speculative-decoding-rejection-sampling.md)
+-- [结构化输出与约束解码：Schema、语法状态和 Token Mask](daily/2026/09/2026-09-25-structured-output-constrained-decoding.md)
+-- [工具调用的可靠执行：权限、幂等键、重试与结果回传](daily/2026/09/2026-09-26-reliable-tool-execution-idempotency.md)
+-- [检索增强生成：检索、证据组织与引用核验](daily/2026/09/2026-09-27-rag-retrieval-evidence-citations.md)
+-- [检索排序：BM25、向量检索、RRF 与评估](daily/2026/09/2026-09-28-retrieval-ranking-bm25-rrf-evaluation.md)
+-- [查询改写与多跳检索：意图保留、证据依赖和停止条件](daily/2026/09/2026-09-29-query-rewriting-multi-hop-retrieval.md)
+-- [RAG 端到端评估与回归测试](daily/2026/09/2026-09-30-rag-evaluation-regression-tests.md)
+-- [长上下文与上下文压缩](daily/2026/10/2026-10-01-long-context-evidence-compression.md)
+-- [RAG 提示注入与信任边界](daily/2026/10/2026-10-02-rag-prompt-injection-trust-boundaries.md)
+-- [RAG 缓存与失效策略](daily/2026/10/2026-10-03-rag-cache-invalidation.md)
+-- [RAG 增量索引与版本发布](daily/2026/10/2026-10-04-rag-incremental-index-publication.md)
+-- [RAG 可观测性与故障定位](daily/2026/10/2026-10-05-rag-observability-trace-diagnostics.md)
+-- [RAG 超时预算与降级策略](daily/2026/10/2026-10-06-rag-deadlines-retries-fallbacks.md)
+-- [RAG 流量控制与过载保护](daily/2026/10/2026-10-07-rag-admission-overload-protection.md)
+-- [RAG 工程端到端复盘与统一验收](daily/2026/10/2026-10-08-rag-end-to-end-acceptance-review.md)
+-- [最小离线 RAG 检索与证据实验](daily/2026/10/2026-10-09-offline-rag-retrieval-evidence-experiment.md)
+-- [中文文本检索与 BM25 对照实验](daily/2026/10/2026-10-10-chinese-tokenization-bm25-experiment.md)
+-- [将文本检索练习整理为共享基线](daily/2026/10/2026-10-11-reusable-retrieval-baseline.md)
+-- [用诊断案例区分检索表示与排序](daily/2026/10/2026-10-12-retrieval-ranking-diagnostic-cases.md)
+-- [将原文引用检查接入共享检索项目](daily/2026/10/2026-10-13-source-citation-checks.md)
+-- [固定生成协议与待审查问题集](daily/2026/10/2026-10-14-generation-contract-review-draft.md)
+-- [补齐生成试跑来源与评分依据](daily/2026/10/2026-10-15-pilot-sources-and-scoring-rubric.md)
+-- [使用 Ollama 完成第一道本地生成测试](daily/2026/10/2026-10-16-ollama-first-local-generation.md)
+-- [验证定制例外与证据不足响应](daily/2026/10/2026-10-17-exceptions-and-insufficient-evidence.md)
+-- [验证日期版本并冻结五题首次基线](daily/2026/10/2026-10-18-policy-version-first-pass-review.md)
+-- [引用充分性提示的单因素对照](daily/2026/10/2026-10-19-citation-prompt-single-factor-comparison.md)
+-- [引用候选提示的日期题退化](daily/2026/10/2026-10-20-citation-prompt-date-regression.md)
+-- [日期回归重复检查与微调阶段衔接](daily/2026/10/2026-10-21-repeatability-review-and-sft-handoff.md)
+-- [中文信息抽取微调：首个 LoRA 训练与 HF 同步](daily/2026/10/2026-10-22-sft-extraction-contract-and-preflight.md)
+-- [中文信息抽取微调：边界样例的固定预算对照](daily/2026/10/2026-10-23-sft-boundary-data-comparison.md)
+-- [中文信息抽取微调：冻结标注规则与开放审计](daily/2026/10/2026-10-24-sft-annotation-rules-open-audit.md)
+-- [中文信息抽取微调：地点遗漏的最小对照](daily/2026/10/2026-10-25-sft-location-minimal-pairs.md)
+-- [中文信息抽取微调：训练中断后的精确续训对照](daily/2026/10/2026-10-26-sft-exact-training-resume.md)
+-- [中文信息抽取微调：字段遗漏的提示对照与阶段验收](daily/2026/10/2026-10-27-sft-prompt-sensitivity-and-stage-review.md)
+-- [中文信息抽取微调：新表达上的缺失字段确认](daily/2026/10/2026-10-28-sft-missing-field-confirmation.md)
+-- [中文信息抽取微调：修正数据分组与训练前基线](daily/2026/10/2026-10-29-sft-repair-data-and-frozen-baseline.md)
+-- [中文信息抽取微调：修正数据的双组训练与逐题回归](daily/2026/10/2026-10-30-sft-repair-training-comparison.md)
+-- [中文信息抽取微调：训练样例拟合与逐token诊断](daily/2026/11/2026-11-01-sft-training-fit-diagnostic.md)
+-- [中文信息抽取微调：训练预算对照与拟合回归](daily/2026/11/2026-11-02-sft-optimization-budget-comparison.md)
+-- [中文信息抽取微调：地点配对数据与边界诊断](daily/2026/11/2026-11-03-sft-venue-pair-coverage.md)
+-- [中文信息抽取微调：地点称谓的等步数训练对照](daily/2026/11/2026-11-04-sft-venue-cue-comparison.md)
+-- [中文信息抽取微调：时间漏抽的同源诊断](daily/2026/11/2026-11-05-sft-time-regression-diagnostic.md)
+-- [中文信息抽取微调：跨模板的时间与地点确认](daily/2026/11/2026-11-06-sft-time-template-confirmation.md)
+-- [中文信息抽取微调：地点漏抽与首个分歧 token](daily/2026/11/2026-11-09-sft-venue-omission-diagnostic.md)
+-- [中文信息抽取微调：未定时间与地点漏抽的跨来源确认](daily/2026/11/2026-11-11-sft-venue-omission-confirmation.md)
+-- [中文信息抽取微调：标题式通知的地点漏抽复验](daily/2026/11/2026-11-12-sft-venue-title-confirmation.md)
+-- [中文信息抽取微调：未定时间措辞与地点漏抽](daily/2026/11/2026-11-13-sft-venue-time-wording.md)
+-- [中文信息抽取微调：地点分句换序对照](daily/2026/11/2026-11-16-sft-venue-clause-order.md)
+-- [中文信息抽取微调：白榆印制室漏抽的首个分歧](daily/2026/11/2026-11-17-sft-venue-location-token-trace.md)
+-- [中文信息抽取微调：KV cache 对地点漏抽的影响范围](daily/2026/11/2026-11-18-sft-venue-cache-scope.md)
+-- [DPO 实作：构造并校验第一批偏好对](daily/2026/11/2026-11-19-dpo-preference-pair-preflight.md)
+-- [DPO 实作：核对四项对数概率与初始损失](daily/2026/11/2026-11-20-dpo-loss-preflight.md)
+-- [DPO 实作：三步训练与 adapter 重载](daily/2026/11/2026-11-21-dpo-short-training.md)
+-- [DPO 实作：开发集与固定回归验收](daily/2026/11/2026-11-22-dpo-fixed-regression.md)
+-- [本地推理实作：跑通第一条 HTTP 回复](daily/2026/11/2026-11-23-local-inference-http-smoke.md)
+-- [本地推理实作：缩小可持续到达速率范围](daily/2026/11/2026-11-24-local-inference-capacity.md)
+-- [本地推理实作：突发到达下的有限队列与放行预算](daily/2026/11/2026-11-25-local-inference-admission.md)
+-- [本地推理实作：流量回落后的队列恢复](daily/2026/11/2026-11-26-local-inference-recovery.md)
+-- [本地推理实作：容量与过载恢复阶段验收](daily/2026/11/2026-11-27-local-inference-stage-acceptance.md)
+-- [客服意图路由微调：严格 JSON 逐条判分预检](daily/2026/11/2026-11-28-intent-routing-judge-preflight.md)
+-- [客服意图路由微调：冻结数据清单与 4-bit 基座](daily/2026/11/2026-11-30-intent-routing-data-and-base.md)
+-- [客服意图路由微调：一步 QLoRA 与独立进程重载](daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
+-- [工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
+-- [工业设备手册问答：BM25 检索、引用与拒答基线](daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
+-- [工业设备手册问答：拒答格式与批次复现](daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
+-- [工业设备手册问答逐项引用与现场记录拒答](daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
+-- [中文柱状图与折线图问答的本地基线](daily/2026/12/2026-12-08-chart-vlm-baseline.md)
+-- [工业维修工单 QLoRA 验收与发布](daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
+-- [中文图表数值标注对照与差值诊断](daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
+-- [刻度间读数与程序差值对照](daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
+-- [中文图表理解阶段验收与发布复验](daily/2026/12/2026-12-11-chart-vlm-closure.md)
+-- [图表 LoRA 差值退化复盘与独立验收](daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
+-- [图表 LoRA 开发筛选 7/7 与相邻差值复核](daily/2026/12/2026-12-16-chart-vlm-development-gates.md)
+-- [图表 LoRA 刻度密度与读数误差对照](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md)
+-- [图表 LoRA 分层缩放与新数列迁移验收](daily/2026/12/2026-12-17-chart-vlm-transfer.md)
+-- [图表 LoRA 无标注读数与配色一致性](daily/2026/12/2026-12-18-chart-vlm-paired.md)
+-- [图表 LoRA 小差值求差、密集刻度读数与联合训练](daily/2026/12/2026-12-21-chart-vlm-adjacent.md)
+-- [图表 LoRA 单点移动实验与独立验收](daily/2026/12/2026-12-22-chart-vlm-closeout.md)
+-- [中文通知抽取 LoRA 的缺失字段修复与独立验收](daily/2026/12/2026-12-22-extraction-closeout.md)
+-- [离线 RAG 的日期选版、引用补全与拒答验收](daily/2026/12/2026-12-22-rag-closeout.md)
++日期索引覆盖 2026 年 8 月至 12 月，共 108 个记录日、111 篇原文。点击月份展开。
++
++<details>
++<summary>2026 年 12 月　·　19 篇</summary>
++
++- 2026-12-01　[客服意图路由微调：一步 QLoRA 与独立进程重载](daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
++- 2026-12-02　[工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
++- 2026-12-03　[工业设备手册问答：BM25 检索、引用与拒答基线](daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
++- 2026-12-04　[工业设备手册问答：拒答格式与批次复现](daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
++- 2026-12-07　[工业设备手册问答逐项引用与现场记录拒答](daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
++- 2026-12-08　[中文柱状图与折线图问答的本地基线](daily/2026/12/2026-12-08-chart-vlm-baseline.md)
++- 2026-12-08　[工业维修工单 QLoRA 验收与发布](daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
++- 2026-12-09　[中文图表数值标注对照与差值诊断](daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
++- 2026-12-10　[刻度间读数与程序差值对照](daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
++- 2026-12-11　[中文图表理解阶段验收与发布复验](daily/2026/12/2026-12-11-chart-vlm-closure.md)
++- 2026-12-14　[图表 LoRA 差值退化复盘与独立验收](daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
++- 2026-12-15　[图表 LoRA 刻度密度与读数误差对照](daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md)
++- 2026-12-16　[图表 LoRA 开发筛选 7/7 与相邻差值复核](daily/2026/12/2026-12-16-chart-vlm-development-gates.md)
++- 2026-12-17　[图表 LoRA 分层缩放与新数列迁移验收](daily/2026/12/2026-12-17-chart-vlm-transfer.md)
++- 2026-12-18　[图表 LoRA 无标注读数与配色一致性](daily/2026/12/2026-12-18-chart-vlm-paired.md)
++- 2026-12-21　[图表 LoRA 小差值求差、密集刻度读数与联合训练](daily/2026/12/2026-12-21-chart-vlm-adjacent.md)
++- 2026-12-22　[图表 LoRA 单点移动实验与独立验收](daily/2026/12/2026-12-22-chart-vlm-closeout.md)
++- 2026-12-22　[中文通知抽取 LoRA 的缺失字段修复与独立验收](daily/2026/12/2026-12-22-extraction-closeout.md)
++- 2026-12-22　[离线 RAG 的日期选版、引用补全与拒答验收](daily/2026/12/2026-12-22-rag-closeout.md)
++
++</details>
++
++<details>
++<summary>2026 年 11 月　·　24 篇</summary>
++
++- 2026-11-01　[中文信息抽取微调：训练样例拟合与逐token诊断](daily/2026/11/2026-11-01-sft-training-fit-diagnostic.md)
++- 2026-11-02　[中文信息抽取微调：训练预算对照与拟合回归](daily/2026/11/2026-11-02-sft-optimization-budget-comparison.md)
++- 2026-11-03　[中文信息抽取微调：地点配对数据与边界诊断](daily/2026/11/2026-11-03-sft-venue-pair-coverage.md)
++- 2026-11-04　[中文信息抽取微调：地点称谓的等步数训练对照](daily/2026/11/2026-11-04-sft-venue-cue-comparison.md)
++- 2026-11-05　[中文信息抽取微调：时间漏抽的同源诊断](daily/2026/11/2026-11-05-sft-time-regression-diagnostic.md)
++- 2026-11-06　[中文信息抽取微调：跨模板的时间与地点确认](daily/2026/11/2026-11-06-sft-time-template-confirmation.md)
++- 2026-11-09　[中文信息抽取微调：地点漏抽与首个分歧 token](daily/2026/11/2026-11-09-sft-venue-omission-diagnostic.md)
++- 2026-11-11　[中文信息抽取微调：未定时间与地点漏抽的跨来源确认](daily/2026/11/2026-11-11-sft-venue-omission-confirmation.md)
++- 2026-11-12　[中文信息抽取微调：标题式通知的地点漏抽复验](daily/2026/11/2026-11-12-sft-venue-title-confirmation.md)
++- 2026-11-13　[中文信息抽取微调：未定时间措辞与地点漏抽](daily/2026/11/2026-11-13-sft-venue-time-wording.md)
++- 2026-11-16　[中文信息抽取微调：地点分句换序对照](daily/2026/11/2026-11-16-sft-venue-clause-order.md)
++- 2026-11-17　[中文信息抽取微调：白榆印制室漏抽的首个分歧](daily/2026/11/2026-11-17-sft-venue-location-token-trace.md)
++- 2026-11-18　[中文信息抽取微调：KV cache 对地点漏抽的影响范围](daily/2026/11/2026-11-18-sft-venue-cache-scope.md)
++- 2026-11-19　[DPO 实作：构造并校验第一批偏好对](daily/2026/11/2026-11-19-dpo-preference-pair-preflight.md)
++- 2026-11-20　[DPO 实作：核对四项对数概率与初始损失](daily/2026/11/2026-11-20-dpo-loss-preflight.md)
++- 2026-11-21　[DPO 实作：三步训练与 adapter 重载](daily/2026/11/2026-11-21-dpo-short-training.md)
++- 2026-11-22　[DPO 实作：开发集与固定回归验收](daily/2026/11/2026-11-22-dpo-fixed-regression.md)
++- 2026-11-23　[本地推理实作：跑通第一条 HTTP 回复](daily/2026/11/2026-11-23-local-inference-http-smoke.md)
++- 2026-11-24　[本地推理实作：缩小可持续到达速率范围](daily/2026/11/2026-11-24-local-inference-capacity.md)
++- 2026-11-25　[本地推理实作：突发到达下的有限队列与放行预算](daily/2026/11/2026-11-25-local-inference-admission.md)
++- 2026-11-26　[本地推理实作：流量回落后的队列恢复](daily/2026/11/2026-11-26-local-inference-recovery.md)
++- 2026-11-27　[本地推理实作：容量与过载恢复阶段验收](daily/2026/11/2026-11-27-local-inference-stage-acceptance.md)
++- 2026-11-28　[客服意图路由微调：严格 JSON 逐条判分预检](daily/2026/11/2026-11-28-intent-routing-judge-preflight.md)
++- 2026-11-30　[客服意图路由微调：冻结数据清单与 4-bit 基座](daily/2026/11/2026-11-30-intent-routing-data-and-base.md)
++
++</details>
++
++<details>
++<summary>2026 年 10 月　·　30 篇</summary>
++
++- 2026-10-01　[长上下文与上下文压缩](daily/2026/10/2026-10-01-long-context-evidence-compression.md)
++- 2026-10-02　[RAG 提示注入与信任边界](daily/2026/10/2026-10-02-rag-prompt-injection-trust-boundaries.md)
++- 2026-10-03　[RAG 缓存与失效策略](daily/2026/10/2026-10-03-rag-cache-invalidation.md)
++- 2026-10-04　[RAG 增量索引与版本发布](daily/2026/10/2026-10-04-rag-incremental-index-publication.md)
++- 2026-10-05　[RAG 可观测性与故障定位](daily/2026/10/2026-10-05-rag-observability-trace-diagnostics.md)
++- 2026-10-06　[RAG 超时预算与降级策略](daily/2026/10/2026-10-06-rag-deadlines-retries-fallbacks.md)
++- 2026-10-07　[RAG 流量控制与过载保护](daily/2026/10/2026-10-07-rag-admission-overload-protection.md)
++- 2026-10-08　[RAG 工程端到端复盘与统一验收](daily/2026/10/2026-10-08-rag-end-to-end-acceptance-review.md)
++- 2026-10-09　[最小离线 RAG 检索与证据实验](daily/2026/10/2026-10-09-offline-rag-retrieval-evidence-experiment.md)
++- 2026-10-10　[中文文本检索与 BM25 对照实验](daily/2026/10/2026-10-10-chinese-tokenization-bm25-experiment.md)
++- 2026-10-11　[将文本检索练习整理为共享基线](daily/2026/10/2026-10-11-reusable-retrieval-baseline.md)
++- 2026-10-12　[用诊断案例区分检索表示与排序](daily/2026/10/2026-10-12-retrieval-ranking-diagnostic-cases.md)
++- 2026-10-13　[将原文引用检查接入共享检索项目](daily/2026/10/2026-10-13-source-citation-checks.md)
++- 2026-10-14　[固定生成协议与待审查问题集](daily/2026/10/2026-10-14-generation-contract-review-draft.md)
++- 2026-10-15　[补齐生成试跑来源与评分依据](daily/2026/10/2026-10-15-pilot-sources-and-scoring-rubric.md)
++- 2026-10-16　[使用 Ollama 完成第一道本地生成测试](daily/2026/10/2026-10-16-ollama-first-local-generation.md)
++- 2026-10-17　[验证定制例外与证据不足响应](daily/2026/10/2026-10-17-exceptions-and-insufficient-evidence.md)
++- 2026-10-18　[验证日期版本并冻结五题首次基线](daily/2026/10/2026-10-18-policy-version-first-pass-review.md)
++- 2026-10-19　[引用充分性提示的单因素对照](daily/2026/10/2026-10-19-citation-prompt-single-factor-comparison.md)
++- 2026-10-20　[引用候选提示的日期题退化](daily/2026/10/2026-10-20-citation-prompt-date-regression.md)
++- 2026-10-21　[日期回归重复检查与微调阶段衔接](daily/2026/10/2026-10-21-repeatability-review-and-sft-handoff.md)
++- 2026-10-22　[中文信息抽取微调：首个 LoRA 训练与 HF 同步](daily/2026/10/2026-10-22-sft-extraction-contract-and-preflight.md)
++- 2026-10-23　[中文信息抽取微调：边界样例的固定预算对照](daily/2026/10/2026-10-23-sft-boundary-data-comparison.md)
++- 2026-10-24　[中文信息抽取微调：冻结标注规则与开放审计](daily/2026/10/2026-10-24-sft-annotation-rules-open-audit.md)
++- 2026-10-25　[中文信息抽取微调：地点遗漏的最小对照](daily/2026/10/2026-10-25-sft-location-minimal-pairs.md)
++- 2026-10-26　[中文信息抽取微调：训练中断后的精确续训对照](daily/2026/10/2026-10-26-sft-exact-training-resume.md)
++- 2026-10-27　[中文信息抽取微调：字段遗漏的提示对照与阶段验收](daily/2026/10/2026-10-27-sft-prompt-sensitivity-and-stage-review.md)
++- 2026-10-28　[中文信息抽取微调：新表达上的缺失字段确认](daily/2026/10/2026-10-28-sft-missing-field-confirmation.md)
++- 2026-10-29　[中文信息抽取微调：修正数据分组与训练前基线](daily/2026/10/2026-10-29-sft-repair-data-and-frozen-baseline.md)
++- 2026-10-30　[中文信息抽取微调：修正数据的双组训练与逐题回归](daily/2026/10/2026-10-30-sft-repair-training-comparison.md)
++
++</details>
++
++<details>
++<summary>2026 年 9 月　·　25 篇</summary>
++
++- 2026-09-01　[训练数据流水线——Packing、Shuffling、Prefetch 与可恢复采样](daily/2026/09/2026-09-01-training-data-pipeline.md)
++- 2026-09-02　[训练数据治理——质量过滤、去重、污染检测、Provenance 与数据混合](daily/2026/09/2026-09-02-data-quality-dedup-contamination.md)
++- 2026-09-03　[训练异常诊断——Loss Spike、梯度范数、NaN/Inf 与 Checkpoint Rollback](daily/2026/09/2026-09-03-training-instability-loss-spike-nan-recovery.md)
++- 2026-09-04　[Checkpoint 评估——Validation Loss、任务指标、Calibration 与 Evaluation Harness](daily/2026/09/2026-09-04-checkpoint-evaluation-harness.md)
++- 2026-09-07　[Supervised Fine-Tuning——Chat Template、Assistant-only Loss、Packing 与 LoRA](daily/2026/09/2026-09-07-supervised-fine-tuning-chat-template-lora.md)
++- 2026-09-08　[Direct Preference Optimization——偏好对、Reference Model、DPO Loss 与长度偏差](daily/2026/09/2026-09-08-direct-preference-optimization.md)
++- 2026-09-09　[在线强化学习后训练——Rollout、Advantage、PPO 与 GRPO](daily/2026/09/2026-09-09-online-rl-ppo-grpo.md)
++- 2026-09-10　[RL Rollout 工程——权重同步、采样 Log Probability、异步队列与 Policy Staleness](daily/2026/09/2026-09-10-rl-rollout-engineering.md)
++- 2026-09-11　[可验证奖励与评估器工程——答案抽取、容差、失败分类与 Reward Hacking](daily/2026/09/2026-09-11-verifiable-rewards-evaluator.md)
++- 2026-09-14　[后训练链路复盘——SFT、DPO、PPO/GRPO 的统一实验协议与验收](daily/2026/09/2026-09-14-post-training-end-to-end-review.md)
++- 2026-09-15　[小模型后训练实验设计——固定 Baseline、数据切分、一步训练与恢复对照](daily/2026/09/2026-09-15-small-model-experiment-design.md)
++- 2026-09-16　[评估结果的统计解释——配对比较、分组 Bootstrap 与选择偏差](daily/2026/09/2026-09-16-paired-evaluation-group-bootstrap.md)
++- 2026-09-17　[错误分析与消融实验——从失败案例到可检验的改进假设](daily/2026/09/2026-09-17-error-analysis-ablation-experiments.md)
++- 2026-09-18　[实验追踪与可复现报告——Run Manifest、内容指纹与结果重算](daily/2026/09/2026-09-18-experiment-tracking-reproducible-reports.md)
++- 2026-09-20　[推理部署验收——延迟、吞吐、显存与失败率](daily/2026/09/2026-09-20-inference-serving-acceptance.md)
++- 2026-09-21　[连续批处理与请求调度——Prefill、Decode 和 KV 容量](daily/2026/09/2026-09-21-continuous-batching-request-scheduling.md)
++- 2026-09-22　[PagedAttention 与 KV 块管理——映射、共享、写时复制和释放](daily/2026/09/2026-09-22-paged-attention-kv-block-management.md)
++- 2026-09-23　[推理量化——权重、KV Cache、Scale 与质量验收](daily/2026/09/2026-09-23-inference-weight-kv-quantization.md)
++- 2026-09-24　[投机解码——草稿、目标验证与拒绝采样](daily/2026/09/2026-09-24-speculative-decoding-rejection-sampling.md)
++- 2026-09-25　[结构化输出与约束解码——Schema、语法状态和 Token Mask](daily/2026/09/2026-09-25-structured-output-constrained-decoding.md)
++- 2026-09-26　[工具调用的可靠执行——权限、幂等键、重试与结果回传](daily/2026/09/2026-09-26-reliable-tool-execution-idempotency.md)
++- 2026-09-27　[检索增强生成——检索、证据组织与引用核验](daily/2026/09/2026-09-27-rag-retrieval-evidence-citations.md)
++- 2026-09-28　[检索排序——BM25、向量检索、RRF 与评估](daily/2026/09/2026-09-28-retrieval-ranking-bm25-rrf-evaluation.md)
++- 2026-09-29　[查询改写与多跳检索——意图保留、证据依赖和停止条件](daily/2026/09/2026-09-29-query-rewriting-multi-hop-retrieval.md)
++- 2026-09-30　[RAG 端到端评估与回归测试](daily/2026/09/2026-09-30-rag-evaluation-regression-tests.md)
++
++</details>
++
++<details>
++<summary>2026 年 8 月　·　13 篇</summary>
++
++- 2026-08-03　[Attention（注意力机制）](daily/2026/08/2026-08-03-attention.md)
++- 2026-08-04　[Attention 从公式到最小实现](daily/2026/08/2026-08-04-attention-implementation.md)
++- 2026-08-05　[Multi-Head Attention](daily/2026/08/2026-08-05-multi-head-attention.md)
++- 2026-08-10　[位置编码——让 Attention 理解顺序](daily/2026/08/2026-08-10-positional-encoding.md)
++- 2026-08-11　[RoPE——用旋转编码相对位置](daily/2026/08/2026-08-11-rope.md)
++- 2026-08-12　[Transformer 解码器块——串起完整前向传播](daily/2026/08/2026-08-12-transformer-decoder-block.md)
++- 2026-08-18　[KV Cache——从显存公式到 MQA 与 GQA](daily/2026/08/2026-08-18-kv-cache-mqa-gqa.md)
++- 2026-08-24　[从 Logits 到 Token——Temperature、Top-k 与 Top-p](daily/2026/08/2026-08-24-logits-sampling.md)
++- 2026-08-25　[语言模型训练目标——Label Shift、Cross-Entropy 与 Perplexity](daily/2026/08/2026-08-25-next-token-training.md)
++- 2026-08-26　[稳定训练一步——反向传播、AdamW、梯度裁剪与 Warmup](daily/2026/08/2026-08-26-backprop-adamw-training-step.md)
++- 2026-08-27　[训练显存拆解——Activation Checkpointing、ZeRO 与 FSDP](daily/2026/08/2026-08-27-training-memory-fsdp-zero.md)
++- 2026-08-28　[大模型并行全景——DP、TP、PP、SP 与 EP](daily/2026/08/2026-08-28-distributed-parallelism-collectives.md)
++- 2026-08-31　[训练性能诊断——FLOPs、MFU、Roofline 与 Profiling](daily/2026/08/2026-08-31-training-performance-roofline-mfu.md)
++
++</details>
+ 
+ ## 提交约定
+ 
+diff --git a/practice/README.md b/practice/README.md
+index 3bccf48ab6dd6464fe1fc78a28ef7349511d3cbd..7c3336bb40b38b708c5542009c9363da2afaae87 100644
+--- a/practice/README.md
++++ b/practice/README.md
+@@ -4,7 +4,7 @@
+ 
+ 我用六个项目研究同一个问题。**模型或系统改动之后，怎样证明它在目标任务上真的有用？** 每个项目从一个能复现的错误或瓶颈出发，保留对照组、逐条结果和最终选择。这里汇总的是个人离线实验。
+ 
+-[离线复核](#离线复核)　/　[年度技术复盘](../annual/2026.md)　/　[按知识主题阅读](../topics/README.md)　/　[学习记录](../README.md)
++[离线复核](#离线复核)　/　[年度技术复盘](../annual/2026.md)　/　[学习地图](../topics/README.md)　/　[报告与模型卡](../topics/reports.md)　/　[学习记录](../README.md)
+ 
+ ## 项目导航
+ 
+@@ -25,7 +25,7 @@
+ 
+ 我用 LoRA 微调 Qwen3-VL-2B-Instruct，通过换色、换值和单独追问端点，区分读数与计算错误。**分开问能读对两个数，合起来求差仍会出错。** 独立集答对 44/48，历史 v5 直答却只有 37/48，低于原定的 38/48 门槛，因此只保留研究版。
+ 
+-[图解与案例](chart-vlm/overview.md) · [工程总文档](chart-vlm/engineering.md) · [独立验收](chart-vlm/closeout-v68.md)
++[图解与案例](chart-vlm/overview.md) · [工程总文档](chart-vlm/engineering.md) · [实验剖析](chart-vlm/engineering.md#实验剖析) · [实验索引 11 篇](chart-vlm/engineering.md#实验索引) · [独立验收](chart-vlm/closeout-v68.md)
+ 
+ ## 英语客服意图路由
+ 
+@@ -33,7 +33,7 @@
+ 
+ 我用 CLINC150 的银行和信用卡查询微调 Qwen3-4B，补入 160 条容易混淆的负例。域内宏 F1 从 95.60% 提高到 98.34%，但官方域外请求仍有 4 条误接。**是否自动转交，要看误接的业务代价。** 40 条近邻查询单独诊断，不计入主组验收。
+ 
+-[图解与案例](intent-routing/overview.md) · [工程总文档](intent-routing/engineering.md) · [模型卡与确认集](intent-routing/model-card-rejection-v2.md)
++[图解与案例](intent-routing/overview.md) · [工程总文档](intent-routing/engineering.md) · [实验剖析](intent-routing/engineering.md#实验剖析) · [实验索引 3 篇](intent-routing/engineering.md#实验索引) · [模型卡与确认集](intent-routing/model-card-rejection-v2.md)
+ 
+ ## 中文通知信息抽取
+ 
+@@ -41,7 +41,7 @@
+ 
+ 活动名、时间、地点全部正确才算通过。补训后，确认集剩下的 5 条错误中有 3 条错在活动名、2 条错在地点。**换成 12 场高校公开讲座改写的 24 条通知，只有 14 条全对。** 长标题和地点后缀仍会被截断。
+ 
+-[图解与案例](sft-extraction/overview.md) · [工程总文档](sft-extraction/engineering.md) · [字段规则与错误分析](sft-extraction/closeout-20261222.md)
++[图解与案例](sft-extraction/overview.md) · [工程总文档](sft-extraction/engineering.md) · [实验剖析](sft-extraction/engineering.md#实验剖析) · [实验索引 27 篇](sft-extraction/engineering.md#实验索引) · [字段规则与错误分析](sft-extraction/closeout-20261222.md)
+ 
+ ## 工业维修领域适配
+ 
+@@ -49,7 +49,7 @@
+ 
+ 我按设备划分英文工单，给 QLoRA 抽取结果加上动作边界检查。**留出设备上，五字段全对从 38/64 增至 41/64。** 新增的 3 条来自纠正误填的告警码和部件。图中动作命中另按两组工单合计。换一批工单后，续训前后都命中 6/8 个已完成动作，因此保留首轮权重。两版手册单独验收，22 道新题通过。
+ 
+-[图解与案例](industrial-maintenance/overview.md) · [工程总文档](industrial-maintenance/engineering.md) · [工单评估](industrial-maintenance/work-order-release-report.md) · [手册验收](industrial-maintenance/stage-report.md)
++[图解与案例](industrial-maintenance/overview.md) · [工程总文档](industrial-maintenance/engineering.md) · [实验剖析](industrial-maintenance/engineering.md#实验剖析) · [实验索引 5 篇](industrial-maintenance/engineering.md#实验索引) · [工单评估](industrial-maintenance/work-order-release-report.md) · [手册验收](industrial-maintenance/stage-report.md)
+ 
+ ## 带引用的售后政策问答
+ 
+@@ -57,7 +57,7 @@
+ 
+ 我让 BM25 召回条款，由本地 Qwen3:8B 提取购买日期和条款类型，再由程序匹配生效区间、核对引文。**引用真实也可能选错政策。** 早期同一题的四次回答都有出处，两次选错版本。最终 24 道新题评估整套流程，未微调模型。
+ 
+-[图解与案例](rag-baseline/overview.md) · [工程总文档](rag-baseline/engineering.md) · [检索与引用验收](rag-baseline/closeout-20261222.md)
++[图解与案例](rag-baseline/overview.md) · [工程总文档](rag-baseline/engineering.md) · [实验剖析](rag-baseline/engineering.md#实验剖析) · [实验索引 14 篇](rag-baseline/engineering.md#实验索引) · [检索与引用验收](rag-baseline/closeout-20261222.md)
+ 
+ ## 单机推理服务与过载恢复
+ 
+@@ -65,7 +65,7 @@
+ 
+ 我在 RTX 5070 上回放不同到达节奏，并核对 1,432 次历史提交。**限制排队能降低延迟，也会减少成功回复。** 另一次突发对照中，队列只留一个等待位、最多等 1 秒时，成功回复耗时 P90 从 2.89 秒降到 1.46 秒，完成量从 80 条降到 40 条。另起实例的 88 次复跑单独统计。
+ 
+-[图解与案例](local-inference/overview.md) · [工程总文档](local-inference/engineering.md) · [负载实验与回归验收](local-inference/stage-report.md)
++[图解与案例](local-inference/overview.md) · [工程总文档](local-inference/engineering.md) · [实验剖析](local-inference/engineering.md#实验剖析) · [实验索引 5 篇](local-inference/engineering.md#实验索引) · [负载实验与回归验收](local-inference/stage-report.md)
+ 
+ ## 离线复核
+ 
+diff --git a/practice/chart-vlm/engineering.md b/practice/chart-vlm/engineering.md
+index 48f114f64293451f98c6e52db294168930142f93..3508944b8ebac51a22ae7eba436fd83a4f8143c7 100644
+--- a/practice/chart-vlm/engineering.md
++++ b/practice/chart-vlm/engineering.md
+@@ -1,6 +1,6 @@
+ # 中文图表问答 · 工程总文档
+ 
+-[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[复核](#复核与变更)　/　[实验记录](README.md)
++[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[剖析](#实验剖析)　/　[复核](#复核与变更)　/　[索引](#实验索引)　/　[实验记录](README.md)
+ 
+ ![中文图表问答 · 把读图、计算和格式错误分开测。独立主问题正确 44 / 48，相比同格式底模 +9 题，无数值标注组正确 23 / 24](overview/project.svg)
+ 
+@@ -52,6 +52,37 @@
+ 
+ [独立验收报告](closeout-v68.md)保留原始 9 项与求差 7 项的逐项判定。后续在另外 24 张新图上，两边都加像素校验，统一格式后底模和 v48 都达到 24/24。这一结果只支持在受控图形上使用校验器。[系统对照与限制](../../annual/2026.md)
+ 
++## 实验剖析
++
++### 单独读数再相减，能否取代模型直答？
++
++**在历史 v5 的 16 道求差题上，v48 改用两次读数再相减，改对 4 道，同时改错 2 道。** 这条路径值得用来诊断，现有证据不足以支持直接替换。若只看总分从 8/16 变为 10/16，就会忽略两道原本可以交付正确答案的题。
++
++我用[逐题答卷](results/2026-12-21/contrast-v48/scores/v5.jsonl#L1-L16)做了一次离线复算。只取带求差诊断的主问题，排除最大项、单点读数和另问的 32 道端点题。每道题有两条候选答案。第一条取模型直答，经同一个格式化器规范化。第二条按题号找回高、低两个端点的独立回答，交给[减法与单位检查](score_difference_v2.py#L120-L130)。两条路径都要求差值和单位同时正确。
++
++![历史 v5 的 16 道求差题。分别读数再相减，底模改对 3 题、改错 1 题，v48 改对 4 题、改错 2 题。两边各净增 2 题。](overview/analysis.svg)
++
++读图时，先看两种方法判断不同的格子。底模从相减中救回 3 道、损失 1 道，v48 救回 4 道、损失 2 道。净增同为 2 道，底模相减后仍比 v48 多对 2 道。**直接把 v48 的程序结果和底模直答比较，会混淆模型变化与推理流程变化。** 同一图对的两道题共用部分视觉内容，这 16 道题只有 8 对，不宜把它们当成 16 次独立抽样。
++
++复算时，逐题读取 `formatted.status` 是否为 `correct`，再查 `diagnosis.program_correct`。按两项判断的四种组合各自计数。每个模型四格合计应为 16。以 v48 为例，直答答对 6 + 2 道，相减答对 6 + 4 道。有 4 道两种方法都没答对，不能把这一格直接当成两种答案相同的次数。
++
++### 同一个渡口问题，为什么两条路径会一起错？
++
++[第 05 对折线图](results/2026-12-16/fresh-v5/data/holdout/manifest.jsonl#L9-L10)都问“枫林埠比长风渡多出多少人？”两图保持问题和颜色不变，交换数值位置。将[四条端点回答](results/2026-12-21/contrast-v48/scores/v5.jsonl#L65-L68)与直答并排后，可以追到差值是怎样变化的。
++
++| 题号 | 图上真值（人） | v48 直答 | v48 单问后相减 | 后果 |
++| --- | --- | ---: | --- | --- |
++| 05-a | 105 − 87 = 18 | 20 | 105 − 85 = 20 | 两路同错，低端少读 2 人 |
++| 05-b | 63 − 43 = 20 | 20 | 62 − 44 = 18 | 直答正确，改用相减反而少 2 人 |
++
++在 05-a 上，低端读数的误差足以解释程序结果。由于直答和单问来自独立调用，不能由两个结果相同推断模型内部也读成了 85。05-b 的两次读数都只差 1 人，方向却相反，相减后误差扩大。若将浮动 1 人视作每个端点可接受的偏差，就不能同时承诺差值精确。
++
++### 用一致性决定是否放行，还剩多少风险？
++
++我把两种答案的数值和单位都相同设为放行条件，重新统计这 16 道历史题。v48 只有 7 道满足条件，6 道正确，05-a 仍会放行。另 9 道需要复核，其中 3 道即使任选一路也答不对。若两路都跑满，16 次直答之外需追加 32 次端点调用。这里计算的是调用次数，延迟和费用仍须单独实测。
++
++建议先让两个分支并行记录结果，保持原答可追溯。在冻结的新图上分开统计放行量、错误放行量、人工复核量和调用耗时。若单纯改用相减仍会破坏正确直答，或一致放行仍漏掉两路同错的样本，就保留诊断用途，暂停自动替换。
++
+ ## 复核与变更
+ 
+ 在公开仓库根目录用 Python 3.12 执行以下命令。脚本读取已保存的训练和生成记录，不加载模型。
+@@ -76,4 +107,36 @@ python -B -X utf8 practice/verify_portfolio.py chart-vlm
+ 
+ [项目集](../README.md) · [年度复盘](../../annual/2026.md) · [核验脚本](../verify_portfolio.py)
+ 
++## 实验索引
++
++本项目共 11 篇记录，按实验问题分组。原理回查　[Transformer 与生成](../../topics/foundations.md#模型结构) · [评估与实验方法](../../topics/foundations.md#评估方法)
++
++### 建立直答基线
++
++先控制数值标注和读图方式。把模型直接计算、分两次读数和程序求差分开记录。
++
++- 2026-12-08　[中文柱状图与折线图问答的本地基线](../../daily/2026/12/2026-12-08-chart-vlm-baseline.md)
++- 2026-12-09　[中文图表数值标注对照与差值诊断](../../daily/2026/12/2026-12-09-chart-vlm-value-label-ablation.md)
++- 2026-12-10　[刻度间读数与程序差值对照](../../daily/2026/12/2026-12-10-chart-vlm-offgrid-difference.md)
++- 2026-12-11　[中文图表理解阶段验收与发布复验](../../daily/2026/12/2026-12-11-chart-vlm-closure.md)
++
++### 开发集通过后换图验证
++
++沿着刻度密度、数列、缩放和颜色逐项检查。重点看开发集 7/7 后，换到未见图形时丢了哪类题。
++
++- 2026-12-14　[图表 LoRA 差值退化复盘与独立验收](../../daily/2026/12/2026-12-14-chart-vlm-difference-v2.md)
++- 2026-12-15　[图表 LoRA 刻度密度与读数误差对照](../../daily/2026/12/2026-12-15-chart-vlm-tick-spacing.md)
++- 2026-12-16　[图表 LoRA 开发筛选 7/7 与相邻差值复核](../../daily/2026/12/2026-12-16-chart-vlm-development-gates.md)
++- 2026-12-17　[图表 LoRA 分层缩放与新数列迁移验收](../../daily/2026/12/2026-12-17-chart-vlm-transfer.md)
++- 2026-12-18　[图表 LoRA 无标注读数与配色一致性](../../daily/2026/12/2026-12-18-chart-vlm-paired.md)
++
++### 固定候选与独立确认
++
++从密集刻度到单点移动，区分开发筛选、历史回归和最后一次独立验收。
++
++- 2026-12-21　[图表 LoRA 小差值求差、密集刻度读数与联合训练](../../daily/2026/12/2026-12-21-chart-vlm-adjacent.md)
++- 2026-12-22　[图表 LoRA 单点移动实验与独立验收](../../daily/2026/12/2026-12-22-chart-vlm-closeout.md)
++
+ ---
++
++[学习地图](../../topics/README.md) · [专题报告](../../topics/reports.md#中文图表问答) · [项目总览](../README.md) · [回到交付结论](#交付结论)
+diff --git a/practice/chart-vlm/overview/analysis.svg b/practice/chart-vlm/overview/analysis.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..a1084be4c12ccda1f82204f2845b3b162e379a68
+--- /dev/null
++++ b/practice/chart-vlm/overview/analysis.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="960" height="453" viewBox="0 0 960 453" role="img"><title>两个端点分别读，再相减，会修好哪些错题？</title><g font-family='"Segoe UI",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif'><desc>历史 v5 的 16 道求差题。分别读数再相减，底模改对 3 题、改错 1 题，v48 改对 4 题、改错 2 题。两边各净增 2 题。</desc><rect x="1" y="1" width="958" height="451" rx="17" fill="#FAFCFE" stroke="#D3DFEB" stroke-width="2"/><rect x="28" y="25" width="8" height="29" rx="4" fill="#00728B" /><text x="52" y="49" font-size="28" fill="#112F48" text-anchor="start" font-weight="710">两个端点分别读，再相减，会修好哪些错题？</text><text x="29" y="85" font-size="20" fill="#425D72" text-anchor="start" font-weight="490">历史 v5 的 16 道求差题，每格为题数。行是直接回答，列是两次读数相减。</text><path d="M28 105L931 105" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect x="24" y="388" width="912" height="47" rx="10" fill="#E4F6FA" /><text x="42" y="419" font-size="20" fill="#00728B" text-anchor="start" font-weight="650">两边各净增 2 题。v48 改对 4 题，改错 2 题，还有 4 题两种方法都错。</text><path d="M480 129L480 365" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><text x="31" y="148" font-size="23" fill="#00728B" text-anchor="start" font-weight="710">底模</text><text x="454" y="148" font-size="23" fill="#112F48" text-anchor="end" font-weight="660">10/16   →   12/16</text><text x="228" y="194" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">相减正确</text><text x="379" y="194" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">相减错误</text><text x="31" y="250" font-size="21" fill="#425D72" text-anchor="start" font-weight="520">直答正确</text><rect x="155" y="208" width="146" height="72" rx="9" fill="#E4F6FA" /><text x="228" y="240" font-size="29" fill="#00728B" text-anchor="middle" font-weight="700">9</text><text x="228" y="266" font-size="18" fill="#00728B" text-anchor="middle" font-weight="550">均正确</text><rect x="306" y="208" width="146" height="72" rx="9" fill="#FFE9DE" /><text x="379" y="240" font-size="29" fill="#AB401A" text-anchor="middle" font-weight="700">1</text><text x="379" y="266" font-size="18" fill="#AB401A" text-anchor="middle" font-weight="550">改错</text><text x="31" y="330" font-size="21" fill="#425D72" text-anchor="start" font-weight="520">直答错误</text><rect x="155" y="288" width="146" height="72" rx="9" fill="#D7F3E8" /><text x="228" y="320" font-size="29" fill="#026B56" text-anchor="middle" font-weight="700">3</text><text x="228" y="346" font-size="18" fill="#026B56" text-anchor="middle" font-weight="550">改对</text><rect x="306" y="288" width="146" height="72" rx="9" fill="#E7EEF5" /><text x="379" y="320" font-size="29" fill="#425D72" text-anchor="middle" font-weight="700">3</text><text x="379" y="346" font-size="18" fill="#425D72" text-anchor="middle" font-weight="550">均错误</text><text x="499" y="148" font-size="23" fill="#00728B" text-anchor="start" font-weight="710">LoRA  v48</text><text x="922" y="148" font-size="23" fill="#112F48" text-anchor="end" font-weight="660">8/16   →   10/16</text><text x="696" y="194" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">相减正确</text><text x="847" y="194" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">相减错误</text><text x="499" y="250" font-size="21" fill="#425D72" text-anchor="start" font-weight="520">直答正确</text><rect x="623" y="208" width="146" height="72" rx="9" fill="#E4F6FA" /><text x="696" y="240" font-size="29" fill="#00728B" text-anchor="middle" font-weight="700">6</text><text x="696" y="266" font-size="18" fill="#00728B" text-anchor="middle" font-weight="550">均正确</text><rect x="774" y="208" width="146" height="72" rx="9" fill="#FFE9DE" /><text x="847" y="240" font-size="29" fill="#AB401A" text-anchor="middle" font-weight="700">2</text><text x="847" y="266" font-size="18" fill="#AB401A" text-anchor="middle" font-weight="550">改错</text><text x="499" y="330" font-size="21" fill="#425D72" text-anchor="start" font-weight="520">直答错误</text><rect x="623" y="288" width="146" height="72" rx="9" fill="#D7F3E8" /><text x="696" y="320" font-size="29" fill="#026B56" text-anchor="middle" font-weight="700">4</text><text x="696" y="346" font-size="18" fill="#026B56" text-anchor="middle" font-weight="550">改对</text><rect x="774" y="288" width="146" height="72" rx="9" fill="#E7EEF5" /><text x="847" y="320" font-size="29" fill="#425D72" text-anchor="middle" font-weight="700">4</text><text x="847" y="346" font-size="18" fill="#425D72" text-anchor="middle" font-weight="550">均错误</text></g></svg>
+diff --git a/practice/industrial-maintenance/engineering.md b/practice/industrial-maintenance/engineering.md
+index bfb6e956324b3b50e3e236bd97894af58bac6b8d..02d00b5d66e43bd2761760379db9ab64da4e06fb 100644
+--- a/practice/industrial-maintenance/engineering.md
++++ b/practice/industrial-maintenance/engineering.md
+@@ -1,6 +1,6 @@
+ # 工业维修领域适配 · 工程总文档
+ 
+-[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[复核](#复核与变更)　/　[实验记录](README.md)
++[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[剖析](#实验剖析)　/　[复核](#复核与变更)　/　[索引](#实验索引)　/　[实验记录](README.md)
+ 
+ ![工业维修领域适配 · 从工单识别已执行动作，按手册版次查证。留出设备工单全对 41 / 64，已完成动作命中 8 / 10，手册独立新题通过 22 / 22](overview/project.svg)
+ 
+@@ -46,6 +46,51 @@
+ 
+ [原验收协议](work_order_acceptance_protocol.json)要求至少三条告警正例、四条动作正例，两字段召回率分别达到一半。仅用设备 E 会同时缺少告警正例和有效命中。加入补充来源后，完整方案才通过[四项发布检查](work-order-release-report.md)。外部验收按告警和边界样例选取，不能估计现场告警频率。续训版本未在新确认组取得额外命中，因此选择维护一份适配器。固定版本重载后 112 条输出逐字节一致，这只说明能复现原有表现。
+ 
++## 实验剖析
++
++### 主组多答对两条，为什么没直接换权重
++
++把 [96 条逐单评分](results/2026-12-08/work-order-release-v2/final-confirmation-paired-scores.jsonl)按样本编号对齐，单看设备 E 主组，续训模型直接输出有 43/64 条全对，首轮权重加规则只有 41/64。拆开两条差距，实际有 **14 条工单改变了判定**。两边都对 35 条，都错 15 条，仅续训答对 8 条，仅首轮加规则答对 6 条。若只复盘净差，就会漏掉六条已经解决、换方案后可能重新出现的错误。
++
++![按首轮、裸续训、首轮加规则的顺序，主组正确 38、43、41 条，外部可定位 15、10、16 条。告警命中 6、6、3 条，负例误报 11、10、0 条。](overview/analysis.svg)
++
++图中三列分别对应 `pilot`、`raw_candidate`、`pilot_action_with_rules`。主组 64 条只看整条通过，外部 16 条单看能否在原文定位。告警码则合并主组、16 条边界诊断和 16 条外部工单，再按字段是否出现拆成 6 条正例、90 条负例。三种分母回答不同问题，不能加权拼成一个总分。
++
++逐条看，首轮权重加规则后比原始首轮多通过三条。第 24、59 行原先多填告警码，第 45 行多填部件，修正后都保留空值。主组里原来正确的 38 条全部保住，没有一条新增全对来自补齐已完成动作。若把主组增益记到动作召回上，就会误判下一轮训练应补哪类数据。
++
++**收紧告警判定也有代价。** 加规则后，告警误报从 11/90 降到 0/90，正例命中也从 6/6 降到 3/6。如果把空值解释成“现场没有告警”，漏掉的三条就会被当成正常记录。面向人工复核时，空值只能表示本次没有提取到可信片段。涉及告警的处置仍需查阅源单。
++
++### 五个字段都匹配，为什么整条仍然失败
++
++[第 90 行的外部样本](results/2026-12-08/work-order-release-v2/final-confirmation-paired-scores.jsonl#L90)中，续训输出结构有效，`matched=11111`，同时 `grounded=false`、`whole=false`。[字段评分](work_order_judge.py#L62-L106)允许忽略大小写和连续空白，[原文检查](work_order_judge.py#L45-L52)要求非空片段逐字存在。[整条判定](run_extraction_baseline.py#L76-L92)要求两项同时通过。
++
++读评分文件时注意字段偏移。`matched` 五位依次是设备、部件、现象、告警和动作。`gold_fields` 与 `present` 省去了设备，第四位对应历史动作。把三组标记按同一下标比较，会把告警和动作混到一起。
++
++以下在本项目目录用 Python 运行。自拟工单仅改变动作的首字母大小写，保留相同标注区间。
++
++```python
++from work_order_judge import SPAN_FIELDS, score_fields, validate_grounding
++
++text = "Replaced filter."
++gold = dict.fromkeys(SPAN_FIELDS)
++gold["historical_action"] = [[0, 15]]
++for action in ("Replaced filter", "replaced filter"):
++    row = dict.fromkeys(SPAN_FIELDS)
++    row.update(asset="X", historical_action=action)
++    matched = all(score_fields(row, "X", text, gold).values())
++    try:
++        validate_grounding(row, "X", text)
++        print(action, matched, "ok")
++    except ValueError as error:
++        print(action, matched, str(error))
++```
++
++实测两行的字段匹配都为 `True`。第一行原文检查通过，第二行返回 `span_not_in_text:historical_action`。这个例子复现了判分机制。匿名评分没有公开第 90 行的原句和预测全文，无法判定该条具体错在大小写还是空白。
++
++### 换模型前先隔离规则的影响
++
++图中直接输出与完整方案同时改变了权重和后处理，不能据此认定续训必然损坏原文定位。实际[选型代码](score_work_order_release.py#L63-L73)只在两条带规则的路径之间比较，先检查资格，再比较完成动作的命中数减去误报数，平局保留单权重。下一轮应固定相同规则和输入，按设备分别导出两边独有的正确记录。若总体增加但已有正确片段丢失，先逐单核对源文与偏移，再决定是否替换。
++
+ ## 复核与变更
+ 
+ 从公开仓库根目录运行以下 PowerShell 命令。无需模型或工单原文，使用自拟样例验证规则。首条应返回 `None`，第二条应返回 `Replaced filter`。
+@@ -76,4 +121,25 @@ python -B -X utf8 practice/verify_portfolio.py industrial-maintenance
+ 
+ [项目集](../README.md) · [年度复盘](../../annual/2026.md) · [核验脚本](../verify_portfolio.py)
+ 
++## 实验索引
++
++本项目共 5 篇记录，按实验问题分组。原理回查　[训练与数据工程](../../topics/foundations.md#训练系统) · [检索增强与应用工程](../../topics/foundations.md#检索与问答)
++
++### 维修工单
++
++按设备划分训练与确认数据，回到同一批工单，核对续训与边界规则各自改变了哪些字段。
++
++- 2026-12-02　[工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](../../daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
++- 2026-12-08　[工业维修工单 QLoRA 验收与发布](../../daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
++
++### 设备手册
++
++从版本和章节召回逐步收紧到逐项引用。手册能说明一般要求，现场是否完成仍需独立记录。
++
++- 2026-12-03　[工业设备手册问答：BM25 检索、引用与拒答基线](../../daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
++- 2026-12-04　[工业设备手册问答：拒答格式与批次复现](../../daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
++- 2026-12-07　[工业设备手册问答逐项引用与现场记录拒答](../../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
++
+ ---
++
++[学习地图](../../topics/README.md) · [专题报告](../../topics/reports.md#工业维修领域适配) · [项目总览](../README.md) · [回到交付结论](#交付结论)
+diff --git a/practice/industrial-maintenance/overview/analysis.svg b/practice/industrial-maintenance/overview/analysis.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..c6272d5c5065d63af4391b3449c7ef7df765ed91
+--- /dev/null
++++ b/practice/industrial-maintenance/overview/analysis.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="960" height="458" viewBox="0 0 960 458" role="img"><title>切换到首轮权重加规则，哪些指标变了？</title><g font-family='"Segoe UI",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif'><desc>按首轮、裸续训、首轮加规则的顺序，主组正确 38、43、41 条，外部可定位 15、10、16 条。告警命中 6、6、3 条，负例误报 11、10、0 条。</desc><rect x="1" y="1" width="958" height="456" rx="17" fill="#FAFCFE" stroke="#D3DFEB" stroke-width="2"/><rect x="28" y="25" width="8" height="29" rx="4" fill="#995207" /><text x="52" y="49" font-size="28" fill="#112F48" text-anchor="start" font-weight="710">切换到首轮权重加规则，哪些指标变了？</text><text x="29" y="85" font-size="20" fill="#425D72" text-anchor="start" font-weight="490">主组、外部工单与告警正负例分别计分。中间列只用续训权重，右列是最终方案。</text><path d="M28 105L931 105" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect x="24" y="393" width="912" height="47" rx="10" fill="#FFF1DC" /><text x="42" y="424" font-size="20" fill="#995207" text-anchor="start" font-weight="650">最终方案没有误报告警，代价是漏掉 3 条正例。能定位到原文也不保证每个字段都正确。</text><rect x="729" y="117" width="202" height="256" rx="12" fill="#FFF1DC" /><text x="31" y="151" font-size="21" fill="#425D72" text-anchor="start" font-weight="620">核对指标</text><text x="375" y="151" font-size="22" fill="#132D42" text-anchor="middle" font-weight="680">首轮权重</text><text x="596" y="151" font-size="22" fill="#132D42" text-anchor="middle" font-weight="680">续训权重</text><text x="829" y="151" font-size="22" fill="#995207" text-anchor="middle" font-weight="680">首轮 + 规则</text><text x="31" y="202" font-size="21" fill="#132D42" text-anchor="start" font-weight="590">主组五字段全对  ↑</text><text x="375" y="200" font-size="22" fill="#132D42" text-anchor="middle" font-weight="550">38 / 64</text><rect x="306" y="208" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="306" y="208" width="81.94" height="6" rx="3" fill="#617D96" /><text x="596" y="200" font-size="22" fill="#132D42" text-anchor="middle" font-weight="550">43 / 64</text><rect x="527" y="208" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="527" y="208" width="92.72" height="6" rx="3" fill="#617D96" /><text x="829" y="200" font-size="22" fill="#995207" text-anchor="middle" font-weight="660">41 / 64</text><rect x="760" y="208" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="760" y="208" width="88.41" height="6" rx="3" fill="#995207" /><text x="31" y="257" font-size="21" fill="#132D42" text-anchor="start" font-weight="590">外部原文可定位  ↑</text><text x="375" y="255" font-size="22" fill="#132D42" text-anchor="middle" font-weight="550">15 / 16</text><rect x="306" y="263" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="306" y="263" width="129.38" height="6" rx="3" fill="#617D96" /><text x="596" y="255" font-size="22" fill="#132D42" text-anchor="middle" font-weight="550">10 / 16</text><rect x="527" y="263" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="527" y="263" width="86.25" height="6" rx="3" fill="#617D96" /><text x="829" y="255" font-size="22" fill="#995207" text-anchor="middle" font-weight="660">16 / 16</text><rect x="760" y="263" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="760" y="263" width="138.0" height="6" rx="3" fill="#995207" /><text x="31" y="312" font-size="21" fill="#132D42" text-anchor="start" font-weight="590">告警正例命中  ↑</text><text x="375" y="310" font-size="22" fill="#132D42" text-anchor="middle" font-weight="550">6 / 6</text><rect x="306" y="318" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="306" y="318" width="138.0" height="6" rx="3" fill="#617D96" /><text x="596" y="310" font-size="22" fill="#132D42" text-anchor="middle" font-weight="550">6 / 6</text><rect x="527" y="318" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="527" y="318" width="138.0" height="6" rx="3" fill="#617D96" /><text x="829" y="310" font-size="22" fill="#AB401A" text-anchor="middle" font-weight="660">3 / 6</text><rect x="760" y="318" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="760" y="318" width="69.0" height="6" rx="3" fill="#AB401A" /><text x="31" y="367" font-size="21" fill="#132D42" text-anchor="start" font-weight="590">告警负例误报  ↓</text><text x="375" y="365" font-size="22" fill="#132D42" text-anchor="middle" font-weight="550">11 / 90</text><rect x="306" y="373" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="306" y="373" width="16.87" height="6" rx="3" fill="#AB401A" /><text x="596" y="365" font-size="22" fill="#132D42" text-anchor="middle" font-weight="550">10 / 90</text><rect x="527" y="373" width="138" height="6" rx="3" fill="#D5E1EB" /><rect x="527" y="373" width="15.33" height="6" rx="3" fill="#AB401A" /><text x="829" y="365" font-size="22" fill="#995207" text-anchor="middle" font-weight="660">0 / 90</text><rect x="760" y="373" width="138" height="6" rx="3" fill="#D5E1EB" /></g></svg>
+diff --git a/practice/intent-routing/engineering.md b/practice/intent-routing/engineering.md
+index df138244852bf99913fbf46c6ae21ec80db75b86..eff60a625270a2491af9d3e914fed0095487acdc 100644
+--- a/practice/intent-routing/engineering.md
++++ b/practice/intent-routing/engineering.md
+@@ -1,6 +1,6 @@
+ # 英语客服意图路由 · 工程总文档
+ 
+-[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[复核](#复核与变更)　/　[实验记录](README.md)
++[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[剖析](#实验剖析)　/　[复核](#复核与变更)　/　[索引](#实验索引)　/　[实验记录](README.md)
+ 
+ ![英语客服意图路由 · 识别 11 类银行意图，同时拒绝范围外请求。域内宏 F1 98.34%，宏 F1 提升（百分点） +2.74，新查询配对确认 570 条](overview/project.svg)
+ 
+@@ -51,6 +51,40 @@
+ 
+ 另一个方向的风险见[第 514 行](results/2026-12-01/rejection-v2/confirmation/confirmation-paired.jsonl#L514)。底模正确拒识，第二版却返回账单余额查询。40 条同领域近邻中正确拒识从 27 条增至 32 条，和官方域外组的变化方向相反。若将两组并在一起，容易掩盖对范围外请求的误接。
+ 
++## 实验剖析
++
++### 少了五次误拒，真的多接对了五次吗？
++
++把确认集中 330 条域内请求按样本编号对齐，给底模和第 85 步各判一次。先用[严格解析器](judge.py#L49-L71)检查消息能否被业务接口接收。通过后再分成正确、错分到其他业务、误拒三类。未通过的回复单列为格式无效。这四种状态互斥，方便追踪请求从哪个状态去了哪里。
++
++![330 条域内查询。底模正确的 312 条中，311 条保持正确、1 条变为误拒。原先错分、误拒、格式无效的查询分别有 6、5、2 条改对，另有 5 条仍错。](overview/analysis.svg)
++
++**底模的 6 条误拒中，5 条恢复到正确业务，另 1 条转成错分。** 同时，原先答对的请求中有 1 条变成误拒，所以候选最后仍有 1 条误拒。只看前后总数会错过这两次变化。按整条判断，新增正确来自 6 条改正错分、5 条挽回误拒和 2 条修正标签，扣掉 1 条退化，正确数才从 312 增至 324。另有 4 条始终错分。
++
++复算时先筛选 `split == "test"` 且 `expected_intent != "out_of_scope"` 的记录，再对两侧各自的 `raw_reply` 调用 `grade_reply`。可以用行列和检查分组。底模的正确、错分、误拒、无效依次为 312、10、6、2，候选为 324、5、1、0。两侧都应加总到 330。
++
++### 一条到期日查询，如何被送进付款流程
++
++我用[确认清单](results/2026-12-01/rejection-v2/confirmation_manifest.json)中的来源版本校验 CLINC150 数据摘要，按原拆分中的零起始序号回查输入。下表是原意的中文转述。行号指配对答卷，不能拿它当原数据的下标。
++
++| 样本与输入原意 | 标注 | 底模 → 第 85 步 | 处置依据 |
++| --- | --- | --- | --- |
++| [第 74 行](results/2026-12-01/rejection-v2/confirmation/confirmation-paired.jsonl#L74) · `train:7704`，这周该交房租吗 | `bill_due` | `out_of_scope` → `pay_bill` | 范围判定改善，业务动作却仍然不对。缺少明确付款指令时应先追问 |
++| [第 229 行](results/2026-12-01/rejection-v2/confirmation/confirmation-paired.jsonl#L229) · `train:7098`，学生证遗失想挂失 | `report_lost_card` | `report_lost_card` → `out_of_scope` | 按数据集记为退化。若实际渠道只处理银行卡，需先向业务方核实受理范围 |
++
++两条都要按原标注计分。第一条提示了误接的潜在代价，第二条说明业务范围会改变正确答案。单条错例无法证明训练中的哪一类负例导致这次判断，也无法据此改写验收标签。
++
++### 扣除标签拼写修复，还有多少改善
++
++[第 117 行](results/2026-12-01/rejection-v2/confirmation/confirmation-paired.jsonl#L117)的 `bill_pay` 和第 225 行的 `report_lost-card` 都是合法 JSON 里的未知标签。为估计评分规则的影响，我保留首次验收结果，另对两侧全部 570 条原始输出做一次离线敏感性分析。只把这两种完整标签分别映射为 `pay_bill` 和 `report_lost_card`，然后重新运行[原评分器](evaluate.py#L48-L80)。只有底模的两条回复命中映射。把这两条补正之后，底模在域内答对 314 条，与候选相差 10 条。宏 F1 需要根据各类的误报、漏报重新计算，不能直接把 10 除以 330 当作它的增量。
++
++| 域内 330 条，11 类等权 | 底模宏 F1 | 第 85 步宏 F1 | 提升 |
++| --- | ---: | ---: | ---: |
++| 原协议严格判分 | 95.60% | 98.34% | 2.74 个百分点 |
++| 两侧均允许上述两个别名 | 95.94% | 98.34% | 2.39 个百分点 |
++
++增量按未舍入的 F1 相减。即使给底模补上这两条，候选仍高出原先要求的 2 个百分点。别名来自已见错例，这次复算只回答结论对这两个拼写有多敏感。**交付仍用原白名单。** 若要接受别名，应冻结映射，补测未知标签、重复键和相似业务名，再用新样本比较。若出现原本应拒的标签被映射为可执行业务，应停用映射，恢复严格解析。
++
+ ## 复核与变更
+ 
+ 在本项目目录用 Python 3.12 执行以下代码。只读公开答卷，使用[评分模块](evaluate.py)从原始回复重新解析并逐项核对[确认摘要](results/2026-12-01/rejection-v2/confirmation/confirmation-summary.json)，无需模型或 GPU。两行结果依次给出版本名、宏 F1 百分数和 200 条官方域外请求中的正确拒识数，应得到 `baseline 95.6 198` 与 `candidate 98.34 196`。
+@@ -87,4 +121,23 @@ python -B -X utf8 practice/verify_portfolio.py intent-routing
+ 
+ [项目集](../README.md) · [年度复盘](../../annual/2026.md) · [核验脚本](../verify_portfolio.py)
+ 
++## 实验索引
++
++本项目共 3 篇记录，按实验问题分组。原理回查　[后训练与偏好优化](../../topics/foundations.md#后训练) · [评估与实验方法](../../topics/foundations.md#评估方法)
++
++### 先验证评分器
++
++用手写回复覆盖不合法 JSON、错误标签和拒答，先确认评分器能区分这三类结果。
++
++- 2026-11-28　[客服意图路由微调：严格 JSON 逐条判分预检](../../daily/2026/11/2026-11-28-intent-routing-judge-preflight.md)
++
++### 冻结数据与比较候选
++
++按查询来源隔离训练和评测，再读独立进程重载后的配对结果。域内分数和域外误接需要一起看。
++
++- 2026-11-30　[客服意图路由微调：冻结数据清单与 4-bit 基座](../../daily/2026/11/2026-11-30-intent-routing-data-and-base.md)
++- 2026-12-01　[客服意图路由微调：一步 QLoRA 与独立进程重载](../../daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
++
+ ---
++
++[学习地图](../../topics/README.md) · [专题报告](../../topics/reports.md#英语客服意图路由) · [项目总览](../README.md) · [回到交付结论](#交付结论)
+diff --git a/practice/intent-routing/overview/analysis.svg b/practice/intent-routing/overview/analysis.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..55db6ad4b8221dd473c8c37846a96288f425cd0f
+--- /dev/null
++++ b/practice/intent-routing/overview/analysis.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="960" height="472" viewBox="0 0 960 472" role="img"><title>路由错误怎样迁移？逐条对照 330 次域内查询</title><g font-family='"Segoe UI",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif'><desc>330 条域内查询。底模正确的 312 条中，311 条保持正确、1 条变为误拒。原先错分、误拒、格式无效的查询分别有 6、5、2 条改对，另有 5 条仍错。</desc><rect x="1" y="1" width="958" height="470" rx="17" fill="#FAFCFE" stroke="#D3DFEB" stroke-width="2"/><rect x="28" y="25" width="8" height="29" rx="4" fill="#6540B3" /><text x="52" y="49" font-size="28" fill="#112F48" text-anchor="start" font-weight="710">路由错误怎样迁移？逐条对照 330 次域内查询</text><text x="29" y="85" font-size="20" fill="#425D72" text-anchor="start" font-weight="490">每格为查询数。沿一行从左到右读，看同一组请求在微调后被分到哪里。</text><path d="M28 105L931 105" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect x="24" y="407" width="912" height="47" rx="10" fill="#F1EAFF" /><text x="42" y="438" font-size="20" fill="#6540B3" text-anchor="start" font-weight="650">13 条改对、1 条改错、5 条两边都错。原来误拒的 6 条中，有 1 条变成了错分。</text><text x="35" y="146" font-size="22" fill="#112F48" text-anchor="start" font-weight="700">底模 ↓</text><text x="265" y="146" font-size="21" fill="#6540B3" text-anchor="middle" font-weight="670">微调后正确</text><text x="425" y="146" font-size="21" fill="#6540B3" text-anchor="middle" font-weight="670">错分</text><text x="585" y="146" font-size="21" fill="#6540B3" text-anchor="middle" font-weight="670">误拒</text><text x="745" y="146" font-size="21" fill="#6540B3" text-anchor="middle" font-weight="670">格式无效</text><text x="918" y="146" font-size="20" fill="#425D72" text-anchor="end" font-weight="600">小计</text><text x="35" y="196" font-size="22" fill="#132D42" text-anchor="start" font-weight="600">正确</text><rect x="188" y="161" width="154" height="52" rx="8" fill="#6540B3" /><text x="265" y="196" font-size="25" fill="#FFFFFF" text-anchor="middle" font-weight="680">311</text><rect x="348" y="161" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="425" y="196" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><rect x="508" y="161" width="154" height="52" rx="8" fill="#FFE9DE" /><text x="585" y="196" font-size="25" fill="#AB401A" text-anchor="middle" font-weight="680">1</text><rect x="668" y="161" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="745" y="196" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><text x="917" y="196" font-size="24" fill="#132D42" text-anchor="end" font-weight="650">312</text><text x="35" y="254" font-size="22" fill="#132D42" text-anchor="start" font-weight="600">错分</text><rect x="188" y="219" width="154" height="52" rx="8" fill="#D7F3E8" /><text x="265" y="254" font-size="25" fill="#026B56" text-anchor="middle" font-weight="680">6</text><rect x="348" y="219" width="154" height="52" rx="8" fill="#F1EAFF" /><text x="425" y="254" font-size="25" fill="#6540B3" text-anchor="middle" font-weight="680">4</text><rect x="508" y="219" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="585" y="254" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><rect x="668" y="219" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="745" y="254" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><text x="917" y="254" font-size="24" fill="#132D42" text-anchor="end" font-weight="650">10</text><text x="35" y="312" font-size="22" fill="#132D42" text-anchor="start" font-weight="600">误拒</text><rect x="188" y="277" width="154" height="52" rx="8" fill="#D7F3E8" /><text x="265" y="312" font-size="25" fill="#026B56" text-anchor="middle" font-weight="680">5</text><rect x="348" y="277" width="154" height="52" rx="8" fill="#F1EAFF" /><text x="425" y="312" font-size="25" fill="#6540B3" text-anchor="middle" font-weight="680">1</text><rect x="508" y="277" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="585" y="312" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><rect x="668" y="277" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="745" y="312" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><text x="917" y="312" font-size="24" fill="#132D42" text-anchor="end" font-weight="650">6</text><text x="35" y="370" font-size="22" fill="#132D42" text-anchor="start" font-weight="600">格式无效</text><rect x="188" y="335" width="154" height="52" rx="8" fill="#D7F3E8" /><text x="265" y="370" font-size="25" fill="#026B56" text-anchor="middle" font-weight="680">2</text><rect x="348" y="335" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="425" y="370" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><rect x="508" y="335" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="585" y="370" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><rect x="668" y="335" width="154" height="52" rx="8" fill="#F5F8FB" /><text x="745" y="370" font-size="25" fill="#6A8196" text-anchor="middle" font-weight="400">0</text><text x="917" y="370" font-size="24" fill="#132D42" text-anchor="end" font-weight="650">2</text></g></svg>
+diff --git a/practice/local-inference/engineering.md b/practice/local-inference/engineering.md
+index 2498c5f48f6bc21e422ee5053754954aa43f0ac4..3eb47b8813bab935aacae2106336438a2bbe72f7 100644
+--- a/practice/local-inference/engineering.md
++++ b/practice/local-inference/engineering.md
+@@ -1,6 +1,6 @@
+ # 本地推理服务压测 · 工程总文档
+ 
+-[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[复核](#复核与变更)　/　[实验记录](README.md)
++[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[剖析](#实验剖析)　/　[复核](#复核与变更)　/　[索引](#实验索引)　/　[实验记录](README.md)
+ 
+ ![本地推理服务压测 · 测量突发流量下的等待、拒绝与恢复。历史提交逐条核对 1,432 次，新服务实例复跑 88 次，新实例验收项通过 5 / 5](overview/project.svg)
+ 
+@@ -52,6 +52,39 @@
+ 
+ 排查“突发已结束但新请求仍慢”时，先查等待区最后一次出队，再查突发请求全部结束的时刻，最后检查后续请求能否连续低等待完成。[恢复判定](recovery_probe.py)从轨迹末尾反查，遇到失败或等待超过 50 毫秒即停止。新实例验收要求保护组末尾至少连续四条低等待完成，单次低等待不足以证明恢复。
+ 
++## 实验剖析
++
++### 总完成率都是 75%，哪一类请求被挤掉了？
++
++如果监控只显示总体完成率，以下三组回放会被判为相同。把请求按输入长度分组后，短输入和长输入的完成率最多相差 50 个百分点。为定位差异，我把[输入顺序实验](results/2026-11-25-admission-input-order.json)的 120 条提交按轮次、批次和批内位置重新核了一遍。
++
++每 3.2 秒提交一批，含两条短输入和两条长输入，分别为 190 和 889 个 token，成功输出固定 117 个 token。客户端只允许两条在途、一个等待位，等待预算为 **1.6 秒**。短先按「短长短长」提交，长先按「长短长短」提交，第三种策略每批轮换起始长度。每种策略跑两轮，每轮 5 批，第二轮还反转了策略执行顺序。此处每组 40 条，与前面每组 80 条、预算 1 秒的对照分开统计。
++
++![三组均完成 30/40。短输入先到时短、长分别完成 20、10 条。长输入先到时分别完成 10、20 条。交替提交时各完成 15 条。](overview/analysis.svg)
++
++### 查看第一批的四个请求
++
++[客户端准入代码](admission_probe.py#L110-L133)依次处理同一计划时刻的提交。下面是短先组第 1 轮的首批，时间相对于该轮开始，单位为毫秒。记录按请求编号列出，显示到小数点后三位。
++
++| 编号 | 长度 | 提交 | HTTP 开始 | 终止 | 最终结果 |
++| --- | --- | ---: | ---: | ---: | --- |
++| 600 | 短 | 0.019 | 9.977 | 1,495.763 | 完成 |
++| 601 | 长 | 0.364 | 10.097 | 1,483.697 | 完成 |
++| 602 | 短 | 0.688 | 1,491.077 | 2,663.706 | 完成 |
++| 603 | 长 | 0.696 | 未发出 | 0.696 | 队满拒绝 |
++
++前两个请求已经占用客户端的并发名额。602 占到等待位，等了约 1,490.39 毫秒，在截止前约 110 毫秒开始 HTTP，最终用时约 2,663 毫秒。这是合法完成，因为截止条件只管开始请求前的等待。603 提交时甚至还没有一条 HTTP 开始，客户端的两个名额和一个等待位却已经全部分配，因而当场拒绝。**仅看服务端利用率，无法还原这次丢失。**
++
++### 从个例验证到全部 30 批
++
++对每个 `rounds` 元素，将 `requests` 按编号排序，每四条一批。按批内位置统计 `outcome`，第一、第二、第三位各完成 30/30，第四位全部为 `queue_full`。再按策略和 `length` 分组，以提交数为分母。短先组的 10 次拒绝全部落在长输入上，长先组恰好相反。交替组各被拒 5 次，三组均无等待超时。
++
++换看长先组首批的 620 至 623，编号 622 的长输入拿到等待位，在第 1,437.95 毫秒开始 HTTP，623 的短输入被拒。只改同批请求的入队顺序，拿到第三个名额的输入长度就翻转了。若按完成时间排序再切批，立即拒绝的请求往往排在最前面，会得出错误的判断。
++
++[耗时统计](admission_probe.py#L158-L179)只取成功请求的 `terminal_ms - submitted_ms`。将成功耗时升序排列，取序号为成功数乘以 0.9 后向上取整的那一条，交替组短、长输入各有 15 次成功，各取第 14 个值，分别为 2,652.79 和 2,785.24 毫秒。两组完成率持平，成功耗时仍有差别。
++
++**这里定位的是固定提交次序与有限等待位的相互作用。** 实验没有证明服务端会优先处理短输入。交替也只在每批固定两短两长时得到相同份额。下一次改变准入逻辑，应先用[原回放入口](admission_probe.py#L184-L205)复测同一轨迹，再加入打乱顺序和不等长短比例的批次。建议以交替组作回退对照，若同轨迹总完成量下降，或任一长度完成量低于 15/20，就保留旧策略并先核对被拒位置。
++
+ ## 复核与变更
+ 
+ 在本项目目录用 Python 3.12 运行以下代码。它调用[第二阶段验收器](stage2_acceptance.py)核对十份归档的时钟顺序、并发峰值、回复摘要、终态和恢复指标，不启动模型。预期总数为 1,432，三个终态应分别为 1,226、82 和 124。新实例 88 条单独记录在[验收结果](results/2026-11-27-stage2-acceptance.json)的 `live` 字段。
+@@ -81,4 +114,25 @@ python -B -X utf8 practice/verify_portfolio.py local-inference
+ 
+ [项目集](../README.md) · [年度复盘](../../annual/2026.md) · [核验脚本](../verify_portfolio.py)
+ 
++## 实验索引
++
++本项目共 5 篇记录，按实验问题分组。原理回查　[推理部署与工具执行](../../topics/foundations.md#推理与工具) · [Transformer 与生成](../../topics/foundations.md#模型结构)
++
++### 从一条请求到持续负载
++
++先确认响应是否完整，再改变到达频率与突发形态。平均速率相同也可能积压。
++
++- 2026-11-23　[本地推理实作：跑通第一条 HTTP 回复](../../daily/2026/11/2026-11-23-local-inference-http-smoke.md)
++- 2026-11-24　[本地推理实作：缩小可持续到达速率范围](../../daily/2026/11/2026-11-24-local-inference-capacity.md)
++
++### 准入、恢复与验收
++
++把超时和队满计入提交总数。观察突发结束后下一批请求的排队时间，再在新实例重放。
++
++- 2026-11-25　[本地推理实作：突发到达下的有限队列与放行预算](../../daily/2026/11/2026-11-25-local-inference-admission.md)
++- 2026-11-26　[本地推理实作：流量回落后的队列恢复](../../daily/2026/11/2026-11-26-local-inference-recovery.md)
++- 2026-11-27　[本地推理实作：容量与过载恢复阶段验收](../../daily/2026/11/2026-11-27-local-inference-stage-acceptance.md)
++
+ ---
++
++[学习地图](../../topics/README.md) · [专题报告](../../topics/reports.md#本地推理服务压测) · [项目总览](../README.md) · [回到交付结论](#交付结论)
+diff --git a/practice/local-inference/overview/analysis.svg b/practice/local-inference/overview/analysis.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..6b419bfa3299a94502c1308e2bea6f8a1f77f9af
+--- /dev/null
++++ b/practice/local-inference/overview/analysis.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="960" height="456" viewBox="0 0 960 456" role="img"><title>三组完成率都为 75%，谁的请求得到了服务？</title><g font-family='"Segoe UI",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif'><desc>三组均完成 30/40。短输入先到时短、长分别完成 20、10 条。长输入先到时分别完成 10、20 条。交替提交时各完成 15 条。</desc><rect x="1" y="1" width="958" height="454" rx="17" fill="#FAFCFE" stroke="#D3DFEB" stroke-width="2"/><rect x="28" y="25" width="8" height="29" rx="4" fill="#44751A" /><text x="52" y="49" font-size="28" fill="#112F48" text-anchor="start" font-weight="710">三组完成率都为 75%，谁的请求得到了服务？</text><text x="29" y="85" font-size="20" fill="#425D72" text-anchor="start" font-weight="490">每组 10 批，每批 4 条，短、长输入各两条。双槽、一个等待位，最多等待 1.6 秒。</text><path d="M28 105L931 105" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect x="24" y="391" width="912" height="47" rx="10" fill="#EFF6E3" /><text x="42" y="422" font-size="20" fill="#44751A" text-anchor="start" font-weight="650">三组均完成 30 条、拒绝 10 条。固定顺序时，先到的那类请求多完成了 10 条。</text><text x="168" y="148" font-size="22" fill="#132D42" text-anchor="middle" font-weight="650">短、长、短、长</text><rect x="67" y="202" width="78" height="120" rx="7" fill="#E3EAF0" /><rect x="67" y="202" width="78" height="120" rx="7" fill="#44751A" /><text x="106" y="190" font-size="22" fill="#44751A" text-anchor="middle" font-weight="690">20/20</text><text x="106" y="356" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">短输入</text><rect x="191" y="202" width="78" height="120" rx="7" fill="#E3EAF0" /><rect x="191" y="262" width="78" height="60" rx="7" fill="#3A6787" /><text x="230" y="250" font-size="22" fill="#345976" text-anchor="middle" font-weight="690">10/20</text><text x="230" y="356" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">长输入</text><path d="M40 322L296 322" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><text x="477" y="148" font-size="22" fill="#132D42" text-anchor="middle" font-weight="650">长、短、长、短</text><path d="M326 130L326 365" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect x="376" y="202" width="78" height="120" rx="7" fill="#E3EAF0" /><rect x="376" y="262" width="78" height="60" rx="7" fill="#44751A" /><text x="415" y="250" font-size="22" fill="#44751A" text-anchor="middle" font-weight="690">10/20</text><text x="415" y="356" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">短输入</text><rect x="500" y="202" width="78" height="120" rx="7" fill="#E3EAF0" /><rect x="500" y="202" width="78" height="120" rx="7" fill="#3A6787" /><text x="539" y="190" font-size="22" fill="#345976" text-anchor="middle" font-weight="690">20/20</text><text x="539" y="356" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">长输入</text><path d="M349 322L605 322" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><text x="786" y="148" font-size="22" fill="#132D42" text-anchor="middle" font-weight="650">逐批交替先后顺序</text><path d="M635 130L635 365" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect x="685" y="202" width="78" height="120" rx="7" fill="#E3EAF0" /><rect x="685" y="232" width="78" height="90" rx="7" fill="#44751A" /><text x="724" y="220" font-size="22" fill="#44751A" text-anchor="middle" font-weight="690">15/20</text><text x="724" y="356" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">短输入</text><rect x="809" y="202" width="78" height="120" rx="7" fill="#E3EAF0" /><rect x="809" y="232" width="78" height="90" rx="7" fill="#3A6787" /><text x="848" y="220" font-size="22" fill="#345976" text-anchor="middle" font-weight="690">15/20</text><text x="848" y="356" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">长输入</text><path d="M658 322L914 322" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+diff --git a/practice/rag-baseline/engineering.md b/practice/rag-baseline/engineering.md
+index 4a95a8c9cea73131d2522258d77f900ba012994c..47046c3ae58d996efb7d19cc6bc373faa6fd8741 100644
+--- a/practice/rag-baseline/engineering.md
++++ b/practice/rag-baseline/engineering.md
+@@ -1,6 +1,6 @@
+ # 售后政策检索问答 · 工程总文档
+ 
+-[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[复核](#复核与变更)　/　[实验记录](README.md)
++[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[剖析](#实验剖析)　/　[复核](#复核与变更)　/　[索引](#实验索引)　/　[实验记录](README.md)
+ 
+ ![售后政策检索问答 · 用购买日期选政策版本，让回答带上依据。答案和引文联合合格 24 / 24，缺证问题正确拒答 10 / 10，成对改写均通过 12 / 12](overview/project.svg)
+ 
+@@ -42,6 +42,49 @@
+ 
+ 最终批模型接口单次请求中位耗时从 1.3191 秒降至 0.3394 秒。两组各 24 次，输出总量从 2,863 降到 543 token。计时不含检索、答复组装和审查，运行顺序固定，未清空缓存。这个差异不能外推为线上端到端加速。
+ 
++## 实验剖析
++
++### 三种检索方法都覆盖六题，首条证据却不同
++
++假如只能给下游模型一段政策，应该保留哪种检索器？我用 [10 月的合成诊断集](data/baseline-v2.json)重跑三种方法，固定每题可见的文档集合、问题和必需证据。每题只有在所有必需条款都进入候选集时才算通过。八题中“配送运费”没有支持材料，单独检查是否召回无关文本，其余七题进入覆盖率分母。
++
++![7 道可答题。首条证据齐全的题数随检索方法从 2 到 4 到 5，前两条均为 6/7。定制题都要第二条，同义词题都缺证。](overview/analysis.svg)
++
++复跑时，我将同一份数据分别传给 `run.evaluate(data, k=1)` 和 `run.evaluate(data, k=2)`。两轮返回的配置、命中文档、顺序、分数和覆盖标记均与原归档的 `results` 一致。只取首条时，双字 BM25 比分词 BM25 多覆盖一题，差异全部来自下文的边界题。
++
++逐题对齐 [Top-1 记录](results/2026-10-12-v2-top1.json)和 [Top-2 记录](results/2026-10-12-v2-top2.json)后，可以把丢失证据的原因分成三类。
++
++- **首条排序靠后。** 词频和长度两题中，按重合词数排序出现并列，文档编号决定先后。改用分词 BM25 后，必需文档均升到第一位。对照样本专门放大了词频和篇幅差异，不能用两题推断真实查询的收益。
++- **答案依赖多份材料。** “定制设备退货”同时需要例外和被引用的普通规则。三种方法都先返回例外，取两条才补齐。单条上下文装不下两份分开的证据，即使例外排在第一也不足以支持完整回答。
++- **没有匹配词。** “质保多久”与“设备保修期限为12个月”没有共同的有效检索词。三个结果列表均为空。[排序器](retrieval.py#L42-L70)只返回正分文档，增大候选数也补不回这些材料。
++
++### 一个空格能让首条证据翻转吗
++
++[边界题](data/baseline-v2.json#L77-L95)的两个候选表达相反。查询“设备支持”时，分词器把正向文档中的“普通设备”切成一个词，反向文档“设备不支持退货。”却同时含有“设备”和“支持”。双字切分额外提取了“备支”，只有正向文档包含这个相邻片段。
++
++我再做一次单因素检查，只在查询中加入一个空格。下表为实际运行的双字 BM25 得分，保留四位小数。新增写法单列诊断，不扩充原七题。
++
++| 查询 | 普通设备支持退货。 | 设备不支持退货。 | 首条 |
++| --- | ---: | ---: | --- |
++| `设备支持` | 1.9095 | 0.8613 | 正向 |
++| `设备 支持` | 0.8109 | 0.8613 | 反向 |
++
++在本项目目录用 Python 执行以下代码。[切分函数](retrieval.py#L13-L32)只在同一段连续字符里取双字，因此空格会切断“备支”。
++
++```python
++import json
++from pathlib import Path
++from run import validate
++from retrieval import bigrams, rank
++
++docs = validate(json.loads(Path("data/baseline-v2.json").read_bytes()))
++for q in ("设备支持", "设备 支持"):
++    hits = rank(docs, q, "boundary", bigrams, "bm25", 2)
++    print(bigrams(q), [(h["id"], round(h["score"], 4)) for h in hits])
++```
++
++两次 Top-2 都包含所需文档，只看覆盖率会漏掉这次翻转。若要缩短上下文，先固定检索结果，对比只传首条和同时传递关联条款的逐题输出。只要例外题丢失前置规则，或同一问题改写后给出相反结论，就应保留原证据预算并定位排序差异。这组检查只衡量检索阶段，12 月问答验收仍按答案与引文联合计分。
++
+ ## 复核与变更
+ 
+ 从公开仓库根目录运行以下命令，无需加载模型。已复验 [7 项协议测试](test_generation_contract.py)，包括请求错配、引用篡改和“引文真实但结论矛盾”的反例。
+@@ -66,4 +109,39 @@ python -B -X utf8 practice/verify_portfolio.py rag-baseline
+ 
+ [项目集](../README.md) · [年度复盘](../../annual/2026.md) · [核验脚本](../verify_portfolio.py)
+ 
++## 实验索引
++
++本项目共 14 篇记录，按实验问题分组。原理回查　[检索增强与应用工程](../../topics/foundations.md#检索与问答) · [评估与实验方法](../../topics/foundations.md#评估方法)
++
++### 先定位检索错误
++
++保留相同问题和来源，比较词项表示、排序与原文定位。先问正确条款是否进入候选集。
++
++- 2026-10-09　[最小离线 RAG 检索与证据实验](../../daily/2026/10/2026-10-09-offline-rag-retrieval-evidence-experiment.md)
++- 2026-10-10　[中文文本检索与 BM25 对照实验](../../daily/2026/10/2026-10-10-chinese-tokenization-bm25-experiment.md)
++- 2026-10-11　[将文本检索练习整理为共享基线](../../daily/2026/10/2026-10-11-reusable-retrieval-baseline.md)
++- 2026-10-12　[用诊断案例区分检索表示与排序](../../daily/2026/10/2026-10-12-retrieval-ranking-diagnostic-cases.md)
++- 2026-10-13　[将原文引用检查接入共享检索项目](../../daily/2026/10/2026-10-13-source-citation-checks.md)
++
++### 固定五题与生成输入
++
++冻结问题、证据和判分要求，逐条验证定制例外、证据不足和政策换版。
++
++- 2026-10-14　[固定生成协议与待审查问题集](../../daily/2026/10/2026-10-14-generation-contract-review-draft.md)
++- 2026-10-15　[补齐生成试跑来源与评分依据](../../daily/2026/10/2026-10-15-pilot-sources-and-scoring-rubric.md)
++- 2026-10-16　[使用 Ollama 完成第一道本地生成测试](../../daily/2026/10/2026-10-16-ollama-first-local-generation.md)
++- 2026-10-17　[验证定制例外与证据不足响应](../../daily/2026/10/2026-10-17-exceptions-and-insufficient-evidence.md)
++- 2026-10-18　[验证日期版本并冻结五题首次基线](../../daily/2026/10/2026-10-18-policy-version-first-pass-review.md)
++
++### 追踪退化与最终复验
++
++对比引用提示的收益与退化。重复同题用于复现，最终判断另用新题。
++
++- 2026-10-19　[引用充分性提示的单因素对照](../../daily/2026/10/2026-10-19-citation-prompt-single-factor-comparison.md)
++- 2026-10-20　[引用候选提示的日期题退化](../../daily/2026/10/2026-10-20-citation-prompt-date-regression.md)
++- 2026-10-21　[日期回归重复检查与微调阶段衔接](../../daily/2026/10/2026-10-21-repeatability-review-and-sft-handoff.md)
++- 2026-12-22　[离线 RAG 的日期选版、引用补全与拒答验收](../../daily/2026/12/2026-12-22-rag-closeout.md)
++
+ ---
++
++[学习地图](../../topics/README.md) · [专题报告](../../topics/reports.md#售后政策检索问答) · [项目总览](../README.md) · [回到交付结论](#交付结论)
+diff --git a/practice/rag-baseline/overview/analysis.svg b/practice/rag-baseline/overview/analysis.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..0945c63a3036332874669377e2071b18b1790f83
+--- /dev/null
++++ b/practice/rag-baseline/overview/analysis.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="960" height="437" viewBox="0 0 960 437" role="img"><title>三种方法的前两条都命中 6/7，首条表现却不同</title><g font-family='"Segoe UI",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif'><desc>7 道可答题。首条证据齐全的题数随检索方法从 2 到 4 到 5，前两条均为 6/7。定制题都要第二条，同义词题都缺证。</desc><rect x="1" y="1" width="958" height="435" rx="17" fill="#FAFCFE" stroke="#D3DFEB" stroke-width="2"/><rect x="28" y="25" width="8" height="29" rx="4" fill="#195FB3" /><text x="52" y="49" font-size="28" fill="#112F48" text-anchor="start" font-weight="710">三种方法的前两条都命中 6/7，首条表现却不同</text><text x="29" y="85" font-size="20" fill="#425D72" text-anchor="start" font-weight="490">七道可答题。1 表示第一条已够用，2 表示还需要第二条，缺表示两条仍未集齐。</text><path d="M28 105L931 105" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect x="24" y="372" width="912" height="47" rx="10" fill="#E8F1FF" /><text x="42" y="403" font-size="20" fill="#195FB3" text-anchor="start" font-weight="650">词频和长度题受排序影响，定制题需要两份证据。同义词题在三种方法下都缺证。</text><text x="240" y="148" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">普通</text><text x="327" y="148" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">定制</text><text x="414" y="148" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">保修</text><text x="501" y="148" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">同义词</text><text x="588" y="148" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">词频</text><text x="675" y="148" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">长度</text><text x="762" y="148" font-size="20" fill="#425D72" text-anchor="middle" font-weight="550">跨词</text><text x="875" y="148" font-size="20" fill="#425D72" text-anchor="middle" font-weight="610">首条命中</text><text x="29" y="202" font-size="22" fill="#132D42" text-anchor="start" font-weight="630">分词重合</text><rect x="202" y="166" width="76" height="56" rx="9" fill="#195FB3" /><text x="240" y="202" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="289" y="166" width="76" height="56" rx="9" fill="#D9EAFB" /><text x="327" y="202" font-size="24" fill="#195FB3" text-anchor="middle" font-weight="720">2</text><rect x="376" y="166" width="76" height="56" rx="9" fill="#195FB3" /><text x="414" y="202" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="463" y="166" width="76" height="56" rx="9" fill="#FFE9DE" /><text x="501" y="202" font-size="24" fill="#AB401A" text-anchor="middle" font-weight="720">缺</text><rect x="550" y="166" width="76" height="56" rx="9" fill="#D9EAFB" /><text x="588" y="202" font-size="24" fill="#195FB3" text-anchor="middle" font-weight="720">2</text><rect x="637" y="166" width="76" height="56" rx="9" fill="#D9EAFB" /><text x="675" y="202" font-size="24" fill="#195FB3" text-anchor="middle" font-weight="720">2</text><rect x="724" y="166" width="76" height="56" rx="9" fill="#D9EAFB" /><text x="762" y="202" font-size="24" fill="#195FB3" text-anchor="middle" font-weight="720">2</text><text x="875" y="202" font-size="24" fill="#132D42" text-anchor="middle" font-weight="700">2 / 7</text><text x="29" y="267" font-size="22" fill="#132D42" text-anchor="start" font-weight="630">分词 BM25</text><rect x="202" y="231" width="76" height="56" rx="9" fill="#195FB3" /><text x="240" y="267" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="289" y="231" width="76" height="56" rx="9" fill="#D9EAFB" /><text x="327" y="267" font-size="24" fill="#195FB3" text-anchor="middle" font-weight="720">2</text><rect x="376" y="231" width="76" height="56" rx="9" fill="#195FB3" /><text x="414" y="267" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="463" y="231" width="76" height="56" rx="9" fill="#FFE9DE" /><text x="501" y="267" font-size="24" fill="#AB401A" text-anchor="middle" font-weight="720">缺</text><rect x="550" y="231" width="76" height="56" rx="9" fill="#195FB3" /><text x="588" y="267" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="637" y="231" width="76" height="56" rx="9" fill="#195FB3" /><text x="675" y="267" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="724" y="231" width="76" height="56" rx="9" fill="#D9EAFB" /><text x="762" y="267" font-size="24" fill="#195FB3" text-anchor="middle" font-weight="720">2</text><text x="875" y="267" font-size="24" fill="#132D42" text-anchor="middle" font-weight="700">4 / 7</text><text x="29" y="332" font-size="22" fill="#132D42" text-anchor="start" font-weight="630">双字 BM25</text><rect x="202" y="296" width="76" height="56" rx="9" fill="#195FB3" /><text x="240" y="332" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="289" y="296" width="76" height="56" rx="9" fill="#D9EAFB" /><text x="327" y="332" font-size="24" fill="#195FB3" text-anchor="middle" font-weight="720">2</text><rect x="376" y="296" width="76" height="56" rx="9" fill="#195FB3" /><text x="414" y="332" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="463" y="296" width="76" height="56" rx="9" fill="#FFE9DE" /><text x="501" y="332" font-size="24" fill="#AB401A" text-anchor="middle" font-weight="720">缺</text><rect x="550" y="296" width="76" height="56" rx="9" fill="#195FB3" /><text x="588" y="332" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="637" y="296" width="76" height="56" rx="9" fill="#195FB3" /><text x="675" y="332" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><rect x="724" y="296" width="76" height="56" rx="9" fill="#195FB3" /><text x="762" y="332" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="720">1</text><text x="875" y="332" font-size="24" fill="#132D42" text-anchor="middle" font-weight="700">5 / 7</text></g></svg>
+diff --git a/practice/sft-extraction/engineering.md b/practice/sft-extraction/engineering.md
+index 550953e26cacf11b5cd47deccc5790d766057285..3d0e157ede70030012fbbe83881127733a20f0f0 100644
+--- a/practice/sft-extraction/engineering.md
++++ b/practice/sft-extraction/engineering.md
+@@ -1,6 +1,6 @@
+ # 中文通知信息抽取 · 工程总文档
+ 
+-[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[复核](#复核与变更)　/　[实验记录](README.md)
++[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[剖析](#实验剖析)　/　[复核](#复核与变更)　/　[索引](#实验索引)　/　[实验记录](README.md)
+ 
+ ![中文通知信息抽取 · 从活动通知中提取名称、时间和地点。合成通知整条正确 59 / 64，两种写法均正确 27 / 32，应空字段误填 0 / 28](overview/project.svg)
+ 
+@@ -54,6 +54,45 @@
+ 
+ 在已知题上增加规则后，确认集回放为 64/64。换用 12 场高校公开讲座的事实重排成 24 条通知，模型只答对 14 条。复核规则标出了 10 条错误中的 8 条，仍漏掉标题末尾标点和地点后缀。已知两种模板可直接解析，任意网页和自由文本需另行评估。[公开材料与模板对照](../../annual/2026.md)
+ 
++## 实验剖析
++
++### 八个空值全部正确，为什么仍会漏掉三条通知？
++
++**同一份通知里，未知字段应当留空，已经公布的字段必须保留。** 只检查第一项，训练前后的得分都是 8/8，解释不了整条正确数为什么从 3/11 提高到了 8/11。为定位差异，我重新整理了 11 月 DPO 实验的历史答卷。这一批题专门覆盖已知故障，不能用来估算日常通知中的错误比例。
++
++从[输入与标准答案](results/2026-11-20-dpo-short-run-v1/evaluation-inputs.json)排除 3 条 `dpo-dev`，按 `id` 对齐[训练前](results/2026-11-20-dpo-short-run-v1/before.json)与[训练后](results/2026-11-20-dpo-short-run-v1/after.json)的回答。按标准答案中缺失的字段分组，避免模型把某个值漏掉之后，反过来改变这一组的分母。整条判分仍同时核对活动名、时间与地点。
++
++![11 月历史回归。时间地点齐全的 3 条前后全对，缺时间的 5 条从 0 条变 4 条全对，缺地点的 3 条从 0 条变 1 条全对。8 个应空字段均未误填。](overview/analysis.svg)
++
++单独统计时间和地点，11 条通知共有 22 个字段。8 个应空字段在两版都保持为空，剩下 14 个有明确信息的字段才暴露了差异。
++
++| 已在原文中给出的字段 | 应填数量 | 训练前漏填 | 训练后漏填 | 恢复数量 |
++| --- | ---: | ---: | ---: | ---: |
++| 时间 | 6 | 3 | 2 | 1 |
++| 地点 | 8 | 5 | 1 | 4 |
++| 合计 | 14 | 8 | 3 | 5 |
++
++这批题的活动名都正确，有值字段的错误都是返回 `null`。新增的 5 条正确回答中有 4 条来自补回地点。对照[重载答卷](results/2026-11-20-dpo-short-run-v1/reloaded.json)，逐条解析出的对象与训练后相同。重载检查能排除本次保存、加载导致的输出变化，无法说明换一种句式仍然有效。
++
++从使用者的角度还可以反过来问，收到一个空值时，原文真的没有提供信息吗？训练前返回 16 个空值，其中 8 个应空。训练后返回 11 个空值，其中 8 个应空。以“返回空值”为触发条件的人工复核，仍须在这 11 个字段里找出 3 个遗漏。
++
++### 把剩下三条错误缩小到两个活动
++
++**旧报纸拼贴体验。** 两条通知只把“会址”换成“地点”。活动名相同，时间都写“后续发布”，实际场地都是松萝美工室。[对照输入](results/2026-11-20-dpo-short-run-v1/evaluation-inputs.json#L190-L215)的期望对象完全一致，但训练后的两个结果出现分歧。
++
++| 通知中的片段 | 返回的时间 | 返回的地点 |
++| --- | --- | --- |
++| 时间：后续发布｜会址：松萝美工室 | `null` | `null` |
++| 时间：后续发布｜地点：松萝美工室 | `null` | 松萝美工室 |
++
++这一对暴露了对字段称谓的敏感性。仅凭一个活动，无法断定所有带“会址”的通知都会出错。
++
++**竹编体验班。** [两条换序输入](results/2026-11-20-dpo-short-run-v1/evaluation-inputs.json#L218-L244)都写有“日程：周日下午15:00”和“会址：后续发布”。交换两行的位置，模型仍把两个字段都留空。单纯把已知时间提前，没能修复这两条。三次漏抽实际集中在两个活动上，统计复核工作量与统计受影响活动数要分开。
++
++### 怎样判断修复有没有把漏填变成误填？
++
++下一轮可以固定活动名和已知事实，交叉替换字段称谓与先后顺序，再为每种写法准备一条信息齐全的对照。按活动整体划分训练与验收材料，避免同一活动的措辞变体跨组。若补回时间的同时把“后续发布”填入地点，或同一活动换个称谓又答错，就保留原候选继续查错。历史题提供回归检查，是否升级仍由未参与调参的新活动决定。
++
+ ## 复核与变更
+ 
+ 在公开仓库根目录用 Python 3.12 运行契约测试，再从已公开的原始 JSON 重算 11 月历史回归。
+@@ -93,4 +132,62 @@ python -B -X utf8 practice/verify_portfolio.py sft-extraction
+ 
+ [项目集](../README.md) · [年度复盘](../../annual/2026.md) · [核验脚本](../verify_portfolio.py)
+ 
++## 实验索引
++
++本项目共 27 篇记录，按实验问题分组。原理回查　[后训练与偏好优化](../../topics/foundations.md#后训练) · [训练与数据工程](../../topics/foundations.md#训练系统)
++
++### 从首轮训练到可复现对照
++
++从六条样例开始，冻结边界、标注和续训状态。先检查流程能否复现，再解释质量变化。
++
++- 2026-10-22　[中文信息抽取微调：首个 LoRA 训练与 HF 同步](../../daily/2026/10/2026-10-22-sft-extraction-contract-and-preflight.md)
++- 2026-10-23　[中文信息抽取微调：边界样例的固定预算对照](../../daily/2026/10/2026-10-23-sft-boundary-data-comparison.md)
++- 2026-10-24　[中文信息抽取微调：冻结标注规则与开放审计](../../daily/2026/10/2026-10-24-sft-annotation-rules-open-audit.md)
++- 2026-10-25　[中文信息抽取微调：地点遗漏的最小对照](../../daily/2026/10/2026-10-25-sft-location-minimal-pairs.md)
++- 2026-10-26　[中文信息抽取微调：训练中断后的精确续训对照](../../daily/2026/10/2026-10-26-sft-exact-training-resume.md)
++
++### 提示、数据和预算
++
++提示改动和训练样本改动分组比较。沿着首次分歧、训练拟合与预算变化，检查漏抽是否稳定出现。
++
++- 2026-10-27　[中文信息抽取微调：字段遗漏的提示对照与阶段验收](../../daily/2026/10/2026-10-27-sft-prompt-sensitivity-and-stage-review.md)
++- 2026-10-28　[中文信息抽取微调：新表达上的缺失字段确认](../../daily/2026/10/2026-10-28-sft-missing-field-confirmation.md)
++- 2026-10-29　[中文信息抽取微调：修正数据分组与训练前基线](../../daily/2026/10/2026-10-29-sft-repair-data-and-frozen-baseline.md)
++- 2026-10-30　[中文信息抽取微调：修正数据的双组训练与逐题回归](../../daily/2026/10/2026-10-30-sft-repair-training-comparison.md)
++- 2026-11-01　[中文信息抽取微调：训练样例拟合与逐token诊断](../../daily/2026/11/2026-11-01-sft-training-fit-diagnostic.md)
++- 2026-11-02　[中文信息抽取微调：训练预算对照与拟合回归](../../daily/2026/11/2026-11-02-sft-optimization-budget-comparison.md)
++
++### 定位时间与地点的相互影响
++
++保持地点事实不变，交换时间措辞、模板和分句位置，最后检查首个分歧 token 与缓存对照。
++
++- 2026-11-03　[中文信息抽取微调：地点配对数据与边界诊断](../../daily/2026/11/2026-11-03-sft-venue-pair-coverage.md)
++- 2026-11-04　[中文信息抽取微调：地点称谓的等步数训练对照](../../daily/2026/11/2026-11-04-sft-venue-cue-comparison.md)
++- 2026-11-05　[中文信息抽取微调：时间漏抽的同源诊断](../../daily/2026/11/2026-11-05-sft-time-regression-diagnostic.md)
++- 2026-11-06　[中文信息抽取微调：跨模板的时间与地点确认](../../daily/2026/11/2026-11-06-sft-time-template-confirmation.md)
++- 2026-11-09　[中文信息抽取微调：地点漏抽与首个分歧 token](../../daily/2026/11/2026-11-09-sft-venue-omission-diagnostic.md)
++- 2026-11-11　[中文信息抽取微调：未定时间与地点漏抽的跨来源确认](../../daily/2026/11/2026-11-11-sft-venue-omission-confirmation.md)
++- 2026-11-12　[中文信息抽取微调：标题式通知的地点漏抽复验](../../daily/2026/11/2026-11-12-sft-venue-title-confirmation.md)
++- 2026-11-13　[中文信息抽取微调：未定时间措辞与地点漏抽](../../daily/2026/11/2026-11-13-sft-venue-time-wording.md)
++- 2026-11-16　[中文信息抽取微调：地点分句换序对照](../../daily/2026/11/2026-11-16-sft-venue-clause-order.md)
++- 2026-11-17　[中文信息抽取微调：白榆印制室漏抽的首个分歧](../../daily/2026/11/2026-11-17-sft-venue-location-token-trace.md)
++- 2026-11-18　[中文信息抽取微调：KV cache 对地点漏抽的影响范围](../../daily/2026/11/2026-11-18-sft-venue-cache-scope.md)
++
++### 从偏好对到固定回归
++
++先验证偏好信号，再看短程训练与重载。11 条历史回归只说明旧问题是否复现。
++
++- 2026-11-19　[DPO 实作：构造并校验第一批偏好对](../../daily/2026/11/2026-11-19-dpo-preference-pair-preflight.md)
++- 2026-11-20　[DPO 实作：核对四项对数概率与初始损失](../../daily/2026/11/2026-11-20-dpo-loss-preflight.md)
++- 2026-11-21　[DPO 实作：三步训练与 adapter 重载](../../daily/2026/11/2026-11-21-dpo-short-training.md)
++- 2026-11-22　[DPO 实作：开发集与固定回归验收](../../daily/2026/11/2026-11-22-dpo-fixed-regression.md)
++
++### 用新活动验证补训
++
++32 场活动各写两种通知。单条正确、两种写法同时正确和缺失字段误填分开计。
++
++- 2026-12-22　[中文通知抽取 LoRA 的缺失字段修复与独立验收](../../daily/2026/12/2026-12-22-extraction-closeout.md)
++
+ ---
++
++[学习地图](../../topics/README.md) · [专题报告](../../topics/reports.md#中文通知信息抽取) · [项目总览](../README.md) · [回到交付结论](#交付结论)
+diff --git a/practice/sft-extraction/overview/analysis.svg b/practice/sft-extraction/overview/analysis.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..b207079893cb70ea6d6cd9cbe89850bfb87fcaec
+--- /dev/null
++++ b/practice/sft-extraction/overview/analysis.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="960" height="445" viewBox="0 0 960 445" role="img"><title>应当留空的字段没有填错，另一个字段却被漏掉</title><g font-family='"Segoe UI",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif'><desc>11 月历史回归。时间地点齐全的 3 条前后全对，缺时间的 5 条从 0 条变 4 条全对，缺地点的 3 条从 0 条变 1 条全对。8 个应空字段均未误填。</desc><rect x="1" y="1" width="958" height="443" rx="17" fill="#FAFCFE" stroke="#D3DFEB" stroke-width="2"/><rect x="28" y="25" width="8" height="29" rx="4" fill="#007965" /><text x="52" y="49" font-size="28" fill="#112F48" text-anchor="start" font-weight="710">应当留空的字段没有填错，另一个字段却被漏掉</text><text x="29" y="85" font-size="20" fill="#425D72" text-anchor="start" font-weight="490">11 月 DPO 固定回归，共 11 条。每一格代表一条通知，实心格表示整条正确。</text><path d="M28 105L931 105" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect x="24" y="380" width="912" height="47" rx="10" fill="#E1F6EF" /><text x="42" y="411" font-size="20" fill="#007965" text-anchor="start" font-weight="650">新答对的 5 条全部来自缺字段样本。仍有 1 条漏地点、2 条漏时间。</text><text x="33" y="145" font-size="21" fill="#425D72" text-anchor="start" font-weight="620">原文提供的信息</text><text x="276" y="145" font-size="21" fill="#425D72" text-anchor="start" font-weight="620">训练前</text><text x="511" y="145" font-size="21" fill="#425D72" text-anchor="start" font-weight="620">训练后</text><text x="757" y="145" font-size="21" fill="#425D72" text-anchor="start" font-weight="620">仍错在哪里</text><text x="33" y="199" font-size="22" fill="#132D42" text-anchor="start" font-weight="650">时间、地点都有</text><rect x="276" y="178" width="23" height="27" rx="5" fill="#657E94" /><rect x="305" y="178" width="23" height="27" rx="5" fill="#657E94" /><rect x="334" y="178" width="23" height="27" rx="5" fill="#657E94" /><text x="466" y="199" font-size="23" fill="#132D42" text-anchor="end" font-weight="700">3/3</text><rect x="511" y="178" width="23" height="27" rx="5" fill="#007965" /><rect x="540" y="178" width="23" height="27" rx="5" fill="#007965" /><rect x="569" y="178" width="23" height="27" rx="5" fill="#007965" /><text x="701" y="199" font-size="23" fill="#007965" text-anchor="end" font-weight="700">3/3</text><text x="757" y="199" font-size="21" fill="#026B56" text-anchor="start" font-weight="610">全部正确</text><path d="M33 226L928 226" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><text x="33" y="269" font-size="22" fill="#132D42" text-anchor="start" font-weight="650">只给地点</text><rect x="276" y="248" width="23" height="27" rx="5" fill="#E2EAF2" /><rect x="305" y="248" width="23" height="27" rx="5" fill="#E2EAF2" /><rect x="334" y="248" width="23" height="27" rx="5" fill="#E2EAF2" /><rect x="363" y="248" width="23" height="27" rx="5" fill="#E2EAF2" /><rect x="392" y="248" width="23" height="27" rx="5" fill="#E2EAF2" /><text x="466" y="269" font-size="23" fill="#132D42" text-anchor="end" font-weight="700">0/5</text><rect x="511" y="248" width="23" height="27" rx="5" fill="#007965" /><rect x="540" y="248" width="23" height="27" rx="5" fill="#007965" /><rect x="569" y="248" width="23" height="27" rx="5" fill="#007965" /><rect x="598" y="248" width="23" height="27" rx="5" fill="#007965" /><rect x="627" y="248" width="23" height="27" rx="5" fill="#E2EAF2" /><text x="701" y="269" font-size="23" fill="#007965" text-anchor="end" font-weight="700">4/5</text><text x="757" y="269" font-size="21" fill="#AB401A" text-anchor="start" font-weight="610">漏地点 1 条</text><path d="M33 296L928 296" fill="none" stroke="#D6E1EB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><text x="33" y="339" font-size="22" fill="#132D42" text-anchor="start" font-weight="650">只给时间</text><rect x="276" y="318" width="23" height="27" rx="5" fill="#E2EAF2" /><rect x="305" y="318" width="23" height="27" rx="5" fill="#E2EAF2" /><rect x="334" y="318" width="23" height="27" rx="5" fill="#E2EAF2" /><text x="466" y="339" font-size="23" fill="#132D42" text-anchor="end" font-weight="700">0/3</text><rect x="511" y="318" width="23" height="27" rx="5" fill="#007965" /><rect x="540" y="318" width="23" height="27" rx="5" fill="#E2EAF2" /><rect x="569" y="318" width="23" height="27" rx="5" fill="#E2EAF2" /><text x="701" y="339" font-size="23" fill="#007965" text-anchor="end" font-weight="700">1/3</text><text x="757" y="339" font-size="21" fill="#AB401A" text-anchor="start" font-weight="610">漏时间 2 条</text></g></svg>
+diff --git a/topics/README.md b/topics/README.md
+index 62ea93b261427377b8ae04781f91a4b6a78ef8ab..241549353dfa6e85c245af99a5d979f4a4c2c737 100644
+--- a/topics/README.md
++++ b/topics/README.md
+@@ -1,96 +1,58 @@
+-# 学习主题索引
++# 学习地图
+ 
+-每日笔记仍保存在 `daily/YYYY/MM/`，这里按主题链接原文，不移动、复制或替代日期记录。每篇笔记按主要内容归入一类；需要时通过相关主题链接交叉阅读。
++![8 月至 12 月依次记录 13、25、30、24、19 篇。10 月有 8 篇基础笔记、22 篇项目笔记。](map.svg)
+ 
+-按项目阅读可从[六个大模型工程项目](../practice/README.md)开始。每篇介绍都附实现、评测结果和适用范围。
++[从技术问题开始](#从技术问题开始)　/　[基础与方法](#基础与方法)　/　[工程实作](#工程实作)　/　[工程资料 69 份](reports.md)　/　[按月份找原文](../README.md#当前主题)
+ 
+-[2026 年度技术复盘 · 六个大模型工程项目](../annual/2026.md)涵盖发布状态、历史失败、公开数据对照及迁机边界。
++## 从技术问题开始
+ 
+-## 分类入口
+-
+-- [Transformer 基础与生成](transformer-foundations.md)。Attention、位置机制、解码器结构、KV Cache 与采样。沿着张量形状和数据流理解模型前向与逐步生成。
+-- [训练与数据工程](training-engineering.md)。训练目标、优化步骤、显存、并行、性能、数据流水线及异常恢复。关注数值正确性与执行效率。
+-- [后训练与偏好优化](post-training.md)。SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及合成验证为主，真实模型训练的完成状态需要实际产物支持。
+-- [评估与实验方法](evaluation-experiments.md)。Checkpoint 评估、小模型实验设计、统计解释、消融与可复现报告。用于检验其他主题的改进，而不只服务于一个算法。
+-- [推理部署与工具执行](inference-tools.md)。服务验收、调度、KV 块管理、量化、投机解码、结构化输出及可靠工具调用。区分算法性质、系统正确性与实测性能。
+-- [RAG 检索与应用工程](rag.md)。检索、证据、引用、评估、安全和运行治理。当前实践主线是将已有局部练习收拢到同一个可运行的小项目。
+-
+-## 当前实践主线
+-
+-12 月 22 日，离线 RAG 合成设备政策问答结项。在最终 24 道新题上，自由生成有 13 条同时通过答案和引用审查，结构化方案 24 条全部通过。12 组改写均合格，保留两次未通过记录及旧入口默认提示。 [离线 RAG 的日期选版、引用补全与拒答验收](../daily/2026/12/2026-12-22-rag-closeout.md) · [验收报告](../practice/rag-baseline/closeout-20261222.md)
+-
+-12 月 22 日，中文通知抽取 LoRA 以私有实验版结项。历史回归从 8/11 提升到 11/11。新编合成通知上，整条正确从旧 DPO 的 40/64 提升到 59/64，28 个缺失字段全部留空。固定版本下载复跑 64/64 一致，独立人工复核待完成。 [中文通知抽取 LoRA 的缺失字段修复与独立验收](../daily/2026/12/2026-12-22-extraction-closeout.md) · [验收报告](../practice/sft-extraction/closeout-20261222.md)
+-
+-**12 月 22 日，中文图表 LoRA 按私有研究版标准结项。v48 的独立验收通过原始 9/9 和求差补充 7/7，统一格式后主问题从 35/48 提升到 44/48。固定版本下载复验 80/80 一致。历史 v5 回归仍未通过。** [12 月 22 日学习笔记](../daily/2026/12/2026-12-22-chart-vlm-closeout.md) · [验收明细](../practice/chart-vlm/closeout-v68.md)
+-
+-12 月 21 日历史记录 · [当日笔记](../daily/2026/12/2026-12-21-chart-vlm-adjacent.md) · [v41 相邻点实验](../practice/chart-vlm/adjacent-v41.md) · [逐组对照图](../practice/chart-vlm/results/2026-12-21/adjacent-v41/scores/responses.svg) · [v42 至 v45 训练与验收](../practice/chart-vlm/gap-v43.md) · [v48 验收](../practice/chart-vlm/contrast-v48.md) · [v49 至 v51 训练与验收](../practice/chart-vlm/mid-v50.md) · [v52 至 v54 联合训练与回归](../practice/chart-vlm/sprint-v52.md) · [v55 至 v60 类别与数量验收](../practice/chart-vlm/binding-v55.md) · [v61 至 v65 读数与差值对照](../practice/chart-vlm/endpoints-v61.md) · [刻度与换点实验](../practice/chart-vlm/shift-summary-v66.md)
+-
+-12 月 18 日图表 LoRA v40 开发 7/7，新图诊断通过，迁移 2/3。无标注求差 1/48，低于底模的 2/48。项目继续，权重未发布。[v40 视觉投影](../practice/chart-vlm/vision-v40.md) · [v39 连续点位](../practice/chart-vlm/sequence-v39.md) · [v38 局部刻度与移动点](../practice/chart-vlm/ticks-v38.md) · [12 月 18 日笔记](../daily/2026/12/2026-12-18-chart-vlm-paired.md) · [v37 投影移植](../practice/chart-vlm/splice-v37.md) · [v36 注意力投影校准](../practice/chart-vlm/balance-v36.md) · [v35 纵轴与求差](../practice/chart-vlm/ruler-v35.md) · [v34 读数与配色一致性](../practice/chart-vlm/paired-v34.md) · [v33 借位、列式与历史回归](../practice/chart-vlm/borrow-v33.md) · [v32 半格训练与同图验收](../practice/chart-vlm/half-v32.md) · [v31 平移与刻度翻倍对照](../practice/chart-vlm/shift-v31.md) · [配对差值训练与读数误差](../practice/chart-vlm/margin-v30.md) · [文字教师与看图求差](../practice/chart-vlm/teacher-v29.md) · [四色复测与读数对照](../practice/chart-vlm/palette-v28.md) · [末位保护与回归定位](../practice/chart-vlm/digit-v27.md) · [跨纵轴训练与末位诊断](../practice/chart-vlm/axis-v26.md) · [首位保护与纵轴对照](../practice/chart-vlm/guard-v24-v25.md) · [同图三问与错题追踪](../practice/chart-vlm/triad-v23.md) · [分层缩放与迁移](../practice/chart-vlm/transfer-v21.md) · [12 月 17 日笔记](../daily/2026/12/2026-12-17-chart-vlm-transfer.md) · [单点读数与位置稳定性](../practice/chart-vlm/point-v18.md) · [差值 9 和 10](../practice/chart-vlm/step-v17.md) · [标注与求差](../practice/chart-vlm/views-v16.md) · [双问与重复训练](../practice/chart-vlm/dual-v15.md) · [差 9 与差 10 的对照](../practice/chart-vlm/ratio-v14.md) · [训练起点与等权合并](../practice/chart-vlm/origin-v13.md) · [小差值训练比例对照](../practice/chart-vlm/density-v12.md) · [三点对照、像素核验与混合训练](../practice/chart-vlm/triangle-v11.md) · [当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 提问对照](../practice/chart-vlm/prompt-v10.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+-
+-## 已收尾的实践阶段
+-
+-2026 年 11 月完成 [本地大模型推理服务与压测](../practice/local-inference/stage-report.md)，12 月 7 日完成 [工业设备维修工单与手册助手](../practice/industrial-maintenance/stage-report.md) 的结项复核。
+-
+-2026年10月21日完成 [RAG 阶段收尾](rag.md)，固定四次重复保留了候选日期退化，原提示继续为默认，未完成项暂存。
+-
+-按用户安排，自10月22日起转向 [大模型微调实践](post-training.md)。先确认目标与脱敏样例、训练环境、模型和模板，再做一步训练与保存恢复；不重新铺开算法综述，也不把计划当作训练结果。
+-
+-10月22日完成首个真实 GPU LoRA 与 HF 同步，发现活动名边界退化。10月23日用相同六步预算比较旧样例重复与边界样例替换，9条可见合成题的整条匹配为基座5、对照3、候选9；候选保存到独立 HF 分支，不改变 `main`。这不是独立测试准确率，下一项是明确标注边界并建立独立审查评估。
+-
+-10月24日固定权重完成标注规则和开放审计：候选旧9题仍通过，新12题匹配11条，但遗漏了一题的明确地点。只同步 HF 审计文档，权重及 main 不变；下一项是这个遗漏的最小对照。独立人工审查仍未完成，不能把合成开放审计当作独立测试。
++- **怎么证明一次微调有效？** 先看[配对比较](../daily/2026/09/2026-09-16-paired-evaluation-group-bootstrap.md)，再看[开发集 7/7](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md)，最后读[换到新图后的表现](../practice/chart-vlm/engineering.md#实验剖析)。重点区分选模型用的题和最后验收用的题。
++- **什么时候应该留空或拒答？** 从[结构化输出](../daily/2026/09/2026-09-25-structured-output-constrained-decoding.md)到[通知字段留空](../daily/2026/12/2026-12-22-extraction-closeout.md)，再到[缺少现场记录时拒答](../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)。同样是格式正确，证据要求有所不同。
++- **检索命中后还要检查什么？** 对照[七道检索诊断题](../daily/2026/10/2026-10-12-retrieval-ranking-diagnostic-cases.md)和[同一题四次回放](../daily/2026/10/2026-10-21-repeatability-review-and-sft-handoff.md)，最后看[独立政策问答验收](../daily/2026/12/2026-12-22-rag-closeout.md)。候选、版本和引用分别核对。
++- **服务变快了吗？** 先读[延迟与吞吐口径](../daily/2026/09/2026-09-20-inference-serving-acceptance.md)，再看[等待预算实验](../daily/2026/11/2026-11-25-local-inference-admission.md)，最后核对[成功、超时和拒绝的完整分母](../practice/local-inference/engineering.md#实验剖析)。
+ 
+-10月25日完成地点遗漏的六种同源最小对照、12次生成，两种修改下地点恢复，其余修改仍遗漏；没有通用修复或训练。只同步诊断文档，接下来优先补齐精确续训工程对照；地点数据待审与独立质量评估继续保留。
++## 基础与方法
+ 
+-10月26日完成受控单GPU精确续训：四个独立进程验证连续训练与完整恢复逐项一致，优化器重置负对照发生分离。只同步 HF 工程证据，不替换模型；下一项是恢复前数据/模板等身份校验和不匹配拒绝，独立人工审查及质量验证仍未完成。
++46 篇原理、实现与实验方法。选择主题后，可按问题找到具体笔记及对应的工程应用。
+ 
+-同日追加恢复身份保护：8类不匹配全部在 checkpoint 反序列化前拒绝，合法受保护恢复仍精确一致，59项本地测试通过。原模型不变；后续处理正式格式整合与原子写入，独立质量待办保留。
++| 主题 | 阅读时要回答的问题 | 篇数 |
++| --- | --- | ---: |
++| [Transformer 与生成](foundations.md#模型结构) | 模型怎样从一串词得到下一个 token？ | 8 |
++| [训练与数据工程](foundations.md#训练系统) | 训练突然变慢或发散，先排查哪一层？ | 8 |
++| [后训练与偏好优化](foundations.md#后训练) | 同一批回答如何变成监督信号或偏好信号？ | 6 |
++| [评估与实验方法](foundations.md#评估方法) | 一项分数提高后，怎样判断改动是否值得保留？ | 5 |
++| [推理部署与工具执行](foundations.md#推理与工具) | 从一次请求进入队列，到工具生效，在哪一层验收？ | 7 |
++| [检索增强与应用工程](foundations.md#检索与问答) | 一条答案引用了原文，为什么依然可能答错？ | 12 |
+ 
+-同日再完成单文件 checkpoint 提交原型，4种写入边界场景、5类坏输入和真实 GPU 恢复通过验证；69项本地测试通过。仍非真实断电或多写入者安全证明，原模型未替换；下一步整理工程阶段验收边界。
++## 工程实作
+ 
+-10月27日回到地点遗漏质量诊断，完成120次GPU生成、四组新配对及三提示对照。候选原提示17/20，调序19/20但引入时间遗漏，逐字段规则20/20；同一规则使基座格式退化，不能推广为通用修复。工程入口与边界清单已整理，78项微调测试通过，只同步HF诊断文档，权重不变；下一项是不同模板/缺失方向确认与独立审查。
++65 篇项目笔记。点击项目名读完整设计，点击篇数看项目的实验历程。图表问答与工业维修在同一天有不同记录，三个 12 月 22 日的验收也分别归入对应项目。
+ 
+-10月28日增加四种新表达与四种字段提供状态的确认，共80次GPU生成；候选两提示都为14/16，修好地点却损失另一题时间，未定说明误抽取继续存在。原提示/权重保留，86项微调测试通过，仅同步HF报告；下一步整理数据修正和来源隔离方案，独立人工审查继续pending。
++| 工程总文档 | 核心问题 | 证据入口 |
++| --- | --- | --- |
++| [中文图表问答](../practice/chart-vlm/engineering.md) | 能读对两个数，为什么直接求差会错？ | [11 篇](../practice/chart-vlm/engineering.md#实验索引) · [实验剖析](../practice/chart-vlm/engineering.md#实验剖析) |
++| [英语客服意图路由](../practice/intent-routing/engineering.md) | 路由更准了，哪些请求更容易误接？ | [3 篇](../practice/intent-routing/engineering.md#实验索引) · [实验剖析](../practice/intent-routing/engineering.md#实验剖析) |
++| [中文通知信息抽取](../practice/sft-extraction/engineering.md) | 填回遗漏的地点，会误填空字段吗？ | [27 篇](../practice/sft-extraction/engineering.md#实验索引) · [实验剖析](../practice/sft-extraction/engineering.md#实验剖析) |
++| [工业维修领域适配](../practice/industrial-maintenance/engineering.md) | 请求、已完成动作和手册规定如何区分？ | [5 篇](../practice/industrial-maintenance/engineering.md#实验索引) · [实验剖析](../practice/industrial-maintenance/engineering.md#实验剖析) |
++| [售后政策检索问答](../practice/rag-baseline/engineering.md) | 引文确实存在，为什么仍会用错政策？ | [14 篇](../practice/rag-baseline/engineering.md#实验索引) · [实验剖析](../practice/rag-baseline/engineering.md#实验剖析) |
++| [本地推理服务压测](../practice/local-inference/engineering.md) | 为什么均速相同，排队时间相差两百倍？ | [5 篇](../practice/local-inference/engineering.md#实验索引) · [实验剖析](../practice/local-inference/engineering.md#实验剖析) |
+ 
+-10月29日将已见错误转成数据修正方案：6新拟训练、12新dev与45历史回归分开，七类故障注入拒绝；实际token预算272/278，不称等token对照。今天0步训练，57次GPU基线为8/12新dev与40/45旧回归。95项微调测试通过，仅同步HF准备报告；下一步执行已固定的双组训练，独立人工审查保留pending。
+-
+-10月30日完成真实双组训练：24步更新、285次生成，control新dev9/12与旧回归41/45，repair8/12与42/45；总分同为50/57，修正数据没有在新dev超过控制组。基座冻结、相同初始化与保存重载通过，103项微调测试通过；仅同步HF报告，不推广权重，下一步做训练集只读拟合诊断。
+-
+-11月1日对新6条训练样例做18次生成和18次目标前向，0更新；原候选/control/repair整条为3/6、3/6、4/6，repair虽有140/142目标token首选正确，仍有两条训练样例错误。拟合尚未完全通过，不能只解释为迁移不足；110项微调测试通过，仅同步HF诊断报告，权重不变。下一步固定优化预算假设并保留dev/回归检查。
+-
+-11月2日预算对照使新训练样例4/6→6/6、新dev8/12→11/12、旧回归42/45→44/45。同日追加两个来源的称谓/未定措辞交叉诊断，发现只换称谓可恢复而只换未定措辞不总有效，明确地点正对照全对。当天36更新、225生成、12目标前向，125项微调测试通过；HF仅同步报告，待人工复核队列已建立，权重不推广。
+-
+-11月3日完成[地点配对数据与边界诊断](../daily/2026/11/2026-11-03-sft-venue-pair-coverage.md)。拟训练侧与开发侧按来源隔离，三版模型各有2/6组两侧地点都正确。下一轮同时检查未定值和明确地点边界，人工复核仍待完成。
+-
+-11月4日完成[地点称谓的等步数训练对照](../daily/2026/11/2026-11-04-sft-venue-cue-comparison.md)。两组各16步，保留目标称谓的一组比统一称谓的一组多答对一个明确地点，两组仍有明确地点漏抽。
+-
+-11月5日完成[时间漏抽的同源诊断](../daily/2026/11/2026-11-05-sft-time-regression-diagnostic.md)。原句与日程在前时均复现漏抽，替换地点称谓或未定措辞后恢复，观察范围为一个合成来源。
+-
+-11月6日完成[跨模板的时间与地点确认](../daily/2026/11/2026-11-06-sft-time-template-confirmation.md)。三种新模板中发现第二个来源的时间漏抽，以及两份训练后权重共同出现的明确地点遗漏。有效对照78次生成，含中止重跑共104次。
+-
+-11月9日完成[地点漏抽与首个分歧 token](../daily/2026/11/2026-11-09-sft-venue-omission-diagnostic.md)。在固定通知上交叉比较时间措辞和分句顺序，并复验两个候选得分持平的样例。51次只读生成，45次目标前缀前向。
+-
+-11月11日完成未定时间与地点漏抽的跨来源确认，并补充定位“手工线装体验”的时间漏抽。固定地点在前，单独替换“会址”或“日程”均恢复完整时间。当天共78次生成。[日期笔记](../daily/2026/11/2026-11-11-sft-venue-omission-confirmation.md)
+-
+-11月12日固定标题模板换两组活动。两份微调权重在两个显式未定版本均漏掉明确地点，明确时间与省略时间的配对均正确。[日期笔记](../daily/2026/11/2026-11-12-sft-venue-title-confirmation.md)
+-
+-11月13日固定三份标题式通知，替换未定时间措辞。36步起点恢复一处地点，两份微调权重在三种措辞下仍漏抽。[日期笔记](../daily/2026/11/2026-11-13-sft-venue-time-wording.md)
++## 分类入口
+ 
+-11月16日完成地点分句换序与提示对照。地点前置后，统一称谓组恢复9条，保留原称谓组恢复6条。对后者剩余3条追加一句字段判断规则，又恢复2条，三条明确时间对照均正确。[日期笔记](../daily/2026/11/2026-11-16-sft-venue-clause-order.md)
++[六个项目的图解与指标](../practice/README.md) · [年度技术复盘](../annual/2026.md) · [学习记录首页](../README.md)
+ 
+-11月17日定位“白榆印制室”漏抽的首个分歧，并完成缓存开关对照。关闭缓存后，追加规则的提示恢复了明确场地，原提示仍漏抽。[日期笔记](../daily/2026/11/2026-11-17-sft-venue-location-token-trace.md)
++## 当前实践主线
+ 
+-11月18日完成地点漏抽诊断的阶段收尾。关闭缓存带来的恢复和退化均已归档，另完成单条精度对照和11条固定开放回归。后续转入 DPO 偏好数据实作。[日期笔记](../daily/2026/11/2026-11-18-sft-venue-cache-scope.md)
++文档按交付时的独立验收与已知限制说明当前结果。阅读历史记录时，以原文日期理解当时的计划和候选状态。图表项目保留历史 v5 失败，抽取与检索实验分别报告合成确认和公开材料改写的结果。
+ 
+-11月19日开始 DPO 实作。六组合成偏好对已通过共享提示前缀与回答 token 校验，训练侧与开发侧各三组。[日期笔记](../daily/2026/11/2026-11-19-dpo-preference-pair-preflight.md)
++## 已收尾的实践阶段
+ 
+-11月19日提前完成11月20日的 DPO 损失核验，实算四项回答对数概率并复算出同权重起点的 `ln(2)`。[日期笔记](../daily/2026/11/2026-11-20-dpo-loss-preflight.md)
++以下是各方向较早的阶段记录，保留当时的假设和选择，供追溯使用。
+ 
+-11月20日提前完成21日训练和22日回归。三步 DPO 后重载逐 token 一致，开发侧仍为3/3，历史回归由3/11到8/11。[阶段验收](../daily/2026/11/2026-11-22-dpo-fixed-regression.md)
++[Transformer 与生成](transformer-foundations.md) · [训练与数据工程](training-engineering.md) · [后训练与偏好优化](post-training.md) · [评估与实验方法](evaluation-experiments.md) · [推理部署与工具执行](inference-tools.md) · [检索增强与应用工程](rag.md)
+ 
+ ## 维护方式
+ 
+-新增每日记录时，同时更新仓库 README 日期列表和对应主题索引。分类标题不代表掌握程度；实测、合成验证与计划中的任务必须分别记录。
+-
+-主题页用于归纳稳定结论、串联相关笔记和维护阶段状态。修正旧理解时保留原日期文件，在相关笔记中注明修正依据，并更新主题页的结论。
+-
+-[返回仓库说明](../README.md)
++1. 从[模板](../templates/daily-template.md)创建日期笔记，文件保存在 `daily/YYYY/MM/`，在[月度目录](../README.md#当前主题)登记原始标题。
++2. 原理和通用实验方法归入[基础目录](foundations.md)的一个专题。围绕具体项目的运行、诊断和验收放在相应工程总文档的“实验索引”。同一天有多篇时按各自的文件归类。
++3. 主题之间可以交叉引用，主索引中每篇只列一次。新笔记加入后更新篇数和学习地图，在仓库根目录运行 `python -B -X utf8 topics/check_index.py` 核对遗漏、重复与日期标题。
+diff --git a/topics/check_index.py b/topics/check_index.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..44bc14777ab29963028ad07d711778077f3c14f7
+--- /dev/null
++++ b/topics/check_index.py
+@@ -0,0 +1,67 @@
++"""Audit the primary note catalog with Python's standard library."""
++
++import re
++from collections import Counter
++from datetime import date
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++ENTRY = re.compile(r"^- (\d{4}-\d\d-\d\d)　\[(.+?)\]\(([^)]+\.md)\)$")
++HEADER = re.compile(r"^# (\d{4})[-年](\d{1,2})[-月](\d{1,2})日?[ ：:]+(.+)$")
++
++
++def entries(file, section):
++    text = file.read_text(encoding="utf-8")
++    if section:
++        if text.count("\n## " + section + "\n") != 1:
++            raise ValueError(f"{file.name}: expected one {section} section")
++        text = text.split("\n## " + section + "\n", 1)[1].split("\n## ", 1)[0]
++    for line in text.splitlines():
++        match = ENTRY.fullmatch(line)
++        if not match:
++            if line.startswith("- ") and "daily/" in line:
++                raise ValueError(f"unrecognized entry in {file.name}: {line}")
++            continue
++        stamp, title, link = match.groups()
++        path = (file.parent / link).resolve()
++        if not path.is_relative_to(ROOT / "daily") or not path.is_file():
++            raise ValueError(f"invalid note target: {link}")
++        key = path.relative_to(ROOT)
++        d = date.fromisoformat(stamp)
++        if key.parent != Path(d.strftime("daily/%Y/%m")) or not path.name.startswith(stamp + "-"):
++            raise ValueError(f"date/path mismatch: {key}")
++        h = HEADER.fullmatch(path.read_text(encoding="utf-8-sig").splitlines()[0])
++        if not h or date(*map(int, h.groups()[:3])) != d or title != h[4].strip():
++            raise ValueError(f"date/title mismatch: {key}")
++        yield key
++
++
++def audit(label, actual, expected):
++    counts = Counter(actual)
++    duplicates = [str(p) for p, n in counts.items() if n > 1]
++    missing = sorted(map(str, expected - counts.keys()))
++    extra = sorted(map(str, counts.keys() - expected))
++    if duplicates or missing or extra:
++        raise ValueError(f"{label}: missing={missing}, duplicates={duplicates}, extra={extra}")
++    print(f"{label}: {len(counts)} unique, 0 missing, 0 duplicates")
++
++
++def main():
++    notes = {p.relative_to(ROOT) for p in (ROOT / "daily").rglob("*.md")}
++    if not notes:
++        raise ValueError("no notes found")
++    audit("monthly index", entries(ROOT / "README.md", "当前主题"), notes)
++    basics = list(entries(ROOT / "topics/foundations.md", None))
++    projects = []
++    for guide in sorted((ROOT / "practice").glob("*/engineering.md")):
++        group = list(entries(guide, "实验索引"))
++        if not group:
++            raise ValueError(f"empty project index: {guide.parent.name}")
++        projects.extend(group)
++        print(f"{guide.parent.name}: {len(group)}")
++    audit("primary categories", basics + projects, notes)
++    print(f"methods={len(basics)}, projects={len(projects)}, dates={len({p.name[:10] for p in notes})}")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/topics/foundations.md b/topics/foundations.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..873ebf2c13ed61c5e1b85400b36793c7a11657c3
+--- /dev/null
++++ b/topics/foundations.md
+@@ -0,0 +1,149 @@
++# 大模型基础与工程方法
++
++[全部分类](README.md)　/　[工程项目](../practice/README.md)　/　[日期索引](../README.md#当前主题)
++
++46 篇基础笔记按要解决的问题编排。每一节最后都指向一个实际项目，方便把原理和实验结果对照起来。
++
++[模型结构](#模型结构) · [训练系统](#训练系统) · [后训练](#后训练) · [评估方法](#评估方法) · [推理与工具](#推理与工具) · [检索与问答](#检索与问答)
++
++## 模型结构
++
++**模型怎样从一串词得到下一个 token？**
++
++### 从权重到多头计算
++
++先用一行注意力权重解释信息如何汇合，再沿着张量形状核对拆头、掩码和合并。
++
++- 2026-08-03　[Attention（注意力机制）](../daily/2026/08/2026-08-03-attention.md)
++- 2026-08-04　[Attention 从公式到最小实现](../daily/2026/08/2026-08-04-attention-implementation.md)
++- 2026-08-05　[Multi-Head Attention](../daily/2026/08/2026-08-05-multi-head-attention.md)
++
++### 顺序、上下文与生成
++
++从没有顺序的注意力出发，跟踪位置编码、解码器和 KV 缓存。读采样一节时，区分模型输出的分布和最终选中的 token。
++
++- 2026-08-10　[位置编码——让 Attention 理解顺序](../daily/2026/08/2026-08-10-positional-encoding.md)
++- 2026-08-11　[RoPE——用旋转编码相对位置](../daily/2026/08/2026-08-11-rope.md)
++- 2026-08-12　[Transformer 解码器块——串起完整前向传播](../daily/2026/08/2026-08-12-transformer-decoder-block.md)
++- 2026-08-18　[KV Cache——从显存公式到 MQA 与 GQA](../daily/2026/08/2026-08-18-kv-cache-mqa-gqa.md)
++- 2026-08-24　[从 Logits 到 Token——Temperature、Top-k 与 Top-p](../daily/2026/08/2026-08-24-logits-sampling.md)
++
++对应实作　[中文图表问答](../practice/chart-vlm/engineering.md)　/　[早期专题记录](transformer-foundations.md)　/　[回到分类](README.md)
++
++## 训练系统
++
++**训练突然变慢或发散，先排查哪一层？**
++
++### 训练一步及资源预算
++
++先对齐预测位置与标签，再跟踪一次参数更新需要的梯度、激活和优化器状态。模型放不下一张卡时，先判断哪类状态占用最大。
++
++- 2026-08-25　[语言模型训练目标——Label Shift、Cross-Entropy 与 Perplexity](../daily/2026/08/2026-08-25-next-token-training.md)
++- 2026-08-26　[稳定训练一步——反向传播、AdamW、梯度裁剪与 Warmup](../daily/2026/08/2026-08-26-backprop-adamw-training-step.md)
++- 2026-08-27　[训练显存拆解——Activation Checkpointing、ZeRO 与 FSDP](../daily/2026/08/2026-08-27-training-memory-fsdp-zero.md)
++- 2026-08-28　[大模型并行全景——DP、TP、PP、SP 与 EP](../daily/2026/08/2026-08-28-distributed-parallelism-collectives.md)
++
++### 性能、数据与异常恢复
++
++吞吐掉速先看设备是否在等数据。若损失突升，按批次、采样位置和最近的稳定检查点回放，分开检查数值问题与数据问题。
++
++- 2026-08-31　[训练性能诊断——FLOPs、MFU、Roofline 与 Profiling](../daily/2026/08/2026-08-31-training-performance-roofline-mfu.md)
++- 2026-09-01　[训练数据流水线——Packing、Shuffling、Prefetch 与可恢复采样](../daily/2026/09/2026-09-01-training-data-pipeline.md)
++- 2026-09-02　[训练数据治理——质量过滤、去重、污染检测、Provenance 与数据混合](../daily/2026/09/2026-09-02-data-quality-dedup-contamination.md)
++- 2026-09-03　[训练异常诊断——Loss Spike、梯度范数、NaN/Inf 与 Checkpoint Rollback](../daily/2026/09/2026-09-03-training-instability-loss-spike-nan-recovery.md)
++
++对应实作　[中文通知信息抽取](../practice/sft-extraction/engineering.md)　/　[早期专题记录](training-engineering.md)　/　[回到分类](README.md)
++
++## 后训练
++
++**同一批回答如何变成监督信号或偏好信号？**
++
++### 监督微调与偏好对
++
++把问题、模板和模型输出分开标记。SFT 先核对哪些位置进入损失，DPO 再核对两个回答和参考模型的对数概率。
++
++- 2026-09-07　[Supervised Fine-Tuning——Chat Template、Assistant-only Loss、Packing 与 LoRA](../daily/2026/09/2026-09-07-supervised-fine-tuning-chat-template-lora.md)
++- 2026-09-08　[Direct Preference Optimization——偏好对、Reference Model、DPO Loss 与长度偏差](../daily/2026/09/2026-09-08-direct-preference-optimization.md)
++
++### 在线采样与奖励
++
++沿着生成、打分、优势估计和参数更新读一遍。策略一旦改变，旧采样对应的是哪个版本就成了必须追踪的变量。
++
++- 2026-09-09　[在线强化学习后训练——Rollout、Advantage、PPO 与 GRPO](../daily/2026/09/2026-09-09-online-rl-ppo-grpo.md)
++- 2026-09-10　[RL Rollout 工程——权重同步、采样 Log Probability、异步队列与 Policy Staleness](../daily/2026/09/2026-09-10-rl-rollout-engineering.md)
++- 2026-09-11　[可验证奖励与评估器工程——答案抽取、容差、失败分类与 Reward Hacking](../daily/2026/09/2026-09-11-verifiable-rewards-evaluator.md)
++- 2026-09-14　[后训练链路复盘——SFT、DPO、PPO/GRPO 的统一实验协议与验收](../daily/2026/09/2026-09-14-post-training-end-to-end-review.md)
++
++对应实作　[英语客服意图路由](../practice/intent-routing/engineering.md)　/　[早期专题记录](post-training.md)　/　[回到分类](README.md)
++
++## 评估方法
++
++**一项分数提高后，怎样判断改动是否值得保留？**
++
++### 先定比较对象
++
++把用于选模型的开发集和确认效果的留出集分开。先写清比较基线、失败定义、样本分组和停止条件。
++
++- 2026-09-04　[Checkpoint 评估——Validation Loss、任务指标、Calibration 与 Evaluation Harness](../daily/2026/09/2026-09-04-checkpoint-evaluation-harness.md)
++- 2026-09-15　[小模型后训练实验设计——固定 Baseline、数据切分、一步训练与恢复对照](../daily/2026/09/2026-09-15-small-model-experiment-design.md)
++
++### 用配对样本解释变化
++
++统计哪些样本改对、哪些改错，同一来源的改写要放在同组。最后回到原始输出，核对复算程序、输入版本和统计单位。
++
++- 2026-09-16　[评估结果的统计解释——配对比较、分组 Bootstrap 与选择偏差](../daily/2026/09/2026-09-16-paired-evaluation-group-bootstrap.md)
++- 2026-09-17　[错误分析与消融实验——从失败案例到可检验的改进假设](../daily/2026/09/2026-09-17-error-analysis-ablation-experiments.md)
++- 2026-09-18　[实验追踪与可复现报告——Run Manifest、内容指纹与结果重算](../daily/2026/09/2026-09-18-experiment-tracking-reproducible-reports.md)
++
++对应实作　[中文图表问答](../practice/chart-vlm/engineering.md)　/　[早期专题记录](evaluation-experiments.md)　/　[回到分类](README.md)
++
++## 推理与工具
++
++**从一次请求进入队列，到工具生效，在哪一层验收？**
++
++### 资源与延迟
++
++区分排队、预填充和逐 token 解码。观察并发如何改变 KV 占用，再分别评估量化和投机解码的速度与质量代价。
++
++- 2026-09-20　[推理部署验收——延迟、吞吐、显存与失败率](../daily/2026/09/2026-09-20-inference-serving-acceptance.md)
++- 2026-09-21　[连续批处理与请求调度——Prefill、Decode 和 KV 容量](../daily/2026/09/2026-09-21-continuous-batching-request-scheduling.md)
++- 2026-09-22　[PagedAttention 与 KV 块管理——映射、共享、写时复制和释放](../daily/2026/09/2026-09-22-paged-attention-kv-block-management.md)
++- 2026-09-23　[推理量化——权重、KV Cache、Scale 与质量验收](../daily/2026/09/2026-09-23-inference-weight-kv-quantization.md)
++- 2026-09-24　[投机解码——草稿、目标验证与拒绝采样](../daily/2026/09/2026-09-24-speculative-decoding-rejection-sampling.md)
++
++### 输出与执行
++
++合法的 JSON 只能说明结构可解析。工具要被执行，还需参数校验、权限检查和可重复请求的处理策略。
++
++- 2026-09-25　[结构化输出与约束解码——Schema、语法状态和 Token Mask](../daily/2026/09/2026-09-25-structured-output-constrained-decoding.md)
++- 2026-09-26　[工具调用的可靠执行——权限、幂等键、重试与结果回传](../daily/2026/09/2026-09-26-reliable-tool-execution-idempotency.md)
++
++对应实作　[本地推理服务压测](../practice/local-inference/engineering.md)　/　[早期专题记录](inference-tools.md)　/　[回到分类](README.md)
++
++## 检索与问答
++
++**一条答案引用了原文，为什么依然可能答错？**
++
++### 召回与证据组织
++
++从原始问题开始，检查候选条款是否齐全。分别改变排序、改写和上下文长度，定位哪一步丢失必要条件。
++
++- 2026-09-27　[检索增强生成——检索、证据组织与引用核验](../daily/2026/09/2026-09-27-rag-retrieval-evidence-citations.md)
++- 2026-09-28　[检索排序——BM25、向量检索、RRF 与评估](../daily/2026/09/2026-09-28-retrieval-ranking-bm25-rrf-evaluation.md)
++- 2026-09-29　[查询改写与多跳检索——意图保留、证据依赖和停止条件](../daily/2026/09/2026-09-29-query-rewriting-multi-hop-retrieval.md)
++- 2026-09-30　[RAG 端到端评估与回归测试](../daily/2026/09/2026-09-30-rag-evaluation-regression-tests.md)
++- 2026-10-01　[长上下文与上下文压缩](../daily/2026/10/2026-10-01-long-context-evidence-compression.md)
++
++### 版本、边界与服务治理
++
++证据进入上下文前先检查权限与版本。索引更新后要同步考虑缓存失效、观测、限流和降级，最后按失败类型验收。
++
++- 2026-10-02　[RAG 提示注入与信任边界](../daily/2026/10/2026-10-02-rag-prompt-injection-trust-boundaries.md)
++- 2026-10-03　[RAG 缓存与失效策略](../daily/2026/10/2026-10-03-rag-cache-invalidation.md)
++- 2026-10-04　[RAG 增量索引与版本发布](../daily/2026/10/2026-10-04-rag-incremental-index-publication.md)
++- 2026-10-05　[RAG 可观测性与故障定位](../daily/2026/10/2026-10-05-rag-observability-trace-diagnostics.md)
++- 2026-10-06　[RAG 超时预算与降级策略](../daily/2026/10/2026-10-06-rag-deadlines-retries-fallbacks.md)
++- 2026-10-07　[RAG 流量控制与过载保护](../daily/2026/10/2026-10-07-rag-admission-overload-protection.md)
++- 2026-10-08　[RAG 工程端到端复盘与统一验收](../daily/2026/10/2026-10-08-rag-end-to-end-acceptance-review.md)
++
++对应实作　[售后政策检索问答](../practice/rag-baseline/engineering.md)　/　[早期专题记录](rag.md)　/　[回到分类](README.md)
+diff --git a/topics/map.svg b/topics/map.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..9107b2e7eab8600205ae1ece0ad2753e6980cf4b
+--- /dev/null
++++ b/topics/map.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 0 960 366" role="img"><title>学习地图 · 111 篇笔记，46 篇基础与方法，65 篇项目实作</title><g font-family='"Segoe UI",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif'><defs><linearGradient id="bg" x2="100%" y2="18%"><stop stop-color="#091727"/><stop offset=".58" stop-color="#102640"/><stop offset="1" stop-color="#154967"/></linearGradient><linearGradient id="tint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#5FE1F5"/><stop offset="1" stop-color="#5FE1F5" stop-opacity=".15"/></linearGradient><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#5FE1F5" opacity=".35"/></pattern></defs><rect x="0" y="0" width="960" height="366" rx="18" fill="url(#bg)" /><rect x="705" y="0" width="240" height="82" rx="0" fill="url(#grid)" /><text x="34" y="46" font-size="19" fill="#7ED6FF" text-anchor="start" font-weight="660" letter-spacing="1.6" font-family='Consolas,"Liberation Mono",monospace'>LEARNING RECORD    /    2026</text><text x="32" y="106" font-size="36" fill="#FFFFFF" text-anchor="start" font-weight="710">从模型原理到工程验收</text><text x="34" y="187" font-size="45" fill="#FFFFFF" text-anchor="start" font-weight="680">111</text><text x="34" y="222" font-size="21" fill="#DCE9F8" text-anchor="start" font-weight="520">篇笔记</text><text x="170" y="187" font-size="45" fill="#7ED6FF" text-anchor="start" font-weight="680">46</text><text x="170" y="222" font-size="21" fill="#DCE9F8" text-anchor="start" font-weight="520">基础与方法</text><text x="306" y="187" font-size="45" fill="#71E6BD" text-anchor="start" font-weight="680">65</text><text x="306" y="222" font-size="21" fill="#DCE9F8" text-anchor="start" font-weight="520">项目实作</text><path d="M33 253L423 253" fill="none" stroke="#426078" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><text x="33" y="294" font-size="23" fill="#FFFFFF" text-anchor="start" font-weight="620">108 个记录日，12 个分类入口</text><text x="33" y="331" font-size="20" fill="#BCD0E2" text-anchor="start" font-weight="500">每篇按主要问题归类，跨主题另附链接</text><path d="M459 40L459 327" fill="none" stroke="#45617B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><rect x="501" y="37" width="15" height="15" rx="4" fill="#7ED6FF" /><text x="527" y="52" font-size="20" fill="#F3FBFF" text-anchor="start" font-weight="550">基础与方法</text><rect x="685" y="37" width="15" height="15" rx="4" fill="#71E6BD" /><text x="711" y="52" font-size="20" fill="#F3FBFF" text-anchor="start" font-weight="550">项目实作</text><text x="923" y="52" font-size="20" fill="#D7E6F6" text-anchor="end" font-weight="520">篇数</text><text x="549" y="106" font-size="20" fill="#D7E6F6" text-anchor="end" font-weight="520">8 月</text><rect x="571" y="84" width="300" height="29" rx="5" fill="#ffffff" opacity=".08"/><rect x="571" y="84" width="129" height="29" rx="5" fill="#7ED6FF" /><text x="636" y="105" font-size="19" fill="#0D2637" text-anchor="middle" font-weight="750">13</text><text x="921" y="106" font-size="23" fill="#FFFFFF" text-anchor="end" font-weight="650">13</text><text x="549" y="161" font-size="20" fill="#D7E6F6" text-anchor="end" font-weight="520">9 月</text><rect x="571" y="139" width="300" height="29" rx="5" fill="#ffffff" opacity=".08"/><rect x="571" y="139" width="249" height="29" rx="5" fill="#7ED6FF" /><text x="696" y="160" font-size="19" fill="#0D2637" text-anchor="middle" font-weight="750">25</text><text x="921" y="161" font-size="23" fill="#FFFFFF" text-anchor="end" font-weight="650">25</text><text x="549" y="216" font-size="20" fill="#D7E6F6" text-anchor="end" font-weight="520">10 月</text><rect x="571" y="194" width="300" height="29" rx="5" fill="#ffffff" opacity=".08"/><rect x="571" y="194" width="79" height="29" rx="5" fill="#7ED6FF" /><text x="611" y="215" font-size="19" fill="#0D2637" text-anchor="middle" font-weight="750">8</text><rect x="651" y="194" width="219" height="29" rx="5" fill="#71E6BD" /><text x="761" y="215" font-size="19" fill="#0D2637" text-anchor="middle" font-weight="750">22</text><text x="921" y="216" font-size="23" fill="#FFFFFF" text-anchor="end" font-weight="650">30</text><text x="549" y="271" font-size="20" fill="#D7E6F6" text-anchor="end" font-weight="520">11 月</text><rect x="571" y="249" width="300" height="29" rx="5" fill="#ffffff" opacity=".08"/><rect x="571" y="249" width="239" height="29" rx="5" fill="#71E6BD" /><text x="691" y="270" font-size="19" fill="#0D2637" text-anchor="middle" font-weight="750">24</text><text x="921" y="271" font-size="23" fill="#FFFFFF" text-anchor="end" font-weight="650">24</text><text x="549" y="326" font-size="20" fill="#D7E6F6" text-anchor="end" font-weight="520">12 月</text><rect x="571" y="304" width="300" height="29" rx="5" fill="#ffffff" opacity=".08"/><rect x="571" y="304" width="189" height="29" rx="5" fill="#71E6BD" /><text x="666" y="325" font-size="19" fill="#0D2637" text-anchor="middle" font-weight="750">19</text><text x="921" y="326" font-size="23" fill="#FFFFFF" text-anchor="end" font-weight="650">19</text></g></svg>
+diff --git a/topics/reports.md b/topics/reports.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..7870b91f1ee5f429542045b5b4771298bb3d11f1
+--- /dev/null
++++ b/topics/reports.md
+@@ -0,0 +1,139 @@
++# 工程报告与实验资料
++
++[学习地图](README.md)　/　[项目总览](../practice/README.md)　/　[年度复盘](../annual/2026.md)
++
++六个项目共收录 69 份专题报告、模型卡和协议。这里按工程问题找资料，日期笔记按实验线索收在每份工程总文档的“实验索引”。
++
++[中文图表问答](#中文图表问答) · [英语客服意图路由](#英语客服意图路由) · [中文通知信息抽取](#中文通知信息抽取) · [工业维修领域适配](#工业维修领域适配) · [售后政策检索问答](#售后政策检索问答) · [本地推理服务压测](#本地推理服务压测)
++
++## 中文图表问答
++
++[工程总文档](../practice/chart-vlm/engineering.md) · [实验索引](../practice/chart-vlm/engineering.md#实验索引)
++
++### 交付依据与独立复验
++
++先读最终验收，再对照早期的独立测试，确认每个分母属于哪一批图。
++
++- [中文图表问答 LoRA 验收报告](../practice/chart-vlm/closeout-v68.md)
++- [图表 LoRA 的发布验收进度与读数实验](../practice/chart-vlm/contrast-v48.md)
++- [中文图表理解阶段报告](../practice/chart-vlm/stage-report.md)
++- [v3 独立验收报告](../practice/chart-vlm/independent-v3.md)
++- [图表 LoRA v4 修复与独立验收](../practice/chart-vlm/response-v4.md)
++- [图表数据说明与适用范围](../practice/chart-vlm/hf-data-card.md)
++
++### 格式、生成与提示
++
++固定同一张图，检查开头、模板、监督范围或计算提示会不会改变判分。
++
++- [整数和字符串开头的跨场景对照](../practice/chart-vlm/openings-study.md)
++- [在生成过程中只纠正一次引号](../practice/chart-vlm/live-switch-study.md)
++- [图表 LoRA v6 对照实验｜监督完整回答能否保住读数和差值](../practice/chart-vlm/mask-v6.md)
++- [图表 LoRA v7｜提前停止和扩大差值范围的两次验证](../practice/chart-vlm/stop-v7.md)
++- [v10 同图对照：把“比……多”改成“减去”有用吗？](../practice/chart-vlm/prompt-v10.md)
++- [图表 LoRA v16 · 同题切换数值标注](../practice/chart-vlm/views-v16.md)
++
++### 刻度、数值与局部移动
++
++改变目标点的坐标或纵轴范围，检查模型是否跟着数值变化。
++
++- [图表 LoRA v5 复盘｜移动目标点以后，模型跟得上吗？](../practice/chart-vlm/motion-v5.md)
++- [图表 LoRA v8｜半格附近只差一个单位，模型能区分吗？](../practice/chart-vlm/halfstep-v8.md)
++- [v12　多练小于一格的差值题，能否补回换图后的损失](../practice/chart-vlm/density-v12.md)
++- [图表 LoRA v18 · 单点训练能否读准一格以内的移动](../practice/chart-vlm/point-v18.md)
++- [图表 LoRA v26，换纵轴范围能让同一个数读得更准吗](../practice/chart-vlm/axis-v26.md)
++- [图表 LoRA v27，保护末位数字能保住读数吗](../practice/chart-vlm/digit-v27.md)
++- [图表 LoRA v31，刻度翻倍时，模型真的读对了吗？](../practice/chart-vlm/shift-v31.md)
++- [图表 LoRA v32，模型读准两个数后为什么仍然答错差值？](../practice/chart-vlm/half-v32.md)
++- [图表 LoRA v35，同样的数值为什么在不同的纵轴上读不准？](../practice/chart-vlm/ruler-v35.md)
++- [图表 LoRA v38，读得出绝对数值，为什么答不出格内偏移？](../practice/chart-vlm/ticks-v38.md)
++- [图表 LoRA v39，连续观察同一个点的移动有用吗？](../practice/chart-vlm/sequence-v39.md)
++- [图表 LoRA v41，能读对相邻站点，为什么还会算错差值？](../practice/chart-vlm/adjacent-v41.md)
++- [图表 LoRA 的刻度与换点实验](../practice/chart-vlm/shift-summary-v66.md)
++
++### 读数、算术与差值
++
++先隔离取数，再检查计算和直接问答，比较多次调用的正确率与覆盖率。
++
++- [v9 对照实验：读对两个数以后，差值为什么还会错？](../practice/chart-vlm/operand-v9.md)
++- [v11 图表求差：三点复核、像素校验与混合任务微调](../practice/chart-vlm/triangle-v11.md)
++- [v14　多练差 9 能否同时保住差 10](../practice/chart-vlm/ratio-v14.md)
++- [v15　同一张图问两次，换一个低点会更好吗？](../practice/chart-vlm/dual-v15.md)
++- [图表 LoRA v17 · 移动一个点能否分清差值 9 和 10](../practice/chart-vlm/step-v17.md)
++- [同图练三问能否改善直接求差](../practice/chart-vlm/triad-v23.md)
++- [图表 LoRA 的首位数字保护与纵轴对照](../practice/chart-vlm/guard-v24-v25.md)
++- [图表 LoRA v29，文字减法能教会模型看图求差吗？](../practice/chart-vlm/teacher-v29.md)
++- [图表 LoRA v30，差值从 8 变到 12，为什么总答 10？](../practice/chart-vlm/margin-v30.md)
++- [图表 LoRA v33，先列算式能解决哪些求差错误？](../practice/chart-vlm/borrow-v33.md)
++- [图表 LoRA v34，端点能读对，差值就会对吗？](../practice/chart-vlm/paired-v34.md)
++- [小差值为什么总被高估？从读数对照到 LoRA 迁移验收](../practice/chart-vlm/gap-v43.md)
++- [从五项文字取数到图上直接求差](../practice/chart-vlm/binding-v55.md)
++- [图表 LoRA 的端点读数、视觉投影与差值范围](../practice/chart-vlm/endpoints-v61.md)
++
++### 训练干预与迁移
++
++把颜色、初始化、投影、数据规模拆开，重新确认开发集增益是否能带到新图。
++
++- [v13　换训练起点能否减少高频错答](../practice/chart-vlm/origin-v13.md)
++- [图表 LoRA v19 至 v22 · 开发主问题全对后还差什么](../practice/chart-vlm/transfer-v21.md)
++- [图表 LoRA v28，换色能解释求差退步吗？](../practice/chart-vlm/palette-v28.md)
++- [图表 LoRA v36，分开调整注意力投影能否保住求差？](../practice/chart-vlm/balance-v36.md)
++- [图表 LoRA v37，开发满分后，换一张图还能读对吗？](../practice/chart-vlm/splice-v37.md)
++- [图表 LoRA v40，视觉微调能把读数改善带到新图吗？](../practice/chart-vlm/vision-v40.md)
++- [换色后仍然答错，问题出在哪一步](../practice/chart-vlm/mid-v50.md)
++- [图表 LoRA 联合训练与回归验收](../practice/chart-vlm/sprint-v52.md)
++
++### 诊断专题
++
++这些分析复用部分题目，不按报告数量累加样本数。
++
++- [给相邻读数增加一项训练损失](../practice/chart-vlm/adjacent-training.md)
++- [点位移动时的数字分差与局部标注对照](../practice/chart-vlm/digit-study.md)
++- [单位移实验的视觉定位与输入尺寸复核](../practice/chart-vlm/encoder-study.md)
++- [联合读数与差值的复核方法](../practice/chart-vlm/joint-study.md)
++- [交换训练图后，读数改善跟着哪一张图](../practice/chart-vlm/mirror-study.md)
++- [无标注图的读数分布对照](../practice/chart-vlm/offset-study.md)
++- [用四组差值分布复查开发门槛](../practice/chart-vlm/short-contrast-study.md)
++- [32 道图表读数题能否学会](../practice/chart-vlm/small-fit-study.md)
++- [开发候选的缩放、冻结与复算](../practice/chart-vlm/strength-study.md)
++
++## 英语客服意图路由
++
++[工程总文档](../practice/intent-routing/engineering.md) · [实验索引](../practice/intent-routing/engineering.md#实验索引)
++
++- [难负例补训与独立确认](../practice/intent-routing/model-card-rejection-v2.md)
++- [首版模型卡与拒识退化](../practice/intent-routing/model-card-draft.md)
++
++## 中文通知信息抽取
++
++[工程总文档](../practice/sft-extraction/engineering.md) · [实验索引](../practice/sft-extraction/engineering.md#实验索引)
++
++- [64 条通知的独立验收](../practice/sft-extraction/closeout-20261222.md)
++- [原文、缺失值和字段边界](../practice/sft-extraction/annotation-rules-v1.md)
++- [可复现性与中断恢复](../practice/sft-extraction/engineering-acceptance.md)
++- [边界样例对照模型卡](../practice/sft-extraction/boundary-model-card.md)
++- [最小训练模型卡](../practice/sft-extraction/model-card.md)
++
++## 工业维修领域适配
++
++[工程总文档](../practice/industrial-maintenance/engineering.md) · [实验索引](../practice/industrial-maintenance/engineering.md#实验索引)
++
++- [工单权重与动作抽取验收](../practice/industrial-maintenance/work-order-release-report.md)
++- [工单模型的用途与数据限制](../practice/industrial-maintenance/work-order-hf-model-card.md)
++- [手册按版次验收](../practice/industrial-maintenance/stage-report.md)
++
++## 售后政策检索问答
++
++[工程总文档](../practice/rag-baseline/engineering.md) · [实验索引](../practice/rag-baseline/engineering.md#实验索引)
++
++- [版本、引用与拒答验收](../practice/rag-baseline/closeout-20261222.md)
++- [生成输入与评分协议](../practice/rag-baseline/generation-protocol.md)
++
++## 本地推理服务压测
++
++[工程总文档](../practice/local-inference/engineering.md) · [实验索引](../practice/local-inference/engineering.md#实验索引)
++
++- [流式服务、容量与过载恢复验收](../practice/local-inference/stage-report.md)
++
++## 跨项目记录
++
++[阶段评估归档说明](../releases/hf-evaluation-archive/README.md) · [归档清单](../releases/hf-evaluation-archive/release.json) · [年度技术复盘](../annual/2026.md)

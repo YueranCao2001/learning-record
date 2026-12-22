@@ -2,7 +2,7 @@
 
 从注意力机制到模型微调、检索问答与推理压测，我把 111 篇笔记整理为 6 个基础专题和 6 个工程项目。
 
-[按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)
+[按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)　/　[下载网页与 PDF](releases/2026/README.md)
 
 ## 大模型项目
 
