@@ -1,6 +1,6 @@
 # 工业维修领域适配 · 工程总文档
 
-[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[复核](#复核与变更)　/　[实验记录](README.md)
+[项目导览](overview.md)　/　[交付结论](#交付结论)　/　[输入输出](#输入输出与约束)　/　[架构](#架构与关键取舍)　/　[验收](#验收与故障定位)　/　[剖析](#实验剖析)　/　[复核](#复核与变更)　/　[索引](#实验索引)　/　[实验记录](README.md)
 
 ![工业维修领域适配 · 从工单识别已执行动作，按手册版次查证。留出设备工单全对 41 / 64，已完成动作命中 8 / 10，手册独立新题通过 22 / 22](overview/project.svg)
 
@@ -46,6 +46,51 @@
 
 [原验收协议](work_order_acceptance_protocol.json)要求至少三条告警正例、四条动作正例，两字段召回率分别达到一半。仅用设备 E 会同时缺少告警正例和有效命中。加入补充来源后，完整方案才通过[四项发布检查](work-order-release-report.md)。外部验收按告警和边界样例选取，不能估计现场告警频率。续训版本未在新确认组取得额外命中，因此选择维护一份适配器。固定版本重载后 112 条输出逐字节一致，这只说明能复现原有表现。
 
+## 实验剖析
+
+### 主组多答对两条，为什么没直接换权重
+
+把 [96 条逐单评分](results/2026-12-08/work-order-release-v2/final-confirmation-paired-scores.jsonl)按样本编号对齐，单看设备 E 主组，续训模型直接输出有 43/64 条全对，首轮权重加规则只有 41/64。拆开两条差距，实际有 **14 条工单改变了判定**。两边都对 35 条，都错 15 条，仅续训答对 8 条，仅首轮加规则答对 6 条。若只复盘净差，就会漏掉六条已经解决、换方案后可能重新出现的错误。
+
+![按首轮、裸续训、首轮加规则的顺序，主组正确 38、43、41 条，外部可定位 15、10、16 条。告警命中 6、6、3 条，负例误报 11、10、0 条。](overview/analysis.svg)
+
+图中三列分别对应 `pilot`、`raw_candidate`、`pilot_action_with_rules`。主组 64 条只看整条通过，外部 16 条单看能否在原文定位。告警码则合并主组、16 条边界诊断和 16 条外部工单，再按字段是否出现拆成 6 条正例、90 条负例。三种分母回答不同问题，不能加权拼成一个总分。
+
+逐条看，首轮权重加规则后比原始首轮多通过三条。第 24、59 行原先多填告警码，第 45 行多填部件，修正后都保留空值。主组里原来正确的 38 条全部保住，没有一条新增全对来自补齐已完成动作。若把主组增益记到动作召回上，就会误判下一轮训练应补哪类数据。
+
+**收紧告警判定也有代价。** 加规则后，告警误报从 11/90 降到 0/90，正例命中也从 6/6 降到 3/6。如果把空值解释成“现场没有告警”，漏掉的三条就会被当成正常记录。面向人工复核时，空值只能表示本次没有提取到可信片段。涉及告警的处置仍需查阅源单。
+
+### 五个字段都匹配，为什么整条仍然失败
+
+[第 90 行的外部样本](results/2026-12-08/work-order-release-v2/final-confirmation-paired-scores.jsonl#L90)中，续训输出结构有效，`matched=11111`，同时 `grounded=false`、`whole=false`。[字段评分](work_order_judge.py#L62-L106)允许忽略大小写和连续空白，[原文检查](work_order_judge.py#L45-L52)要求非空片段逐字存在。[整条判定](run_extraction_baseline.py#L76-L92)要求两项同时通过。
+
+读评分文件时注意字段偏移。`matched` 五位依次是设备、部件、现象、告警和动作。`gold_fields` 与 `present` 省去了设备，第四位对应历史动作。把三组标记按同一下标比较，会把告警和动作混到一起。
+
+以下在本项目目录用 Python 运行。自拟工单仅改变动作的首字母大小写，保留相同标注区间。
+
+```python
+from work_order_judge import SPAN_FIELDS, score_fields, validate_grounding
+
+text = "Replaced filter."
+gold = dict.fromkeys(SPAN_FIELDS)
+gold["historical_action"] = [[0, 15]]
+for action in ("Replaced filter", "replaced filter"):
+    row = dict.fromkeys(SPAN_FIELDS)
+    row.update(asset="X", historical_action=action)
+    matched = all(score_fields(row, "X", text, gold).values())
+    try:
+        validate_grounding(row, "X", text)
+        print(action, matched, "ok")
+    except ValueError as error:
+        print(action, matched, str(error))
+```
+
+实测两行的字段匹配都为 `True`。第一行原文检查通过，第二行返回 `span_not_in_text:historical_action`。这个例子复现了判分机制。匿名评分没有公开第 90 行的原句和预测全文，无法判定该条具体错在大小写还是空白。
+
+### 换模型前先隔离规则的影响
+
+图中直接输出与完整方案同时改变了权重和后处理，不能据此认定续训必然损坏原文定位。实际[选型代码](score_work_order_release.py#L63-L73)只在两条带规则的路径之间比较，先检查资格，再比较完成动作的命中数减去误报数，平局保留单权重。下一轮应固定相同规则和输入，按设备分别导出两边独有的正确记录。若总体增加但已有正确片段丢失，先逐单核对源文与偏移，再决定是否替换。
+
 ## 复核与变更
 
 从公开仓库根目录运行以下 PowerShell 命令。无需模型或工单原文，使用自拟样例验证规则。首条应返回 `None`，第二条应返回 `Replaced filter`。
@@ -76,4 +121,25 @@ python -B -X utf8 practice/verify_portfolio.py industrial-maintenance
 
 [项目集](../README.md) · [年度复盘](../../annual/2026.md) · [核验脚本](../verify_portfolio.py)
 
+## 实验索引
+
+本项目共 5 篇记录，按实验问题分组。原理回查　[训练与数据工程](../../topics/foundations.md#训练系统) · [检索增强与应用工程](../../topics/foundations.md#检索与问答)
+
+### 维修工单
+
+按设备划分训练与确认数据，回到同一批工单，核对续训与边界规则各自改变了哪些字段。
+
+- 2026-12-02　[工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](../../daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
+- 2026-12-08　[工业维修工单 QLoRA 验收与发布](../../daily/2026/12/2026-12-08-industrial-work-order-weight-release.md)
+
+### 设备手册
+
+从版本和章节召回逐步收紧到逐项引用。手册能说明一般要求，现场是否完成仍需独立记录。
+
+- 2026-12-03　[工业设备手册问答：BM25 检索、引用与拒答基线](../../daily/2026/12/2026-12-03-industrial-maintenance-manual-qa-baseline.md)
+- 2026-12-04　[工业设备手册问答：拒答格式与批次复现](../../daily/2026/12/2026-12-04-industrial-maintenance-manual-qa-refusal.md)
+- 2026-12-07　[工业设备手册问答逐项引用与现场记录拒答](../../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)
+
 ---
+
+[学习地图](../../topics/README.md) · [专题报告](../../topics/reports.md#工业维修领域适配) · [项目总览](../README.md) · [回到交付结论](#交付结论)

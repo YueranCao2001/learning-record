@@ -1,96 +1,58 @@
-# 学习主题索引
+# 学习地图
 
-每日笔记仍保存在 `daily/YYYY/MM/`，这里按主题链接原文，不移动、复制或替代日期记录。每篇笔记按主要内容归入一类；需要时通过相关主题链接交叉阅读。
+![8 月至 12 月依次记录 13、25、30、24、19 篇。10 月有 8 篇基础笔记、22 篇项目笔记。](map.svg)
 
-按项目阅读可从[六个大模型工程项目](../practice/README.md)开始。每篇介绍都附实现、评测结果和适用范围。
+[从技术问题开始](#从技术问题开始)　/　[基础与方法](#基础与方法)　/　[工程实作](#工程实作)　/　[工程资料 69 份](reports.md)　/　[按月份找原文](../README.md#当前主题)
 
-[2026 年度技术复盘 · 六个大模型工程项目](../annual/2026.md)涵盖发布状态、历史失败、公开数据对照及迁机边界。
+## 从技术问题开始
+
+- **怎么证明一次微调有效？** 先看[配对比较](../daily/2026/09/2026-09-16-paired-evaluation-group-bootstrap.md)，再看[开发集 7/7](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md)，最后读[换到新图后的表现](../practice/chart-vlm/engineering.md#实验剖析)。重点区分选模型用的题和最后验收用的题。
+- **什么时候应该留空或拒答？** 从[结构化输出](../daily/2026/09/2026-09-25-structured-output-constrained-decoding.md)到[通知字段留空](../daily/2026/12/2026-12-22-extraction-closeout.md)，再到[缺少现场记录时拒答](../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)。同样是格式正确，证据要求有所不同。
+- **检索命中后还要检查什么？** 对照[七道检索诊断题](../daily/2026/10/2026-10-12-retrieval-ranking-diagnostic-cases.md)和[同一题四次回放](../daily/2026/10/2026-10-21-repeatability-review-and-sft-handoff.md)，最后看[独立政策问答验收](../daily/2026/12/2026-12-22-rag-closeout.md)。候选、版本和引用分别核对。
+- **服务变快了吗？** 先读[延迟与吞吐口径](../daily/2026/09/2026-09-20-inference-serving-acceptance.md)，再看[等待预算实验](../daily/2026/11/2026-11-25-local-inference-admission.md)，最后核对[成功、超时和拒绝的完整分母](../practice/local-inference/engineering.md#实验剖析)。
+
+## 基础与方法
+
+46 篇原理、实现与实验方法。选择主题后，可按问题找到具体笔记及对应的工程应用。
+
+| 主题 | 阅读时要回答的问题 | 篇数 |
+| --- | --- | ---: |
+| [Transformer 与生成](foundations.md#模型结构) | 模型怎样从一串词得到下一个 token？ | 8 |
+| [训练与数据工程](foundations.md#训练系统) | 训练突然变慢或发散，先排查哪一层？ | 8 |
+| [后训练与偏好优化](foundations.md#后训练) | 同一批回答如何变成监督信号或偏好信号？ | 6 |
+| [评估与实验方法](foundations.md#评估方法) | 一项分数提高后，怎样判断改动是否值得保留？ | 5 |
+| [推理部署与工具执行](foundations.md#推理与工具) | 从一次请求进入队列，到工具生效，在哪一层验收？ | 7 |
+| [检索增强与应用工程](foundations.md#检索与问答) | 一条答案引用了原文，为什么依然可能答错？ | 12 |
+
+## 工程实作
+
+65 篇项目笔记。点击项目名读完整设计，点击篇数看项目的实验历程。图表问答与工业维修在同一天有不同记录，三个 12 月 22 日的验收也分别归入对应项目。
+
+| 工程总文档 | 核心问题 | 证据入口 |
+| --- | --- | --- |
+| [中文图表问答](../practice/chart-vlm/engineering.md) | 能读对两个数，为什么直接求差会错？ | [11 篇](../practice/chart-vlm/engineering.md#实验索引) · [实验剖析](../practice/chart-vlm/engineering.md#实验剖析) |
+| [英语客服意图路由](../practice/intent-routing/engineering.md) | 路由更准了，哪些请求更容易误接？ | [3 篇](../practice/intent-routing/engineering.md#实验索引) · [实验剖析](../practice/intent-routing/engineering.md#实验剖析) |
+| [中文通知信息抽取](../practice/sft-extraction/engineering.md) | 填回遗漏的地点，会误填空字段吗？ | [27 篇](../practice/sft-extraction/engineering.md#实验索引) · [实验剖析](../practice/sft-extraction/engineering.md#实验剖析) |
+| [工业维修领域适配](../practice/industrial-maintenance/engineering.md) | 请求、已完成动作和手册规定如何区分？ | [5 篇](../practice/industrial-maintenance/engineering.md#实验索引) · [实验剖析](../practice/industrial-maintenance/engineering.md#实验剖析) |
+| [售后政策检索问答](../practice/rag-baseline/engineering.md) | 引文确实存在，为什么仍会用错政策？ | [14 篇](../practice/rag-baseline/engineering.md#实验索引) · [实验剖析](../practice/rag-baseline/engineering.md#实验剖析) |
+| [本地推理服务压测](../practice/local-inference/engineering.md) | 为什么均速相同，排队时间相差两百倍？ | [5 篇](../practice/local-inference/engineering.md#实验索引) · [实验剖析](../practice/local-inference/engineering.md#实验剖析) |
 
 ## 分类入口
 
-- [Transformer 基础与生成](transformer-foundations.md)。Attention、位置机制、解码器结构、KV Cache 与采样。沿着张量形状和数据流理解模型前向与逐步生成。
-- [训练与数据工程](training-engineering.md)。训练目标、优化步骤、显存、并行、性能、数据流水线及异常恢复。关注数值正确性与执行效率。
-- [后训练与偏好优化](post-training.md)。SFT、DPO、PPO 与 GRPO、Rollout 和奖励评估器。当前记录以概念及合成验证为主，真实模型训练的完成状态需要实际产物支持。
-- [评估与实验方法](evaluation-experiments.md)。Checkpoint 评估、小模型实验设计、统计解释、消融与可复现报告。用于检验其他主题的改进，而不只服务于一个算法。
-- [推理部署与工具执行](inference-tools.md)。服务验收、调度、KV 块管理、量化、投机解码、结构化输出及可靠工具调用。区分算法性质、系统正确性与实测性能。
-- [RAG 检索与应用工程](rag.md)。检索、证据、引用、评估、安全和运行治理。当前实践主线是将已有局部练习收拢到同一个可运行的小项目。
+[六个项目的图解与指标](../practice/README.md) · [年度技术复盘](../annual/2026.md) · [学习记录首页](../README.md)
 
 ## 当前实践主线
 
-12 月 22 日，离线 RAG 合成设备政策问答结项。在最终 24 道新题上，自由生成有 13 条同时通过答案和引用审查，结构化方案 24 条全部通过。12 组改写均合格，保留两次未通过记录及旧入口默认提示。 [离线 RAG 的日期选版、引用补全与拒答验收](../daily/2026/12/2026-12-22-rag-closeout.md) · [验收报告](../practice/rag-baseline/closeout-20261222.md)
-
-12 月 22 日，中文通知抽取 LoRA 以私有实验版结项。历史回归从 8/11 提升到 11/11。新编合成通知上，整条正确从旧 DPO 的 40/64 提升到 59/64，28 个缺失字段全部留空。固定版本下载复跑 64/64 一致，独立人工复核待完成。 [中文通知抽取 LoRA 的缺失字段修复与独立验收](../daily/2026/12/2026-12-22-extraction-closeout.md) · [验收报告](../practice/sft-extraction/closeout-20261222.md)
-
-**12 月 22 日，中文图表 LoRA 按私有研究版标准结项。v48 的独立验收通过原始 9/9 和求差补充 7/7，统一格式后主问题从 35/48 提升到 44/48。固定版本下载复验 80/80 一致。历史 v5 回归仍未通过。** [12 月 22 日学习笔记](../daily/2026/12/2026-12-22-chart-vlm-closeout.md) · [验收明细](../practice/chart-vlm/closeout-v68.md)
-
-12 月 21 日历史记录 · [当日笔记](../daily/2026/12/2026-12-21-chart-vlm-adjacent.md) · [v41 相邻点实验](../practice/chart-vlm/adjacent-v41.md) · [逐组对照图](../practice/chart-vlm/results/2026-12-21/adjacent-v41/scores/responses.svg) · [v42 至 v45 训练与验收](../practice/chart-vlm/gap-v43.md) · [v48 验收](../practice/chart-vlm/contrast-v48.md) · [v49 至 v51 训练与验收](../practice/chart-vlm/mid-v50.md) · [v52 至 v54 联合训练与回归](../practice/chart-vlm/sprint-v52.md) · [v55 至 v60 类别与数量验收](../practice/chart-vlm/binding-v55.md) · [v61 至 v65 读数与差值对照](../practice/chart-vlm/endpoints-v61.md) · [刻度与换点实验](../practice/chart-vlm/shift-summary-v66.md)
-
-12 月 18 日图表 LoRA v40 开发 7/7，新图诊断通过，迁移 2/3。无标注求差 1/48，低于底模的 2/48。项目继续，权重未发布。[v40 视觉投影](../practice/chart-vlm/vision-v40.md) · [v39 连续点位](../practice/chart-vlm/sequence-v39.md) · [v38 局部刻度与移动点](../practice/chart-vlm/ticks-v38.md) · [12 月 18 日笔记](../daily/2026/12/2026-12-18-chart-vlm-paired.md) · [v37 投影移植](../practice/chart-vlm/splice-v37.md) · [v36 注意力投影校准](../practice/chart-vlm/balance-v36.md) · [v35 纵轴与求差](../practice/chart-vlm/ruler-v35.md) · [v34 读数与配色一致性](../practice/chart-vlm/paired-v34.md) · [v33 借位、列式与历史回归](../practice/chart-vlm/borrow-v33.md) · [v32 半格训练与同图验收](../practice/chart-vlm/half-v32.md) · [v31 平移与刻度翻倍对照](../practice/chart-vlm/shift-v31.md) · [配对差值训练与读数误差](../practice/chart-vlm/margin-v30.md) · [文字教师与看图求差](../practice/chart-vlm/teacher-v29.md) · [四色复测与读数对照](../practice/chart-vlm/palette-v28.md) · [末位保护与回归定位](../practice/chart-vlm/digit-v27.md) · [跨纵轴训练与末位诊断](../practice/chart-vlm/axis-v26.md) · [首位保护与纵轴对照](../practice/chart-vlm/guard-v24-v25.md) · [同图三问与错题追踪](../practice/chart-vlm/triad-v23.md) · [分层缩放与迁移](../practice/chart-vlm/transfer-v21.md) · [12 月 17 日笔记](../daily/2026/12/2026-12-17-chart-vlm-transfer.md) · [单点读数与位置稳定性](../practice/chart-vlm/point-v18.md) · [差值 9 和 10](../practice/chart-vlm/step-v17.md) · [标注与求差](../practice/chart-vlm/views-v16.md) · [双问与重复训练](../practice/chart-vlm/dual-v15.md) · [差 9 与差 10 的对照](../practice/chart-vlm/ratio-v14.md) · [训练起点与等权合并](../practice/chart-vlm/origin-v13.md) · [小差值训练比例对照](../practice/chart-vlm/density-v12.md) · [三点对照、像素核验与混合训练](../practice/chart-vlm/triangle-v11.md) · [当日笔记](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md) · [v10 提问对照](../practice/chart-vlm/prompt-v10.md) · [v9 配对诊断](../practice/chart-vlm/operand-v9.md) · [v8 实验](../practice/chart-vlm/halfstep-v8.md) · [阶段报告](../practice/chart-vlm/stage-report.md)
+文档按交付时的独立验收与已知限制说明当前结果。阅读历史记录时，以原文日期理解当时的计划和候选状态。图表项目保留历史 v5 失败，抽取与检索实验分别报告合成确认和公开材料改写的结果。
 
 ## 已收尾的实践阶段
 
-2026 年 11 月完成 [本地大模型推理服务与压测](../practice/local-inference/stage-report.md)，12 月 7 日完成 [工业设备维修工单与手册助手](../practice/industrial-maintenance/stage-report.md) 的结项复核。
+以下是各方向较早的阶段记录，保留当时的假设和选择，供追溯使用。
 
-2026年10月21日完成 [RAG 阶段收尾](rag.md)，固定四次重复保留了候选日期退化，原提示继续为默认，未完成项暂存。
-
-按用户安排，自10月22日起转向 [大模型微调实践](post-training.md)。先确认目标与脱敏样例、训练环境、模型和模板，再做一步训练与保存恢复；不重新铺开算法综述，也不把计划当作训练结果。
-
-10月22日完成首个真实 GPU LoRA 与 HF 同步，发现活动名边界退化。10月23日用相同六步预算比较旧样例重复与边界样例替换，9条可见合成题的整条匹配为基座5、对照3、候选9；候选保存到独立 HF 分支，不改变 `main`。这不是独立测试准确率，下一项是明确标注边界并建立独立审查评估。
-
-10月24日固定权重完成标注规则和开放审计：候选旧9题仍通过，新12题匹配11条，但遗漏了一题的明确地点。只同步 HF 审计文档，权重及 main 不变；下一项是这个遗漏的最小对照。独立人工审查仍未完成，不能把合成开放审计当作独立测试。
-
-10月25日完成地点遗漏的六种同源最小对照、12次生成，两种修改下地点恢复，其余修改仍遗漏；没有通用修复或训练。只同步诊断文档，接下来优先补齐精确续训工程对照；地点数据待审与独立质量评估继续保留。
-
-10月26日完成受控单GPU精确续训：四个独立进程验证连续训练与完整恢复逐项一致，优化器重置负对照发生分离。只同步 HF 工程证据，不替换模型；下一项是恢复前数据/模板等身份校验和不匹配拒绝，独立人工审查及质量验证仍未完成。
-
-同日追加恢复身份保护：8类不匹配全部在 checkpoint 反序列化前拒绝，合法受保护恢复仍精确一致，59项本地测试通过。原模型不变；后续处理正式格式整合与原子写入，独立质量待办保留。
-
-同日再完成单文件 checkpoint 提交原型，4种写入边界场景、5类坏输入和真实 GPU 恢复通过验证；69项本地测试通过。仍非真实断电或多写入者安全证明，原模型未替换；下一步整理工程阶段验收边界。
-
-10月27日回到地点遗漏质量诊断，完成120次GPU生成、四组新配对及三提示对照。候选原提示17/20，调序19/20但引入时间遗漏，逐字段规则20/20；同一规则使基座格式退化，不能推广为通用修复。工程入口与边界清单已整理，78项微调测试通过，只同步HF诊断文档，权重不变；下一项是不同模板/缺失方向确认与独立审查。
-
-10月28日增加四种新表达与四种字段提供状态的确认，共80次GPU生成；候选两提示都为14/16，修好地点却损失另一题时间，未定说明误抽取继续存在。原提示/权重保留，86项微调测试通过，仅同步HF报告；下一步整理数据修正和来源隔离方案，独立人工审查继续pending。
-
-10月29日将已见错误转成数据修正方案：6新拟训练、12新dev与45历史回归分开，七类故障注入拒绝；实际token预算272/278，不称等token对照。今天0步训练，57次GPU基线为8/12新dev与40/45旧回归。95项微调测试通过，仅同步HF准备报告；下一步执行已固定的双组训练，独立人工审查保留pending。
-
-10月30日完成真实双组训练：24步更新、285次生成，control新dev9/12与旧回归41/45，repair8/12与42/45；总分同为50/57，修正数据没有在新dev超过控制组。基座冻结、相同初始化与保存重载通过，103项微调测试通过；仅同步HF报告，不推广权重，下一步做训练集只读拟合诊断。
-
-11月1日对新6条训练样例做18次生成和18次目标前向，0更新；原候选/control/repair整条为3/6、3/6、4/6，repair虽有140/142目标token首选正确，仍有两条训练样例错误。拟合尚未完全通过，不能只解释为迁移不足；110项微调测试通过，仅同步HF诊断报告，权重不变。下一步固定优化预算假设并保留dev/回归检查。
-
-11月2日预算对照使新训练样例4/6→6/6、新dev8/12→11/12、旧回归42/45→44/45。同日追加两个来源的称谓/未定措辞交叉诊断，发现只换称谓可恢复而只换未定措辞不总有效，明确地点正对照全对。当天36更新、225生成、12目标前向，125项微调测试通过；HF仅同步报告，待人工复核队列已建立，权重不推广。
-
-11月3日完成[地点配对数据与边界诊断](../daily/2026/11/2026-11-03-sft-venue-pair-coverage.md)。拟训练侧与开发侧按来源隔离，三版模型各有2/6组两侧地点都正确。下一轮同时检查未定值和明确地点边界，人工复核仍待完成。
-
-11月4日完成[地点称谓的等步数训练对照](../daily/2026/11/2026-11-04-sft-venue-cue-comparison.md)。两组各16步，保留目标称谓的一组比统一称谓的一组多答对一个明确地点，两组仍有明确地点漏抽。
-
-11月5日完成[时间漏抽的同源诊断](../daily/2026/11/2026-11-05-sft-time-regression-diagnostic.md)。原句与日程在前时均复现漏抽，替换地点称谓或未定措辞后恢复，观察范围为一个合成来源。
-
-11月6日完成[跨模板的时间与地点确认](../daily/2026/11/2026-11-06-sft-time-template-confirmation.md)。三种新模板中发现第二个来源的时间漏抽，以及两份训练后权重共同出现的明确地点遗漏。有效对照78次生成，含中止重跑共104次。
-
-11月9日完成[地点漏抽与首个分歧 token](../daily/2026/11/2026-11-09-sft-venue-omission-diagnostic.md)。在固定通知上交叉比较时间措辞和分句顺序，并复验两个候选得分持平的样例。51次只读生成，45次目标前缀前向。
-
-11月11日完成未定时间与地点漏抽的跨来源确认，并补充定位“手工线装体验”的时间漏抽。固定地点在前，单独替换“会址”或“日程”均恢复完整时间。当天共78次生成。[日期笔记](../daily/2026/11/2026-11-11-sft-venue-omission-confirmation.md)
-
-11月12日固定标题模板换两组活动。两份微调权重在两个显式未定版本均漏掉明确地点，明确时间与省略时间的配对均正确。[日期笔记](../daily/2026/11/2026-11-12-sft-venue-title-confirmation.md)
-
-11月13日固定三份标题式通知，替换未定时间措辞。36步起点恢复一处地点，两份微调权重在三种措辞下仍漏抽。[日期笔记](../daily/2026/11/2026-11-13-sft-venue-time-wording.md)
-
-11月16日完成地点分句换序与提示对照。地点前置后，统一称谓组恢复9条，保留原称谓组恢复6条。对后者剩余3条追加一句字段判断规则，又恢复2条，三条明确时间对照均正确。[日期笔记](../daily/2026/11/2026-11-16-sft-venue-clause-order.md)
-
-11月17日定位“白榆印制室”漏抽的首个分歧，并完成缓存开关对照。关闭缓存后，追加规则的提示恢复了明确场地，原提示仍漏抽。[日期笔记](../daily/2026/11/2026-11-17-sft-venue-location-token-trace.md)
-
-11月18日完成地点漏抽诊断的阶段收尾。关闭缓存带来的恢复和退化均已归档，另完成单条精度对照和11条固定开放回归。后续转入 DPO 偏好数据实作。[日期笔记](../daily/2026/11/2026-11-18-sft-venue-cache-scope.md)
-
-11月19日开始 DPO 实作。六组合成偏好对已通过共享提示前缀与回答 token 校验，训练侧与开发侧各三组。[日期笔记](../daily/2026/11/2026-11-19-dpo-preference-pair-preflight.md)
-
-11月19日提前完成11月20日的 DPO 损失核验，实算四项回答对数概率并复算出同权重起点的 `ln(2)`。[日期笔记](../daily/2026/11/2026-11-20-dpo-loss-preflight.md)
-
-11月20日提前完成21日训练和22日回归。三步 DPO 后重载逐 token 一致，开发侧仍为3/3，历史回归由3/11到8/11。[阶段验收](../daily/2026/11/2026-11-22-dpo-fixed-regression.md)
+[Transformer 与生成](transformer-foundations.md) · [训练与数据工程](training-engineering.md) · [后训练与偏好优化](post-training.md) · [评估与实验方法](evaluation-experiments.md) · [推理部署与工具执行](inference-tools.md) · [检索增强与应用工程](rag.md)
 
 ## 维护方式
 
-新增每日记录时，同时更新仓库 README 日期列表和对应主题索引。分类标题不代表掌握程度；实测、合成验证与计划中的任务必须分别记录。
-
-主题页用于归纳稳定结论、串联相关笔记和维护阶段状态。修正旧理解时保留原日期文件，在相关笔记中注明修正依据，并更新主题页的结论。
-
-[返回仓库说明](../README.md)
+1. 从[模板](../templates/daily-template.md)创建日期笔记，文件保存在 `daily/YYYY/MM/`，在[月度目录](../README.md#当前主题)登记原始标题。
+2. 原理和通用实验方法归入[基础目录](foundations.md)的一个专题。围绕具体项目的运行、诊断和验收放在相应工程总文档的“实验索引”。同一天有多篇时按各自的文件归类。
+3. 主题之间可以交叉引用，主索引中每篇只列一次。新笔记加入后更新篇数和学习地图，在仓库根目录运行 `python -B -X utf8 topics/check_index.py` 核对遗漏、重复与日期标题。

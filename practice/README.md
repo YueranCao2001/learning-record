@@ -4,7 +4,7 @@
 
 我用六个项目研究同一个问题。**模型或系统改动之后，怎样证明它在目标任务上真的有用？** 每个项目从一个能复现的错误或瓶颈出发，保留对照组、逐条结果和最终选择。这里汇总的是个人离线实验。
 
-[离线复核](#离线复核)　/　[年度技术复盘](../annual/2026.md)　/　[按知识主题阅读](../topics/README.md)　/　[学习记录](../README.md)
+[离线复核](#离线复核)　/　[年度技术复盘](../annual/2026.md)　/　[学习地图](../topics/README.md)　/　[报告与模型卡](../topics/reports.md)　/　[学习记录](../README.md)
 
 ## 项目导航
 
@@ -25,7 +25,7 @@
 
 我用 LoRA 微调 Qwen3-VL-2B-Instruct，通过换色、换值和单独追问端点，区分读数与计算错误。**分开问能读对两个数，合起来求差仍会出错。** 独立集答对 44/48，历史 v5 直答却只有 37/48，低于原定的 38/48 门槛，因此只保留研究版。
 
-[图解与案例](chart-vlm/overview.md) · [工程总文档](chart-vlm/engineering.md) · [独立验收](chart-vlm/closeout-v68.md)
+[图解与案例](chart-vlm/overview.md) · [工程总文档](chart-vlm/engineering.md) · [实验剖析](chart-vlm/engineering.md#实验剖析) · [实验索引 11 篇](chart-vlm/engineering.md#实验索引) · [独立验收](chart-vlm/closeout-v68.md)
 
 ## 英语客服意图路由
 
@@ -33,7 +33,7 @@
 
 我用 CLINC150 的银行和信用卡查询微调 Qwen3-4B，补入 160 条容易混淆的负例。域内宏 F1 从 95.60% 提高到 98.34%，但官方域外请求仍有 4 条误接。**是否自动转交，要看误接的业务代价。** 40 条近邻查询单独诊断，不计入主组验收。
 
-[图解与案例](intent-routing/overview.md) · [工程总文档](intent-routing/engineering.md) · [模型卡与确认集](intent-routing/model-card-rejection-v2.md)
+[图解与案例](intent-routing/overview.md) · [工程总文档](intent-routing/engineering.md) · [实验剖析](intent-routing/engineering.md#实验剖析) · [实验索引 3 篇](intent-routing/engineering.md#实验索引) · [模型卡与确认集](intent-routing/model-card-rejection-v2.md)
 
 ## 中文通知信息抽取
 
@@ -41,7 +41,7 @@
 
 活动名、时间、地点全部正确才算通过。补训后，确认集剩下的 5 条错误中有 3 条错在活动名、2 条错在地点。**换成 12 场高校公开讲座改写的 24 条通知，只有 14 条全对。** 长标题和地点后缀仍会被截断。
 
-[图解与案例](sft-extraction/overview.md) · [工程总文档](sft-extraction/engineering.md) · [字段规则与错误分析](sft-extraction/closeout-20261222.md)
+[图解与案例](sft-extraction/overview.md) · [工程总文档](sft-extraction/engineering.md) · [实验剖析](sft-extraction/engineering.md#实验剖析) · [实验索引 27 篇](sft-extraction/engineering.md#实验索引) · [字段规则与错误分析](sft-extraction/closeout-20261222.md)
 
 ## 工业维修领域适配
 
@@ -49,7 +49,7 @@
 
 我按设备划分英文工单，给 QLoRA 抽取结果加上动作边界检查。**留出设备上，五字段全对从 38/64 增至 41/64。** 新增的 3 条来自纠正误填的告警码和部件。图中动作命中另按两组工单合计。换一批工单后，续训前后都命中 6/8 个已完成动作，因此保留首轮权重。两版手册单独验收，22 道新题通过。
 
-[图解与案例](industrial-maintenance/overview.md) · [工程总文档](industrial-maintenance/engineering.md) · [工单评估](industrial-maintenance/work-order-release-report.md) · [手册验收](industrial-maintenance/stage-report.md)
+[图解与案例](industrial-maintenance/overview.md) · [工程总文档](industrial-maintenance/engineering.md) · [实验剖析](industrial-maintenance/engineering.md#实验剖析) · [实验索引 5 篇](industrial-maintenance/engineering.md#实验索引) · [工单评估](industrial-maintenance/work-order-release-report.md) · [手册验收](industrial-maintenance/stage-report.md)
 
 ## 带引用的售后政策问答
 
@@ -57,7 +57,7 @@
 
 我让 BM25 召回条款，由本地 Qwen3:8B 提取购买日期和条款类型，再由程序匹配生效区间、核对引文。**引用真实也可能选错政策。** 早期同一题的四次回答都有出处，两次选错版本。最终 24 道新题评估整套流程，未微调模型。
 
-[图解与案例](rag-baseline/overview.md) · [工程总文档](rag-baseline/engineering.md) · [检索与引用验收](rag-baseline/closeout-20261222.md)
+[图解与案例](rag-baseline/overview.md) · [工程总文档](rag-baseline/engineering.md) · [实验剖析](rag-baseline/engineering.md#实验剖析) · [实验索引 14 篇](rag-baseline/engineering.md#实验索引) · [检索与引用验收](rag-baseline/closeout-20261222.md)
 
 ## 单机推理服务与过载恢复
 
@@ -65,7 +65,7 @@
 
 我在 RTX 5070 上回放不同到达节奏，并核对 1,432 次历史提交。**限制排队能降低延迟，也会减少成功回复。** 另一次突发对照中，队列只留一个等待位、最多等 1 秒时，成功回复耗时 P90 从 2.89 秒降到 1.46 秒，完成量从 80 条降到 40 条。另起实例的 88 次复跑单独统计。
 
-[图解与案例](local-inference/overview.md) · [工程总文档](local-inference/engineering.md) · [负载实验与回归验收](local-inference/stage-report.md)
+[图解与案例](local-inference/overview.md) · [工程总文档](local-inference/engineering.md) · [实验剖析](local-inference/engineering.md#实验剖析) · [实验索引 5 篇](local-inference/engineering.md#实验索引) · [负载实验与回归验收](local-inference/stage-report.md)
 
 ## 离线复核
 
