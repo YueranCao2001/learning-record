@@ -8,6 +8,8 @@
 
 ## 项目导航
 
+> **07 · 准备中**　[工业数据分析助手 · Text-to-SQL](industrial-data-analyst/README.md)　从一组排名相反的停机数据出发，验证模型能否区分时长与次数、识别缺失口径并给出可复算的答案。[四天计划](industrial-data-analyst/README.md#四天计划) · [验收规则](industrial-data-analyst/README.md#验收规则)
+
 | 项目导览 | 我解决的问题 | 设计与证据 |
 | --- | --- | --- |
 | 01　[中文图表问答](chart-vlm/overview.md) | 把读数、求差和输出格式拆开评，定位净增的 9 道正确答案。 | [工程文档](chart-vlm/engineering.md) · [独立验收](chart-vlm/closeout-v68.md) |

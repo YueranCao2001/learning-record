@@ -43,6 +43,8 @@
 
 ## 当前实践主线
 
+[工业数据分析助手 · 项目 07](../practice/industrial-data-analyst/README.md) 正在准备。沿用[工具调用的可靠执行](../daily/2026/09/2026-09-26-reliable-tool-execution-idempotency.md)中的权限与结果核验思路，从中文问题一路检查到 SQL 返回的数字。12 月 28 日至 31 日的工作按[项目计划](../practice/industrial-data-analyst/README.md#四天计划)推进。
+
 文档按交付时的独立验收与已知限制说明当前结果。阅读历史记录时，以原文日期理解当时的计划和候选状态。图表项目保留历史 v5 失败，抽取与检索实验分别报告合成确认和公开材料改写的结果。
 
 ## 已收尾的实践阶段

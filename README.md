@@ -4,6 +4,8 @@
 
 [按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)　/　[下载网页与 PDF](releases/2026/README.md)
 
+**项目 07 · 准备中**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　同一周里，哪条产线停机最久，哪条停得最频繁？从这个例子看如何检验大模型生成的 SQL。
+
 ## 大模型项目
 
 [![2026 大模型工程项目集 · 模型微调、检索问答与推理服务](practice/portfolio.svg)](practice/README.md)
