@@ -1,11 +1,12 @@
 # 学习地图
 
-![8 月至 12 月依次记录 13、25、30、24、19 篇。10 月有 8 篇基础笔记、22 篇项目笔记。](map.svg)
+![8 月至 12 月依次记录 13、25、30、24、20 篇。10 月有 8 篇基础笔记、22 篇项目笔记。](map.svg)
 
 [从技术问题开始](#从技术问题开始)　/　[基础与方法](#基础与方法)　/　[工程实作](#工程实作)　/　[工程资料 69 份](reports.md)　/　[按月份找原文](../README.md#当前主题)　/　[下载网页与 PDF](../releases/2026/README.md)
 
 ## 从技术问题开始
 
+- **SQL 执行成功，为什么周报仍可能出错？** 先用[合成停机记录](../practice/industrial-data-analyst/README.md)手算跨周故障的时长，再对照[开发集基线](../daily/2026/12/2026-12-27-industrial-sql-baseline.md)核对时间窗口和聚合方式。
 - **怎么证明一次微调有效？** 先看[配对比较](../daily/2026/09/2026-09-16-paired-evaluation-group-bootstrap.md)，再看[开发集 7/7](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md)，最后读[换到新图后的表现](../practice/chart-vlm/engineering.md#实验剖析)。重点区分选模型用的题和最后验收用的题。
 - **什么时候应该留空或拒答？** 从[结构化输出](../daily/2026/09/2026-09-25-structured-output-constrained-decoding.md)到[通知字段留空](../daily/2026/12/2026-12-22-extraction-closeout.md)，再到[缺少现场记录时拒答](../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)。同样是格式正确，证据要求有所不同。
 - **检索命中后还要检查什么？** 对照[七道检索诊断题](../daily/2026/10/2026-10-12-retrieval-ranking-diagnostic-cases.md)和[同一题四次回放](../daily/2026/10/2026-10-21-repeatability-review-and-sft-handoff.md)，最后看[独立政策问答验收](../daily/2026/12/2026-12-22-rag-closeout.md)。候选、版本和引用分别核对。
@@ -26,7 +27,7 @@
 
 ## 工程实作
 
-65 篇项目笔记。点击项目名读完整设计，点击篇数看项目的实验历程。图表问答与工业维修在同一天有不同记录，三个 12 月 22 日的验收也分别归入对应项目。
+66 篇项目笔记。点击项目名读完整设计，点击篇数看项目的实验历程。图表问答与工业维修在同一天有不同记录，三个 12 月 22 日的验收也分别归入对应项目。
 
 | 工程总文档 | 核心问题 | 证据入口 |
 | --- | --- | --- |
@@ -36,14 +37,15 @@
 | [工业维修领域适配](../practice/industrial-maintenance/engineering.md) | 请求、已完成动作和手册规定如何区分？ | [5 篇](../practice/industrial-maintenance/engineering.md#实验索引) · [实验剖析](../practice/industrial-maintenance/engineering.md#实验剖析) |
 | [售后政策检索问答](../practice/rag-baseline/engineering.md) | 引文确实存在，为什么仍会用错政策？ | [14 篇](../practice/rag-baseline/engineering.md#实验索引) · [实验剖析](../practice/rag-baseline/engineering.md#实验剖析) |
 | [本地推理服务压测](../practice/local-inference/engineering.md) | 为什么均速相同，排队时间相差两百倍？ | [5 篇](../practice/local-inference/engineering.md#实验索引) · [实验剖析](../practice/local-inference/engineering.md#实验剖析) |
+| [工业数据分析助手](../practice/industrial-data-analyst/engineering.md) · 在研 | 停机最久与停机最频繁，SQL 如何区分？ | [1 篇](../practice/industrial-data-analyst/engineering.md#实验索引) · [开发集图解](../practice/industrial-data-analyst/baseline.svg) |
 
 ## 分类入口
 
-[六个项目的图解与指标](../practice/README.md) · [年度技术复盘](../annual/2026.md) · [学习记录首页](../README.md)
+[七个项目的图解与指标](../practice/README.md) · [年度技术复盘](../annual/2026.md) · [学习记录首页](../README.md)
 
 ## 当前实践主线
 
-[工业数据分析助手 · 项目 07](../practice/industrial-data-analyst/README.md) 正在准备。沿用[工具调用的可靠执行](../daily/2026/09/2026-09-26-reliable-tool-execution-idempotency.md)中的权限与结果核验思路，从中文问题一路检查到 SQL 返回的数字。12 月 28 日至 31 日的工作按[项目计划](../practice/industrial-data-analyst/README.md#四天计划)推进。
+[工业数据分析助手 · 项目 07](../practice/industrial-data-analyst/README.md) 于 12 月 27 日提前进入开发集评测。沿用[工具调用的可靠执行](../daily/2026/09/2026-09-26-reliable-tool-execution-idempotency.md)中的权限与结果核验思路，分别检查何时查询、何时澄清、何时因缺少数据而拒答。开发集用于诊断，独立验收按[预设规则](../practice/industrial-data-analyst/README.md#验收规则)另行开展。
 
 文档按交付时的独立验收与已知限制说明当前结果。阅读历史记录时，以原文日期理解当时的计划和候选状态。图表项目保留历史 v5 失败，抽取与检索实验分别报告合成确认和公开材料改写的结果。
 

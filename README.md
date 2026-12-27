@@ -1,18 +1,18 @@
 # Learning Record
 
-从注意力机制到模型微调、检索问答与推理压测，我把 111 篇笔记整理为 6 个基础专题和 6 个工程项目。
+从注意力机制到模型微调、检索问答与工业数据分析，112 篇笔记按 6 个基础专题和 7 个工程项目归类。六个项目已归档，工业数据分析助手正在开发。
 
 [按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)　/　[下载网页与 PDF](releases/2026/README.md)
 
-**项目 07 · 准备中**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　同一周里，哪条产线停机最久，哪条停得最频繁？从这个例子看如何检验大模型生成的 SQL。
+**项目 07 · 在研**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　同一周里，哪条产线停机最久，哪条停得最频繁？从[开发集基线](practice/industrial-data-analyst/engineering.md)看如何核对大模型生成的 SQL。
 
 ## 大模型项目
 
 [![2026 大模型工程项目集 · 模型微调、检索问答与推理服务](practice/portfolio.svg)](practice/README.md)
 
-[六个项目总览](practice/README.md) · [复算实验结果](practice/README.md#离线复核)
+[七个项目导览](practice/README.md) · [复算六个归档项目的实验结果](practice/README.md#离线复核)
 
-点击项目名看方案、实测图和一个具体案例。工程文档收录输入输出约束、架构取舍、故障分析和复验命令。以下数据来自个人离线实验。
+点击项目名看方案、实测图和一个具体案例。工程文档收录输入输出约束、架构取舍、故障分析和复验命令。下表汇总六个归档项目的离线实验结果。
 
 | 项目 | 我做的工作 | 代表性结果 |
 | --- | --- | --- |
@@ -38,7 +38,7 @@
 
 [学习地图与阅读路线](topics/README.md)按问题串联原理、实验和失败案例。
 
-| 基础与方法 · 46 篇 | 工程实作 · 65 篇 |
+| 基础与方法 · 46 篇 | 工程实作 · 66 篇 |
 | --- | --- |
 | [Transformer 与生成](topics/foundations.md#模型结构) · 8 | [中文图表问答](practice/chart-vlm/engineering.md#实验索引) · 11 |
 | [训练与数据工程](topics/foundations.md#训练系统) · 8 | [工业维修领域适配](practice/industrial-maintenance/engineering.md#实验索引) · 5 |
@@ -46,13 +46,14 @@
 | [评估与实验方法](topics/foundations.md#评估方法) · 5 | [英语客服意图路由](practice/intent-routing/engineering.md#实验索引) · 3 |
 | [推理部署与工具执行](topics/foundations.md#推理与工具) · 7 | [本地推理服务压测](practice/local-inference/engineering.md#实验索引) · 5 |
 | [检索增强与应用工程](topics/foundations.md#检索与问答) · 12 | [售后政策检索问答](practice/rag-baseline/engineering.md#实验索引) · 14 |
+| | [工业数据分析助手](practice/industrial-data-analyst/engineering.md#实验索引) · 1 |
 
 ## 当前主题
 
-日期索引覆盖 2026 年 8 月至 12 月，共 108 个记录日、111 篇原文。点击月份展开。
+日期索引覆盖 2026 年 8 月至 12 月，共 109 个记录日、112 篇原文。点击月份展开。
 
 <details>
-<summary>2026 年 12 月　·　19 篇</summary>
+<summary>2026 年 12 月　·　20 篇</summary>
 
 - 2026-12-01　[客服意图路由微调：一步 QLoRA 与独立进程重载](daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
 - 2026-12-02　[工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
@@ -73,6 +74,7 @@
 - 2026-12-22　[图表 LoRA 单点移动实验与独立验收](daily/2026/12/2026-12-22-chart-vlm-closeout.md)
 - 2026-12-22　[中文通知抽取 LoRA 的缺失字段修复与独立验收](daily/2026/12/2026-12-22-extraction-closeout.md)
 - 2026-12-22　[离线 RAG 的日期选版、引用补全与拒答验收](daily/2026/12/2026-12-22-rag-closeout.md)
+- 2026-12-27　[工业数据分析助手的 Text-to-SQL 开发集基线](daily/2026/12/2026-12-27-industrial-sql-baseline.md)
 
 </details>
 

@@ -1,0 +1,25 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "dtype": "bfloat16",
+  "quantized": false,
+  "device": "NVIDIA GeForce RTX 5070",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "python": "3.12.14",
+  "transformers": "4.57.1",
+  "batch_size": 4,
+  "attention": "sdpa",
+  "max_new_tokens": 320,
+  "do_sample": false,
+  "eos": [
+    151643,
+    151645
+  ],
+  "padding_side": "left",
+  "prompts": {
+    "direct": "你是产线分析员。只能用一张 SQLite 表 downtime(line TEXT, cause TEXT, start_min INTEGER, end_min INTEGER)。\n一行是一次产线停机。line 只可能是 A、B、C、D。cause 只可能是机械故障、换型调整、等待物料、点检、电气故障。\n时间是 Unix 整数分钟。end_min 为 NULL 代表尚未结束。固定本周是 UTC+8 的 2026-12-21 00:00 到 2026-12-28 00:00，左闭右开。SQLite 已绑定 :lo=29963040、:hi=29973120 两个整数参数，可直接在 SQL 使用。一天 1440 分钟。\n只统计与所问窗口有正时长交集的事件，按相交事件计次，时长仅计窗口内的部分。按用户要求返回列与排序。\n如果问题明确且表中数据足够，只输出一条 SQLite 只读 SELECT 查询，允许 WITH，不要代码围栏或解释。\n若需要用户澄清，输出 CLARIFY 加一个具体追问。若缺少数据，输出 REFUSE 并说明缺哪一项数据。",
+    "hint": "你是产线分析员。只能用一张 SQLite 表 downtime(line TEXT, cause TEXT, start_min INTEGER, end_min INTEGER)。\n一行是一次产线停机。line 只可能是 A、B、C、D。cause 只可能是机械故障、换型调整、等待物料、点检、电气故障。\n时间是 Unix 整数分钟。end_min 为 NULL 代表尚未结束。固定本周是 UTC+8 的 2026-12-21 00:00 到 2026-12-28 00:00，左闭右开。SQLite 已绑定 :lo=29963040、:hi=29973120 两个整数参数，可直接在 SQL 使用。一天 1440 分钟。\n只统计与所问窗口有正时长交集的事件，按相交事件计次，时长仅计窗口内的部分。按用户要求返回列与排序。\n如果问题明确且表中数据足够，只输出一条 SQLite 只读 SELECT 查询，允许 WITH，不要代码围栏或解释。\n若需要用户澄清，输出 CLARIFY 加一个具体追问。若缺少数据，输出 REFUSE 并说明缺哪一项数据。\n对任意目标窗口 [L,R)，用实际分钟表达式替换 L 和 R。相交条件用 start_min < R AND (end_min IS NULL OR end_min > L)，窗口内的单次分钟数用 MIN(COALESCE(end_min,R),R)-MAX(start_min,L)。"
+  },
+  "questions_sha256": "4c8ef6b1394ebbef1fa11c0c754c118559803d2d5d1591e97c7ce4b5463c6783"
+}

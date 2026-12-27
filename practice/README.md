@@ -2,13 +2,11 @@
 
 ![2026 年六个项目 · 模型微调、检索问答与推理服务](portfolio.svg)
 
-我用六个项目研究同一个问题。**模型或系统改动之后，怎样证明它在目标任务上真的有用？** 每个项目从一个能复现的错误或瓶颈出发，保留对照组、逐条结果和最终选择。这里汇总的是个人离线实验。
+**模型或系统改动之后，怎样证明它在目标任务上真的有用？** 上图汇总六个归档项目的离线实验。第七个项目[工业数据分析助手](#工业数据分析助手)正在开发，当前记录 Text-to-SQL 开发集基线。
 
 [离线复核](#离线复核)　/　[年度技术复盘](../annual/2026.md)　/　[学习地图](../topics/README.md)　/　[报告与模型卡](../topics/reports.md)　/　[学习记录](../README.md)　/　[下载网页与 PDF](../releases/2026/README.md)
 
 ## 项目导航
-
-> **07 · 准备中**　[工业数据分析助手 · Text-to-SQL](industrial-data-analyst/README.md)　从一组排名相反的停机数据出发，验证模型能否区分时长与次数、识别缺失口径并给出可复算的答案。[四天计划](industrial-data-analyst/README.md#四天计划) · [验收规则](industrial-data-analyst/README.md#验收规则)
 
 | 项目导览 | 我解决的问题 | 设计与证据 |
 | --- | --- | --- |
@@ -18,8 +16,17 @@
 | 04　[工业维修适配](industrial-maintenance/overview.md) | 同一套规则下对比两版权重，单独验收双版手册。 | [工程文档](industrial-maintenance/engineering.md) · [手册验收](industrial-maintenance/stage-report.md) |
 | 05　[售后政策问答](rag-baseline/overview.md) | 让模型选条款，让程序计算适用区间并逐字校验引文。 | [工程文档](rag-baseline/engineering.md) · [分组验收](rag-baseline/closeout-20261222.md) |
 | 06　[本地推理压测](local-inference/overview.md) | 从 1,432 次提交中追踪排队、超时、拒绝和过载恢复。 | [工程文档](local-inference/engineering.md) · [阶段报告](local-inference/stage-report.md) |
+| 07　[工业数据分析助手](industrial-data-analyst/README.md) · 在研 | 从中文问题生成 SQL，分别核对结果、澄清和拒答。 | [工程文档](industrial-data-analyst/engineering.md) · [验收规则](industrial-data-analyst/README.md#验收规则) |
 
 **从一个反例读起**　 [模型分别读出 55 和 45，却把差值答成 9](chart-vlm/overview.md#一次读对两端却答错差值的实测)。[售后回答四次都有出处，却两次选错政策](rag-baseline/overview.md#引用可追溯仍可能选错版本)。[排队保护降低响应时间，也让成功回复少了一半](local-inference/overview.md#限制排队究竟牺牲了多少完成量)。
+
+## 工业数据分析助手
+
+![工业数据分析助手在合成停机记录上的 Text-to-SQL 开发集基线，独立验收另行评估。](industrial-data-analyst/baseline.svg)
+
+**“哪条线停机最严重？”这句话少了一个比较标准。** 在[入门示例](industrial-data-analyst/README.md)里，按累计时长排，A 线居首。按事件次数排，B 线居首。即使口径明确，跨周的停机也只能计算落在本周的部分。开发集把 SQL 能否执行、查询结果是否正确、遇到歧义能否追问分开核对。
+
+[项目介绍](industrial-data-analyst/README.md) · [工程总文档](industrial-data-analyst/engineering.md) · [实验索引 1 篇](industrial-data-analyst/engineering.md#实验索引) · [开发集基线](../daily/2026/12/2026-12-27-industrial-sql-baseline.md)
 
 ## 多模态模型与中文图表
 
@@ -70,6 +77,8 @@
 [图解与案例](local-inference/overview.md) · [工程总文档](local-inference/engineering.md) · [实验剖析](local-inference/engineering.md#实验剖析) · [实验索引 5 篇](local-inference/engineering.md#实验索引) · [负载实验与回归验收](local-inference/stage-report.md)
 
 ## 离线复核
+
+下表和脚本覆盖六个归档项目。工业数据分析助手的复验步骤见[项目工程文档](industrial-data-analyst/engineering.md)。
 
 在仓库根目录用 Python 3.10 或更高版本运行[核验脚本](verify_portfolio.py)。脚本只用标准库，读取仓库中已有的评测文件，不联网、不加载模型。追加目录名可以只查一项，例如 `chart-vlm`。
 
