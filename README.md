@@ -1,5 +1,23 @@
 # Learning Record
 
+[中文项目与笔记 ↓](#中文项目与笔记)
+
+## Engineering benchmarks
+
+Seven applied LLM studies with [English summaries and interactive walkthroughs](https://yuerancao2001.github.io/en/#projects/experiments). The linked reports are in Chinese. Each row describes a separate evaluation.
+
+| Study | What changed |
+| --- | --- |
+| [Chart QA](practice/chart-vlm/overview.md) | With a fixed answer format, LoRA raised correct answers from 35 to 44 on 48 held-out synthetic questions. |
+| [Intent routing](practice/intent-routing/overview.md) | Macro F1 rose from 95.60% to 98.34%. False acceptances also rose, from 2 to 4 in 200 out-of-scope requests. |
+| [Structured extraction](practice/sft-extraction/overview.md) | Further supervised training after DPO improved exact matches from 40/64 to 59/64 on synthetic notices. All 28 unsupported fields stayed blank. |
+| [Maintenance records](practice/industrial-maintenance/overview.md) | With model weights fixed, field checks raised fully correct records from 38/64 to 41/64. |
+| [Retrieval and citations](practice/rag-baseline/overview.md) | On 12 pairs of paraphrased questions, 24/24 structured answers passed both completeness and citation checks, up from 13/24. |
+| [Local inference](practice/local-inference/overview.md) | At 1.25 requests/s, changing from even arrivals to bursts of four raised p90 queue time from 7.24 to 1,482.70 ms. |
+| [Industrial Text-to-SQL](practice/industrial-data-analyst/README.md) · In progress | Direct generation, an interval rule and a weekly view returned correct results on 3, 8 and 12 of 16 synthetic development queries. Held-out evaluation is pending. |
+
+## 中文项目与笔记
+
 从注意力机制到模型微调、检索问答与工业数据分析，112 篇笔记按 6 个基础专题和 7 个工程项目归类。六个项目已归档，工业数据分析助手正在开发。
 
 [按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)　/　[下载网页与 PDF](releases/2026/README.md)
