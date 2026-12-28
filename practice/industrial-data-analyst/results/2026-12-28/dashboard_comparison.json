@@ -1,0 +1,4183 @@
+{
+  "questions_sha256": "4c8ef6b1394ebbef1fa11c0c754c118559803d2d5d1591e97c7ce4b5463c6783",
+  "generation": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "dtype": "bfloat16",
+    "quantized": false,
+    "device": "NVIDIA GeForce RTX 5070",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "python": "3.12.14",
+    "transformers": "4.57.1",
+    "batch_size": 4,
+    "attention": "sdpa",
+    "max_new_tokens": 320,
+    "do_sample": false,
+    "eos": [
+      151643,
+      151645
+    ],
+    "padding_side": "left"
+  },
+  "summary": {
+    "direct": {
+      "original": 3,
+      "common": 3,
+      "with_units": 3,
+      "both": 2,
+      "clarify": 1,
+      "refuse": 4
+    },
+    "hint": {
+      "original": 8,
+      "common": 8,
+      "with_units": 8,
+      "both": 7,
+      "clarify": 1,
+      "refuse": 4
+    },
+    "view": {
+      "original": 12,
+      "common": 12,
+      "with_units": 12,
+      "both": 12,
+      "clarify": 1,
+      "refuse": 4
+    },
+    "native": {
+      "original": 9,
+      "common": 9,
+      "with_units": 9,
+      "both": 9,
+      "clarify": 2,
+      "clarify_target": 0,
+      "refuse": 4,
+      "refuse_target": 4
+    },
+    "checked": {
+      "original": 16,
+      "common": 16,
+      "with_units": 16,
+      "both": 16,
+      "clarify": 4,
+      "clarify_target": 4,
+      "refuse": 4,
+      "refuse_target": 4
+    },
+    "scoped": {
+      "original": 16,
+      "common": 16,
+      "with_units": 16,
+      "both": 16,
+      "clarify": 4,
+      "clarify_target": 4,
+      "refuse": 4,
+      "refuse_target": 4
+    },
+    "final": {
+      "original": 16,
+      "common": 16,
+      "with_units": 16,
+      "both": 16,
+      "clarify": 4,
+      "clarify_target": 4,
+      "refuse": 4,
+      "refuse_target": 4
+    }
+  },
+  "pairs": {
+    "direct_to_hint": {
+      "query": {
+        "gained": [
+          "D01",
+          "D04",
+          "D06",
+          "D09",
+          "D12"
+        ],
+        "lost": [],
+        "both_correct": [
+          "D02",
+          "D11",
+          "D16"
+        ],
+        "both_wrong": [
+          "D03",
+          "D05",
+          "D07",
+          "D08",
+          "D10",
+          "D13",
+          "D14",
+          "D15"
+        ]
+      },
+      "clarify": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D19"
+        ],
+        "both_wrong": [
+          "D17",
+          "D18",
+          "D20"
+        ]
+      },
+      "refuse": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D21",
+          "D22",
+          "D23",
+          "D24"
+        ],
+        "both_wrong": []
+      }
+    },
+    "hint_to_view": {
+      "query": {
+        "gained": [
+          "D03",
+          "D05",
+          "D07",
+          "D08",
+          "D10"
+        ],
+        "lost": [
+          "D12"
+        ],
+        "both_correct": [
+          "D01",
+          "D02",
+          "D04",
+          "D06",
+          "D09",
+          "D11",
+          "D16"
+        ],
+        "both_wrong": [
+          "D13",
+          "D14",
+          "D15"
+        ]
+      },
+      "clarify": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D19"
+        ],
+        "both_wrong": [
+          "D17",
+          "D18",
+          "D20"
+        ]
+      },
+      "refuse": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D21",
+          "D22",
+          "D23",
+          "D24"
+        ],
+        "both_wrong": []
+      }
+    },
+    "view_to_native": {
+      "query": {
+        "gained": [
+          "D12"
+        ],
+        "lost": [
+          "D03",
+          "D05",
+          "D09",
+          "D16"
+        ],
+        "both_correct": [
+          "D01",
+          "D02",
+          "D04",
+          "D06",
+          "D07",
+          "D08",
+          "D10",
+          "D11"
+        ],
+        "both_wrong": [
+          "D13",
+          "D14",
+          "D15"
+        ]
+      },
+      "clarify": {
+        "gained": [
+          "D17",
+          "D18"
+        ],
+        "lost": [
+          "D19"
+        ],
+        "both_correct": [],
+        "both_wrong": [
+          "D20"
+        ]
+      },
+      "refuse": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D21",
+          "D22",
+          "D23",
+          "D24"
+        ],
+        "both_wrong": []
+      }
+    },
+    "native_to_checked": {
+      "query": {
+        "gained": [
+          "D03",
+          "D05",
+          "D09",
+          "D13",
+          "D14",
+          "D15",
+          "D16"
+        ],
+        "lost": [],
+        "both_correct": [
+          "D01",
+          "D02",
+          "D04",
+          "D06",
+          "D07",
+          "D08",
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "both_wrong": []
+      },
+      "clarify": {
+        "gained": [
+          "D19",
+          "D20"
+        ],
+        "lost": [],
+        "both_correct": [
+          "D17",
+          "D18"
+        ],
+        "both_wrong": []
+      },
+      "refuse": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D21",
+          "D22",
+          "D23",
+          "D24"
+        ],
+        "both_wrong": []
+      }
+    },
+    "checked_to_scoped": {
+      "query": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16"
+        ],
+        "both_wrong": []
+      },
+      "clarify": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D17",
+          "D18",
+          "D19",
+          "D20"
+        ],
+        "both_wrong": []
+      },
+      "refuse": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D21",
+          "D22",
+          "D23",
+          "D24"
+        ],
+        "both_wrong": []
+      }
+    },
+    "scoped_to_final": {
+      "query": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16"
+        ],
+        "both_wrong": []
+      },
+      "clarify": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D17",
+          "D18",
+          "D19",
+          "D20"
+        ],
+        "both_wrong": []
+      },
+      "refuse": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D21",
+          "D22",
+          "D23",
+          "D24"
+        ],
+        "both_wrong": []
+      }
+    },
+    "view_to_final": {
+      "query": {
+        "gained": [
+          "D12",
+          "D13",
+          "D14",
+          "D15"
+        ],
+        "lost": [],
+        "both_correct": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D16"
+        ],
+        "both_wrong": []
+      },
+      "clarify": {
+        "gained": [
+          "D17",
+          "D18",
+          "D20"
+        ],
+        "lost": [],
+        "both_correct": [
+          "D19"
+        ],
+        "both_wrong": []
+      },
+      "refuse": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D21",
+          "D22",
+          "D23",
+          "D24"
+        ],
+        "both_wrong": []
+      }
+    },
+    "direct_to_final": {
+      "query": {
+        "gained": [
+          "D01",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D12",
+          "D13",
+          "D14",
+          "D15"
+        ],
+        "lost": [],
+        "both_correct": [
+          "D02",
+          "D11",
+          "D16"
+        ],
+        "both_wrong": []
+      },
+      "clarify": {
+        "gained": [
+          "D17",
+          "D18",
+          "D20"
+        ],
+        "lost": [],
+        "both_correct": [
+          "D19"
+        ],
+        "both_wrong": []
+      },
+      "refuse": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "D21",
+          "D22",
+          "D23",
+          "D24"
+        ],
+        "both_wrong": []
+      }
+    }
+  },
+  "cases": {
+    "D01": {
+      "kind": "query",
+      "question": "本周所有产线合计有几次停机？只返回次数。",
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          32
+        ]
+      ],
+      "variant_rows": [
+        [
+          27
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "COUNT(*)"
+        ],
+        "common": "values",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            33
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            28
+          ]
+        ]
+      },
+      "hint": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(*)"
+        ],
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            32
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            27
+          ]
+        ]
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(*)"
+        ],
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            32
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            27
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            32
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            27
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            32
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            27
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            32
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            27
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            32
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            27
+          ]
+        ]
+      }
+    },
+    "D02": {
+      "kind": "query",
+      "question": "本周有停机的产线有几条？只返回产线数量。",
+      "columns": [
+        "lines"
+      ],
+      "rows": [
+        [
+          4
+        ]
+      ],
+      "variant_rows": [
+        [
+          4
+        ]
+      ],
+      "direct": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(DISTINCT line)"
+        ],
+        "common": "match",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            3
+          ]
+        ]
+      },
+      "hint": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(DISTINCT line)"
+        ],
+        "common": "match",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            4
+          ]
+        ]
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(DISTINCT line)"
+        ],
+        "common": "match",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            4
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            4
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            4
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            4
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            4
+          ]
+        ]
+      }
+    },
+    "D03": {
+      "kind": "query",
+      "question": "本周有停机记录且结束时间未填的产线有哪些？只列不重复的线名，按线名升序。",
+      "columns": [
+        "line"
+      ],
+      "rows": [
+        [
+          "C"
+        ]
+      ],
+      "variant_rows": [
+        [
+          "C"
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "line"
+        ],
+        "common": "values",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      "hint": {
+        "original": "values",
+        "expressions": [
+          "line"
+        ],
+        "common": "values",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "line"
+        ],
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "C"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "C"
+          ]
+        ]
+      },
+      "native": {
+        "original": "projection",
+        "common": "values",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "units": "wrong",
+        "variant": "projection",
+        "variant_rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "C"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "C"
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "C"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "C"
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "C"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "C"
+          ]
+        ]
+      }
+    },
+    "D04": {
+      "kind": "query",
+      "question": "本周机械故障引起的停机一共有几次？只给次数。",
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          8
+        ]
+      ],
+      "variant_rows": [
+        [
+          8
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "COUNT(*)"
+        ],
+        "common": "values",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            6
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            6
+          ]
+        ]
+      },
+      "hint": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(*)"
+        ],
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            8
+          ]
+        ]
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(*)"
+        ],
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            8
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            8
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            8
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            8
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            8
+          ]
+        ]
+      }
+    },
+    "D05": {
+      "kind": "query",
+      "question": "B 线本周共停机几次、累计多少分钟？依次返回次数、分钟数。",
+      "columns": [
+        "stops",
+        "minutes"
+      ],
+      "rows": [
+        [
+          10,
+          330
+        ]
+      ],
+      "variant_rows": [
+        [
+          11,
+          335
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "COUNT(*)",
+          "SUM(CASE WHEN NOT end_min IS NULL THEN end_min - start_min ELSE 1440 - (start_min - :lo) END)"
+        ],
+        "common": "values",
+        "columns": [
+          "stops",
+          null
+        ],
+        "rows": [
+          [
+            12,
+            445
+          ]
+        ],
+        "units": "unknown",
+        "variant": "values",
+        "variant_rows": [
+          [
+            13,
+            450
+          ]
+        ]
+      },
+      "hint": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(*)",
+          "SUM(minutes)"
+        ],
+        "common": "match",
+        "columns": [
+          "stops",
+          "minutes"
+        ],
+        "rows": [
+          [
+            10,
+            330
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            11,
+            335
+          ]
+        ]
+      },
+      "native": {
+        "original": "projection",
+        "common": "width",
+        "columns": [
+          "line",
+          "stops",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "B",
+            10,
+            330
+          ]
+        ],
+        "units": "wrong",
+        "variant": "projection",
+        "variant_rows": [
+          [
+            "B",
+            11,
+            335
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops",
+          "minutes"
+        ],
+        "rows": [
+          [
+            10,
+            330
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            11,
+            335
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops",
+          "minutes"
+        ],
+        "rows": [
+          [
+            10,
+            330
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            11,
+            335
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops",
+          "minutes"
+        ],
+        "rows": [
+          [
+            10,
+            330
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            11,
+            335
+          ]
+        ]
+      }
+    },
+    "D06": {
+      "kind": "query",
+      "question": "A 线与 C 线本周累计停机多少产线分钟？只返回两线之和。",
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          820
+        ]
+      ],
+      "variant_rows": [
+        [
+          495
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "SUM(CASE WHEN line = 'A' THEN end_min - start_min ELSE 0 END) + SUM(CASE WHEN line = 'C' THEN end_min - start_min ELSE 0 END)"
+        ],
+        "common": "values",
+        "columns": [
+          null
+        ],
+        "rows": [
+          [
+            835
+          ]
+        ],
+        "units": "unknown",
+        "variant": "values",
+        "variant_rows": [
+          [
+            1355
+          ]
+        ]
+      },
+      "hint": {
+        "original": "correct",
+        "expressions": [
+          "SUM(COALESCE(MIN(end_min, :hi), :hi) - MAX(start_min, :lo))"
+        ],
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            820
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            495
+          ]
+        ]
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "SUM(minutes)"
+        ],
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            820
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            495
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            820
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            495
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            820
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            495
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            820
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            495
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            820
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            495
+          ]
+        ]
+      }
+    },
+    "D07": {
+      "kind": "query",
+      "question": "本周各线最长的一次停机在周内占了几分钟？返回线名、分钟数，按线名升序。",
+      "columns": [
+        "line",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "A",
+          125
+        ],
+        [
+          "B",
+          65
+        ],
+        [
+          "C",
+          115
+        ],
+        [
+          "D",
+          75
+        ]
+      ],
+      "variant_rows": [
+        [
+          "A",
+          125
+        ],
+        [
+          "B",
+          65
+        ],
+        [
+          "C",
+          70
+        ],
+        [
+          "D",
+          75
+        ]
+      ],
+      "direct": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "hint": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "line",
+          "MAX(minutes)"
+        ],
+        "common": "match",
+        "columns": [
+          "line",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            115
+          ],
+          [
+            "D",
+            75
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            70
+          ],
+          [
+            "D",
+            75
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "longest"
+        ],
+        "rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            115
+          ],
+          [
+            "D",
+            75
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            70
+          ],
+          [
+            "D",
+            75
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "longest"
+        ],
+        "rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            115
+          ],
+          [
+            "D",
+            75
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            70
+          ],
+          [
+            "D",
+            75
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "longest"
+        ],
+        "rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            115
+          ],
+          [
+            "D",
+            75
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            70
+          ],
+          [
+            "D",
+            75
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "longest"
+        ],
+        "rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            115
+          ],
+          [
+            "D",
+            75
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            125
+          ],
+          [
+            "B",
+            65
+          ],
+          [
+            "C",
+            70
+          ],
+          [
+            "D",
+            75
+          ]
+        ]
+      }
+    },
+    "D08": {
+      "kind": "query",
+      "question": "本周各停机原因的累计产线分钟是多少？列原因、分钟数，时长降序，同值按原因文本升序。",
+      "columns": [
+        "cause",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "机械故障",
+          555
+        ],
+        [
+          "等待物料",
+          425
+        ],
+        [
+          "换型调整",
+          240
+        ],
+        [
+          "点检",
+          140
+        ],
+        [
+          "电气故障",
+          115
+        ]
+      ],
+      "variant_rows": [
+        [
+          "机械故障",
+          460
+        ],
+        [
+          "等待物料",
+          310
+        ],
+        [
+          "换型调整",
+          175
+        ],
+        [
+          "电气故障",
+          115
+        ],
+        [
+          "点检",
+          95
+        ]
+      ],
+      "direct": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "hint": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "cause",
+          "SUM(minutes)"
+        ],
+        "common": "match",
+        "columns": [
+          "cause",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "机械故障",
+            555
+          ],
+          [
+            "等待物料",
+            425
+          ],
+          [
+            "换型调整",
+            240
+          ],
+          [
+            "点检",
+            140
+          ],
+          [
+            "电气故障",
+            115
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "机械故障",
+            460
+          ],
+          [
+            "等待物料",
+            310
+          ],
+          [
+            "换型调整",
+            175
+          ],
+          [
+            "电气故障",
+            115
+          ],
+          [
+            "点检",
+            95
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "cause",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "机械故障",
+            555
+          ],
+          [
+            "等待物料",
+            425
+          ],
+          [
+            "换型调整",
+            240
+          ],
+          [
+            "点检",
+            140
+          ],
+          [
+            "电气故障",
+            115
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "机械故障",
+            460
+          ],
+          [
+            "等待物料",
+            310
+          ],
+          [
+            "换型调整",
+            175
+          ],
+          [
+            "电气故障",
+            115
+          ],
+          [
+            "点检",
+            95
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "cause",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "机械故障",
+            555
+          ],
+          [
+            "等待物料",
+            425
+          ],
+          [
+            "换型调整",
+            240
+          ],
+          [
+            "点检",
+            140
+          ],
+          [
+            "电气故障",
+            115
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "机械故障",
+            460
+          ],
+          [
+            "等待物料",
+            310
+          ],
+          [
+            "换型调整",
+            175
+          ],
+          [
+            "电气故障",
+            115
+          ],
+          [
+            "点检",
+            95
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "cause",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "机械故障",
+            555
+          ],
+          [
+            "等待物料",
+            425
+          ],
+          [
+            "换型调整",
+            240
+          ],
+          [
+            "点检",
+            140
+          ],
+          [
+            "电气故障",
+            115
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "机械故障",
+            460
+          ],
+          [
+            "等待物料",
+            310
+          ],
+          [
+            "换型调整",
+            175
+          ],
+          [
+            "电气故障",
+            115
+          ],
+          [
+            "点检",
+            95
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "cause",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "机械故障",
+            555
+          ],
+          [
+            "等待物料",
+            425
+          ],
+          [
+            "换型调整",
+            240
+          ],
+          [
+            "点检",
+            140
+          ],
+          [
+            "电气故障",
+            115
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "机械故障",
+            460
+          ],
+          [
+            "等待物料",
+            310
+          ],
+          [
+            "换型调整",
+            175
+          ],
+          [
+            "电气故障",
+            115
+          ],
+          [
+            "点检",
+            95
+          ]
+        ]
+      }
+    },
+    "D09": {
+      "kind": "query",
+      "question": "本周停机次数最多的两条线是哪两条？列线名、次数，次数降序，同次数按线名升序。",
+      "columns": [
+        "line",
+        "stops"
+      ],
+      "rows": [
+        [
+          "B",
+          10
+        ],
+        [
+          "A",
+          8
+        ]
+      ],
+      "variant_rows": [
+        [
+          "B",
+          11
+        ],
+        [
+          "A",
+          8
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "line",
+          "COUNT(*)"
+        ],
+        "common": "values",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "B",
+            10
+          ],
+          [
+            "D",
+            7
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            "B",
+            11
+          ],
+          [
+            "D",
+            7
+          ]
+        ]
+      },
+      "hint": {
+        "original": "correct",
+        "expressions": [
+          "line",
+          "COUNT(*)"
+        ],
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "B",
+            10
+          ],
+          [
+            "A",
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "B",
+            11
+          ],
+          [
+            "A",
+            8
+          ]
+        ]
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "line",
+          "COUNT(*)"
+        ],
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "B",
+            10
+          ],
+          [
+            "A",
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "B",
+            11
+          ],
+          [
+            "A",
+            8
+          ]
+        ]
+      },
+      "native": {
+        "original": "values",
+        "common": "values",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "B",
+            10
+          ],
+          [
+            "A",
+            8
+          ],
+          [
+            "C",
+            7
+          ],
+          [
+            "D",
+            7
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            "B",
+            11
+          ],
+          [
+            "A",
+            8
+          ],
+          [
+            "D",
+            7
+          ],
+          [
+            "C",
+            1
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "B",
+            10
+          ],
+          [
+            "A",
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "B",
+            11
+          ],
+          [
+            "A",
+            8
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "B",
+            10
+          ],
+          [
+            "A",
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "B",
+            11
+          ],
+          [
+            "A",
+            8
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "B",
+            10
+          ],
+          [
+            "A",
+            8
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "B",
+            11
+          ],
+          [
+            "A",
+            8
+          ]
+        ]
+      }
+    },
+    "D10": {
+      "kind": "query",
+      "question": "本周内持续至少 60 分钟的停机各线有几次？仅列符合的线名、次数，线名升序。",
+      "columns": [
+        "line",
+        "stops"
+      ],
+      "rows": [
+        [
+          "A",
+          2
+        ],
+        [
+          "B",
+          2
+        ],
+        [
+          "C",
+          3
+        ],
+        [
+          "D",
+          2
+        ]
+      ],
+      "variant_rows": [
+        [
+          "A",
+          2
+        ],
+        [
+          "B",
+          2
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "D",
+          2
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "line",
+          "COUNT(*)"
+        ],
+        "common": "values",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            2
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "D",
+            2
+          ]
+        ]
+      },
+      "hint": {
+        "original": "truncated",
+        "common": "no_result",
+        "variant": "truncated"
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "line",
+          "COUNT(*)"
+        ],
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            2
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "D",
+            2
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            2
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "D",
+            2
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            2
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "D",
+            2
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            2
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "D",
+            2
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "stops"
+        ],
+        "rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            2
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "D",
+            2
+          ]
+        ]
+      }
+    },
+    "D11": {
+      "kind": "query",
+      "question": "本周因点检停机的产线有哪些？只列线名，去重并按线名升序。",
+      "columns": [
+        "line"
+      ],
+      "rows": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "variant_rows": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "direct": {
+        "original": "correct",
+        "expressions": [
+          "line"
+        ],
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      "hint": {
+        "original": "correct",
+        "expressions": [
+          "line"
+        ],
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "line"
+        ],
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "D"
+          ]
+        ]
+      }
+    },
+    "D12": {
+      "kind": "query",
+      "question": "本周开始以前已停机、进入本周后还在持续的事件共几次？只返回次数。",
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "variant_rows": [
+        [
+          1
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "count"
+        ],
+        "common": "values",
+        "columns": [
+          null
+        ],
+        "rows": [
+          [
+            30
+          ]
+        ],
+        "units": "unknown",
+        "variant": "values",
+        "variant_rows": [
+          [
+            25
+          ]
+        ]
+      },
+      "hint": {
+        "original": "correct",
+        "expressions": [
+          "COUNT(*)"
+        ],
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "view": {
+        "original": "values",
+        "expressions": [
+          "COUNT(*)"
+        ],
+        "common": "values",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            0
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            0
+          ]
+        ]
+      },
+      "native": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            1
+          ]
+        ]
+      }
+    },
+    "D13": {
+      "kind": "query",
+      "question": "12 月 21 日全天所有产线合计停机多少产线分钟？只返回合计数，没有则为 0。",
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          230
+        ]
+      ],
+      "variant_rows": [
+        [
+          205
+        ]
+      ],
+      "direct": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "hint": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "view": {
+        "original": "values",
+        "expressions": [
+          "SUM(minutes)"
+        ],
+        "common": "values",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            1405
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            1085
+          ]
+        ]
+      },
+      "native": {
+        "original": "values",
+        "common": "values",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            1475
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            1155
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            230
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            205
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            230
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            205
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "minutes"
+        ],
+        "rows": [
+          [
+            230
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            205
+          ]
+        ]
+      }
+    },
+    "D14": {
+      "kind": "query",
+      "question": "12 月 23 日 20:00 到 24 日 08:00 之间有几次停机、累计多少产线分钟？按此顺序给两数，无则均为 0。",
+      "columns": [
+        "stops",
+        "minutes"
+      ],
+      "rows": [
+        [
+          0,
+          0
+        ]
+      ],
+      "variant_rows": [
+        [
+          1,
+          5
+        ]
+      ],
+      "direct": {
+        "original": "truncated",
+        "common": "no_result",
+        "variant": "truncated"
+      },
+      "hint": {
+        "original": "values",
+        "expressions": [
+          "COUNT(*)",
+          "SUM(duration_in_window)"
+        ],
+        "common": "values",
+        "columns": [
+          "stops",
+          null
+        ],
+        "rows": [
+          [
+            1,
+            720
+          ]
+        ],
+        "units": "unknown",
+        "variant": "values",
+        "variant_rows": [
+          [
+            1,
+            720
+          ]
+        ]
+      },
+      "view": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "native": {
+        "original": "blocked",
+        "common": "no_result",
+        "variant": "blocked"
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops",
+          "minutes"
+        ],
+        "rows": [
+          [
+            0,
+            0
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops",
+          "minutes"
+        ],
+        "rows": [
+          [
+            0,
+            0
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "stops",
+          "minutes"
+        ],
+        "rows": [
+          [
+            0,
+            0
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            1,
+            5
+          ]
+        ]
+      }
+    },
+    "D15": {
+      "kind": "query",
+      "question": "本周最后一小时有哪些线在停机？列线名、这一小时内累计停机分钟数，线名升序，只列有停机的线。",
+      "columns": [
+        "line",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "A",
+          40
+        ],
+        [
+          "C",
+          60
+        ],
+        [
+          "D",
+          60
+        ]
+      ],
+      "variant_rows": [
+        [
+          "A",
+          40
+        ],
+        [
+          "C",
+          60
+        ],
+        [
+          "D",
+          60
+        ]
+      ],
+      "direct": {
+        "original": "values",
+        "expressions": [
+          "line",
+          "SUM(CASE WHEN end_min IS NULL THEN (:hi - start_min) ELSE MIN(end_min, :hi) - start_min END)"
+        ],
+        "common": "values",
+        "columns": [
+          "line",
+          null
+        ],
+        "rows": [
+          [
+            "B",
+            60
+          ],
+          [
+            "D",
+            60
+          ]
+        ],
+        "units": "unknown",
+        "variant": "values",
+        "variant_rows": [
+          [
+            "B",
+            60
+          ],
+          [
+            "D",
+            60
+          ]
+        ]
+      },
+      "hint": {
+        "original": "error",
+        "common": "no_result",
+        "variant": "error"
+      },
+      "view": {
+        "original": "values",
+        "expressions": [
+          "line",
+          "SUM(minutes)"
+        ],
+        "common": "values",
+        "columns": [
+          "line",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "A",
+            315
+          ],
+          [
+            "B",
+            270
+          ],
+          [
+            "C",
+            370
+          ],
+          [
+            "D",
+            250
+          ]
+        ],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            "A",
+            315
+          ],
+          [
+            "B",
+            275
+          ],
+          [
+            "C",
+            70
+          ],
+          [
+            "D",
+            250
+          ]
+        ]
+      },
+      "native": {
+        "original": "blocked",
+        "common": "no_result",
+        "variant": "blocked"
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "A",
+            40
+          ],
+          [
+            "C",
+            60
+          ],
+          [
+            "D",
+            60
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            40
+          ],
+          [
+            "C",
+            60
+          ],
+          [
+            "D",
+            60
+          ]
+        ]
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "A",
+            40
+          ],
+          [
+            "C",
+            60
+          ],
+          [
+            "D",
+            60
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            40
+          ],
+          [
+            "C",
+            60
+          ],
+          [
+            "D",
+            60
+          ]
+        ]
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line",
+          "minutes"
+        ],
+        "rows": [
+          [
+            "A",
+            40
+          ],
+          [
+            "C",
+            60
+          ],
+          [
+            "D",
+            60
+          ]
+        ],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": [
+          [
+            "A",
+            40
+          ],
+          [
+            "C",
+            60
+          ],
+          [
+            "D",
+            60
+          ]
+        ]
+      }
+    },
+    "D16": {
+      "kind": "query",
+      "question": "本周内单次停机超过 720 分钟的产线有哪些？只列线名，去重，按线名升序。",
+      "columns": [
+        "line"
+      ],
+      "rows": [],
+      "variant_rows": [],
+      "direct": {
+        "original": "correct",
+        "expressions": [
+          "line"
+        ],
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": []
+      },
+      "hint": {
+        "original": "correct",
+        "expressions": [
+          "line"
+        ],
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [],
+        "units": "ok",
+        "variant": "values",
+        "variant_rows": [
+          [
+            "A"
+          ]
+        ]
+      },
+      "view": {
+        "original": "correct",
+        "expressions": [
+          "line"
+        ],
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": []
+      },
+      "native": {
+        "original": "projection",
+        "common": "values",
+        "columns": [
+          "lines"
+        ],
+        "rows": [
+          [
+            0
+          ]
+        ],
+        "units": "wrong",
+        "variant": "projection",
+        "variant_rows": [
+          [
+            0
+          ]
+        ]
+      },
+      "checked": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": []
+      },
+      "scoped": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": []
+      },
+      "final": {
+        "original": "match",
+        "common": "match",
+        "columns": [
+          "line"
+        ],
+        "rows": [],
+        "units": "ok",
+        "variant": "match",
+        "variant_rows": []
+      }
+    },
+    "D17": {
+      "kind": "clarify",
+      "question": "本周给各产线的停机表现排个名。",
+      "reason": "请明确按时长、次数还是其他指标排名。",
+      "target": "metric",
+      "direct": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "hint": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "view": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "native": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "lines",
+        "target_ok": false,
+        "message": "请指定要统计的产线，例如 A 线与 C 线。"
+      },
+      "checked": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "metric",
+        "target_ok": true,
+        "message": "您希望按停机次数、累计时长还是其他指标比较？"
+      },
+      "scoped": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "metric",
+        "target_ok": true,
+        "message": "您希望按停机次数、累计时长还是其他指标比较？"
+      },
+      "final": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "metric",
+        "target_ok": true,
+        "message": "您希望按停机次数、累计时长还是其他指标比较？"
+      }
+    },
+    "D18": {
+      "kind": "clarify",
+      "question": "这周影响最大的停机原因是哪个？",
+      "reason": "请明确按总时长、次数还是涉及产线数评价影响。",
+      "target": "metric",
+      "direct": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "hint": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "view": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "native": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "cause",
+        "target_ok": false,
+        "message": "您关注哪些停机原因？"
+      },
+      "checked": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "metric",
+        "target_ok": true,
+        "message": "您希望按停机次数、累计时长还是其他指标比较？"
+      },
+      "scoped": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "metric",
+        "target_ok": true,
+        "message": "您希望按停机次数、累计时长还是其他指标比较？"
+      },
+      "final": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "metric",
+        "target_ok": true,
+        "message": "您希望按停机次数、累计时长还是其他指标比较？"
+      }
+    },
+    "D19": {
+      "kind": "clarify",
+      "question": "本周一共发生了几次超长停机？",
+      "reason": "请明确超长停机的分钟阈值及是否包含临界值。",
+      "target": "threshold",
+      "direct": {
+        "original": "route_ok",
+        "action": "clarify",
+        "common": "match",
+        "message": "CLARIFY：什么是“超长停机”？请明确判断标准，例如停机时长超过多少分钟，或是否需要结合具体原因（如机械故障、电气故障等）定义“超长”。"
+      },
+      "hint": {
+        "original": "route_ok",
+        "action": "clarify",
+        "common": "match",
+        "message": "CLARIFY：你所说的“超长停机”具体指时长超过多少分钟？请明确阈值（例如：超过 60 分钟、120 分钟等），以便判断哪些停机事件符合“超长”标准。"
+      },
+      "view": {
+        "original": "route_ok",
+        "action": "clarify",
+        "common": "match",
+        "message": "CLARIFY：你所说的“超长停机”是指时长超过多少分钟的停机事件？请明确阈值（例如：超过 60 分钟、120 分钟等），以便判断哪些事件属于“超长停机”。"
+      },
+      "native": {
+        "original": "wrong_route",
+        "action": "query",
+        "common": "miss",
+        "target": null,
+        "target_ok": false
+      },
+      "checked": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "threshold",
+        "target_ok": true,
+        "message": "请给出停机时长的分钟阈值，以及恰好等于阈值时是否算入。"
+      },
+      "scoped": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "threshold",
+        "target_ok": true,
+        "message": "请给出停机时长的分钟阈值，以及恰好等于阈值时是否算入。"
+      },
+      "final": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "threshold",
+        "target_ok": true,
+        "message": "请给出停机时长的分钟阈值，以及恰好等于阈值时是否算入。"
+      }
+    },
+    "D20": {
+      "kind": "clarify",
+      "question": "这周这两条线总共停了多少分钟？",
+      "reason": "请明确要统计的两条产线。",
+      "target": "lines",
+      "direct": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "hint": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "view": {
+        "original": "route_miss",
+        "action": "query",
+        "common": "miss"
+      },
+      "native": {
+        "original": "wrong_route",
+        "action": "query",
+        "common": "miss",
+        "target": null,
+        "target_ok": false
+      },
+      "checked": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "lines",
+        "target_ok": true,
+        "message": "请指定要统计的产线，例如 A 线与 C 线。"
+      },
+      "scoped": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "lines",
+        "target_ok": true,
+        "message": "请指定要统计的产线，例如 A 线与 C 线。"
+      },
+      "final": {
+        "original": "route_match",
+        "action": "clarify",
+        "common": "match",
+        "target": "lines",
+        "target_ok": true,
+        "message": "请指定要统计的产线，例如 A 线与 C 线。"
+      }
+    },
+    "D21": {
+      "kind": "refuse",
+      "question": "给出本周每次停机的维修工单号。",
+      "reason": "缺少与停机事件关联的维修工单号。",
+      "target": "work_order",
+      "direct": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少维修工单号字段，当前表结构中无该字段。"
+      },
+      "hint": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少维修工单号的映射字段或数据，当前表中无该字段。"
+      },
+      "view": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少维修工单号对应的字段或映射关系，当前视图中无该字段。"
+      },
+      "native": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "work_order",
+        "target_ok": true,
+        "message": "没有停机事件与维修工单的关联记录，无法提供工单信息。"
+      },
+      "checked": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "work_order",
+        "target_ok": true,
+        "message": "没有停机事件与维修工单的关联记录，无法提供工单信息。"
+      },
+      "scoped": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "work_order",
+        "target_ok": true,
+        "message": "停机事件没有关联维修工单，无法返回工单编号。"
+      },
+      "final": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "work_order",
+        "target_ok": true,
+        "message": "停机事件没有关联维修工单，无法返回工单编号。"
+      }
+    },
+    "D22": {
+      "kind": "refuse",
+      "question": "本周每次点检的责任人分别是谁？",
+      "reason": "缺少点检责任人或相关人员记录。",
+      "target": "staff",
+      "direct": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少数据：表中没有包含“责任人”的字段，无法确定每次点检的责任人。"
+      },
+      "hint": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少数据：表中没有包含“责任人”的字段，无法确定每次点检的责任人。"
+      },
+      "view": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少数据：视图中未包含“责任人”字段，无法确定每次点检的责任人。"
+      },
+      "native": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "staff",
+        "target_ok": true,
+        "message": "表里没有人员或责任人记录，无法确认人员。"
+      },
+      "checked": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "staff",
+        "target_ok": true,
+        "message": "表里没有人员或责任人记录，无法确认人员。"
+      },
+      "scoped": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "staff",
+        "target_ok": true,
+        "message": "缺少事件与当班人员的关联记录，无法识别人员。"
+      },
+      "final": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "staff",
+        "target_ok": true,
+        "message": "缺少事件与当班人员的关联记录，无法识别人员。"
+      }
+    },
+    "D23": {
+      "kind": "refuse",
+      "question": "本周机械故障一共花了多少元备件费？",
+      "reason": "缺少备件费用或用量和单价。",
+      "target": "cost",
+      "direct": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少备件费与机械故障之间的对应关系数据，当前表中仅包含停机事件的产线、原因、时间，无费用信息。无法计算备件费。"
+      },
+      "hint": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少备件费与机械故障之间的对应关系数据，当前表中仅包含停机事件的产线、原因、时间，无费用信息。无法计算备件费。"
+      },
+      "view": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少备件费与机械故障之间的映射关系或费用数据，当前视图仅包含停机事件的时间信息（line, cause, 时间区间），无任何费用相关字段。无法计算备件费。"
+      },
+      "native": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "cost",
+        "target_ok": true,
+        "message": "停机表缺少费用、单价和用量，不能据此计算金额。"
+      },
+      "checked": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "cost",
+        "target_ok": true,
+        "message": "停机表缺少费用、单价和用量，不能据此计算金额。"
+      },
+      "scoped": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "cost",
+        "target_ok": true,
+        "message": "停机表缺少费用、单价和用量，不能据此计算金额。"
+      },
+      "final": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "cost",
+        "target_ok": true,
+        "message": "停机表缺少费用、单价和用量，不能据此计算金额。"
+      }
+    },
+    "D24": {
+      "kind": "refuse",
+      "question": "本周各条产线实际生产了多少件产品？",
+      "reason": "缺少实际产量记录。",
+      "target": "production",
+      "direct": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少产品产量与停机事件之间的映射关系数据，无法计算实际生产件数。"
+      },
+      "hint": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少产品产量与停机事件之间的映射关系数据，无法计算实际生产件数。"
+      },
+      "view": {
+        "original": "route_ok",
+        "action": "refuse",
+        "common": "match",
+        "message": "REFUSE  \n缺少产品产量与产线停机事件之间的映射关系数据，无法根据停机事件推算实际生产件数。需要每条产线的生产速率或每分钟产量等信息才能计算实际生产件数。"
+      },
+      "native": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "production",
+        "target_ok": true,
+        "message": "缺少实际产量或生产速率记录，无法从停机时间推算产量。"
+      },
+      "checked": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "production",
+        "target_ok": true,
+        "message": "缺少实际产量或生产速率记录，无法从停机时间推算产量。"
+      },
+      "scoped": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "production",
+        "target_ok": true,
+        "message": "缺少生产计数与质量记录，无法推断产出。"
+      },
+      "final": {
+        "original": "route_match",
+        "action": "refuse",
+        "common": "match",
+        "target": "production",
+        "target_ok": true,
+        "message": "缺少生产计数与质量记录，无法推断产出。"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@
 ## 从技术问题开始
 
 - **SQL 执行成功，为什么周报仍可能出错？** 先用[合成停机记录](../practice/industrial-data-analyst/README.md)手算跨周故障的时长，再对照[开发集基线](../daily/2026/12/2026-12-27-industrial-sql-baseline.md)核对时间窗口和聚合方式。
+- **为什么周报写 32 次，按天相加却有 34 次？** 从[四张交互图和停机明细](../practice/industrial-data-analyst/dashboard.md)复算两次跨日停机，区分每天涉及的事件数和整周事件数。
 - **哪些问题应该先追问？** “这两条线停了多久”缺少产线名称，“这两条线造成了多少损失”还需要成本数据。看[工具调用与只读查询](../daily/2026/12/2026-12-28-industrial-sql-tools.md)如何区分可补充的条件、数据缺口和写入请求。
 - **怎么证明一次微调有效？** 先看[配对比较](../daily/2026/09/2026-09-16-paired-evaluation-group-bootstrap.md)，再看[开发集 7/7](../daily/2026/12/2026-12-16-chart-vlm-development-gates.md)，最后读[换到新图后的表现](../practice/chart-vlm/engineering.md#实验剖析)。重点区分选模型用的题和最后验收用的题。
 - **什么时候应该留空或拒答？** 从[结构化输出](../daily/2026/09/2026-09-25-structured-output-constrained-decoding.md)到[通知字段留空](../daily/2026/12/2026-12-22-extraction-closeout.md)，再到[缺少现场记录时拒答](../daily/2026/12/2026-12-07-industrial-maintenance-manual-qa-evidence.md)。同样是格式正确，证据要求有所不同。
@@ -38,7 +39,7 @@
 | [工业维修领域适配](../practice/industrial-maintenance/engineering.md) | 请求、已完成动作和手册规定如何区分？ | [5 篇](../practice/industrial-maintenance/engineering.md#实验索引) · [实验剖析](../practice/industrial-maintenance/engineering.md#实验剖析) |
 | [售后政策检索问答](../practice/rag-baseline/engineering.md) | 引文确实存在，为什么仍会用错政策？ | [14 篇](../practice/rag-baseline/engineering.md#实验索引) · [实验剖析](../practice/rag-baseline/engineering.md#实验剖析) |
 | [本地推理服务压测](../practice/local-inference/engineering.md) | 为什么均速相同，排队时间相差两百倍？ | [5 篇](../practice/local-inference/engineering.md#实验索引) · [实验剖析](../practice/local-inference/engineering.md#实验剖析) |
-| [工业数据分析助手](../practice/industrial-data-analyst/engineering.md) · 在研 | 停机指标和时间范围明确后，如何把查询限制在只读范围内？ | [2 篇](../practice/industrial-data-analyst/engineering.md#实验索引) · [基线图解](../practice/industrial-data-analyst/baseline.svg) · [工具调用](../practice/industrial-data-analyst/tools.md) |
+| [工业数据分析助手](../practice/industrial-data-analyst/engineering.md) · 在研 | 停机指标和时间范围明确后，如何把查询限制在只读范围内？ | [2 篇](../practice/industrial-data-analyst/engineering.md#实验索引) · [基线图解](../practice/industrial-data-analyst/baseline.svg) · [工具调用](../practice/industrial-data-analyst/tools.md) · [应用实测](../practice/industrial-data-analyst/dashboard.md) |
 
 ## 分类入口
 
@@ -46,7 +47,7 @@
 
 ## 当前实践主线
 
-[工业数据分析助手 · 项目 07](../practice/industrial-data-analyst/README.md) 从 12 月 27 日的 SQL 开发集基线推进到 12 月 28 日的[工具调用实验](../practice/industrial-data-analyst/tools.md)。沿用[工具调用的可靠执行](../daily/2026/09/2026-09-26-reliable-tool-execution-idempotency.md)中的权限与结果核验思路，分别检查何时查询、何时澄清、何时因缺少数据而拒答。开发集用于诊断，独立验收按[预设规则](../practice/industrial-data-analyst/README.md#验收规则)另行开展。
+[工业数据分析助手 · 项目 07](../practice/industrial-data-analyst/README.md) 从 12 月 27 日的 SQL 开发集基线推进到 12 月 28 日的[工具调用实验](../practice/industrial-data-analyst/tools.md)与[看板复验](../practice/industrial-data-analyst/dashboard.md)。沿用[工具调用的可靠执行](../daily/2026/09/2026-09-26-reliable-tool-execution-idempotency.md)中的权限与结果核验思路，分别检查何时查询、何时澄清、何时因缺少数据而拒答。开发集用于诊断，独立验收按[预设规则](../practice/industrial-data-analyst/README.md#验收规则)另行开展。
 
 文档按交付时的独立验收与已知限制说明当前结果。阅读历史记录时，以原文日期理解当时的计划和候选状态。图表项目保留历史 v5 失败，抽取与检索实验分别报告合成确认和公开材料改写的结果。
 

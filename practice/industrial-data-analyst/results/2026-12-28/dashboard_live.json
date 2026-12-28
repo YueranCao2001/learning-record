@@ -1,0 +1,126 @@
+{
+  "report": {
+    "question": "本周 B 线因等待物料合计停机多少分钟？只返回合计分钟数。",
+    "model": {
+      "raw": "<tool_call>\n{\"name\": \"report\", \"arguments\": {\"metrics\": [\"minutes\"], \"group\": \"cause\", \"lines\": [\"B\"], \"cause\": \"等待物料\", \"window_start\": \"2026-12-21 00:00\", \"window_end\": \"2026-12-28 00:00\"}}\n</tool_call>",
+      "stop": "eos"
+    },
+    "result": {
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "none",
+        "lines": [
+          "B"
+        ],
+        "cause": "等待物料",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "B",
+        "cause": "等待物料"
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          130
+        ]
+      ]
+    },
+    "executions": 1
+  },
+  "detail": {
+    "minutes": 130,
+    "stops": 3,
+    "by_line": [
+      {
+        "line": "B",
+        "minutes": 130,
+        "stops": 3
+      }
+    ],
+    "daily": [
+      {
+        "date": "2026-12-21",
+        "minutes": 45,
+        "stops": 1
+      },
+      {
+        "date": "2026-12-22",
+        "minutes": 25,
+        "stops": 1
+      },
+      {
+        "date": "2026-12-23",
+        "minutes": 0,
+        "stops": 0
+      },
+      {
+        "date": "2026-12-24",
+        "minutes": 0,
+        "stops": 0
+      },
+      {
+        "date": "2026-12-25",
+        "minutes": 0,
+        "stops": 0
+      },
+      {
+        "date": "2026-12-26",
+        "minutes": 0,
+        "stops": 0
+      },
+      {
+        "date": "2026-12-27",
+        "minutes": 60,
+        "stops": 1
+      }
+    ],
+    "by_cause": [
+      {
+        "cause": "等待物料",
+        "minutes": 130,
+        "stops": 3
+      }
+    ],
+    "timeline": [
+      {
+        "line": "B",
+        "cause": "等待物料",
+        "start": "2026-12-21 07:50",
+        "end": "2026-12-21 08:35",
+        "minutes": 45
+      },
+      {
+        "line": "B",
+        "cause": "等待物料",
+        "start": "2026-12-22 11:10",
+        "end": "2026-12-22 11:35",
+        "minutes": 25
+      },
+      {
+        "line": "B",
+        "cause": "等待物料",
+        "start": "2026-12-27 10:20",
+        "end": "2026-12-27 11:20",
+        "minutes": 60
+      }
+    ],
+    "sql": "SELECT line, cause, start_min, end_min FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line1) AND cause IN (:cause2) ORDER BY start_min, line",
+    "params": {
+      "lo": 29963040,
+      "hi": 29973120,
+      "line1": "B",
+      "cause2": "等待物料"
+    },
+    "fingerprint": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c"
+  }
+}

@@ -1,0 +1,57 @@
+[data-testid="stHeader"] {display:none}
+[data-testid="stMainBlockContainer"] {max-width:1240px;padding:1.6rem 2rem 3rem}
+[data-testid="stVerticalBlock"] {gap:0.85rem}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"][style*="border: 1px"] {border-color:#dce6ee}
+.st-key-daypanel,.st-key-linepanel,.st-key-piepanel,.st-key-timepanel,.st-key-answer,.st-key-records,.st-key-insight {
+  background:#fff;border-radius:15px;border:1px solid #dce6ee;padding:17px 19px 9px;
+  box-shadow:0 2px 5px #14395604
+}
+.st-key-answer,.st-key-records,.st-key-insight {padding-bottom:18px}
+.st-key-page [data-testid="stButtonGroup"] {justify-content:flex-end}
+.st-key-page button,.st-key-reset button {background:white}
+.st-key-page [aria-pressed="true"] {color:#00776a}
+[data-baseweb="select"]>div {background:#fff;border:1px solid #dce6ee}
+[data-testid="stWidgetLabel"] p {color:#4c6579;font-size:.84rem;font-weight:500}
+.brand {display:flex;gap:14px;align-items:center}
+.logo {width:49px;height:49px;flex:none;background:#10334c;border-radius:13px;display:flex;align-items:end;justify-content:center;gap:3px;padding-bottom:12px}
+.logo i {background:#7ae1d5;width:4px;border-radius:3px;height:17px}
+.logo i:nth-child(2) {height:25px}
+.logo i:nth-child(3) {height:11px}
+.logo i:last-child {height:20px}
+.brand h1,.panelhead h2 {margin:0!important}
+.panelhead h2 {padding:0!important}
+.eyebrow {font:700 11px/1.3 "Segoe UI",sans-serif;letter-spacing:1.8px;color:#14766e}
+.brand h1 {font:700 26px/1.25 "Microsoft YaHei",sans-serif;padding:3px 0 0!important;letter-spacing:1px}
+.tag {font-size:12px;color:#126961;background:#d9f0ec;border-radius:6px;padding:5px 9px;white-space:nowrap}
+.kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:20px 0;background:linear-gradient(117deg,#102c43,#133951 65%,#094a50);border-radius:15px;color:#fff}
+.kpis section {padding:0 25px;border-left:1px solid #ffffff25;min-width:0}
+.kpis section:first-child {border:0}
+.kpis small {display:block;color:#c5dce9;font-size:13px}
+.kpis strong {display:inline-block;line-height:1.25;font-size:30px;font-weight:600;margin:5px 0;font-variant-numeric:tabular-nums}
+.kpis section:first-child strong {color:#7feada}
+.kpis em {font-size:14px;font-style:normal;margin-left:7px;color:#e0f2f5}
+.kpis footer {font-size:12px;color:#bfdae1;line-height:1.6}
+.panelhead {display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+.panelhead h2 {padding:0;font-size:17px;font-weight:650;line-height:1.5}
+.panelhead small,.scope {color:#506a80;font-size:13px;line-height:1.7}
+.keyrow {display:flex;align-items:center;gap:8px;padding:7px 0;font-size:14px}
+.keyrow i {display:block;width:10px;height:10px;border-radius:3px;flex:none}
+.keyrow span {flex:1}
+.keyrow b {font-weight:600}
+.keyrow small {color:#506a80;width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.status {border-left:4px solid #068275;background:#e7f5f3;padding:12px 16px;border-radius:4px 9px 9px 4px;color:#174a50;line-height:1.8;overflow-wrap:anywhere}
+.status b {margin-right:15px}
+.prompt {font-size:18px;line-height:1.75;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px) {
+  [data-testid="stMainBlockContainer"] {padding:1.1rem .85rem 2rem}
+  .brand {gap:8px}
+  .logo {width:38px;height:38px;padding-bottom:7px}
+  .brand h1 {font-size:21px}
+  .eyebrow {font-size:9px}
+  .kpis {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .kpis section {padding:0 10px}
+  .kpis strong {font-size:22px}
+  .kpis section:nth-child(odd) {border:0}
+  .st-key-page [data-testid="stButtonGroup"] {justify-content:flex-start}
+  .keyrow {padding:3px 0}
+}

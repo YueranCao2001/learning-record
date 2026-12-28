@@ -80,7 +80,7 @@ R11、R12 初次选择拒答，却把报废量解释成产量、把响应时间�
 
 ```bash
 python -m pip install -r requirements-tools.txt
-python -B -X utf8 -m unittest discover -v
+python -B -X utf8 -m unittest -v test_demo test_cases test_dev test_evaluate test_sql_runtime test_tool_agent test_report_service
 python -B -X utf8 replay_tools.py
 python -B -X utf8 paired_policy.py
 python -B -X utf8 audit_tools.py
@@ -103,4 +103,4 @@ python -B -X utf8 replay_tools.py --run ../replay-tools --save
 python -B -X utf8 paired_policy.py --run ../replay-tools --save
 ```
 
-单问题入口使用开发快照，命令行返回工具调用、SQL、绑定值和结果。新推理若与历史原文不同，应独立记录差异。下一阶段把结果表、单位、窗口和图表绑定，优先验证空结果和无依据的追问是否会误画图。
+单问题入口使用开发快照，命令行返回工具调用、SQL、绑定值和结果。新推理若与历史原文不同，应独立记录差异。[交互看板](dashboard.md)已补充图表、单位、查询窗口及空名单与追问检查。运行包含界面的完整测试需安装 [requirements.txt](requirements.txt)。

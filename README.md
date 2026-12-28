@@ -14,7 +14,7 @@ Seven applied LLM studies with [English summaries and interactive walkthroughs](
 | [Maintenance records](practice/industrial-maintenance/overview.md) | With model weights fixed, field checks raised fully correct records from 38/64 to 41/64. |
 | [Retrieval and citations](practice/rag-baseline/overview.md) | On 12 pairs of paraphrased questions, 24/24 structured answers passed both completeness and citation checks, up from 13/24. |
 | [Local inference](practice/local-inference/overview.md) | At 1.25 requests/s, changing from even arrivals to bursts of four raised p90 queue time from 7.24 to 1,482.70 ms. |
-| [Industrial Text-to-SQL](practice/industrial-data-analyst/README.md) · In progress | Direct generation, an interval rule and a weekly view returned correct results on 3, 8 and 12 of 16 synthetic development queries. The [tool-based assistant](practice/industrial-data-analyst/tools.md) scored 6/8 on a new snapshot before fixes and 8/8 on replay. The 60-question evaluation is pending. |
+| [Industrial Text-to-SQL](practice/industrial-data-analyst/README.md) · In progress | Direct generation, an interval rule and a weekly view returned correct results on 3, 8 and 12 of 16 synthetic development queries. The [tool-based assistant](practice/industrial-data-analyst/tools.md) scored 6/8 on a new snapshot before fixes and 8/8 on replay. The [interactive dashboard](practice/industrial-data-analyst/dashboard.md) reconciles 1,475 line-minutes across four views. The 60-question evaluation is pending. |
 
 ## 中文项目与笔记
 
@@ -22,7 +22,7 @@ Seven applied LLM studies with [English summaries and interactive walkthroughs](
 
 [按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)　/　[下载网页与 PDF](releases/2026/README.md)
 
-**项目 07 · 在研**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　同一周里，哪条产线停机最久，哪条停得最频繁？对照[开发集基线](practice/industrial-data-analyst/engineering.md)与[工具调用实验](practice/industrial-data-analyst/tools.md)，看助手如何选择查询或追问。
+**项目 07 · 在研**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　同一周里，A 线停机最久，B 线停得最频繁。打开[交互看板与实测](practice/industrial-data-analyst/dashboard.md)，从四张图回查 32 次停机，再看[工具调用实验](practice/industrial-data-analyst/tools.md)如何识别该追问的问题。
 
 ## 大模型项目
 
