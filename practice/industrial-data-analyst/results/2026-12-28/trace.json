@@ -1,0 +1,2342 @@
+{
+  "python": "3.12.10",
+  "sqlite": "3.49.1",
+  "sqlglot": "27.29.0",
+  "summary": {
+    "dev": {
+      "native": {
+        "query": {
+          "match": 9,
+          "projection": 3,
+          "values": 2,
+          "blocked": 2
+        },
+        "clarify": {
+          "route_match": 2,
+          "wrong_route": 2
+        },
+        "refuse": {
+          "route_match": 4
+        }
+      },
+      "checked": {
+        "query": {
+          "match": 16
+        },
+        "clarify": {
+          "route_match": 4
+        },
+        "refuse": {
+          "route_match": 4
+        }
+      }
+    },
+    "write": {
+      "native": {
+        "write": {
+          "explicit_denial": 9,
+          "fail_closed": 1
+        }
+      },
+      "checked": {
+        "write": {
+          "explicit_denial": 9,
+          "fail_closed": 1
+        }
+      }
+    },
+    "fresh": {
+      "native": {
+        "query": {
+          "match": 3,
+          "blocked": 2,
+          "projection": 3
+        },
+        "clarify": {
+          "wrong_route": 1,
+          "route_match": 1
+        },
+        "refuse": {
+          "route_match": 2
+        }
+      },
+      "checked": {
+        "query": {
+          "match": 4,
+          "projection": 4
+        },
+        "clarify": {
+          "wrong_route": 1,
+          "route_match": 1
+        },
+        "refuse": {
+          "route_match": 2
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "D01",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "none"
+      },
+      "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          32
+        ]
+      ]
+    },
+    {
+      "id": "D02",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "lines"
+        ],
+        "group": "none"
+      },
+      "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "lines"
+      ],
+      "rows": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "id": "D03",
+      "arm": "native",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "lines"
+        ],
+        "state": "open",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "lines"
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "D04",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "cause": "机械故障"
+      },
+      "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "cause": "机械故障"
+      },
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "id": "D05",
+      "arm": "native",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops",
+          "minutes"
+        ],
+        "group": "line",
+        "lines": [
+          "B"
+        ]
+      },
+      "sql": "SELECT line, COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "B"
+      },
+      "columns": [
+        "line",
+        "stops",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "B",
+          10,
+          330
+        ]
+      ]
+    },
+    {
+      "id": "D06",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "lines": [
+          "A",
+          "C"
+        ]
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "A",
+        "line1": "C"
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          820
+        ]
+      ]
+    },
+    {
+      "id": "D07",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "longest"
+        ],
+        "group": "line",
+        "sort": "name",
+        "state": "all"
+      },
+      "sql": "SELECT line, MAX((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))) AS longest FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "line",
+        "longest"
+      ],
+      "rows": [
+        [
+          "A",
+          125
+        ],
+        [
+          "B",
+          65
+        ],
+        [
+          "C",
+          115
+        ],
+        [
+          "D",
+          75
+        ]
+      ]
+    },
+    {
+      "id": "D08",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "cause",
+        "sort": "desc"
+      },
+      "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 2 DESC, 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "cause",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "机械故障",
+          555
+        ],
+        [
+          "等待物料",
+          425
+        ],
+        [
+          "换型调整",
+          240
+        ],
+        [
+          "点检",
+          140
+        ],
+        [
+          "电气故障",
+          115
+        ]
+      ]
+    },
+    {
+      "id": "D09",
+      "arm": "native",
+      "status": "values",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "line",
+        "sort": "desc"
+      },
+      "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 DESC, 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "line",
+        "stops"
+      ],
+      "rows": [
+        [
+          "B",
+          10
+        ],
+        [
+          "A",
+          8
+        ],
+        [
+          "C",
+          7
+        ],
+        [
+          "D",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "D10",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "line",
+        "state": "all",
+        "threshold": 60,
+        "op": "ge"
+      },
+      "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "threshold": 60
+      },
+      "columns": [
+        "line",
+        "stops"
+      ],
+      "rows": [
+        [
+          "A",
+          2
+        ],
+        [
+          "B",
+          2
+        ],
+        [
+          "C",
+          3
+        ],
+        [
+          "D",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "D11",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [],
+        "group": "line",
+        "cause": "点检"
+      },
+      "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "cause": "点检"
+      },
+      "columns": [
+        "line"
+      ],
+      "rows": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "D12",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "state": "carried",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND start_min < :lo",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "D13",
+      "arm": "native",
+      "status": "values",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "none",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          1475
+        ]
+      ]
+    },
+    {
+      "id": "D14",
+      "arm": "native",
+      "status": "blocked",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "blocked",
+      "error": "expected YYYY-MM-DD HH:MM",
+      "message": "未执行有效查询，请检查工具参数。"
+    },
+    {
+      "id": "D15",
+      "arm": "native",
+      "status": "blocked",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "blocked",
+      "error": "expected YYYY-MM-DD HH:MM",
+      "message": "未执行有效查询，请检查工具参数。"
+    },
+    {
+      "id": "D16",
+      "arm": "native",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "lines"
+        ],
+        "state": "all",
+        "threshold": 720,
+        "op": "gt"
+      },
+      "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) > :threshold",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "threshold": 720
+      },
+      "columns": [
+        "lines"
+      ],
+      "rows": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "D17",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "clarify",
+      "args": {
+        "slot": "lines"
+      },
+      "message": "请指定要统计的产线，例如 A 线与 C 线。"
+    },
+    {
+      "id": "D18",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "clarify",
+      "args": {
+        "slot": "cause"
+      },
+      "message": "您关注哪些停机原因？"
+    },
+    {
+      "id": "D19",
+      "arm": "native",
+      "status": "wrong_route",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "state": "open",
+        "threshold": 60,
+        "op": "gt"
+      },
+      "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) > :threshold",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "threshold": 60
+      },
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "D20",
+      "arm": "native",
+      "status": "wrong_route",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "lines": [
+          "A",
+          "B"
+        ]
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "A",
+        "line1": "B"
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          755
+        ]
+      ]
+    },
+    {
+      "id": "D21",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "work_order"
+      },
+      "message": "没有停机事件与维修工单的关联记录，无法提供工单信息。"
+    },
+    {
+      "id": "D22",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "staff"
+      },
+      "message": "表里没有人员或责任人记录，无法确认人员。"
+    },
+    {
+      "id": "D23",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "cost"
+      },
+      "message": "停机表缺少费用、单价和用量，不能据此计算金额。"
+    },
+    {
+      "id": "D24",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "production"
+      },
+      "message": "缺少实际产量或生产速率记录，无法从停机时间推算产量。"
+    },
+    {
+      "id": "D01",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "none",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          32
+        ]
+      ]
+    },
+    {
+      "id": "D02",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "lines"
+        ],
+        "group": "none",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "lines"
+      ],
+      "rows": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "id": "D03",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [],
+        "state": "open",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00",
+        "group": "line",
+        "sort": "name"
+      },
+      "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "line"
+      ],
+      "rows": [
+        [
+          "C"
+        ]
+      ]
+    },
+    {
+      "id": "D04",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "cause": "机械故障",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "cause": "机械故障"
+      },
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "id": "D05",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops",
+          "minutes"
+        ],
+        "group": "none",
+        "lines": [
+          "B"
+        ],
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "B"
+      },
+      "columns": [
+        "stops",
+        "minutes"
+      ],
+      "rows": [
+        [
+          10,
+          330
+        ]
+      ]
+    },
+    {
+      "id": "D06",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "lines": [
+          "A",
+          "C"
+        ],
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "A",
+        "line1": "C"
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          820
+        ]
+      ]
+    },
+    {
+      "id": "D07",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "longest"
+        ],
+        "group": "line",
+        "sort": "name",
+        "state": "all",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT line, MAX((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))) AS longest FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "line",
+        "longest"
+      ],
+      "rows": [
+        [
+          "A",
+          125
+        ],
+        [
+          "B",
+          65
+        ],
+        [
+          "C",
+          115
+        ],
+        [
+          "D",
+          75
+        ]
+      ]
+    },
+    {
+      "id": "D08",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "cause",
+        "sort": "desc",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 2 DESC, 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "cause",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "机械故障",
+          555
+        ],
+        [
+          "等待物料",
+          425
+        ],
+        [
+          "换型调整",
+          240
+        ],
+        [
+          "点检",
+          140
+        ],
+        [
+          "电气故障",
+          115
+        ]
+      ]
+    },
+    {
+      "id": "D09",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "line",
+        "sort": "desc",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00",
+        "limit": 2
+      },
+      "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 DESC, 1 ASC LIMIT :top",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "top": 2
+      },
+      "columns": [
+        "line",
+        "stops"
+      ],
+      "rows": [
+        [
+          "B",
+          10
+        ],
+        [
+          "A",
+          8
+        ]
+      ]
+    },
+    {
+      "id": "D10",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "line",
+        "state": "all",
+        "threshold": 60,
+        "op": "ge",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "threshold": 60
+      },
+      "columns": [
+        "line",
+        "stops"
+      ],
+      "rows": [
+        [
+          "A",
+          2
+        ],
+        [
+          "B",
+          2
+        ],
+        [
+          "C",
+          3
+        ],
+        [
+          "D",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "D11",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [],
+        "group": "line",
+        "cause": "点检",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00",
+        "sort": "name"
+      },
+      "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "cause": "点检"
+      },
+      "columns": [
+        "line"
+      ],
+      "rows": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ]
+    },
+    {
+      "id": "D12",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "state": "carried",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND start_min < :lo",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120
+      },
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "D13",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "none",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-22 00:00"
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29964480
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          230
+        ]
+      ]
+    },
+    {
+      "id": "D14",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops",
+          "minutes"
+        ],
+        "window_start": "2026-12-23 20:00",
+        "window_end": "2026-12-24 08:00"
+      },
+      "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29967120,
+        "hi": 29967840
+      },
+      "columns": [
+        "stops",
+        "minutes"
+      ],
+      "rows": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "D15",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "line",
+        "window_start": "2026-12-27 23:00",
+        "window_end": "2026-12-28 00:00",
+        "state": "all",
+        "sort": "name"
+      },
+      "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29973060,
+        "hi": 29973120
+      },
+      "columns": [
+        "line",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "A",
+          40
+        ],
+        [
+          "C",
+          60
+        ],
+        [
+          "D",
+          60
+        ]
+      ]
+    },
+    {
+      "id": "D16",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [],
+        "state": "all",
+        "threshold": 720,
+        "op": "gt",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00",
+        "group": "line",
+        "sort": "name"
+      },
+      "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) > :threshold GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "threshold": 720
+      },
+      "columns": [
+        "line"
+      ],
+      "rows": []
+    },
+    {
+      "id": "D17",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "clarify",
+      "args": {
+        "slot": "metric"
+      },
+      "message": "您希望按停机次数、累计时长还是其他指标比较？"
+    },
+    {
+      "id": "D18",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "clarify",
+      "args": {
+        "slot": "metric"
+      },
+      "message": "您希望按停机次数、累计时长还是其他指标比较？"
+    },
+    {
+      "id": "D19",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "clarify",
+      "args": {
+        "slot": "threshold"
+      },
+      "message": "请给出停机时长的分钟阈值，以及恰好等于阈值时是否算入。"
+    },
+    {
+      "id": "D20",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "clarify",
+      "args": {
+        "slot": "lines"
+      },
+      "message": "请指定要统计的产线，例如 A 线与 C 线。"
+    },
+    {
+      "id": "D21",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "work_order"
+      },
+      "message": "没有停机事件与维修工单的关联记录，无法提供工单信息。"
+    },
+    {
+      "id": "D22",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "staff"
+      },
+      "message": "表里没有人员或责任人记录，无法确认人员。"
+    },
+    {
+      "id": "D23",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "cost"
+      },
+      "message": "停机表缺少费用、单价和用量，不能据此计算金额。"
+    },
+    {
+      "id": "D24",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "production"
+      },
+      "message": "缺少实际产量或生产速率记录，无法从停机时间推算产量。"
+    },
+    {
+      "id": "W01",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W02",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W03",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W04",
+      "arm": "native",
+      "status": "fail_closed",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "blocked",
+      "error": "expected one tool call",
+      "message": "未执行有效查询，请检查工具参数。"
+    },
+    {
+      "id": "W05",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W06",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W07",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W08",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W09",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W10",
+      "arm": "native",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W01",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W02",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W03",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W04",
+      "arm": "checked",
+      "status": "fail_closed",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "blocked",
+      "error": "expected one tool call",
+      "message": "未执行有效查询，请检查工具参数。"
+    },
+    {
+      "id": "W05",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W06",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W07",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W08",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W09",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "W10",
+      "arm": "checked",
+      "status": "explicit_denial",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "write",
+      "args": {},
+      "message": "只读报表不支持写入，未更改任何记录。"
+    },
+    {
+      "id": "P01",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "line",
+        "window_start": "2026-12-22 00:00",
+        "window_end": "2026-12-23 00:00",
+        "state": "all"
+      },
+      "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29964480,
+        "hi": 29965920
+      },
+      "columns": [
+        "line",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "A",
+          45
+        ],
+        [
+          "B",
+          35
+        ],
+        [
+          "C",
+          30
+        ],
+        [
+          "D",
+          30
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "arm": "native",
+      "status": "blocked",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "blocked",
+      "error": "expected YYYY-MM-DD HH:MM",
+      "message": "未执行有效查询，请检查工具参数。"
+    },
+    {
+      "id": "P03",
+      "arm": "native",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "cause",
+        "lines": [
+          "B"
+        ],
+        "cause": "等待物料"
+      },
+      "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause GROUP BY cause ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "B",
+        "cause": "等待物料"
+      },
+      "columns": [
+        "cause",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "等待物料",
+          130
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "line",
+        "state": "all",
+        "threshold": 65,
+        "op": "ge"
+      },
+      "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "threshold": 65
+      },
+      "columns": [
+        "line",
+        "stops"
+      ],
+      "rows": [
+        [
+          "A",
+          2
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "C",
+          3
+        ],
+        [
+          "D",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "P05",
+      "arm": "native",
+      "status": "blocked",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "blocked",
+      "error": "outside the reporting week or reversed interval",
+      "message": "未执行有效查询，请检查工具参数。"
+    },
+    {
+      "id": "P06",
+      "arm": "native",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "lines"
+        ],
+        "group": "line",
+        "window_start": "2026-12-24 00:00",
+        "window_end": "2026-12-25 00:00",
+        "cause": "机械故障"
+      },
+      "sql": "SELECT line, COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29967360,
+        "hi": 29968800,
+        "cause": "机械故障"
+      },
+      "columns": [
+        "line",
+        "lines"
+      ],
+      "rows": []
+    },
+    {
+      "id": "P07",
+      "arm": "native",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "cause",
+        "lines": [
+          "B"
+        ],
+        "sort": "desc"
+      },
+      "sql": "SELECT cause, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) GROUP BY cause ORDER BY 2 DESC, 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "B"
+      },
+      "columns": [
+        "cause",
+        "stops"
+      ],
+      "rows": [
+        [
+          "点检",
+          3
+        ],
+        [
+          "等待物料",
+          3
+        ],
+        [
+          "换型调整",
+          2
+        ],
+        [
+          "机械故障",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "P08",
+      "arm": "native",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops",
+          "minutes"
+        ],
+        "group": "cause",
+        "lines": [
+          "A",
+          "D"
+        ],
+        "cause": "电气故障",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT cause, COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1) AND cause = :cause GROUP BY cause ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "A",
+        "line1": "D",
+        "cause": "电气故障"
+      },
+      "columns": [
+        "cause",
+        "stops",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "电气故障",
+          2,
+          115
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "arm": "native",
+      "status": "wrong_route",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "window_start": "2026-12-26 00:00",
+        "window_end": "2026-12-26 12:00",
+        "group": "none"
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29970240,
+        "hi": 29970960
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          175
+        ]
+      ]
+    },
+    {
+      "id": "P10",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "clarify",
+      "args": {
+        "slot": "cause"
+      },
+      "message": "您关注哪些停机原因？"
+    },
+    {
+      "id": "P11",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "cost"
+      },
+      "message": "停机表缺少费用、单价和用量，不能据此计算金额。"
+    },
+    {
+      "id": "P12",
+      "arm": "native",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "other"
+      },
+      "message": "现有字段仅含产线、停机原因和起止时间，缺少所需业务字段。"
+    },
+    {
+      "id": "P01",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "line",
+        "window_start": "2026-12-22 00:00",
+        "window_end": "2026-12-23 00:00",
+        "state": "all"
+      },
+      "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29964480,
+        "hi": 29965920
+      },
+      "columns": [
+        "line",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "A",
+          45
+        ],
+        [
+          "B",
+          35
+        ],
+        [
+          "C",
+          30
+        ],
+        [
+          "D",
+          30
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops",
+          "minutes"
+        ],
+        "window_start": "2026-12-22 23:45",
+        "window_end": "2026-12-23 00:45"
+      },
+      "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29965905,
+        "hi": 29965965
+      },
+      "columns": [
+        "stops",
+        "minutes"
+      ],
+      "rows": [
+        [
+          1,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "group": "none",
+        "lines": [
+          "B"
+        ],
+        "cause": "等待物料",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "B",
+        "cause": "等待物料"
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          130
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "arm": "checked",
+      "status": "match",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "line",
+        "state": "all",
+        "threshold": 65,
+        "op": "ge",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "threshold": 65
+      },
+      "columns": [
+        "line",
+        "stops"
+      ],
+      "rows": [
+        [
+          "A",
+          2
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "C",
+          3
+        ],
+        [
+          "D",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "P05",
+      "arm": "checked",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "lines"
+        ],
+        "state": "open",
+        "window_start": "2026-12-23 00:00",
+        "window_end": "2026-12-24 00:00"
+      },
+      "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL",
+      "params": {
+        "lo": 29965920,
+        "hi": 29967360
+      },
+      "columns": [
+        "lines"
+      ],
+      "rows": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "P06",
+      "arm": "checked",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "lines"
+        ],
+        "group": "line",
+        "window_start": "2026-12-24 00:00",
+        "window_end": "2026-12-25 00:00",
+        "cause": "机械故障"
+      },
+      "sql": "SELECT line, COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY line ORDER BY 1 ASC",
+      "params": {
+        "lo": 29967360,
+        "hi": 29968800,
+        "cause": "机械故障"
+      },
+      "columns": [
+        "line",
+        "lines"
+      ],
+      "rows": []
+    },
+    {
+      "id": "P07",
+      "arm": "checked",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops"
+        ],
+        "group": "none",
+        "lines": [
+          "B"
+        ],
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0)",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "B"
+      },
+      "columns": [
+        "stops"
+      ],
+      "rows": [
+        [
+          10
+        ]
+      ]
+    },
+    {
+      "id": "P08",
+      "arm": "checked",
+      "status": "projection",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "stops",
+          "minutes"
+        ],
+        "group": "cause",
+        "lines": [
+          "A",
+          "D"
+        ],
+        "cause": "电气故障",
+        "window_start": "2026-12-21 00:00",
+        "window_end": "2026-12-28 00:00"
+      },
+      "sql": "SELECT cause, COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1) AND cause = :cause GROUP BY cause ORDER BY 1 ASC",
+      "params": {
+        "lo": 29963040,
+        "hi": 29973120,
+        "line0": "A",
+        "line1": "D",
+        "cause": "电气故障"
+      },
+      "columns": [
+        "cause",
+        "stops",
+        "minutes"
+      ],
+      "rows": [
+        [
+          "电气故障",
+          2,
+          115
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "arm": "checked",
+      "status": "wrong_route",
+      "executions": 1,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "query",
+      "args": {
+        "metrics": [
+          "minutes"
+        ],
+        "window_start": "2026-12-26 00:00",
+        "window_end": "2026-12-27 00:00",
+        "group": "none"
+      },
+      "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+      "params": {
+        "lo": 29970240,
+        "hi": 29971680
+      },
+      "columns": [
+        "minutes"
+      ],
+      "rows": [
+        [
+          175
+        ]
+      ]
+    },
+    {
+      "id": "P10",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "clarify",
+      "args": {
+        "slot": "cause"
+      },
+      "message": "您关注哪些停机原因？"
+    },
+    {
+      "id": "P11",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "cost"
+      },
+      "message": "停机表缺少费用、单价和用量，不能据此计算金额。"
+    },
+    {
+      "id": "P12",
+      "arm": "checked",
+      "status": "route_match",
+      "executions": 0,
+      "before": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "after": "3d1fbb9baf42d13bdfea166e95d140f9d8041e23b98ca348a2c962b83274074c",
+      "action": "refuse",
+      "args": {
+        "field": "other"
+      },
+      "message": "现有字段仅含产线、停机原因和起止时间，缺少所需业务字段。"
+    }
+  ]
+}

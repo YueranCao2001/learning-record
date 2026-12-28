@@ -1,0 +1,43 @@
+{
+  "question": "本周 A 和 C 两条线因等待物料合计停机多少分钟？只返回合计分钟数。",
+  "model": {
+    "raw": "<tool_call>\n{\"name\": \"report\", \"arguments\": {\"metrics\": [\"minutes\"], \"lines\": [\"A\", \"C\"], \"cause\": \"等待物料\"}}\n</tool_call>",
+    "stop": "eos"
+  },
+  "result": {
+    "action": "query",
+    "args": {
+      "metrics": [
+        "minutes"
+      ],
+      "lines": [
+        "A",
+        "C"
+      ],
+      "cause": "等待物料",
+      "window_start": "2026-12-21 00:00",
+      "window_end": "2026-12-28 00:00",
+      "group": "none"
+    },
+    "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1) AND cause = :cause",
+    "params": {
+      "lo": 29963040,
+      "hi": 29973120,
+      "line0": "A",
+      "line1": "C",
+      "cause": "等待物料"
+    },
+    "columns": [
+      "minutes"
+    ],
+    "rows": [
+      [
+        230
+      ]
+    ],
+    "normalizations": [
+      "expand_line_list"
+    ]
+  },
+  "executions": 1
+}

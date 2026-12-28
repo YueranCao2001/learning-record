@@ -14,15 +14,15 @@ Seven applied LLM studies with [English summaries and interactive walkthroughs](
 | [Maintenance records](practice/industrial-maintenance/overview.md) | With model weights fixed, field checks raised fully correct records from 38/64 to 41/64. |
 | [Retrieval and citations](practice/rag-baseline/overview.md) | On 12 pairs of paraphrased questions, 24/24 structured answers passed both completeness and citation checks, up from 13/24. |
 | [Local inference](practice/local-inference/overview.md) | At 1.25 requests/s, changing from even arrivals to bursts of four raised p90 queue time from 7.24 to 1,482.70 ms. |
-| [Industrial Text-to-SQL](practice/industrial-data-analyst/README.md) · In progress | Direct generation, an interval rule and a weekly view returned correct results on 3, 8 and 12 of 16 synthetic development queries. Held-out evaluation is pending. |
+| [Industrial Text-to-SQL](practice/industrial-data-analyst/README.md) · In progress | Direct generation, an interval rule and a weekly view returned correct results on 3, 8 and 12 of 16 synthetic development queries. The [tool-based assistant](practice/industrial-data-analyst/tools.md) scored 6/8 on a new snapshot before fixes and 8/8 on replay. The 60-question evaluation is pending. |
 
 ## 中文项目与笔记
 
-从注意力机制到模型微调、检索问答与工业数据分析，112 篇笔记按 6 个基础专题和 7 个工程项目归类。六个项目已归档，工业数据分析助手正在开发。
+从注意力机制到模型微调、检索问答与工业数据分析，113 篇笔记按 6 个基础专题和 7 个工程项目归类。六个项目已归档，工业数据分析助手正在开发。
 
 [按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)　/　[下载网页与 PDF](releases/2026/README.md)
 
-**项目 07 · 在研**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　同一周里，哪条产线停机最久，哪条停得最频繁？从[开发集基线](practice/industrial-data-analyst/engineering.md)看如何核对大模型生成的 SQL。
+**项目 07 · 在研**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　同一周里，哪条产线停机最久，哪条停得最频繁？对照[开发集基线](practice/industrial-data-analyst/engineering.md)与[工具调用实验](practice/industrial-data-analyst/tools.md)，看助手如何选择查询或追问。
 
 ## 大模型项目
 
@@ -56,7 +56,7 @@ Seven applied LLM studies with [English summaries and interactive walkthroughs](
 
 [学习地图与阅读路线](topics/README.md)按问题串联原理、实验和失败案例。
 
-| 基础与方法 · 46 篇 | 工程实作 · 66 篇 |
+| 基础与方法 · 46 篇 | 工程实作 · 67 篇 |
 | --- | --- |
 | [Transformer 与生成](topics/foundations.md#模型结构) · 8 | [中文图表问答](practice/chart-vlm/engineering.md#实验索引) · 11 |
 | [训练与数据工程](topics/foundations.md#训练系统) · 8 | [工业维修领域适配](practice/industrial-maintenance/engineering.md#实验索引) · 5 |
@@ -64,14 +64,14 @@ Seven applied LLM studies with [English summaries and interactive walkthroughs](
 | [评估与实验方法](topics/foundations.md#评估方法) · 5 | [英语客服意图路由](practice/intent-routing/engineering.md#实验索引) · 3 |
 | [推理部署与工具执行](topics/foundations.md#推理与工具) · 7 | [本地推理服务压测](practice/local-inference/engineering.md#实验索引) · 5 |
 | [检索增强与应用工程](topics/foundations.md#检索与问答) · 12 | [售后政策检索问答](practice/rag-baseline/engineering.md#实验索引) · 14 |
-| | [工业数据分析助手](practice/industrial-data-analyst/engineering.md#实验索引) · 1 |
+| | [工业数据分析助手](practice/industrial-data-analyst/engineering.md#实验索引) · 2 |
 
 ## 当前主题
 
-日期索引覆盖 2026 年 8 月至 12 月，共 109 个记录日、112 篇原文。点击月份展开。
+日期索引覆盖 2026 年 8 月至 12 月，共 110 个记录日、113 篇原文。点击月份展开。
 
 <details>
-<summary>2026 年 12 月　·　20 篇</summary>
+<summary>2026 年 12 月　·　21 篇</summary>
 
 - 2026-12-01　[客服意图路由微调：一步 QLoRA 与独立进程重载](daily/2026/12/2026-12-01-intent-routing-qlora-smoke-and-reload.md)
 - 2026-12-02　[工业设备维修工单：字段协议、设备切分与 Qwen3-4B 基线](daily/2026/12/2026-12-02-industrial-maintenance-work-order-baseline.md)
@@ -93,6 +93,7 @@ Seven applied LLM studies with [English summaries and interactive walkthroughs](
 - 2026-12-22　[中文通知抽取 LoRA 的缺失字段修复与独立验收](daily/2026/12/2026-12-22-extraction-closeout.md)
 - 2026-12-22　[离线 RAG 的日期选版、引用补全与拒答验收](daily/2026/12/2026-12-22-rag-closeout.md)
 - 2026-12-27　[工业数据分析助手的 Text-to-SQL 开发集基线](daily/2026/12/2026-12-27-industrial-sql-baseline.md)
+- 2026-12-28　[工业数据分析助手的工具调用与只读查询](daily/2026/12/2026-12-28-industrial-sql-tools.md)
 
 </details>
 

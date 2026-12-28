@@ -4,6 +4,12 @@
 
 ## 工程决策
 
+**12 月 28 日 · 只读工具。** 将模型的统计意图和实际执行的 SQL 分开留档。原开发查询按模型参数执行答对 9/16，核对用户原话后回放达到 16/16。换数据后首次 6/8，修正后 8/8。详情见[工具调用、失败案例与复验](tools.md)及[执行记录](results/2026-12-28/regression.json)。当前只完成离线开发，独立验收未运行。
+
+[![工具调用实验与只读检查](tools.svg)](tools.md)
+
+## 12 月 27 日 · 自由生成 SQL 基线
+
 **先把周内有效时长交给 SQLite 计算，再让模型决定怎样分组。** 在相同的 16 道开发查询上，直接生成 SQL 答对 3 道，提供区间公式答对 8 道，提供周视图和字段说明答对 12 道。下一轮保留原表和周视图两个入口，要求先确定用户问的是事件起点、相交时长，还是一段比整周更短的时间。
 
 当前交付的是可复验的离线实验。周视图还不能独立承担自然语言问答。它会答错跨窗问题，也会对“这两条线”擅自猜选 A 和 B。当前没有接入生产数据库或发布实时查询服务。
@@ -88,7 +94,7 @@ WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)
 以下命令从 `practice/industrial-data-analyst` 执行。标准库回放使用 Python 3.12.10、SQLite 3.49.1。完整性测试核验 [17 个冻结文件](results/2026-12-27/SHA256SUMS.txt)，包括题库、快照、原始回复、评分结果和主要脚本。
 
 ```bash
-python -B -X utf8 -m unittest discover -v
+python -B -X utf8 -m unittest -v test_demo test_cases test_dev test_evaluate
 python -B -X utf8 evaluate.py
 python -B -X utf8 render_baseline.py
 ```
@@ -112,3 +118,4 @@ python -B -X utf8 evaluate.py --run ../replay-sql --save
 ## 实验索引
 
 - 2026-12-27　[工业数据分析助手的 Text-to-SQL 开发集基线](../../daily/2026/12/2026-12-27-industrial-sql-baseline.md)
+- 2026-12-28　[工业数据分析助手的工具调用与只读查询](../../daily/2026/12/2026-12-28-industrial-sql-tools.md)
