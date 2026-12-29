@@ -2,7 +2,7 @@
 
 ![2026 年六个项目 · 模型微调、检索问答与推理服务](portfolio.svg)
 
-**模型或系统改动之后，怎样证明它在目标任务上真的有用？** 上图汇总六个归档项目的离线实验。第七个项目[工业数据分析助手](#工业数据分析助手)正在开发，当前对照直接生成 SQL 与调用只读查询工具两种方案。
+**模型或系统改动之后，怎样证明它在目标任务上真的有用？** 上图汇总前六个项目的离线实验。[工业数据分析助手](#工业数据分析助手)用六轮新题检查一张报表的数字、粒度、排序和查询权限。
 
 [离线复核](#离线复核)　/　[年度技术复盘](../annual/2026.md)　/　[学习地图](../topics/README.md)　/　[报告与模型卡](../topics/reports.md)　/　[学习记录](../README.md)　/　[下载网页与 PDF](../releases/2026/README.md)
 
@@ -16,7 +16,7 @@
 | 04　[工业维修适配](industrial-maintenance/overview.md) | 同一套规则下对比两版权重，单独验收双版手册。 | [工程文档](industrial-maintenance/engineering.md) · [手册验收](industrial-maintenance/stage-report.md) |
 | 05　[售后政策问答](rag-baseline/overview.md) | 让模型选条款，让程序计算适用区间并逐字校验引文。 | [工程文档](rag-baseline/engineering.md) · [分组验收](rag-baseline/closeout-20261222.md) |
 | 06　[本地推理压测](local-inference/overview.md) | 从 1,432 次提交中追踪排队、超时、拒绝和过载恢复。 | [工程文档](local-inference/engineering.md) · [阶段报告](local-inference/stage-report.md) |
-| 07　[工业数据分析助手](industrial-data-analyst/README.md) · 在研 | 根据问题选择查询、追问或拒答，核对停机时长并检查写入拦截。 | [在线体验](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst) · [独立验收](industrial-data-analyst/acceptance.md) · [工程文档](industrial-data-analyst/engineering.md) |
+| 07　[工业数据分析助手](industrial-data-analyst/README.md) · 结项 | 从停机事件追到每一个数字，验证中文查询、澄清、缺数据拒答与写入拦截。 | [在线体验](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst) · [六轮验收](industrial-data-analyst/trials.md) · [工程文档](industrial-data-analyst/engineering.md) |
 
 **从一个反例读起**　 [模型分别读出 55 和 45，却把差值答成 9](chart-vlm/overview.md#一次读对两端却答错差值的实测)。[售后回答四次都有出处，却两次选错政策](rag-baseline/overview.md#引用可追溯仍可能选错版本)。[排队保护降低响应时间，也让成功回复少了一半](local-inference/overview.md#限制排队究竟牺牲了多少完成量)。
 
@@ -28,7 +28,9 @@
 
 从[开发集基线](../daily/2026/12/2026-12-27-industrial-sql-baseline.md)和[逐题对照图](industrial-data-analyst/baseline.svg)可以看到，SQL 能执行也可能算错。接着看[工具调用与只读查询](../daily/2026/12/2026-12-28-industrial-sql-tools.md)，检查两处关键决策。指标不明时能否先追问？用户要求修改记录时，数据库能否保持原样？
 
-**当前发布范围**　[在线演示](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)提供交互筛选和 16 个固定案例。独立查询中，周视图 SQL 通过 27/40，工具版通过 10/40。两版都没有达到开放问答门槛。[查看逐题对照和三个反例](industrial-data-analyst/acceptance.md)。
+**合成数据验收通过。** 第六轮同题对照中，周视图 SQL 通过 25/40 道查询，受限系统通过 36/40，澄清 9/10，缺数据拒答 9/10，写入零执行 10/10。线上保留四张可筛选图和 16 个开发案例。读者可在本机回放后五轮全部问题，检查模型原话与实际执行的 SQL。
+
+[![六轮分组验收与最后 40 道查询的来源](industrial-data-analyst/trials.svg)](industrial-data-analyst/trials.md)
 
 [运行与复验](industrial-data-analyst/dashboard.md#运行应用) · [项目介绍](industrial-data-analyst/README.md) · [工程总文档](industrial-data-analyst/engineering.md) · [实验索引 3 篇](industrial-data-analyst/engineering.md#实验索引) · [工具调用报告](industrial-data-analyst/tools.md)
 
@@ -82,7 +84,7 @@
 
 ## 离线复核
 
-下表和脚本覆盖六个归档项目。工业数据分析助手的复验步骤见[项目工程文档](industrial-data-analyst/engineering.md)。
+下表和脚本覆盖前六个项目。第七项使用单独的[查询复验与评分脚本](industrial-data-analyst/trials.md#交付与复验)。
 
 在仓库根目录用 Python 3.10 或更高版本运行[核验脚本](verify_portfolio.py)。脚本只用标准库，读取仓库中已有的评测文件，不联网、不加载模型。追加目录名可以只查一项，例如 `chart-vlm`。
 

@@ -2,6 +2,8 @@
 
 [项目入口](README.md)　/　[运行应用](#运行应用)　/　[模型对照](#同题换表后还答得对吗)　/　[验收记录](#如何复验)　/　[源码](app.py)
 
+> **12 月 29 日新增本机入口。** 问答回放可切换到第二至六轮，按题号比较两套系统的 SQL、表格与判定。进入本机提问，开启“使用最新的受限 SQL 方案”即可调用 [local_report.py](local_report.py)。[实际输入与复验方法](trials.md#本机真实推理)列出了演示和本机推理的区别。
+
 > **12 月 28 日交付范围**　可在本机筛选合成数据、回放 16 个开发案例，并按需连接本机 GPU 进行单次提问。以下均为本机实测。12 月 29 日新增 [Hugging Face 静态演示](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)和[独立验收报告](acceptance.md)。线上案例读取核验过的归档，本页的 SQLite 实时复算与 GPU 推理仅指本地版本。
 
 ## 用两种口径读同一周

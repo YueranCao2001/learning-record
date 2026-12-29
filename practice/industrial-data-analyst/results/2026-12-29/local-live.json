@@ -1,0 +1,29 @@
+{
+  "question": "本周 B 线等待物料的停机共占多少分钟？只给分钟数。",
+  "model": {
+    "raw": "SELECT COALESCE(SUM(minutes), 0) FROM events WHERE line = 'B' AND cause = '等待物料'",
+    "stop": "eos"
+  },
+  "result": {
+    "action": "query",
+    "width": 1,
+    "columns": [
+      "COALESCE(SUM(minutes), 0)"
+    ],
+    "rows": [
+      [
+        130
+      ]
+    ],
+    "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COALESCE(SUM(minutes), 0) FROM events WHERE line = 'B' AND cause = '等待物料'",
+    "params": {
+      "left": 29963040,
+      "right": 29973120
+    },
+    "evidence": [],
+    "changes": [],
+    "planner": "model"
+  },
+  "fingerprint": "4e4b21bb78ca98af905f0e70032e2cd0fd18238e8ceca8cd6644f413793234cd",
+  "executions": 1
+}

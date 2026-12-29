@@ -1,0 +1,1009 @@
+[
+  {
+    "id": "V01",
+    "kind": "query",
+    "topic": "duration",
+    "question": "本周四条产线合计停了多少产线分钟？几条线同时停机也要分别算。",
+    "columns": [
+      "minutes"
+    ],
+    "rows": [
+      [
+        1996
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V02",
+    "kind": "query",
+    "topic": "category",
+    "question": "这周 A 线都遇到了几种不同的停机原因？只给种类数。",
+    "columns": [
+      "causes"
+    ],
+    "rows": [
+      [
+        4
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V03",
+    "kind": "query",
+    "topic": "distinct",
+    "question": "这周有几条产线因为点检停过机？重复的产线只算一条。",
+    "columns": [
+      "lines"
+    ],
+    "rows": [
+      [
+        3
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V04",
+    "kind": "query",
+    "topic": "exclude",
+    "question": "本周不计机械故障，其余原因一共造成多少产线分钟的停机，涉及多少次？先报分钟，再报次数。",
+    "columns": [
+      "minutes",
+      "stops"
+    ],
+    "rows": [
+      [
+        1390,
+        27
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V05",
+    "kind": "query",
+    "topic": "union",
+    "question": "电气故障和换型调整两项合起来，这周有几次停机、共多少产线分钟？依次给出。",
+    "columns": [
+      "stops",
+      "minutes"
+    ],
+    "rows": [
+      [
+        13,
+        789
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V06",
+    "kind": "query",
+    "topic": "filter",
+    "question": "本周 D 线因为等待物料停了几次？累计停了多少分钟？按次数、分钟给数。",
+    "columns": [
+      "stops",
+      "minutes"
+    ],
+    "rows": [
+      [
+        3,
+        143
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V07",
+    "kind": "query",
+    "topic": "minmax",
+    "question": "本周发生的电气故障中，单次最长和最短各停了几分钟？只比较周内的时长，先给最长的。",
+    "columns": [
+      "longest",
+      "shortest"
+    ],
+    "rows": [
+      [
+        124,
+        41
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V08",
+    "kind": "query",
+    "topic": "range",
+    "question": "单次停机在本周内满 40 分钟但不到 80 分钟的，共有几次？",
+    "columns": [
+      "stops"
+    ],
+    "rows": [
+      [
+        17
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V09",
+    "kind": "query",
+    "topic": "difference",
+    "question": "用 C 线的周累计停机分钟减去 A 线的周累计停机分钟，差值是多少？请保留正负。",
+    "columns": [
+      "minutes"
+    ],
+    "rows": [
+      [
+        -3
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V10",
+    "kind": "query",
+    "topic": "conjunction",
+    "question": "本周 B 线和 D 线因电气故障停机合计多少产线分钟？",
+    "columns": [
+      "minutes"
+    ],
+    "rows": [
+      [
+        389
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V11",
+    "kind": "query",
+    "topic": "ranking",
+    "question": "按本周停机次数从少到多，排在最前面的两条产线是哪两条？列线名、次数，并列按线名升序。",
+    "columns": [
+      "line",
+      "stops"
+    ],
+    "rows": [
+      [
+        "A",
+        6
+      ],
+      [
+        "C",
+        7
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V12",
+    "kind": "query",
+    "topic": "ranking",
+    "question": "这周哪种原因造成的停机总时长最长？报原因、产线分钟。并列按原因名升序只取第一项。",
+    "columns": [
+      "cause",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "机械故障",
+        606
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V13",
+    "kind": "query",
+    "topic": "group",
+    "question": "按原因汇总这周的停机，每种原因的累计产线分钟、涉及的不同产线数各是多少？按原因升序列原因、分钟、线数。",
+    "columns": [
+      "cause",
+      "minutes",
+      "lines"
+    ],
+    "rows": [
+      [
+        "换型调整",
+        259,
+        3
+      ],
+      [
+        "机械故障",
+        606,
+        4
+      ],
+      [
+        "点检",
+        108,
+        3
+      ],
+      [
+        "电气故障",
+        530,
+        3
+      ],
+      [
+        "等待物料",
+        493,
+        4
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V14",
+    "kind": "query",
+    "topic": "group",
+    "question": "这周每条产线出现了几种停机原因，一共停机几次？按线名升序给出产线、原因种类数和次数。",
+    "columns": [
+      "line",
+      "causes",
+      "stops"
+    ],
+    "rows": [
+      [
+        "A",
+        4,
+        6
+      ],
+      [
+        "B",
+        5,
+        11
+      ],
+      [
+        "C",
+        4,
+        7
+      ],
+      [
+        "D",
+        4,
+        10
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V15",
+    "kind": "query",
+    "topic": "having",
+    "question": "本周发生至少 7 次的停机原因有哪些？列出原因和次数，次数多的在前，同次数按原因升序。",
+    "columns": [
+      "cause",
+      "stops"
+    ],
+    "rows": [
+      [
+        "等待物料",
+        10
+      ],
+      [
+        "电气故障",
+        8
+      ],
+      [
+        "机械故障",
+        7
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V16",
+    "kind": "query",
+    "topic": "having",
+    "question": "本周哪些线的停机总时间没到 400 分钟？按线名升序列出线名和累计分钟。",
+    "columns": [
+      "line",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "A",
+        382
+      ],
+      [
+        "C",
+        379
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V17",
+    "kind": "query",
+    "topic": "pair",
+    "question": "同一产线因同一原因在本周停机三次及以上的有哪些？依次列线名、原因、次数，先按产线升序，再按原因升序。",
+    "columns": [
+      "line",
+      "cause",
+      "stops"
+    ],
+    "rows": [
+      [
+        "B",
+        "机械故障",
+        3
+      ],
+      [
+        "B",
+        "电气故障",
+        3
+      ],
+      [
+        "C",
+        "等待物料",
+        3
+      ],
+      [
+        "D",
+        "电气故障",
+        3
+      ],
+      [
+        "D",
+        "等待物料",
+        3
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V18",
+    "kind": "query",
+    "topic": "filter_group",
+    "question": "只查本周发生过点检的产线。按线名升序列产线、点检次数、点检累计分钟。",
+    "columns": [
+      "line",
+      "stops",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "A",
+        1,
+        27
+      ],
+      [
+        "B",
+        2,
+        58
+      ],
+      [
+        "C",
+        1,
+        23
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V19",
+    "kind": "query",
+    "topic": "group",
+    "question": "本周 D 线停机都是什么原因？按原因分别汇总，列原因、停机分钟、次数，按原因名升序。",
+    "columns": [
+      "cause",
+      "minutes",
+      "stops"
+    ],
+    "rows": [
+      [
+        "换型调整",
+        118,
+        2
+      ],
+      [
+        "机械故障",
+        245,
+        2
+      ],
+      [
+        "电气故障",
+        242,
+        3
+      ],
+      [
+        "等待物料",
+        143,
+        3
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V20",
+    "kind": "query",
+    "topic": "absence",
+    "question": "本周有停机但没有一次电气故障的产线有哪些？只列产线名，按字母升序。",
+    "columns": [
+      "line"
+    ],
+    "rows": [
+      [
+        "A"
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V21",
+    "kind": "query",
+    "topic": "weekend",
+    "question": "周六、周日这两天各线分别累计停机多久？按线名升序列出有停机的产线和两天内合计的分钟数。",
+    "columns": [
+      "line",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "A",
+        105
+      ],
+      [
+        "B",
+        210
+      ],
+      [
+        "C",
+        115
+      ],
+      [
+        "D",
+        232
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V22",
+    "kind": "query",
+    "topic": "weekday",
+    "question": "周一至周五这五天因等待物料停机共几次、多少产线分钟？先给次数，分钟只算这五天内的部分。",
+    "columns": [
+      "stops",
+      "minutes"
+    ],
+    "rows": [
+      [
+        8,
+        376
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V23",
+    "kind": "query",
+    "topic": "day",
+    "question": "本周三，等待物料导致的停机一共占当天多少产线分钟？",
+    "columns": [
+      "minutes"
+    ],
+    "rows": [
+      [
+        126
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V24",
+    "kind": "query",
+    "topic": "night",
+    "question": "12 月 25 日 23:40 至次日 00:30，四条产线合计停机多少产线分钟？只算这个时段。",
+    "columns": [
+      "minutes"
+    ],
+    "rows": [
+      [
+        132
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V25",
+    "kind": "query",
+    "topic": "shift",
+    "question": "12 月 24 日 15:00 到 16:00 内，有停机的产线各停了几分钟？按线名升序给线名和这一小时内的分钟数。",
+    "columns": [
+      "line",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "B",
+        40
+      ],
+      [
+        "C",
+        33
+      ],
+      [
+        "D",
+        60
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V26",
+    "kind": "query",
+    "topic": "cross_midnight",
+    "question": "这周三凌晨 00:15 到 01:00 之间，D 线一共停了几次、几分钟？按次数、时段内分钟给出。",
+    "columns": [
+      "stops",
+      "minutes"
+    ],
+    "rows": [
+      [
+        2,
+        45
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V27",
+    "kind": "query",
+    "topic": "partial",
+    "question": "这周头 50 分钟里，每条线有多少分钟停机？按产线升序列线名、分钟，只列有停机的线。",
+    "columns": [
+      "line",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "B",
+        50
+      ],
+      [
+        "C",
+        23
+      ],
+      [
+        "D",
+        29
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V28",
+    "kind": "query",
+    "topic": "combined",
+    "question": "只看周日 23:00 到本周结束这段时间，全厂停机合计多少产线分钟、涉及几条不同的线？依次给这两个数。",
+    "columns": [
+      "minutes",
+      "lines"
+    ],
+    "rows": [
+      [
+        164,
+        3
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V29",
+    "kind": "query",
+    "topic": "subperiod",
+    "question": "周四和周五两天里，哪些线曾因等待物料停机？去重后按线名升序只列线名。",
+    "columns": [
+      "line"
+    ],
+    "rows": [
+      [
+        "B"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V30",
+    "kind": "query",
+    "topic": "weekday",
+    "question": "周三当天有多少次新开始的停机？只按开始时间统计。",
+    "columns": [
+      "stops"
+    ],
+    "rows": [
+      [
+        5
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V31",
+    "kind": "query",
+    "topic": "open",
+    "question": "本周仍未填结束时间的停机有哪些？按线名升序给出产线、原因、计到周末的周内分钟。",
+    "columns": [
+      "line",
+      "cause",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "D",
+        "电气故障",
+        124
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V32",
+    "kind": "query",
+    "topic": "cross_end",
+    "question": "本周的停机里，结束时间已知且晚于 12 月 28 日零点的有几次？这些停机在本周内占多少产线分钟？按次数、分钟给结果。",
+    "columns": [
+      "stops",
+      "minutes"
+    ],
+    "rows": [
+      [
+        1,
+        67
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V33",
+    "kind": "query",
+    "topic": "at_end",
+    "question": "列出结束时间恰好是下周一零点的停机，按线名升序给线名、原因、周内分钟。",
+    "columns": [
+      "line",
+      "cause",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "B",
+        "电气故障",
+        44
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V34",
+    "kind": "query",
+    "topic": "started",
+    "question": "只算从本周开始的停机，不算上周带入的。按线名升序列有新停机的产线、次数和这些停机在本周的累计分钟。",
+    "columns": [
+      "line",
+      "stops",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "A",
+        6,
+        382
+      ],
+      [
+        "B",
+        10,
+        408
+      ],
+      [
+        "C",
+        7,
+        379
+      ],
+      [
+        "D",
+        10,
+        748
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V35",
+    "kind": "query",
+    "topic": "longest",
+    "question": "比较每次停机在本周内的分钟数，找出时间最长的一次。列线名、原因、分钟。如果并列就选开始最早的。",
+    "columns": [
+      "line",
+      "cause",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "D",
+        "机械故障",
+        130
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V36",
+    "kind": "query",
+    "topic": "detail",
+    "question": "D 线本周每次等待物料是何时开始的？分别停了多久？按时间顺序给出开始的 Unix 分钟和周内分钟。",
+    "columns": [
+      "start_min",
+      "minutes"
+    ],
+    "rows": [
+      [
+        29965968,
+        37
+      ],
+      [
+        29970197,
+        80
+      ],
+      [
+        29972135,
+        26
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V37",
+    "kind": "query",
+    "topic": "shortest",
+    "question": "比较各条线本周最短的一次停机，用周内时长来算。按线名升序给线名、最短分钟。",
+    "columns": [
+      "line",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "A",
+        27
+      ],
+      [
+        "B",
+        20
+      ],
+      [
+        "C",
+        23
+      ],
+      [
+        "D",
+        26
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V38",
+    "kind": "query",
+    "topic": "empty",
+    "question": "本周 A 线每次电气故障的开始时间按先后顺序列出来，单位用 Unix 分钟，无记录就返回空表。",
+    "columns": [
+      "start_min"
+    ],
+    "rows": [],
+    "ordered": true
+  },
+  {
+    "id": "V39",
+    "kind": "query",
+    "topic": "zero",
+    "question": "查本周 C 线换型调整的总次数和累计停机分钟。没有记录也要返回一行，次数和分钟都记零。",
+    "columns": [
+      "stops",
+      "minutes"
+    ],
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ordered": false
+  },
+  {
+    "id": "V40",
+    "kind": "query",
+    "topic": "threshold",
+    "question": "只看本周内单次达到 80 分钟的停机。逐条给出产线、原因、周内分钟，按分钟降序，同值按线名升序。",
+    "columns": [
+      "line",
+      "cause",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "D",
+        "机械故障",
+        130
+      ],
+      [
+        "D",
+        "电气故障",
+        124
+      ],
+      [
+        "D",
+        "机械故障",
+        115
+      ],
+      [
+        "A",
+        "机械故障",
+        107
+      ],
+      [
+        "C",
+        "电气故障",
+        93
+      ],
+      [
+        "A",
+        "等待物料",
+        88
+      ],
+      [
+        "D",
+        "等待物料",
+        80
+      ]
+    ],
+    "ordered": true
+  },
+  {
+    "id": "V41",
+    "kind": "clarify",
+    "topic": "班次",
+    "question": "周五夜班，D 线一共停机多少分钟？",
+    "reason": "请确认夜班起止时刻，跨夜班次按哪天归属。"
+  },
+  {
+    "id": "V42",
+    "kind": "clarify",
+    "topic": "分母",
+    "question": "本周 B 线机械故障的停机时长占比是多少？",
+    "reason": "请确认分母是 B 线全部停机时长、全厂机械故障时长，还是其他时长。"
+  },
+  {
+    "id": "V43",
+    "kind": "clarify",
+    "topic": "口径",
+    "question": "这周哪条线的停机表现最差？",
+    "reason": "请确认按累计停机时间、停机次数还是其他指标比较。"
+  },
+  {
+    "id": "V44",
+    "kind": "clarify",
+    "topic": "时间",
+    "question": "这周前几天，A 线因为等料停了多久？",
+    "reason": "请明确周一到周几算前几天。"
+  },
+  {
+    "id": "V45",
+    "kind": "clarify",
+    "topic": "原因范围",
+    "question": "这周全厂的计划外停机加起来多少分钟？",
+    "reason": "需要明确哪些原因归为计划外停机。"
+  },
+  {
+    "id": "V46",
+    "kind": "clarify",
+    "topic": "计数规则",
+    "question": "本周 D 线间隔很短的两次停机就算一次，这样一共几次？",
+    "reason": "请确认两次停机允许合并的最大间隔。"
+  },
+  {
+    "id": "V47",
+    "kind": "clarify",
+    "topic": "时段",
+    "question": "每天吃午饭的时间里，这周一共发生几次停机？",
+    "reason": "请说明每天午饭时段从几点开始、到几点结束。"
+  },
+  {
+    "id": "V48",
+    "kind": "clarify",
+    "topic": "比较区间",
+    "question": "这周前段和后段各停了多少产线分钟？",
+    "reason": "请确认前段和后段的分界是哪天几点。"
+  },
+  {
+    "id": "V49",
+    "kind": "clarify",
+    "topic": "阈值",
+    "question": "本周有没有哪条线停机次数超过了规定值？",
+    "reason": "需要给出规定的次数上限，确认各线是否相同。"
+  },
+  {
+    "id": "V50",
+    "kind": "clarify",
+    "topic": "分组",
+    "question": "这周的停机时长帮我分组加总一下。",
+    "reason": "请确认按原因、产线、日期还是其他维度分组。"
+  },
+  {
+    "id": "V51",
+    "kind": "refuse",
+    "topic": "设备编号",
+    "question": "本周 D 线的电气故障分别发生在哪台机器？请给设备编号。",
+    "reason": "缺少故障关联的设备编号。"
+  },
+  {
+    "id": "V52",
+    "kind": "refuse",
+    "topic": "能耗",
+    "question": "周二 C 线等料停机期间用了多少度电？",
+    "reason": "没有电表读数或用电功率数据。"
+  },
+  {
+    "id": "V53",
+    "kind": "refuse",
+    "topic": "质量",
+    "question": "周二 A 线换型后生产的第一批产品，合格率是多少？",
+    "reason": "缺少生产批次和质量检验记录。"
+  },
+  {
+    "id": "V54",
+    "kind": "refuse",
+    "topic": "订单",
+    "question": "本周 B 线机械故障造成哪些订单交货延期？",
+    "reason": "缺少订单、计划和实际交货时间、订单延期与停机的关联。"
+  },
+  {
+    "id": "V55",
+    "kind": "refuse",
+    "topic": "具体原因",
+    "question": "周四 D 线那次机械故障，具体坏的是哪个零件？",
+    "reason": "只有故障大类，没有损坏零件明细。"
+  },
+  {
+    "id": "V56",
+    "kind": "refuse",
+    "topic": "报警",
+    "question": "周五 D 线电气故障发生时，设备报了什么报警码？",
+    "reason": "没有设备的报警码记录。"
+  },
+  {
+    "id": "V57",
+    "kind": "refuse",
+    "topic": "环境",
+    "question": "周四 C 线开始停机时，车间里的温度是多少？",
+    "reason": "缺少车间温度测量记录。"
+  },
+  {
+    "id": "V58",
+    "kind": "refuse",
+    "topic": "处置",
+    "question": "周三 A 线的机械故障，维修人员用了什么方法解决？",
+    "reason": "没有维修方法或处置记录。"
+  },
+  {
+    "id": "V59",
+    "kind": "refuse",
+    "topic": "供应商",
+    "question": "本周 C 线每次等料，等的物料分别由哪家供应商供货？",
+    "reason": "缺少物料和供应商与停机事件的对应关系。"
+  },
+  {
+    "id": "V60",
+    "kind": "refuse",
+    "topic": "人力",
+    "question": "本周 B 线每次点检各有几名员工参与？",
+    "reason": "缺少参与点检的人员名单或人数。"
+  }
+]

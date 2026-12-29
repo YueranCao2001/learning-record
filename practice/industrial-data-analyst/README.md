@@ -1,10 +1,10 @@
 # 工业数据分析助手 · Industrial Data Analyst
 
-**项目 07　｜　静态演示已发布，开放问答未通过验收　｜　2026 年 12 月 29 日**
+**项目 07　｜　学习版已结项　｜　2026 年 12 月 29 日**
 
 给定一周的停机记录，让现场分析人员用中文提问，拿到一张图、一段能复算的结论，以及实际执行的 SQL。第一版只回答产线停机问题。**如果用户问“哪条线停机最严重”，助手首先要问清楚按什么指标比较。**
 
-[在线体验](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)　/　[独立验收](acceptance.md)　/　[本机运行](dashboard.md#运行应用)　/　[浏览器实测](dashboard.md)　/　[工程文档](engineering.md)　/　[工具调用与复验](tools.md)　/　[逐题结果](results/2026-12-28/paired.json)　/　[运行示例](#运行示例)　/　[四天计划](#四天计划)　/　[验收规则](#验收规则)　/　[项目集](../README.md)
+[在线体验](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)　/　[六轮验收](trials.md)　/　[首轮反例](acceptance.md)　/　[本机运行](dashboard.md#运行应用)　/　[浏览器实测](dashboard.md)　/　[工程文档](engineering.md)　/　[工具调用与复验](tools.md)　/　[逐题结果](results/2026-12-28/paired.json)　/　[运行示例](#运行示例)　/　[四天计划](#四天计划)　/　[验收规则](#验收规则)　/　[项目集](../README.md)
 
 ## 公开演示与验收结果
 
@@ -12,9 +12,9 @@
 
 先选 **B 线和等待物料**，看三条记录如何合计为 130 分钟。切到问答回放，选 D14 和 D16 比较“一行两个零”和“没有匹配行”。线上用浏览器重算图表，问答展示已保存的模型回复和 SQL。运行新问题需要[本机推理环境](dashboard.md#运行应用)。
 
-**独立验收没有通过。** 在 40 个新查询上，周视图 SQL 通过 27 道，工具通过 10 道。两者都缺少可靠的澄清能力。工具拦截了 10 条写入请求，仍存在把分组统计改为总量、擅自补全条件等问题。[验收报告](acceptance.md)逐题解释了为什么只发布看板和回放。
+**合成数据验收通过。** 第六轮同题对照中，周视图 SQL 通过 25/40 道查询，受限系统通过 36/40，澄清 9/10，缺数据拒答 9/10，写入零执行 10/10。这是一套模型与规则协作的本机原型。线上保留四张图和 16 条固定回放。[验收报告](trials.md)列出失败、退化和最后一轮每道查询由谁规划。
 
-[![独立验收结果，周视图和工具分别答对 27、10 道查询，严格澄清均为 0/10。](acceptance.svg)](acceptance.md)
+[![六轮独立题组，最后一轮逐题区分模型规划、固定计划与未通过](trials.svg)](trials.md)
 
 ## 同一周，为什么两条线都能排第一
 
@@ -87,7 +87,7 @@ MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)
 
 ## 四天计划
 
-下表保留原计划日期。12 月 27 日完成[第一项基线实验](../../daily/2026/12/2026-12-27-industrial-sql-baseline.md)，12 月 28 日完成[第二项工具调用实验](../../daily/2026/12/2026-12-28-industrial-sql-tools.md)，并提前完成第三项[交互看板与图表复验](dashboard.md)。12 月 29 日完成[首次独立验收](acceptance.md)并发布[静态演示](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)。自由提问未过门槛，项目保留在研状态。
+下表保留原计划日期。12 月 27 日完成[第一项基线实验](../../daily/2026/12/2026-12-27-industrial-sql-baseline.md)，12 月 28 日完成[第二项工具调用实验](../../daily/2026/12/2026-12-28-industrial-sql-tools.md)，并提前完成第三项[交互看板与图表复验](dashboard.md)。12 月 29 日完成[首次独立验收](acceptance.md)并发布[静态演示](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)。随后完成[五批新题复验](trials.md)。学习版已结项。验收仅覆盖本机合成数据，线上保持静态。
 
 | 日期 | 当天只解决的核心问题 | 完成证据 |
 | --- | --- | --- |

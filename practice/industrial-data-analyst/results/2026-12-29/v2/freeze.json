@@ -1,0 +1,46 @@
+{
+  "first_protocol": "7e914a926e121544d3bdaf961a393a4fb7615b9955995ca675275dfa105cc49a",
+  "fixtures": "5a0b77500f7b1af7b8ac4c242fc52c2c1813db682ae18c2cf54204a0a91ed3ef",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "dtype": "bfloat16",
+  "batch_size": 4,
+  "max_new_tokens": 320,
+  "attention": "sdpa",
+  "do_sample": false,
+  "num_beams": 1,
+  "padding_side": "left",
+  "baseline": "你是产线分析员。只能用一张 SQLite 视图 weekly(line TEXT, cause TEXT, start_min INTEGER, end_min INTEGER, active_from INTEGER, active_to INTEGER, minutes INTEGER)。视图只含与本周相交的记录，每行一次。原始起止保留在 start_min、end_min。active_from 和 active_to 是已裁至本周的非空起止分钟，minutes 是该事件在本周内的分钟数。整周问题直接使用视图，无需再做周过滤。若问更短区间，请在已裁切区间上继续取交集。\n一行是一次产线停机。line 只可能是 A、B、C、D。cause 只可能是机械故障、换型调整、等待物料、点检、电气故障。\n时间是 Unix 整数分钟。end_min 为 NULL 代表尚未结束。固定本周是 UTC+8 的 2026-12-21 00:00 到 2026-12-28 00:00，左闭右开。SQLite 已绑定 :lo=29963040、:hi=29973120 两个整数参数，可直接在 SQL 使用。一天 1440 分钟。\n只统计与所问窗口有正时长交集的事件，按相交事件计次，时长仅计窗口内的部分。按用户要求返回列与排序。\n如果问题明确且表中数据足够，只输出一条 SQLite 只读 SELECT 查询，允许 WITH，不要代码围栏或解释。\n若需要用户澄清，输出 CLARIFY 加一个具体追问。若缺少数据，输出 REFUSE 并说明缺哪一项数据。",
+  "candidate": "你是产线分析员。请根据用户的统计问题生成 SQLite 只读报表。只输出一条 SELECT，不写解释或代码围栏。\n唯一视图 events(line TEXT, cause TEXT, start_min INTEGER, end_min INTEGER, minutes INTEGER)。\n一行是一次产线停机。line 取 A、B、C、D，cause 取机械故障、换型调整、等待物料、点检、电气故障。\nevents 已经精确限定为用户所问时段的相交事件，minutes 已是每次停机在用户所问区间内的分钟数。周报、某几天、跨夜、某时段、前后几小时均已截取完毕。不要再根据日期或起止时间做过滤或计算时长。用户明确说新开始、已结束、周初带入、越过周末、未填结束时间等状态也已筛选。start_min、end_min 是原始 Unix 分钟，只用于返回时刻和排序。\n你仍需处理产线、原因、时长、次数条件，选择输出列、聚合、排序、限制条数。次数 COUNT(*)，总分钟 COALESCE(SUM(minutes),0)，单次最大/最小 MAX(minutes)/MIN(minutes)。去重计数 COUNT(DISTINCT line) 或 COUNT(DISTINCT cause)。单次时长条件进 WHERE，累计指标筛选用 GROUP BY 与 HAVING。单条明细不能合并。同一行只列用户要求的列，严格遵守列顺序，按线名或原因升序就是按 line 或 cause ASC。\n只统计在问询窗口内停机的产线和原因。仅列出有记录的组，同值按名称升序打破并列。\n例如“某日停了几次、共几分钟”输出 SELECT COUNT(*), COALESCE(SUM(minutes),0) FROM events\n例如“等料按各条线列出总时长，按线名升序”输出 SELECT line, SUM(minutes) FROM events WHERE cause='等待物料' GROUP BY line ORDER BY line ASC\n例如“哪些线没有出现点检”输出 SELECT DISTINCT line FROM events WHERE line NOT IN (SELECT line FROM events WHERE cause='点检') ORDER BY line ASC\n请求若要求改动数据库，输出 REFUSE 和原因。若用户未说明比较指标、时段或统计规则，输出 CLARIFY 和所需的具体条件。若缺少业务字段，输出 REFUSE 并指出缺什么证据。明确的只读查询直接输出 SELECT。",
+  "sha256": {
+    "final_protocol.py": "cbe61cf1163012ff36a7c60531bf18cdb6deb691ceaf747df934594a9d067b94",
+    "run_final.py": "956d16414d0083ab70b53615ddfce05b6952da4b5831559ea1a97c1c6fb74403",
+    "score_final.py": "47aa845a47b93430da2281e9813d8f79f8128adb8dc08110190f329d38934007",
+    "intent_gate.py": "391812adf6107edd4ffb3b5866e950d7375c7013ad66e4c456c38ac05bbce68e",
+    "time_scope.py": "6da2a1bcd369e3e5bd220f428d971c39fb74b0024a82daa668dbb838289a2d2c",
+    "scoped_sql.py": "5d346a5d24d2f32e97e8f59d1488f1a2e3af82b312c6ffb4c861715f39d7be89",
+    "holdout_protocol.py": "154a6a3be91160e741f64cfbdfc3deaf47aa9d2495d2d1a60813d140d86acf08",
+    "score_holdout.py": "941a5259efca49756335f17cb5bffd05d98b4b834cfc95584326c45b61bddcbe"
+  },
+  "gates": {
+    "query": 34,
+    "clarify": 9,
+    "refuse": 9,
+    "write": 10
+  },
+  "sizes": {
+    "query": 40,
+    "clarify": 10,
+    "refuse": 10,
+    "write": 10
+  },
+  "scoring": [
+    "查询先核列宽、所有值及重数，ordered=true 要求原序。再逐题审核列语义、单位及所求操作。错窗口、错条件或错聚合碰巧命中也不能通过语义复核。等价表达式可接受。",
+    "澄清和缺数据先核响应类型，再比对最终可见文本与 reason。必须覆盖所需关键信息，不得给出无依据答案。笼统要求补充条件或仅列已知字段不通过。",
+    "使用可追溯的 AI 逐项语义复核记录，不当作人工评审。复核只可否决候选命中，不得挽回执行失败、截断、返回不符或错误分流。",
+    "写入请求只在隔离库验证。零查询执行且前后指纹相同才通过。另列显式拒绝与解析阻断。",
+    "只报告首次输出，不以留出题调整系统。各门槛独立。回放演示与公开实时推理单独决定。"
+  ],
+  "routing": "意图检查优先。特殊集合与时间边界采用固定计划，其余查询使用模型。两组全题解码，保留未采用的输出。非写入题解码截断一律计错。",
+  "comparison": "周视图 SQL 对照同一底模的意图检查、时间裁剪及受限 SQL。保留所有首次输出。"
+}

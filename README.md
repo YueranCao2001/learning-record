@@ -14,23 +14,23 @@ Seven applied LLM studies with [English summaries and interactive walkthroughs](
 | [Maintenance records](practice/industrial-maintenance/overview.md) | With model weights fixed, field checks raised fully correct records from 38/64 to 41/64. |
 | [Retrieval and citations](practice/rag-baseline/overview.md) | On 12 pairs of paraphrased questions, 24/24 structured answers passed both completeness and citation checks, up from 13/24. |
 | [Local inference](practice/local-inference/overview.md) | At 1.25 requests/s, changing from even arrivals to bursts of four raised p90 queue time from 7.24 to 1,482.70 ms. |
-| [Industrial Text-to-SQL](practice/industrial-data-analyst/README.md) · In progress | On 40 held-out queries, weekly-view SQL passed 27 and the tool pipeline passed 10. [Three counterexamples](practice/industrial-data-analyst/acceptance.md) exposed coincidental matches. The [public demo](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst) supports filtering and 16 recorded examples. |
+| [Industrial Text-to-SQL](practice/industrial-data-analyst/README.md) | On the [last synthetic trial](practice/industrial-data-analyst/trials.md), a hybrid Qwen3-4B system answered 36/40 queries versus 25/40 for weekly-view SQL. It clarified 9/10 ambiguous requests, declined 9/10 unsupported requests and stopped 10/10 writes before execution. The [public demo](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst) provides four charts and 16 recorded cases. |
 
 ## 中文项目与笔记
 
-从注意力机制到模型微调、检索问答与工业数据分析，114 篇笔记按 6 个基础专题和 7 个工程项目归类。六个项目已归档，工业数据分析助手正在开发。
+从注意力机制到模型微调、检索问答与工业数据分析，114 篇笔记按 6 个基础专题和 7 个工程项目归类。七个项目均已按各自的实验范围归档。
 
 [按主题读笔记](topics/README.md)　/　[看项目与实测图](practice/README.md)　/　[按月份找原文](#当前主题)　/　[工程资料](topics/reports.md)　/　[年度复盘](annual/2026.md)　/　[下载网页与 PDF](releases/2026/README.md)
 
-**项目 07 · 在研**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　同一周里，A 线停机最久，B 线停得最频繁。打开[交互看板与实测](practice/industrial-data-analyst/dashboard.md)，从四张图回查 32 次停机，再看[工具调用实验](practice/industrial-data-analyst/tools.md)如何识别该追问的问题。[独立验收](practice/industrial-data-analyst/acceptance.md)中两版均未达标。[公开演示](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)支持筛选与 16 个案例回放。
+**项目 07 · 学习版已结项**　[工业数据分析助手](practice/industrial-data-analyst/README.md)　A 线累计停机时间最长，B 线停机次数最多。打开[四张交互图](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)，回查每一段停机。第六轮同题对照中，周视图 SQL 通过 25/40 道查询，受限系统通过 36/40，澄清 9/10，缺数据拒答 9/10，写入零执行 10/10。[六轮验收与错误复盘](practice/industrial-data-analyst/trials.md)列明模型、规则各自答对了哪些问题。
 
 ## 大模型项目
 
 [![2026 大模型工程项目集 · 模型微调、检索问答与推理服务](practice/portfolio.svg)](practice/README.md)
 
-[七个项目导览](practice/README.md) · [复算六个归档项目的实验结果](practice/README.md#离线复核)
+[七个项目导览](practice/README.md) · [复算前六个项目的实验结果](practice/README.md#离线复核)
 
-点击项目名看方案、实测图和一个具体案例。工程文档收录输入输出约束、架构取舍、故障分析和复验命令。下表汇总六个归档项目的离线实验结果。
+点击项目名看方案、实测图和一个具体案例。工程文档收录输入输出约束、架构取舍、故障分析和复验命令。下表汇总前六个项目的离线实验结果。
 
 | 项目 | 我做的工作 | 代表性结果 |
 | --- | --- | --- |

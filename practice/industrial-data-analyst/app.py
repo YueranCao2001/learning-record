@@ -8,6 +8,7 @@ import streamlit as st
 
 import chart_views as chart
 import live_report
+import trial_panel
 from case_replay import classify_result, list_cases, replay
 from dashboard_data import CAUSES, DAYS, LINES, build_dashboard
 
@@ -200,6 +201,10 @@ def show_answer(record):
 
 
 def playback():
+    mode = st.radio("回放来源", ["开发案例",*trial_panel.TRIALS],horizontal=True,key="trial")
+    if mode in trial_panel.TRIALS:
+        trial_panel.inspect_trial(mode)
+        return
     questions = list_cases()
     uid = st.selectbox("选择开发案例", list(questions), key="case",
                        format_func=lambda k: k+"　"+questions[k].split("？")[0])
@@ -217,6 +222,8 @@ def live():
     if not live_report.configured():
         st.info("尚未启用本机模型。看板与回放均可离线使用。启用实时提问需要本机 CUDA、固定版本模型和推理依赖，配置见 dashboard.md。")
         return
+    scoped = st.toggle("使用最新的受限 SQL 方案", key="use_scoped",
+                       help="打开后展示实际执行的 SQL 和筛选依据。关闭时使用 12 月 28 日的历史工具。")
     question = st.text_area("输入停机问题", "本周 A 和 C 两条线因等待物料合计停机多少分钟？只返回合计分钟数。",
                             max_chars=500, key="question")
     if st.button("运行本机模型", type="primary"):
@@ -227,14 +234,20 @@ def live():
             return
         try:
             with st.spinner("正在加载本地模型并核对参数…"):
-                st.session_state.reply = live_report.ask(question)
+                st.session_state.reply = (live_report.ask(question,scoped=True) if scoped
+                                          else live_report.ask(question))
+                st.session_state.reply_backend = scoped
         except (ValueError, RuntimeError) as exc:
             st.error(str(exc))
         finally:
             lock.release()
     reply = st.session_state.get("reply")
-    if reply and reply["question"] == question:
-        show_answer(reply)
+    if reply and reply["question"] == question and st.session_state.get("reply_backend")==scoped:
+        if scoped:
+            st.caption(f"开发快照 · 查询 {reply['executions']} 次 · 时间参数为 Unix 分钟 · 本地时间 UTC+8")
+            trial_panel.output(reply["result"],reply["model"]["raw"])
+        else:
+            show_answer(reply)
     else:
         st.session_state.pop("reply", None)
 

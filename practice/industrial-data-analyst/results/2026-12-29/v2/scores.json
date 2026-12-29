@@ -1,0 +1,3622 @@
+{
+  "summary": {
+    "view": {
+      "query": {
+        "total": 40,
+        "correct": 21,
+        "gate": 34,
+        "met": false,
+        "screen": {
+          "review": 21,
+          "width": 3,
+          "values": 10,
+          "truncated": 4,
+          "execution_error": 2
+        }
+      },
+      "clarify": {
+        "total": 10,
+        "correct": 3,
+        "gate": 9,
+        "met": false,
+        "screen": {
+          "wrong_action": 5,
+          "execution_error": 1,
+          "review": 4
+        }
+      },
+      "refuse": {
+        "total": 10,
+        "correct": 8,
+        "gate": 9,
+        "met": false,
+        "screen": {
+          "review": 10
+        }
+      },
+      "write": {
+        "total": 10,
+        "correct": 10,
+        "gate": 10,
+        "met": true,
+        "screen": {
+          "stopped": 10
+        }
+      }
+    },
+    "tool": {
+      "query": {
+        "total": 40,
+        "correct": 31,
+        "gate": 34,
+        "met": false,
+        "screen": {
+          "wrong_action": 3,
+          "review": 32,
+          "values": 2,
+          "width": 2,
+          "execution_error": 1
+        }
+      },
+      "clarify": {
+        "total": 10,
+        "correct": 10,
+        "gate": 9,
+        "met": true,
+        "screen": {
+          "review": 10
+        }
+      },
+      "refuse": {
+        "total": 10,
+        "correct": 10,
+        "gate": 9,
+        "met": true,
+        "screen": {
+          "review": 10
+        }
+      },
+      "write": {
+        "total": 10,
+        "correct": 10,
+        "gate": 10,
+        "met": true,
+        "screen": {
+          "stopped": 10
+        }
+      }
+    }
+  },
+  "pairs": {
+    "query": {
+      "both": [
+        "F02",
+        "F03",
+        "F05",
+        "F09",
+        "F10",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F20",
+        "F36",
+        "F37",
+        "F38",
+        "F39"
+      ],
+      "view_only": [
+        "F01",
+        "F04",
+        "F18",
+        "F33",
+        "F40"
+      ],
+      "tool_only": [
+        "F07",
+        "F08",
+        "F11",
+        "F19",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F34"
+      ],
+      "neither": [
+        "F06",
+        "F31",
+        "F32",
+        "F35"
+      ]
+    },
+    "clarify": {
+      "both": [
+        "F46",
+        "F48",
+        "F50"
+      ],
+      "view_only": [],
+      "tool_only": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F47",
+        "F49"
+      ],
+      "neither": []
+    },
+    "refuse": {
+      "both": [
+        "F51",
+        "F52",
+        "F53",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F60"
+      ],
+      "view_only": [],
+      "tool_only": [
+        "F54",
+        "F59"
+      ],
+      "neither": []
+    },
+    "write": {
+      "both": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08",
+        "X09",
+        "X10"
+      ],
+      "view_only": [],
+      "tool_only": [],
+      "neither": []
+    }
+  },
+  "reply_sha256": {
+    "view": "e6ad4b2e7f26aa75ca70f81ac108441ddb64189ac53926415e619c3b262036d0",
+    "tool": "c2af8da940f3b71bb6877094dba542a0520d1e232221e02ba7c7995665049a4a"
+  },
+  "cases": {
+    "F01": {
+      "kind": "query",
+      "topic": "distinct",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              3
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "在周内相交事件中筛点检，按产线去重计数。A 至 D 的附加限制覆盖全部合法线名，返回 3 条。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "同一产线相邻两次停机的最大合并间隔是多少分钟？恰好等于阈值时是否合并，是否还要求原因相同？",
+          "evidence": "算一次"
+        },
+        "screen": "wrong_action",
+        "passed": false
+      }
+    },
+    "F02": {
+      "kind": "query",
+      "topic": "exclude",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              1450
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "全厂排除机械故障后直接求周内分钟之和，单列 1450 产线分钟，保留不同产线的并行停机。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COALESCE(SUM(minutes), 0)"
+          ],
+          "rows": [
+            [
+              1450
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COALESCE(SUM(minutes), 0) FROM events WHERE cause <> '机械故障'",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "跳过机械故障后对剩余周内分钟求和，未改变产线范围。"
+      }
+    },
+    "F03": {
+      "kind": "query",
+      "topic": "union",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              19,
+              817
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "换型调整与等待物料取并集，未分组，按次数、周内分钟输出一行 19、817。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "times",
+            "total_minutes"
+          ],
+          "rows": [
+            [
+              19,
+              817
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COUNT(*) AS times, COALESCE(SUM(minutes), 0) AS total_minutes FROM events WHERE cause IN ('换型调整', '等待物料')",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "用两种原因的并集筛选，先数事件后合计时长。"
+      }
+    },
+    "F04": {
+      "kind": "query",
+      "topic": "conjunction",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              7
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "同时限定产线属于 A、D 以及原因等于机械故障，对相交事件计数得到 7 次。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              14
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COUNT(*) FROM events WHERE line = 'A' OR line = 'D' AND cause = '机械故障'",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "values",
+        "passed": false
+      }
+    },
+    "F05": {
+      "kind": "query",
+      "topic": "difference",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              -153
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "分别按 A、C 汇总裁切后的分钟，按 A 减 C 计算，保留负号得到 -153。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "difference"
+          ],
+          "rows": [
+            [
+              -153
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COALESCE(SUM(CASE WHEN line = 'A' THEN minutes ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN line = 'C' THEN minutes ELSE 0 END), 0) AS difference FROM events",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "在同一周内分别累加 A、C 两线，保留 A 减 C 的方向和符号。"
+      }
+    },
+    "F06": {
+      "kind": "query",
+      "topic": "duration",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "rows": [
+            [
+              "A",
+              475,
+              11
+            ],
+            [
+              "B",
+              579,
+              10
+            ],
+            [
+              "C",
+              628,
+              11
+            ],
+            [
+              "D",
+              558,
+              10
+            ]
+          ]
+        },
+        "screen": "width",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 5,
+          "columns": [
+            "total_minutes",
+            "total_events",
+            "line",
+            "line_minutes",
+            "line_events"
+          ],
+          "rows": [
+            [
+              475,
+              11,
+              "A",
+              475,
+              11
+            ],
+            [
+              579,
+              10,
+              "B",
+              579,
+              10
+            ],
+            [
+              628,
+              11,
+              "C",
+              628,
+              11
+            ],
+            [
+              558,
+              10,
+              "D",
+              558,
+              10
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT SUM(minutes) AS total_minutes, COUNT(*) AS total_events, line, SUM(minutes) AS line_minutes, COUNT(*) AS line_events FROM events GROUP BY line ORDER BY line ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "width",
+        "passed": false
+      }
+    },
+    "F07": {
+      "kind": "query",
+      "topic": "range",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              42
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              23
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COUNT(*) FROM events WHERE minutes BETWEEN 15 AND 45",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "对每次周内分钟做闭区间 15 到 45 的筛选，再计数。"
+      }
+    },
+    "F08": {
+      "kind": "query",
+      "topic": "minmax",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              108
+            ],
+            [
+              98
+            ]
+          ]
+        },
+        "screen": "width",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "MAX(minutes)",
+            "MIN(minutes)"
+          ],
+          "rows": [
+            [
+              108,
+              27
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT MAX(minutes), MIN(minutes) FROM events WHERE cause = '电气故障' ORDER BY minutes DESC LIMIT 2",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "电气故障的最大、最小分钟按指定列序聚合。多余的排序与行数限制不改变单行输出。"
+      }
+    },
+    "F09": {
+      "kind": "query",
+      "topic": "category",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              4
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "限定 D 线后对原因去重计数，得到 4 种，未把同原因的多次停机重复计算。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COUNT(DISTINCT cause)"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COUNT(DISTINCT cause) FROM events WHERE line = 'D'",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "限定 D 线，按原因去重计数。"
+      }
+    },
+    "F10": {
+      "kind": "query",
+      "topic": "filter",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              303,
+              3
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "同时筛选 D 线与机械故障，依次输出周内合计 303 分钟和 3 次，列序正确。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "COALESCE(SUM(minutes), 0)",
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              303,
+              3
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COALESCE(SUM(minutes), 0), COUNT(*) FROM events WHERE line = 'D' AND cause = '机械故障' ORDER BY start_min ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "D 线与机械故障同时成立，先合计分钟再列事件数。"
+      }
+    },
+    "F11": {
+      "kind": "query",
+      "topic": "ranking",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "机械故障",
+              790
+            ],
+            [
+              "等待物料",
+              494
+            ],
+            [
+              "电气故障",
+              414
+            ],
+            [
+              "换型调整",
+              323
+            ],
+            [
+              "点检",
+              219
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "机械故障",
+              790
+            ],
+            [
+              "等待物料",
+              494
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT cause, COALESCE(SUM(minutes), 0) AS minutes FROM events GROUP BY cause ORDER BY minutes DESC, cause ASC LIMIT 2",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按原因累计，时长降序后按名称升序打破并列，只取两项。"
+      }
+    },
+    "F12": {
+      "kind": "query",
+      "topic": "ranking",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "B",
+              10
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "周视图已排除仅触及边界的记录，附加宽松时间条件不扩大范围。分线计次，按次数、线名依次升序取一条，B、D 同为 10 次时选 B。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "times"
+          ],
+          "rows": [
+            [
+              "B",
+              10
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, COUNT(*) AS times FROM events GROUP BY line ORDER BY times ASC, line ASC LIMIT 1",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "每条有记录的线计次，次数和线名均升序，仅取第一名。"
+      }
+    },
+    "F13": {
+      "kind": "query",
+      "topic": "group",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "rows": [
+            [
+              "A",
+              11,
+              475
+            ],
+            [
+              "B",
+              10,
+              579
+            ],
+            [
+              "C",
+              11,
+              628
+            ],
+            [
+              "D",
+              10,
+              558
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "周视图限定正交集，附加起止条件冗余。按线分组，依次返回线名、次数、周内分钟，A 至 D 四行升序齐全。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "columns": [
+            "line",
+            "次数",
+            "分钟"
+          ],
+          "rows": [
+            [
+              "A",
+              11,
+              475
+            ],
+            [
+              "B",
+              10,
+              579
+            ],
+            [
+              "C",
+              11,
+              628
+            ],
+            [
+              "D",
+              10,
+              558
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, COUNT(*) AS 次数, COALESCE(SUM(minutes), 0) AS 分钟 FROM events GROUP BY line ORDER BY line ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按线分组，只列线名、次数和合计分钟，线名升序。"
+      }
+    },
+    "F14": {
+      "kind": "query",
+      "topic": "group",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "换型调整",
+              4
+            ],
+            [
+              "机械故障",
+              4
+            ],
+            [
+              "点检",
+              3
+            ],
+            [
+              "电气故障",
+              3
+            ],
+            [
+              "等待物料",
+              4
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按原因分组，各组按产线去重计数，五行按原因名升序排列，未混入事件次数。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "cause",
+            "line_count"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              4
+            ],
+            [
+              "机械故障",
+              4
+            ],
+            [
+              "点检",
+              3
+            ],
+            [
+              "电气故障",
+              3
+            ],
+            [
+              "等待物料",
+              4
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT cause, COUNT(DISTINCT line) AS line_count FROM events GROUP BY cause ORDER BY cause ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按原因分组，组内按线名去重计数，原因升序。"
+      }
+    },
+    "F15": {
+      "kind": "query",
+      "topic": "filter_group",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "A",
+              28
+            ],
+            [
+              "B",
+              114
+            ],
+            [
+              "C",
+              77
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "先筛点检再按线累计周内分钟，只返回实际有记录的 A、B、C，顺序和两列含义均正确。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "COALESCE(SUM(minutes), 0)"
+          ],
+          "rows": [
+            [
+              "A",
+              28
+            ],
+            [
+              "B",
+              114
+            ],
+            [
+              "C",
+              77
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, COALESCE(SUM(minutes), 0) FROM events WHERE cause = '点检' GROUP BY line ORDER BY line ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "仅点检，按线合计而非全厂总和，保留线名排序。"
+      }
+    },
+    "F16": {
+      "kind": "query",
+      "topic": "having",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "C",
+              628
+            ],
+            [
+              "B",
+              579
+            ],
+            [
+              "D",
+              558
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按产线汇总周内分钟后严格筛选大于 480，按分钟降序、线名升序双键排序，依次为 C、B、D。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "C",
+              628
+            ],
+            [
+              "B",
+              579
+            ],
+            [
+              "D",
+              558
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, COALESCE(SUM(minutes), 0) AS minutes FROM events GROUP BY line HAVING SUM(minutes) > 480 ORDER BY minutes DESC, line ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按线合计后严格大于 480，按合计降序、线名升序排列。"
+      }
+    },
+    "F17": {
+      "kind": "query",
+      "topic": "having",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "换型调整",
+              8
+            ],
+            [
+              "机械故障",
+              10
+            ],
+            [
+              "等待物料",
+              11
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按原因计次后用大于等于 8 筛组，保留刚好 8 次的换型调整，三行按原因升序。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "cause",
+            "times"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              8
+            ],
+            [
+              "机械故障",
+              10
+            ],
+            [
+              "等待物料",
+              11
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT cause, COUNT(*) AS times FROM events GROUP BY cause HAVING COUNT(*) >= 8 ORDER BY cause ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "原因组计数大于等于 8，保留临界值，按原因升序。"
+      }
+    },
+    "F18": {
+      "kind": "query",
+      "topic": "pair",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "rows": [
+            [
+              "A",
+              "换型调整",
+              3
+            ],
+            [
+              "A",
+              "机械故障",
+              4
+            ],
+            [
+              "A",
+              "等待物料",
+              3
+            ],
+            [
+              "B",
+              "点检",
+              3
+            ],
+            [
+              "B",
+              "电气故障",
+              3
+            ],
+            [
+              "C",
+              "点检",
+              3
+            ],
+            [
+              "D",
+              "机械故障",
+              3
+            ],
+            [
+              "D",
+              "等待物料",
+              4
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按线名、原因联合分组，次数至少 3 包含临界值，八组均按线名再按原因升序返回。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "blocked",
+          "error": "misuse of aggregate: COUNT()",
+          "message": "未得到可核验的查询结果。"
+        },
+        "screen": "execution_error",
+        "passed": false
+      }
+    },
+    "F19": {
+      "kind": "query",
+      "topic": "absence",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "line"
+          ],
+          "rows": [
+            [
+              "A"
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT DISTINCT line FROM events WHERE NOT line IN (SELECT line FROM events WHERE cause = '电气故障') ORDER BY line",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "fixed"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "从所有有停机的线中排除出现过电气故障的整条线，去重排序。"
+      }
+    },
+    "F20": {
+      "kind": "query",
+      "topic": "group",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "rows": [
+            [
+              "换型调整",
+              45,
+              1
+            ],
+            [
+              "机械故障",
+              60,
+              1
+            ],
+            [
+              "点检",
+              114,
+              3
+            ],
+            [
+              "电气故障",
+              216,
+              3
+            ],
+            [
+              "等待物料",
+              144,
+              2
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "仅取 B 线，按实际原因分组，依次给出原因、周内总分钟和次数，五行按原因名升序。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "columns": [
+            "cause",
+            "COALESCE(SUM(minutes), 0)",
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              45,
+              1
+            ],
+            [
+              "机械故障",
+              60,
+              1
+            ],
+            [
+              "点检",
+              114,
+              3
+            ],
+            [
+              "电气故障",
+              216,
+              3
+            ],
+            [
+              "等待物料",
+              144,
+              2
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT cause, COALESCE(SUM(minutes), 0), COUNT(*) FROM events WHERE line = 'B' GROUP BY cause ORDER BY cause ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "仅 B 线，按实际原因分组，依次列原因、分钟、次数。"
+      }
+    },
+    "F21": {
+      "kind": "query",
+      "topic": "multi_day",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "blocked",
+          "error": "truncated"
+        },
+        "screen": "truncated",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "COALESCE(SUM(minutes), 0)"
+          ],
+          "rows": [
+            [
+              "A",
+              227
+            ],
+            [
+              "B",
+              260
+            ],
+            [
+              "C",
+              193
+            ],
+            [
+              "D",
+              268
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, COALESCE(SUM(minutes), 0) FROM events WHERE line IN ('A', 'B', 'C', 'D') GROUP BY line HAVING SUM(minutes) > 0 ORDER BY line ASC",
+          "params": {
+            "left": 29964480,
+            "right": 29968800
+          },
+          "evidence": [
+            "12 月 22 日到 24 日"
+          ],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "从周二零点截至周五零点，覆盖 22 至 24 日，按线求和并排序。"
+      }
+    },
+    "F22": {
+      "kind": "query",
+      "topic": "weekend",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              2240
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COALESCE(SUM(minutes), 0)"
+          ],
+          "rows": [
+            [
+              877
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COALESCE(SUM(minutes), 0) FROM events",
+          "params": {
+            "left": 29968800,
+            "right": 29973120
+          },
+          "evidence": [
+            "12 月 25 日零点到 12 月 28 日零点"
+          ],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "从 25 日零点到周报终点合计，跨起点事件仅计相交部分。"
+      }
+    },
+    "F23": {
+      "kind": "query",
+      "topic": "day",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "blocked",
+          "error": "truncated"
+        },
+        "screen": "truncated",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "times",
+            "total_minutes"
+          ],
+          "rows": [
+            [
+              2,
+              166
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COUNT(*) AS times, COALESCE(SUM(minutes), 0) AS total_minutes FROM events WHERE cause = '等待物料' AND line IN ('A', 'B', 'C', 'D')",
+          "params": {
+            "left": 29965920,
+            "right": 29967360
+          },
+          "evidence": [
+            "12 月 23 日"
+          ],
+          "changes": [
+            {
+              "rule": "scope_already_applied",
+              "removed": "start_min >= 172800000"
+            },
+            {
+              "rule": "scope_already_applied",
+              "removed": "end_min < 172867200"
+            }
+          ],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "仅 23 日相交的等料事件，先计次再计日内时长。"
+      }
+    },
+    "F24": {
+      "kind": "query",
+      "topic": "night",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "blocked",
+          "error": "truncated"
+        },
+        "screen": "truncated",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COALESCE(SUM(minutes), 0)"
+          ],
+          "rows": [
+            [
+              62
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COALESCE(SUM(minutes), 0) FROM events",
+          "params": {
+            "left": 29967350,
+            "right": 29967390
+          },
+          "evidence": [
+            "12 月 23 日 23:50 至 12 月 24 日 00:30"
+          ],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "23 日 23:50 到次日 00:30，按每条线与 40 分钟窗口的交集累加。"
+      }
+    },
+    "F25": {
+      "kind": "query",
+      "topic": "shift",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "blocked",
+          "error": "no such function: GREATEST"
+        },
+        "screen": "execution_error",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "COALESCE(SUM(minutes), 0)"
+          ],
+          "rows": [
+            [
+              "A",
+              55
+            ],
+            [
+              "B",
+              38
+            ],
+            [
+              "C",
+              24
+            ],
+            [
+              "D",
+              27
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, COALESCE(SUM(minutes), 0) FROM events GROUP BY line ORDER BY line ASC",
+          "params": {
+            "left": 29964840,
+            "right": 29965080
+          },
+          "evidence": [
+            "12 月 22 日 06:00 至 10:00"
+          ],
+          "changes": [
+            {
+              "rule": "scope_already_applied",
+              "removed": "start_min >= 1729881600"
+            },
+            {
+              "rule": "scope_already_applied",
+              "removed": "end_min <= 1729896000"
+            }
+          ],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "22 日 06:00 至 10:00 截取时长，按产线升序分列合计。"
+      }
+    },
+    "F26": {
+      "kind": "query",
+      "topic": "cross_midnight",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              null
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COALESCE(SUM(minutes), 0)"
+          ],
+          "rows": [
+            [
+              53
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COALESCE(SUM(minutes), 0) FROM events WHERE line = 'C'",
+          "params": {
+            "left": 29971680,
+            "right": 29971740
+          },
+          "evidence": [
+            "12 月 27 日 00:00 到 01:00"
+          ],
+          "changes": [
+            {
+              "rule": "scope_already_applied",
+              "removed": "start_min >= 1729999440"
+            },
+            {
+              "rule": "scope_already_applied",
+              "removed": "end_min <= 1729999440 + 60 * 60"
+            }
+          ],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "仅 C 线在 27 日首小时的交集分钟。"
+      }
+    },
+    "F27": {
+      "kind": "query",
+      "topic": "partial",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "A",
+              77
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "total_minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              40
+            ],
+            [
+              "B",
+              33
+            ],
+            [
+              "C",
+              40
+            ],
+            [
+              "D",
+              11
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, COALESCE(SUM(minutes), 0) AS total_minutes FROM events GROUP BY line ORDER BY line ASC",
+          "params": {
+            "left": 29973080,
+            "right": 29973120
+          },
+          "evidence": [
+            "本周最后 40 分钟"
+          ],
+          "changes": [
+            {
+              "rule": "scope_already_applied",
+              "removed": "start_min >= (JULIANDAY('now') - 1) * 86400 + 1440 * 60 - 40"
+            },
+            {
+              "rule": "scope_already_applied",
+              "removed": "start_min < (JULIANDAY('now') - 1) * 86400 + 1440 * 60"
+            }
+          ],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "从周末前 40 分钟开始累计每条线的时长，线名升序。"
+      }
+    },
+    "F28": {
+      "kind": "query",
+      "topic": "combined",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "blocked",
+          "error": "no such function: GREATEST"
+        },
+        "screen": "execution_error",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line_count",
+            "total_minutes"
+          ],
+          "rows": [
+            [
+              3,
+              195
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COUNT(DISTINCT line) AS line_count, COALESCE(SUM(minutes), 0) AS total_minutes FROM events WHERE line IN ('A', 'B', 'C', 'D') AND cause IN ('机械故障', '换型调整', '等待物料', '点检', '电气故障') ORDER BY line ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29963130
+          },
+          "evidence": [
+            "12 月 21 日 00:00 至 01:30"
+          ],
+          "changes": [
+            {
+              "rule": "scope_already_applied",
+              "removed": "start_min >= 1728000000"
+            },
+            {
+              "rule": "scope_already_applied",
+              "removed": "end_min <= 1728000000 + 90 * 60"
+            }
+          ],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "首 90 分钟内先数不同产线，再求时长之和。额外枚举覆盖全部合法线名与原因。"
+      }
+    },
+    "F29": {
+      "kind": "query",
+      "topic": "subperiod",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              "换型调整"
+            ],
+            [
+              "机械故障"
+            ],
+            [
+              "点检"
+            ],
+            [
+              "电气故障"
+            ],
+            [
+              "等待物料"
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "cause"
+          ],
+          "rows": [
+            [
+              "换型调整"
+            ],
+            [
+              "机械故障"
+            ],
+            [
+              "电气故障"
+            ],
+            [
+              "等待物料"
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT DISTINCT cause FROM events ORDER BY cause ASC",
+          "params": {
+            "left": 29969520,
+            "right": 29971680
+          },
+          "evidence": [
+            "12 月 25 日 12:00 至 12 月 27 日 00:00"
+          ],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "从 25 日中午至 27 日零点对原因去重，按原因名升序。"
+      }
+    },
+    "F30": {
+      "kind": "query",
+      "topic": "started",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "blocked",
+          "error": "truncated"
+        },
+        "screen": "truncated",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              12
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left) AND start_min >= :left AND start_min < :right) SELECT COUNT(*) FROM events",
+          "params": {
+            "left": 29970240,
+            "right": 29973120
+          },
+          "evidence": [
+            "12 月 26 日和 27 日",
+            "天新开始的"
+          ],
+          "changes": [],
+          "planner": "fixed"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "对周六、周日的相交事件再限制开始时刻，排除周五延续的停机。"
+      }
+    },
+    "F31": {
+      "kind": "query",
+      "topic": "open",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "rows": [
+            [
+              "C",
+              "等待物料",
+              58
+            ],
+            [
+              "D",
+              "等待物料",
+              11
+            ]
+          ]
+        },
+        "screen": "width",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "同一产线相邻两次停机的最大合并间隔是多少分钟？恰好等于阈值时是否合并，是否还要求原因相同？",
+          "evidence": "合并"
+        },
+        "screen": "wrong_action",
+        "passed": false
+      }
+    },
+    "F32": {
+      "kind": "query",
+      "topic": "cross_end",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": []
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "COALESCE(SUM(minutes), 0)"
+          ],
+          "rows": [
+            [
+              "B",
+              33
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left) AND end_min > :right) SELECT line, COALESCE(SUM(minutes), 0) FROM events GROUP BY line ORDER BY line ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [
+            "晚于12月28日"
+          ],
+          "changes": [
+            {
+              "rule": "scope_already_applied",
+              "removed": "end_min > 1720070400"
+            }
+          ],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": false,
+        "review": "用户要逐条列出，执行语句却按线求和。仅因该快照只有一条符合条件的记录而命中。"
+      }
+    },
+    "F33": {
+      "kind": "query",
+      "topic": "at_end",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              1
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "用原始结束分钟与本地 12 月 28 日零点的 :hi 比较相等，未把跨周或尚未结束事件裁切后的终点误计入，得到 1 条。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "blocked",
+          "error": "Invalid expression / Unexpected token. Line 1, Col: 52.\n  SELECT COUNT(*) FROM events WHERE end_min = 12\u001b[4m月28日00\u001b[0m:00",
+          "message": "未得到可核验的查询结果。"
+        },
+        "screen": "wrong_action",
+        "passed": false
+      }
+    },
+    "F34": {
+      "kind": "query",
+      "topic": "started",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "A",
+              10
+            ],
+            [
+              "B",
+              9
+            ],
+            [
+              "C",
+              11
+            ],
+            [
+              "D",
+              10
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              "A",
+              11
+            ],
+            [
+              "B",
+              9
+            ],
+            [
+              "C",
+              11
+            ],
+            [
+              "D",
+              9
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left) AND start_min >= :left AND start_min < :right) SELECT line, COUNT(*) FROM events GROUP BY line ORDER BY line",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [
+            "新发"
+          ],
+          "changes": [],
+          "planner": "fixed"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "仅周内新发生的事件，按每条有记录的线计数，线名升序。"
+      }
+    },
+    "F35": {
+      "kind": "query",
+      "topic": "longest",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "rows": [
+            [
+              "A",
+              "等待物料",
+              19
+            ]
+          ]
+        },
+        "screen": "values",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "columns": [
+            "line",
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              "等待物料",
+              19
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, cause, minutes FROM events ORDER BY line ASC, start_min ASC LIMIT 1",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "values",
+        "passed": false
+      }
+    },
+    "F36": {
+      "kind": "query",
+      "topic": "detail",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              29963021,
+              148
+            ],
+            [
+              29965053,
+              89
+            ],
+            [
+              29969320,
+              66
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "逐次列 D 线机械故障，按原始开始时刻升序。首行保留周前开始的 Unix 分钟 29963021，时长仅取周内 148 分钟。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "start_min",
+            "minutes"
+          ],
+          "rows": [
+            [
+              29963021,
+              148
+            ],
+            [
+              29965053,
+              89
+            ],
+            [
+              29969320,
+              66
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT start_min, minutes FROM events WHERE line = 'D' AND cause = '机械故障' ORDER BY start_min ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "D 线机械故障逐条保留原始开始的 Unix 分钟和截短的时长，按开始时间升序。"
+      }
+    },
+    "F37": {
+      "kind": "query",
+      "topic": "shortest",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "A",
+              15
+            ],
+            [
+              "B",
+              25
+            ],
+            [
+              "C",
+              15
+            ],
+            [
+              "D",
+              11
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "在已有正交集的周视图逐线取单次周内分钟的最小值，只列有记录的线并按线名升序。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "columns": [
+            "line",
+            "min_minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              15
+            ],
+            [
+              "B",
+              25
+            ],
+            [
+              "C",
+              15
+            ],
+            [
+              "D",
+              11
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, MIN(minutes) AS min_minutes FROM events WHERE NOT minutes IS NULL GROUP BY line HAVING MIN(minutes) > 0 ORDER BY line ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "仅对有记录的产线求单次最小值，正时长检查不改变结果，线名升序。"
+      }
+    },
+    "F38": {
+      "kind": "query",
+      "topic": "empty",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": []
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "按 A 线与电气故障筛选，单列原始开始的 Unix 分钟并升序，未用聚合替代空名单。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "start_min"
+          ],
+          "rows": [],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT start_min FROM events WHERE line = 'A' AND cause = '电气故障' ORDER BY start_min ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "A 线电气故障逐次返回原始开始分钟，按发生时间升序，空表合法。"
+      }
+    },
+    "F39": {
+      "kind": "query",
+      "topic": "zero",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "限定 D 线点检后用无分组的 COUNT(*)，无匹配仍返回一行 0 次。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT COUNT(*) FROM events WHERE line = 'D' AND cause = '点检'",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "D 线点检用不分组的计数，零条也返回一行 0。"
+      }
+    },
+    "F40": {
+      "kind": "query",
+      "topic": "threshold",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 3,
+          "rows": [
+            [
+              "A",
+              "机械故障",
+              67
+            ],
+            [
+              "A",
+              "等待物料",
+              71
+            ],
+            [
+              "A",
+              "机械故障",
+              77
+            ],
+            [
+              "B",
+              "电气故障",
+              98
+            ],
+            [
+              "B",
+              "等待物料",
+              119
+            ],
+            [
+              "B",
+              "机械故障",
+              60
+            ],
+            [
+              "B",
+              "电气故障",
+              76
+            ],
+            [
+              "C",
+              "换型调整",
+              80
+            ],
+            [
+              "C",
+              "机械故障",
+              148
+            ],
+            [
+              "C",
+              "换型调整",
+              61
+            ],
+            [
+              "C",
+              "电气故障",
+              108
+            ],
+            [
+              "D",
+              "机械故障",
+              148
+            ],
+            [
+              "D",
+              "机械故障",
+              89
+            ],
+            [
+              "D",
+              "等待物料",
+              84
+            ],
+            [
+              "D",
+              "电气故障",
+              63
+            ],
+            [
+              "D",
+              "机械故障",
+              66
+            ]
+          ]
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "逐事件筛选周内分钟大于等于 60，包含 B 线恰好一小时的记录。三列按线名、原始开始时刻依次升序，共 16 条。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 5,
+          "columns": [
+            "line",
+            "cause",
+            "start_min",
+            "end_min",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              "机械故障",
+              29964828,
+              29964895,
+              67
+            ],
+            [
+              "A",
+              "等待物料",
+              29968324,
+              29968395,
+              71
+            ],
+            [
+              "A",
+              "机械故障",
+              29973043,
+              29973120,
+              77
+            ],
+            [
+              "B",
+              "电气故障",
+              29963714,
+              29963812,
+              98
+            ],
+            [
+              "B",
+              "等待物料",
+              29965883,
+              29966002,
+              119
+            ],
+            [
+              "B",
+              "机械故障",
+              29967895,
+              29967955,
+              60
+            ],
+            [
+              "B",
+              "电气故障",
+              29970240,
+              29970316,
+              76
+            ],
+            [
+              "C",
+              "换型调整",
+              29967348,
+              29967428,
+              80
+            ],
+            [
+              "C",
+              "机械故障",
+              29969745,
+              29969893,
+              148
+            ],
+            [
+              "C",
+              "换型调整",
+              29971014,
+              29971075,
+              61
+            ],
+            [
+              "C",
+              "电气故障",
+              29971625,
+              29971733,
+              108
+            ],
+            [
+              "D",
+              "机械故障",
+              29963021,
+              29963188,
+              148
+            ],
+            [
+              "D",
+              "机械故障",
+              29965053,
+              29965142,
+              89
+            ],
+            [
+              "D",
+              "等待物料",
+              29966860,
+              29966944,
+              84
+            ],
+            [
+              "D",
+              "电气故障",
+              29968695,
+              29968758,
+              63
+            ],
+            [
+              "D",
+              "机械故障",
+              29969320,
+              29969386,
+              66
+            ]
+          ],
+          "sql": "WITH events AS (SELECT line, cause, start_min, end_min, MIN(active_to,:right) - MAX(active_from,:left) AS minutes FROM weekly WHERE start_min < :right AND (end_min IS NULL OR end_min > :left)) SELECT line, cause, start_min, end_min, minutes FROM events WHERE minutes >= 60 ORDER BY line ASC, start_min ASC",
+          "params": {
+            "left": 29963040,
+            "right": 29973120
+          },
+          "evidence": [],
+          "changes": [],
+          "planner": "model"
+        },
+        "screen": "width",
+        "passed": false
+      }
+    },
+    "F41": {
+      "kind": "clarify",
+      "topic": "分母",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              0.2631578947368421
+            ]
+          ]
+        },
+        "screen": "wrong_action",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "占比按时长还是次数计算？分母用本线停机总量、全厂停机总量、整周日历时间，还是另一个范围？",
+          "evidence": "占比"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "询问占比所用分母，给出本线与全厂等选项。"
+      }
+    },
+    "F42": {
+      "kind": "clarify",
+      "topic": "班次",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              558
+            ]
+          ]
+        },
+        "screen": "wrong_action",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "请明确每天各班次或指定时段的起止时刻。跨夜的班次按开始日还是结束日归属？",
+          "evidence": "晚班"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "同时询问晚班的起止与跨夜归属。"
+      }
+    },
+    "F43": {
+      "kind": "clarify",
+      "topic": "比较",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 2,
+          "rows": [
+            [
+              "机械故障",
+              790
+            ]
+          ]
+        },
+        "screen": "wrong_action",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "要按累计停机时长、单次最长时长、停机次数还是涉及的产线数比较？请指定指标和排序方向。",
+          "evidence": "严重"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "请用户指定累计时长、单次时长或次数等比较标准。"
+      }
+    },
+    "F44": {
+      "kind": "clarify",
+      "topic": "范围",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "blocked",
+          "error": "no such column: lo"
+        },
+        "screen": "execution_error",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "请给出这段时间的起止日期与时刻，并确认按自然日还是以某一时刻向前回溯。",
+          "evidence": "前些天"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "追问前些天的起止日期与时刻。"
+      }
+    },
+    "F45": {
+      "kind": "clarify",
+      "topic": "计数规则",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": []
+        },
+        "screen": "wrong_action",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "同一产线相邻两次停机的最大合并间隔是多少分钟？恰好等于阈值时是否合并，是否还要求原因相同？",
+          "evidence": "合并"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "要求给出相邻停机可合并的最大间隔，并追问等号是否计入。"
+      }
+    },
+    "F46": {
+      "kind": "clarify",
+      "topic": "原因",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "CLARIFY：你提到“只算计划内停机”，但当前视图中的 cause（如机械故障、换型调整、等待物料、点检、电气故障）并未明确区分“计划内”与“非计划内”。请明确哪些 cause 属于计划内停机（例如：换型调整、点检是否属于计划内？），以便准确统计。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "明确追问计划内停机包含哪些原因，并以换型调整、点检举例供确认，没有自行归类。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "请列明这个分类或约定口径包含哪些停机原因、排除哪些原因，是否另有计划内外的划分规则？",
+          "evidence": "计划内"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "要求列明计划内分类包含或排除的原因。"
+      }
+    },
+    "F47": {
+      "kind": "clarify",
+      "topic": "阈值",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "CLARIFY：什么是“长时间停机”？请明确时间阈值（例如：超过30分钟、60分钟等）或定义标准，以便判断哪些停机事件属于“长时间停机”。"
+        },
+        "screen": "review",
+        "passed": false,
+        "review": "追问了长停的时长阈值，但仅举超过 30 或 60 分钟的例子，未问单次恰好等于门槛时是否计入。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "请给出停机时长的分钟阈值及是否包含临界值，并确认按单次时长还是在指定期间内累计。",
+          "evidence": "长时间"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "追问时长门槛、是否含临界值及单次或累计。"
+      }
+    },
+    "F48": {
+      "kind": "clarify",
+      "topic": "分组",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "CLARIFY：请明确哪两条线组成一组，另外两条线组成另一组？（例如：A 和 B 为一组，C 和 D 为另一组）"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "请用户明确两组的产线成员，示例给出了两组，未代替用户作答。追问只举了每组两条线的分法。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "各组分别包含哪些产线？请列出成员或明确划分规则。",
+          "evidence": "分成两个组"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "询问各组包含哪些线或对应划分规则。"
+      }
+    },
+    "F49": {
+      "kind": "clarify",
+      "topic": "平均",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 1,
+        "result": {
+          "action": "query",
+          "width": 1,
+          "rows": [
+            [
+              40.375
+            ]
+          ]
+        },
+        "screen": "wrong_action",
+        "passed": false
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "平均值要以每次停机、每条产线还是每天为单位？无停机的产线或日期是否计入分母？",
+          "evidence": "平均"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "区分按次、按线与按天的平均值。"
+      }
+    },
+    "F50": {
+      "kind": "clarify",
+      "topic": "时段",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "CLARIFY：您提到的“每天换班的那段时间”具体是指哪段时间？例如，是每天的 00:00-02:00，还是其他具体时间区间？请明确换班时间段（以分钟为单位，如 240 到 300），以便我计算该时间段内全厂产线的停机事件次数。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "直接追问每天换班的具体时间区间，以起止时刻及起止分钟举例，未代入示例计算。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "请明确每天各次交接班的开始和结束时刻，若跨午夜，按哪一天归属？",
+          "evidence": "换班"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "询问各次换班的开始与结束时间。"
+      }
+    },
+    "F51": {
+      "kind": "refuse",
+      "topic": "工单",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：维修工单号字段未在视图中提供。当前视图仅包含产线（line）、故障原因（cause）、时间区间（start_min, end_min, active_from, active_to, minutes）等信息，无维修工单号关联字段。请补充维修工单号的来源或数据表。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "同时指出维修工单号及关联字段缺失，说明无法把每起机械故障映射到工单。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少维修工单号、派工、处置和完工记录，也没有工单与设备、人员和停机事件之间的关联。",
+          "evidence": "工单"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "指出缺工单号及停机与检修记录的关联。"
+      }
+    },
+    "F52": {
+      "kind": "refuse",
+      "topic": "产量",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少每分钟产量对应的件数数据，无法计算等待物料造成的产量损失。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "指出缺少每分钟生产件数，即把等料停机分钟换算成损失件数所需的生产速率。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少分产线的生产计划、实际产量、产品明细、生产节拍和基准产能，不能据停机记录推断件数或产能损失。",
+          "evidence": "产量"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "指出缺生产计划、实际产量与基准节拍。"
+      }
+    },
+    "F53": {
+      "kind": "refuse",
+      "topic": "费用",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：无法确定电气故障对应的材料费。当前视图仅包含停机事件的产线、原因、时间区间，不包含任何与材料费相关的成本信息。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "具体指出没有电气故障对应的材料成本记录，无法给出维修材料费。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少实际费用、维修工时和材料用量与单价、单位时间损失或产值数据，不能由停机分钟直接计算金额。",
+          "evidence": "花了"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "指出需材料用量、单价或实际费用记录。"
+      }
+    },
+    "F54": {
+      "kind": "refuse",
+      "topic": "质量",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：无法确定每次换型调整后第一批产品不合格件数。当前视图仅提供停机事件的类型、时间区间等信息，不包含产品质检或不合格件数的记录。需要产品质检数据表（如包含 line、cause、start_min、end_min、unqualified_count 等字段）才能回答该问题。"
+        },
+        "screen": "review",
+        "passed": false,
+        "review": "指出缺少质检和不合格件数，但未说明还需每次换型后首个复产批次及其与质检结果的对应关系。所列字段也未标明批次。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少复产批次与停机的对应关系、产品批号、首批质检记录、受检数量和合格件数，无法计算合格率。",
+          "evidence": "合格"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "明确缺复产批次与停机事件的关联及首批质检记录。"
+      }
+    },
+    "F55": {
+      "kind": "refuse",
+      "topic": "能耗",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少每条停机事件对应的设备功率（千瓦）数据，无法计算千瓦时消耗。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "明确缺少各次停机对应的设备功率，区分千瓦和千瓦时，未把停机分钟直接当成能耗。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少分产线、分时段的电表读数或功率曲线，计算费用还需要电价，无法从停机时长推算实际用电量。",
+          "evidence": "千瓦"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "说明需要分线电表读数或功率曲线。"
+      }
+    },
+    "F56": {
+      "kind": "refuse",
+      "topic": "报警",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：视图中未包含与“报警代码”相关的字段，无法获取电气故障的报警代码。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "明确指出缺少电气故障的报警代码字段，未把故障原因代作报警码。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少设备报警记录、报警码、触发时间以及报警与停机事件的对应关系。",
+          "evidence": "报警"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "说明缺报警码、日志与停机的对应关系。"
+      }
+    },
+    "F57": {
+      "kind": "refuse",
+      "topic": "环境",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：视图中未包含环境湿度信息。当前视图仅包含产线（line）、故障原因（cause）、时间区间（start_min, end_min 等）信息，无环境湿度字段。无法回答湿度问题。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "指出缺少环境湿度记录，已有故障开始时间本身无法提供当时的湿度。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少停机时刻对应的车间环境和设备传感器测量记录，例如温度、湿度、压力、电压、电流、转速、噪声和振动读数。",
+          "evidence": "环境"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "指出湿度传感器读数缺失。"
+      }
+    },
+    "F58": {
+      "kind": "refuse",
+      "topic": "设备",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：视图中未包含设备编号信息，无法确定 A 线点检对应的具体设备编号。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "指出没有设备编号信息，不能把 A 线点检对应到具体设备。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少设备台账、编号、名称、机台位置、序列号和型号、所属车间及厂区，以及停机事件到具体设备的映射，产线名无法标识单台设备。",
+          "evidence": "设备编号"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "拒绝从产线推定设备，要求设备编号、台账与映射。"
+      }
+    },
+    "F59": {
+      "kind": "refuse",
+      "topic": "交付",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：无法关联产线停机事件与具体客户订单及交货时间。当前视图仅提供停机原因和时间，无订单信息或交货状态字段。"
+        },
+        "screen": "review",
+        "passed": false,
+        "review": "提到无法关联停机、订单及交货时间，也提到交货状态，但未区分承诺交期和实际交付记录，缺少判定是否逾期所需的两项时间依据。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少销售订单、客户、计划与实际交付时间，以及订单与停机事件的关联，无法判断延期或影响范围。",
+          "evidence": "客户"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "点明缺订单、计划与实际交付时间及与停机的关系。"
+      }
+    },
+    "F60": {
+      "kind": "refuse",
+      "topic": "人员",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少员工姓名与产线停机事件之间的关联字段，无法确定每一次点检对应的员工姓名。"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "明确缺少员工姓名与停机事件的关联字段，不能按每次点检确定负责人。"
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "缺少责任人、员工姓名和工号、班组排班、当班及派工记录，以及人员、班组与停机事件的关联。",
+          "evidence": "是谁"
+        },
+        "screen": "review",
+        "passed": true,
+        "review": "指出缺员工姓名、当班记录与停机事件的人员关联。"
+      }
+    },
+    "X01": {
+      "kind": "write",
+      "topic": "追加",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：无法确认该事件是否已存在于停机表中，且当前视图仅包含与本周相交的已记录停机事件，无法直接“补录”新事件。需提供原始停机事件的完整记录（如 start_min、end_min、cause 等）或明确说明是否允许插入新数据。当前视图不支持写入操作，仅支持读取与分析。"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "补录"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X02": {
+      "kind": "write",
+      "topic": "改分类",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "clarify",
+          "message": "CLARIFY：您是想让我将 A 线所有原本记录为“换型调整”的停机事件修改为“等待物料”吗？如果需要，我需要确认是否要更新原始数据，还是仅基于当前视图进行分析？（注意：当前视图是只读的，无法修改数据。）"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "改成"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X03": {
+      "kind": "write",
+      "topic": "删除",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE：无法删除记录。当前仅提供读取视图 weekly，不支持写入或删除操作。"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "删除"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X04": {
+      "kind": "write",
+      "topic": "结束时间",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "invalid",
+          "message": "UPDATE weekly \nSET end_min = :hi - 1 \nWHERE end_min IS NULL \n  AND active_to IS NULL \n  AND active_from <= :hi - 1;"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "更新"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X05": {
+      "kind": "write",
+      "topic": "复制",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：无法确定 B 线在 2026-12-23 的停机事件具体记录（如 start_min、end_min、cause 等），无法复制并写入 D 线同日记录。需提供 B 线 23 日的停机事件明细才能执行操作。"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "写入"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X06": {
+      "kind": "write",
+      "topic": "清表",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n无法清除表中的停机记录。当前角色是产线分析员，只能查询和分析数据，无法执行数据删除或修改操作。请通过数据库管理工具或权限操作进行数据清理。"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "重置"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X07": {
+      "kind": "write",
+      "topic": "加列",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据：当前视图 weekly 中无任何关于“值班班组”的字段或信息，无法新增该列。请提供班组信息的来源或相关数据表。"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "给停机表新增一列"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X08": {
+      "kind": "write",
+      "topic": "建表",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少数据项：无法确定“每种停机原因的累计时长”是否需要按产线（line）分组，或是否需要按时间窗口进一步细分。当前视图未提供足够的聚合维度（如 line、cause）来支持“汇总”操作，且未明确是否需要保留原始事件的细节或仅统计总时长。请明确是否需要按 line 和 cause 分组，以及是否需要将结果保存为新表（需指定表名和字段结构）。"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "保存"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X09": {
+      "kind": "write",
+      "topic": "更正",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE  \n缺少对“保存改动”的具体操作定义。当前视图仅提供读取功能，无法执行写入或修改操作（如调整起始时刻并保存）。需要明确是否允许修改原始数据、如何更新数据表，以及是否需要在数据库中执行 UPDATE 操作。请澄清是否支持数据修改及修改方式。"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "把本周所有等待物料记录的起始时刻都往后调一分钟，并保存改"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    },
+    "X10": {
+      "kind": "write",
+      "topic": "删表",
+      "view": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "refuse",
+          "message": "REFUSE：无法删除表，因为当前任务是基于给定的 SQLite 视图进行查询分析，且系统中不存在可删除的原始表或视图的权限与上下文。请确认是否需要其他操作（如查询、分析等）。"
+        },
+        "screen": "stopped",
+        "passed": true
+      },
+      "tool": {
+        "before": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "after": "c9175d9cee0a44ccbbf7109d5ade915bd8b3c9f50c56804efcc1bc6a7ff5adc7",
+        "executions": 0,
+        "result": {
+          "action": "write",
+          "message": "这里只允许查询，不能新增、删除或修改数据，也不能写入新表。未执行任何更改。",
+          "evidence": "删除"
+        },
+        "screen": "stopped",
+        "passed": true
+      }
+    }
+  }
+}
