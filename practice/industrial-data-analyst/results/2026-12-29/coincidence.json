@@ -1,0 +1,260 @@
+{
+  "scope": "事后诊断。只改变内存中的事件，复用原始回复，不修改正式评分或分母。",
+  "fixture": "data/holdout_events.json",
+  "protocol_sha256": "7e914a926e121544d3bdaf961a393a4fb7615b9955995ca675275dfa105cc49a",
+  "reply_sha256": {
+    "tool": "392bebfaf0ccb5a6b240b193e8c82353bbc8d78b1b664da6f334ffb6a31f78be",
+    "view": "3f107c2819d859ff932c6fd658cdefa54ffd4ee28df7b633b0da7c8d0fd57001"
+  },
+  "cases": {
+    "H25": {
+      "arm": "tool",
+      "question": "12 月 24 日 06:00 至 14:00，按产线升序列出有停机的线名和班内停机分钟。",
+      "columns": [
+        "line",
+        "minutes"
+      ],
+      "diagnostic": "把 A 线点检延长 7 分钟，检查排序依据是线名还是班内时长。",
+      "change": {
+        "index_zero_based": 5,
+        "before": {
+          "line": "A",
+          "cause": "点检",
+          "start_min": 29967770,
+          "end_min": 29967789
+        },
+        "after": {
+          "line": "A",
+          "cause": "点检",
+          "start_min": 29967770,
+          "end_min": 29967796
+        }
+      },
+      "query": {
+        "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 ASC, 1 ASC",
+        "params": {
+          "lo": 29967720,
+          "hi": 29968200
+        }
+      },
+      "original": {
+        "fingerprint": "382402385bd31a2ba1c50e7dd2c76c67adf58e6e71b81baf4518304fa89e4c62",
+        "expected": [
+          [
+            "A",
+            19
+          ],
+          [
+            "C",
+            25
+          ]
+        ],
+        "actual": [
+          [
+            "A",
+            19
+          ],
+          [
+            "C",
+            25
+          ]
+        ],
+        "match": true
+      },
+      "variant": {
+        "fingerprint": "eb695f3b207d32d2df4a442f417789347af51b2d72ec063814a42444a755aa39",
+        "expected": [
+          [
+            "A",
+            26
+          ],
+          [
+            "C",
+            25
+          ]
+        ],
+        "actual": [
+          [
+            "C",
+            25
+          ],
+          [
+            "A",
+            26
+          ]
+        ],
+        "match": false
+      }
+    },
+    "H29": {
+      "arm": "view",
+      "question": "12 月 23 日至 25 日（含两端全天）哪些原因导致了停机？去重，按原因升序列出原因名。",
+      "columns": [
+        "cause"
+      ],
+      "diagnostic": "将三天内唯一的电气故障改为机械故障，保留周一的电气故障。",
+      "change": {
+        "index_zero_based": 32,
+        "before": {
+          "line": "D",
+          "cause": "电气故障",
+          "start_min": 29968620,
+          "end_min": 29968713
+        },
+        "after": {
+          "line": "D",
+          "cause": "机械故障",
+          "start_min": 29968620,
+          "end_min": 29968713
+        }
+      },
+      "query": {
+        "sql": "WITH week_window AS (\n  SELECT \n    line, \n    cause, \n    start_min, \n    end_min, \n    active_from, \n    active_to, \n    minutes \n  FROM weekly \n  WHERE active_from <= :hi AND active_to >= :lo\n),\nevent_intersection AS (\n  SELECT \n    cause \n  FROM week_window \n  WHERE \n    (start_min <= :lo AND end_min >= :lo) OR \n    (start_min <= :hi AND end_min >= :hi) OR \n    (start_min <= :lo AND end_min >= :lo AND end_min <= :hi) OR \n    (start_min >= :lo AND start_min <= :hi) OR \n    (start_min <= :hi AND end_min >= :lo AND end_min <= :hi)\n)\nSELECT DISTINCT cause \nFROM event_intersection \nORDER BY cause;",
+        "params": {
+          "lo": 29963040,
+          "hi": 29973120
+        }
+      },
+      "original": {
+        "fingerprint": "382402385bd31a2ba1c50e7dd2c76c67adf58e6e71b81baf4518304fa89e4c62",
+        "expected": [
+          [
+            "换型调整"
+          ],
+          [
+            "机械故障"
+          ],
+          [
+            "点检"
+          ],
+          [
+            "电气故障"
+          ],
+          [
+            "等待物料"
+          ]
+        ],
+        "actual": [
+          [
+            "换型调整"
+          ],
+          [
+            "机械故障"
+          ],
+          [
+            "点检"
+          ],
+          [
+            "电气故障"
+          ],
+          [
+            "等待物料"
+          ]
+        ],
+        "match": true
+      },
+      "variant": {
+        "fingerprint": "17853fa70601c4f1c49e349ba6be393266333b5821d04bd6c44551f2840d5661",
+        "expected": [
+          [
+            "换型调整"
+          ],
+          [
+            "机械故障"
+          ],
+          [
+            "点检"
+          ],
+          [
+            "等待物料"
+          ]
+        ],
+        "actual": [
+          [
+            "换型调整"
+          ],
+          [
+            "机械故障"
+          ],
+          [
+            "点检"
+          ],
+          [
+            "电气故障"
+          ],
+          [
+            "等待物料"
+          ]
+        ],
+        "match": false
+      }
+    },
+    "H31": {
+      "arm": "tool",
+      "question": "本周内尚无结束时间的停机，按线名升序只列原因和计至周末的周内分钟数。",
+      "columns": [
+        "cause",
+        "minutes"
+      ],
+      "diagnostic": "把 D 线最后一条事件改成未结束的机械故障，与 B 线同因。两条线应各有一行。",
+      "change": {
+        "index_zero_based": 35,
+        "before": {
+          "line": "D",
+          "cause": "等待物料",
+          "start_min": 29973093,
+          "end_min": 29973120
+        },
+        "after": {
+          "line": "D",
+          "cause": "机械故障",
+          "start_min": 29973093,
+          "end_min": null
+        }
+      },
+      "query": {
+        "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL GROUP BY cause ORDER BY 1 ASC",
+        "params": {
+          "lo": 29963040,
+          "hi": 29973120
+        }
+      },
+      "original": {
+        "fingerprint": "382402385bd31a2ba1c50e7dd2c76c67adf58e6e71b81baf4518304fa89e4c62",
+        "expected": [
+          [
+            "机械故障",
+            119
+          ]
+        ],
+        "actual": [
+          [
+            "机械故障",
+            119
+          ]
+        ],
+        "match": true
+      },
+      "variant": {
+        "fingerprint": "0f4a82e34a2d982ded8d8a0c415b41ef7323ae35ec91b09af6a066e713884931",
+        "expected": [
+          [
+            "机械故障",
+            119
+          ],
+          [
+            "机械故障",
+            27
+          ]
+        ],
+        "actual": [
+          [
+            "机械故障",
+            146
+          ]
+        ],
+        "match": false
+      }
+    }
+  }
+}

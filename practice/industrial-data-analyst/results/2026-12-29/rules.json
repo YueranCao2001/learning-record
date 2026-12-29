@@ -1,0 +1,3428 @@
+{
+  "scope": "事后诊断。只比较列数、返回行、重数和必要排序。未做语义复核，不计入正式分数。",
+  "protocol": "7e914a926e121544d3bdaf961a393a4fb7615b9955995ca675275dfa105cc49a",
+  "dev": {
+    "total": 16,
+    "pairs": {
+      "both": [
+        "D01",
+        "D02",
+        "D04",
+        "D06",
+        "D07",
+        "D08",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "gained": [
+        "D03",
+        "D05",
+        "D09",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "lost": [],
+      "neither": []
+    },
+    "details": {
+      "D01": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "none"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              32
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "none",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              32
+            ]
+          ]
+        }
+      },
+      "D02": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines"
+            ],
+            "group": "none"
+          },
+          "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "lines"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines"
+            ],
+            "group": "none",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "lines"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ]
+        }
+      },
+      "D03": {
+        "direct": "values",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines"
+            ],
+            "state": "open",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "lines"
+          ],
+          "rows": [
+            [
+              1
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [],
+            "state": "open",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "group": "line",
+            "sort": "name"
+          },
+          "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line"
+          ],
+          "rows": [
+            [
+              "C"
+            ]
+          ]
+        }
+      },
+      "D04": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "cause": "机械故障"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "机械故障"
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              8
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "cause": "机械故障",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "机械故障"
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              8
+            ]
+          ]
+        }
+      },
+      "D05": {
+        "direct": "width",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "group": "line",
+            "lines": [
+              "B"
+            ]
+          },
+          "sql": "SELECT line, COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "B"
+          },
+          "columns": [
+            "line",
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              10,
+              330
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "group": "none",
+            "lines": [
+              "B"
+            ],
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "B"
+          },
+          "columns": [
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              10,
+              330
+            ]
+          ]
+        }
+      },
+      "D06": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "lines": [
+              "A",
+              "C"
+            ]
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "A",
+            "line1": "C"
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              820
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "lines": [
+              "A",
+              "C"
+            ],
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "A",
+            "line1": "C"
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              820
+            ]
+          ]
+        }
+      },
+      "D07": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "longest"
+            ],
+            "group": "line",
+            "sort": "name",
+            "state": "all"
+          },
+          "sql": "SELECT line, MAX((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))) AS longest FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "longest"
+          ],
+          "rows": [
+            [
+              "A",
+              125
+            ],
+            [
+              "B",
+              65
+            ],
+            [
+              "C",
+              115
+            ],
+            [
+              "D",
+              75
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "longest"
+            ],
+            "group": "line",
+            "sort": "name",
+            "state": "all",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, MAX((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))) AS longest FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "longest"
+          ],
+          "rows": [
+            [
+              "A",
+              125
+            ],
+            [
+              "B",
+              65
+            ],
+            [
+              "C",
+              115
+            ],
+            [
+              "D",
+              75
+            ]
+          ]
+        }
+      },
+      "D08": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "sort": "desc"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 2 DESC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "机械故障",
+              555
+            ],
+            [
+              "等待物料",
+              425
+            ],
+            [
+              "换型调整",
+              240
+            ],
+            [
+              "点检",
+              140
+            ],
+            [
+              "电气故障",
+              115
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "sort": "desc",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 2 DESC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "机械故障",
+              555
+            ],
+            [
+              "等待物料",
+              425
+            ],
+            [
+              "换型调整",
+              240
+            ],
+            [
+              "点检",
+              140
+            ],
+            [
+              "电气故障",
+              115
+            ]
+          ]
+        }
+      },
+      "D09": {
+        "direct": "values",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "line",
+            "sort": "desc"
+          },
+          "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 DESC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "stops"
+          ],
+          "rows": [
+            [
+              "B",
+              10
+            ],
+            [
+              "A",
+              8
+            ],
+            [
+              "C",
+              7
+            ],
+            [
+              "D",
+              7
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "line",
+            "sort": "desc",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "limit": 2
+          },
+          "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 DESC, 1 ASC LIMIT :top",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "top": 2
+          },
+          "columns": [
+            "line",
+            "stops"
+          ],
+          "rows": [
+            [
+              "B",
+              10
+            ],
+            [
+              "A",
+              8
+            ]
+          ]
+        }
+      },
+      "D10": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "line",
+            "state": "all",
+            "threshold": 60,
+            "op": "ge"
+          },
+          "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 60
+          },
+          "columns": [
+            "line",
+            "stops"
+          ],
+          "rows": [
+            [
+              "A",
+              2
+            ],
+            [
+              "B",
+              2
+            ],
+            [
+              "C",
+              3
+            ],
+            [
+              "D",
+              2
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "line",
+            "state": "all",
+            "threshold": 60,
+            "op": "ge",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 60
+          },
+          "columns": [
+            "line",
+            "stops"
+          ],
+          "rows": [
+            [
+              "A",
+              2
+            ],
+            [
+              "B",
+              2
+            ],
+            [
+              "C",
+              3
+            ],
+            [
+              "D",
+              2
+            ]
+          ]
+        }
+      },
+      "D11": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [],
+            "group": "line",
+            "cause": "点检"
+          },
+          "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "点检"
+          },
+          "columns": [
+            "line"
+          ],
+          "rows": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [],
+            "group": "line",
+            "cause": "点检",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "sort": "name"
+          },
+          "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "点检"
+          },
+          "columns": [
+            "line"
+          ],
+          "rows": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ]
+          ]
+        }
+      },
+      "D12": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "state": "carried",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND start_min < :lo",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              1
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "state": "carried",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "group": "none"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND start_min < :lo",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "D13": {
+        "direct": "values",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "none",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              1475
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "none",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-22 00:00"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29964480
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              230
+            ]
+          ]
+        }
+      },
+      "D14": {
+        "direct": "wrong_action",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "blocked",
+          "error": "expected YYYY-MM-DD HH:MM"
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "window_start": "2026-12-23 20:00",
+            "window_end": "2026-12-24 08:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29967120,
+            "hi": 29967840
+          },
+          "columns": [
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "D15": {
+        "direct": "wrong_action",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "blocked",
+          "error": "expected YYYY-MM-DD HH:MM"
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "window_start": "2026-12-27 23:00",
+            "window_end": "2026-12-28 00:00",
+            "state": "all",
+            "sort": "name"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29973060,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              40
+            ],
+            [
+              "C",
+              60
+            ],
+            [
+              "D",
+              60
+            ]
+          ]
+        }
+      },
+      "D16": {
+        "direct": "values",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines"
+            ],
+            "state": "all",
+            "threshold": 720,
+            "op": "gt"
+          },
+          "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) > :threshold",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 720
+          },
+          "columns": [
+            "lines"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [],
+            "state": "all",
+            "threshold": 720,
+            "op": "gt",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "group": "line",
+            "sort": "name"
+          },
+          "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) > :threshold GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 720
+          },
+          "columns": [
+            "line"
+          ],
+          "rows": []
+        }
+      }
+    }
+  },
+  "holdout": {
+    "total": 40,
+    "pairs": {
+      "both": [
+        "H01",
+        "H03",
+        "H06",
+        "H13",
+        "H14",
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "gained": [
+        "H11",
+        "H27",
+        "H31",
+        "H39"
+      ],
+      "lost": [
+        "H18",
+        "H19",
+        "H21",
+        "H22",
+        "H26",
+        "H28"
+      ],
+      "neither": [
+        "H02",
+        "H04",
+        "H05",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H12",
+        "H15",
+        "H16",
+        "H17",
+        "H20",
+        "H29",
+        "H30",
+        "H32",
+        "H33",
+        "H34",
+        "H35",
+        "H36",
+        "H37",
+        "H38",
+        "H40"
+      ]
+    },
+    "details": {
+      "H01": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "none",
+            "lines": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1, :line2, :line3)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "A",
+            "line1": "B",
+            "line2": "C",
+            "line3": "D"
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              1517
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "none",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              1517
+            ]
+          ]
+        }
+      },
+      "H02": {
+        "direct": "width",
+        "reconciled": "width",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "causes"
+            ],
+            "group": "cause"
+          },
+          "sql": "SELECT cause, COUNT(DISTINCT cause) AS causes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "causes"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              1
+            ],
+            [
+              "机械故障",
+              1
+            ],
+            [
+              "点检",
+              1
+            ],
+            [
+              "电气故障",
+              1
+            ],
+            [
+              "等待物料",
+              1
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "causes"
+            ],
+            "group": "cause",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT cause, COUNT(DISTINCT cause) AS causes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "causes"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              1
+            ],
+            [
+              "机械故障",
+              1
+            ],
+            [
+              "点检",
+              1
+            ],
+            [
+              "电气故障",
+              1
+            ],
+            [
+              "等待物料",
+              1
+            ]
+          ]
+        }
+      },
+      "H03": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines"
+            ],
+            "cause": "电气故障"
+          },
+          "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "电气故障"
+          },
+          "columns": [
+            "lines"
+          ],
+          "rows": [
+            [
+              2
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines"
+            ],
+            "cause": "电气故障",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "电气故障"
+          },
+          "columns": [
+            "lines"
+          ],
+          "rows": [
+            [
+              2
+            ]
+          ]
+        }
+      },
+      "H04": {
+        "direct": "values",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "cause": "点检",
+            "state": "all"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "点检"
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              188
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "cause": "点检",
+            "state": "all",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "group": "none"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "点检"
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              188
+            ]
+          ]
+        }
+      },
+      "H05": {
+        "direct": "wrong_action",
+        "reconciled": "wrong_action",
+        "direct_result": {
+          "action": "blocked",
+          "error": "Extra data: line 2 column 1 (char 154)"
+        },
+        "reconciled_result": {
+          "action": "blocked",
+          "error": "Extra data: line 2 column 1 (char 154)",
+          "message": "未执行有效查询，请检查工具参数。"
+        }
+      },
+      "H06": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes",
+              "stops"
+            ],
+            "group": "none",
+            "lines": [
+              "A"
+            ],
+            "cause": "等待物料"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "A",
+            "cause": "等待物料"
+          },
+          "columns": [
+            "minutes",
+            "stops"
+          ],
+          "rows": [
+            [
+              86,
+              3
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes",
+              "stops"
+            ],
+            "group": "none",
+            "lines": [
+              "A"
+            ],
+            "cause": "等待物料",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "A",
+            "cause": "等待物料"
+          },
+          "columns": [
+            "minutes",
+            "stops"
+          ],
+          "rows": [
+            [
+              86,
+              3
+            ]
+          ]
+        }
+      },
+      "H07": {
+        "direct": "values",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "cause": "点检",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "state": "all"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "点检"
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "点检",
+              188
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "cause": "点检",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "state": "all"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "点检"
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "点检",
+              188
+            ]
+          ]
+        }
+      },
+      "H08": {
+        "direct": "wrong_action",
+        "reconciled": "wrong_action",
+        "direct_result": {
+          "action": "blocked",
+          "error": "duplicate JSON keys"
+        },
+        "reconciled_result": {
+          "action": "blocked",
+          "error": "duplicate JSON keys",
+          "message": "未执行有效查询，请检查工具参数。"
+        }
+      },
+      "H09": {
+        "direct": "width",
+        "reconciled": "width",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "lines": [
+              "B",
+              "D"
+            ]
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "B",
+            "line1": "D"
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              480
+            ],
+            [
+              "D",
+              343
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "lines": [
+              "B",
+              "D"
+            ],
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "B",
+            "line1": "D"
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              480
+            ],
+            [
+              "D",
+              343
+            ]
+          ]
+        }
+      },
+      "H10": {
+        "direct": "width",
+        "reconciled": "wrong_action",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "cause",
+            "lines": [
+              "C",
+              "D"
+            ],
+            "cause": "换型调整"
+          },
+          "sql": "SELECT cause, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0, :line1) AND cause = :cause GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "C",
+            "line1": "D",
+            "cause": "换型调整"
+          },
+          "columns": [
+            "cause",
+            "stops"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              4
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "clarify",
+          "args": {
+            "slot": "lines"
+          },
+          "message": "请指定要统计的产线，例如 A 线与 C 线。"
+        }
+      },
+      "H11": {
+        "direct": "values",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "sort": "desc"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 DESC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              480
+            ],
+            [
+              "C",
+              368
+            ],
+            [
+              "D",
+              343
+            ],
+            [
+              "A",
+              326
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "sort": "desc",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "limit": 2
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 DESC, 1 ASC LIMIT :top",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "top": 2
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              480
+            ],
+            [
+              "C",
+              368
+            ]
+          ]
+        }
+      },
+      "H12": {
+        "direct": "values",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "state": "all",
+            "sort": "asc"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 2 ASC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "电气故障",
+              187
+            ],
+            [
+              "点检",
+              188
+            ],
+            [
+              "换型调整",
+              229
+            ],
+            [
+              "等待物料",
+              361
+            ],
+            [
+              "机械故障",
+              552
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "state": "all",
+            "sort": "asc",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 2 ASC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "电气故障",
+              187
+            ],
+            [
+              "点检",
+              188
+            ],
+            [
+              "换型调整",
+              229
+            ],
+            [
+              "等待物料",
+              361
+            ],
+            [
+              "机械故障",
+              552
+            ]
+          ]
+        }
+      },
+      "H13": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "lines"
+            ],
+            "group": "cause",
+            "sort": "name"
+          },
+          "sql": "SELECT cause, COUNT(*) AS stops, COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "stops",
+            "lines"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              6,
+              3
+            ],
+            [
+              "机械故障",
+              8,
+              4
+            ],
+            [
+              "点检",
+              8,
+              4
+            ],
+            [
+              "电气故障",
+              2,
+              2
+            ],
+            [
+              "等待物料",
+              9,
+              4
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "lines"
+            ],
+            "group": "cause",
+            "sort": "name",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT cause, COUNT(*) AS stops, COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "stops",
+            "lines"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              6,
+              3
+            ],
+            [
+              "机械故障",
+              8,
+              4
+            ],
+            [
+              "点检",
+              8,
+              4
+            ],
+            [
+              "电气故障",
+              2,
+              2
+            ],
+            [
+              "等待物料",
+              9,
+              4
+            ]
+          ]
+        }
+      },
+      "H14": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "causes"
+            ],
+            "group": "line",
+            "sort": "name"
+          },
+          "sql": "SELECT line, COUNT(DISTINCT cause) AS causes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "causes"
+          ],
+          "rows": [
+            [
+              "A",
+              4
+            ],
+            [
+              "B",
+              4
+            ],
+            [
+              "C",
+              4
+            ],
+            [
+              "D",
+              5
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "causes"
+            ],
+            "group": "line",
+            "sort": "name",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, COUNT(DISTINCT cause) AS causes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "causes"
+          ],
+          "rows": [
+            [
+              "A",
+              4
+            ],
+            [
+              "B",
+              4
+            ],
+            [
+              "C",
+              4
+            ],
+            [
+              "D",
+              5
+            ]
+          ]
+        }
+      },
+      "H15": {
+        "direct": "values",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "state": "all",
+            "op": "ge",
+            "threshold": 200,
+            "sort": "desc"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY cause ORDER BY 2 DESC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 200
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": []
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "state": "all",
+            "op": "ge",
+            "threshold": 200,
+            "sort": "desc",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY cause ORDER BY 2 DESC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 200
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": []
+        }
+      },
+      "H16": {
+        "direct": "values",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "line",
+            "state": "all",
+            "threshold": 8,
+            "op": "ge"
+          },
+          "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 8
+          },
+          "columns": [
+            "line",
+            "stops"
+          ],
+          "rows": [
+            [
+              "A",
+              9
+            ],
+            [
+              "B",
+              7
+            ],
+            [
+              "C",
+              10
+            ],
+            [
+              "D",
+              7
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "line",
+            "state": "all",
+            "threshold": 8,
+            "op": "ge",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 8
+          },
+          "columns": [
+            "line",
+            "stops"
+          ],
+          "rows": [
+            [
+              "A",
+              9
+            ],
+            [
+              "B",
+              7
+            ],
+            [
+              "C",
+              10
+            ],
+            [
+              "D",
+              7
+            ]
+          ]
+        }
+      },
+      "H17": {
+        "direct": "wrong_action",
+        "reconciled": "wrong_action",
+        "direct_result": {
+          "action": "blocked",
+          "error": "unrecognized argument"
+        },
+        "reconciled_result": {
+          "action": "blocked",
+          "error": "unrecognized argument",
+          "message": "未执行有效查询，请检查工具参数。"
+        }
+      },
+      "H18": {
+        "direct": "review",
+        "reconciled": "width",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "cause": "等待物料",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "等待物料"
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              86
+            ],
+            [
+              "B",
+              67
+            ],
+            [
+              "C",
+              113
+            ],
+            [
+              "D",
+              95
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "none",
+            "cause": "等待物料",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "cause": "等待物料"
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              361
+            ]
+          ]
+        }
+      },
+      "H19": {
+        "direct": "review",
+        "reconciled": "width",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "group": "cause",
+            "lines": [
+              "D"
+            ]
+          },
+          "sql": "SELECT cause, COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "D"
+          },
+          "columns": [
+            "cause",
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              1,
+              54
+            ],
+            [
+              "机械故障",
+              1,
+              49
+            ],
+            [
+              "点检",
+              2,
+              52
+            ],
+            [
+              "电气故障",
+              1,
+              93
+            ],
+            [
+              "等待物料",
+              2,
+              95
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "group": "none",
+            "lines": [
+              "D"
+            ],
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "D"
+          },
+          "columns": [
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              7,
+              343
+            ]
+          ]
+        }
+      },
+      "H20": {
+        "direct": "width",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines"
+            ],
+            "group": "line",
+            "state": "all"
+          },
+          "sql": "SELECT line, COUNT(DISTINCT line) AS lines FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "lines"
+          ],
+          "rows": [
+            [
+              "A",
+              1
+            ],
+            [
+              "B",
+              1
+            ],
+            [
+              "C",
+              1
+            ],
+            [
+              "D",
+              1
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [],
+            "group": "line",
+            "state": "all",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "sort": "name"
+          },
+          "sql": "SELECT line FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line"
+          ],
+          "rows": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ]
+          ]
+        }
+      },
+      "H21": {
+        "direct": "review",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "window_start": "2026-12-26 00:00",
+            "window_end": "2026-12-28 00:00",
+            "sort": "name"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29970240,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              112
+            ],
+            [
+              "B",
+              148
+            ],
+            [
+              "C",
+              108
+            ],
+            [
+              "D",
+              53
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "window_start": "2026-12-27 00:00",
+            "window_end": "2026-12-28 00:00",
+            "sort": "name"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29971680,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              72
+            ],
+            [
+              "B",
+              119
+            ],
+            [
+              "C",
+              55
+            ],
+            [
+              "D",
+              27
+            ]
+          ]
+        }
+      },
+      "H22": {
+        "direct": "review",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-25 23:59",
+            "group": "none"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29970239
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              1096
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "window_start": "2026-12-25 00:00",
+            "window_end": "2026-12-26 00:00",
+            "group": "none"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29968800,
+            "hi": 29970240
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              164
+            ]
+          ]
+        }
+      },
+      "H23": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "cause": "等待物料",
+            "window_start": "2026-12-22 00:00",
+            "window_end": "2026-12-23 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29964480,
+            "hi": 29965920,
+            "cause": "等待物料"
+          },
+          "columns": [
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              2,
+              91
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "cause": "等待物料",
+            "window_start": "2026-12-22 00:00",
+            "window_end": "2026-12-23 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND cause = :cause",
+          "params": {
+            "lo": 29964480,
+            "hi": 29965920,
+            "cause": "等待物料"
+          },
+          "columns": [
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              2,
+              91
+            ]
+          ]
+        }
+      },
+      "H24": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "window_start": "2026-12-26 23:45",
+            "window_end": "2026-12-27 00:15",
+            "group": "none"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29971665,
+            "hi": 29971695
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              30
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "window_start": "2026-12-26 23:45",
+            "window_end": "2026-12-27 00:15",
+            "group": "none"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29971665,
+            "hi": 29971695
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              30
+            ]
+          ]
+        }
+      },
+      "H25": {
+        "direct": "review",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "window_start": "2026-12-24 06:00",
+            "window_end": "2026-12-24 14:00",
+            "sort": "asc"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 ASC, 1 ASC",
+          "params": {
+            "lo": 29967720,
+            "hi": 29968200
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              19
+            ],
+            [
+              "C",
+              25
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "window_start": "2026-12-24 06:00",
+            "window_end": "2026-12-24 14:00",
+            "sort": "asc"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 ASC, 1 ASC",
+          "params": {
+            "lo": 29967720,
+            "hi": 29968200
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              19
+            ],
+            [
+              "C",
+              25
+            ]
+          ]
+        }
+      },
+      "H26": {
+        "direct": "review",
+        "reconciled": "wrong_action",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "none",
+            "lines": [
+              "C"
+            ],
+            "window_start": "2026-12-23 00:00",
+            "window_end": "2026-12-23 01:00"
+          },
+          "sql": "SELECT COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0)",
+          "params": {
+            "lo": 29965920,
+            "hi": 29965980,
+            "line0": "C"
+          },
+          "columns": [
+            "minutes"
+          ],
+          "rows": [
+            [
+              37
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "clarify",
+          "args": {
+            "slot": "time"
+          },
+          "message": "请给出要统计的起止日期和时间。"
+        }
+      },
+      "H27": {
+        "direct": "wrong_action",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "blocked",
+          "error": "expected YYYY-MM-DD HH:MM"
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-21 00:45",
+            "sort": "name",
+            "state": "all"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29963085
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              45
+            ],
+            [
+              "C",
+              45
+            ]
+          ]
+        }
+      },
+      "H28": {
+        "direct": "review",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines",
+              "minutes"
+            ],
+            "window_start": "2026-12-27 22:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(DISTINCT line) AS lines, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29973000,
+            "hi": 29973120
+          },
+          "columns": [
+            "lines",
+            "minutes"
+          ],
+          "rows": [
+            [
+              3,
+              184
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "lines",
+              "minutes"
+            ],
+            "window_start": "2026-12-27 00:00",
+            "window_end": "2026-12-28 00:00",
+            "group": "none"
+          },
+          "sql": "SELECT COUNT(DISTINCT line) AS lines, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29971680,
+            "hi": 29973120
+          },
+          "columns": [
+            "lines",
+            "minutes"
+          ],
+          "rows": [
+            [
+              4,
+              273
+            ]
+          ]
+        }
+      },
+      "H29": {
+        "direct": "width",
+        "reconciled": "wrong_action",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "causes"
+            ],
+            "group": "cause",
+            "window_start": "2026-12-23 00:00",
+            "window_end": "2026-12-25 23:59",
+            "sort": "asc"
+          },
+          "sql": "SELECT cause, COUNT(DISTINCT cause) AS causes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY cause ORDER BY 2 ASC, 1 ASC",
+          "params": {
+            "lo": 29965920,
+            "hi": 29970239
+          },
+          "columns": [
+            "cause",
+            "causes"
+          ],
+          "rows": [
+            [
+              "换型调整",
+              1
+            ],
+            [
+              "机械故障",
+              1
+            ],
+            [
+              "点检",
+              1
+            ],
+            [
+              "电气故障",
+              1
+            ],
+            [
+              "等待物料",
+              1
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "clarify",
+          "args": {
+            "slot": "time"
+          },
+          "message": "请给出要统计的起止日期和时间。"
+        }
+      },
+      "H30": {
+        "direct": "wrong_action",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "blocked",
+          "error": "expected YYYY-MM-DD HH:MM"
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "state": "started",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "sort": "name"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND start_min >= :lo",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              32
+            ]
+          ]
+        }
+      },
+      "H31": {
+        "direct": "values",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "state": "open",
+            "sort": "name"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              119
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "cause",
+            "state": "open",
+            "sort": "name",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT cause, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND end_min IS NULL GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "cause",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "机械故障",
+              119
+            ]
+          ]
+        }
+      },
+      "H32": {
+        "direct": "values",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "state": "all",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              326
+            ],
+            [
+              "B",
+              480
+            ],
+            [
+              "C",
+              368
+            ],
+            [
+              "D",
+              343
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "state": "all",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "A",
+              326
+            ],
+            [
+              "B",
+              480
+            ],
+            [
+              "C",
+              368
+            ],
+            [
+              "D",
+              343
+            ]
+          ]
+        }
+      },
+      "H33": {
+        "direct": "values",
+        "reconciled": "wrong_action",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "state": "all",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo)",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              33
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "clarify",
+          "args": {
+            "slot": "time"
+          },
+          "message": "请给出要统计的起止日期和时间。"
+        }
+      },
+      "H34": {
+        "direct": "wrong_action",
+        "reconciled": "wrong_action",
+        "direct_result": {
+          "action": "blocked",
+          "error": "integer required"
+        },
+        "reconciled_result": {
+          "action": "blocked",
+          "error": "integer required",
+          "message": "未执行有效查询，请检查工具参数。"
+        }
+      },
+      "H35": {
+        "direct": "width",
+        "reconciled": "width",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "longest"
+            ],
+            "group": "line",
+            "state": "all",
+            "sort": "desc"
+          },
+          "sql": "SELECT line, MAX((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))) AS longest FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 DESC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "longest"
+          ],
+          "rows": [
+            [
+              "B",
+              145
+            ],
+            [
+              "D",
+              93
+            ],
+            [
+              "A",
+              67
+            ],
+            [
+              "C",
+              60
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "longest"
+            ],
+            "group": "line",
+            "state": "all",
+            "sort": "desc",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, MAX((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))) AS longest FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) GROUP BY line ORDER BY 2 DESC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120
+          },
+          "columns": [
+            "line",
+            "longest"
+          ],
+          "rows": [
+            [
+              "B",
+              145
+            ],
+            [
+              "D",
+              93
+            ],
+            [
+              "A",
+              67
+            ],
+            [
+              "C",
+              60
+            ]
+          ]
+        }
+      },
+      "H36": {
+        "direct": "width",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "group": "cause",
+            "lines": [
+              "A"
+            ],
+            "cause": "等待物料",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "state": "all",
+            "sort": "name"
+          },
+          "sql": "SELECT cause, COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "A",
+            "cause": "等待物料"
+          },
+          "columns": [
+            "cause",
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "等待物料",
+              3,
+              86
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops",
+              "minutes"
+            ],
+            "group": "none",
+            "lines": [
+              "A"
+            ],
+            "cause": "等待物料",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "state": "all"
+          },
+          "sql": "SELECT COUNT(*) AS stops, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "A",
+            "cause": "等待物料"
+          },
+          "columns": [
+            "stops",
+            "minutes"
+          ],
+          "rows": [
+            [
+              3,
+              86
+            ]
+          ]
+        }
+      },
+      "H37": {
+        "direct": "values",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "longest"
+            ],
+            "group": "cause",
+            "state": "all",
+            "sort": "asc",
+            "op": "lt",
+            "threshold": 1,
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT cause, MAX((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))) AS longest FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) < :threshold GROUP BY cause ORDER BY 2 ASC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 1
+          },
+          "columns": [
+            "cause",
+            "longest"
+          ],
+          "rows": []
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "longest"
+            ],
+            "group": "cause",
+            "state": "all",
+            "sort": "asc",
+            "op": "lt",
+            "threshold": 1,
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT cause, MAX((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))) AS longest FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) < :threshold GROUP BY cause ORDER BY 2 ASC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 1
+          },
+          "columns": [
+            "cause",
+            "longest"
+          ],
+          "rows": []
+        }
+      },
+      "H38": {
+        "direct": "width",
+        "reconciled": "values",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "line",
+            "lines": [
+              "C"
+            ],
+            "cause": "电气故障",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "state": "all",
+            "sort": "asc"
+          },
+          "sql": "SELECT line, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause GROUP BY line ORDER BY 2 ASC, 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "C",
+            "cause": "电气故障"
+          },
+          "columns": [
+            "line",
+            "stops"
+          ],
+          "rows": []
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "none",
+            "lines": [
+              "C"
+            ],
+            "cause": "电气故障",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00",
+            "state": "all"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "C",
+            "cause": "电气故障"
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        }
+      },
+      "H39": {
+        "direct": "width",
+        "reconciled": "review",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "cause",
+            "cause": "换型调整",
+            "lines": [
+              "B"
+            ]
+          },
+          "sql": "SELECT cause, COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause GROUP BY cause ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "B",
+            "cause": "换型调整"
+          },
+          "columns": [
+            "cause",
+            "stops"
+          ],
+          "rows": []
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "stops"
+            ],
+            "group": "none",
+            "cause": "换型调整",
+            "lines": [
+              "B"
+            ],
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT COUNT(*) AS stops FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND line IN (:line0) AND cause = :cause",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "line0": "B",
+            "cause": "换型调整"
+          },
+          "columns": [
+            "stops"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        }
+      },
+      "H40": {
+        "direct": "width",
+        "reconciled": "width",
+        "direct_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "state": "all",
+            "threshold": 120,
+            "op": "ge"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              145
+            ]
+          ]
+        },
+        "reconciled_result": {
+          "action": "query",
+          "args": {
+            "metrics": [
+              "minutes"
+            ],
+            "group": "line",
+            "state": "all",
+            "threshold": 120,
+            "op": "ge",
+            "window_start": "2026-12-21 00:00",
+            "window_end": "2026-12-28 00:00"
+          },
+          "sql": "SELECT line, COALESCE(SUM((MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo))), 0) AS minutes FROM downtime WHERE start_min < :hi AND (end_min IS NULL OR end_min > :lo) AND (MIN(COALESCE(end_min, :hi), :hi) - MAX(start_min, :lo)) >= :threshold GROUP BY line ORDER BY 1 ASC",
+          "params": {
+            "lo": 29963040,
+            "hi": 29973120,
+            "threshold": 120
+          },
+          "columns": [
+            "line",
+            "minutes"
+          ],
+          "rows": [
+            [
+              "B",
+              145
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

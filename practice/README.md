@@ -16,7 +16,7 @@
 | 04　[工业维修适配](industrial-maintenance/overview.md) | 同一套规则下对比两版权重，单独验收双版手册。 | [工程文档](industrial-maintenance/engineering.md) · [手册验收](industrial-maintenance/stage-report.md) |
 | 05　[售后政策问答](rag-baseline/overview.md) | 让模型选条款，让程序计算适用区间并逐字校验引文。 | [工程文档](rag-baseline/engineering.md) · [分组验收](rag-baseline/closeout-20261222.md) |
 | 06　[本地推理压测](local-inference/overview.md) | 从 1,432 次提交中追踪排队、超时、拒绝和过载恢复。 | [工程文档](local-inference/engineering.md) · [阶段报告](local-inference/stage-report.md) |
-| 07　[工业数据分析助手](industrial-data-analyst/README.md) · 在研 | 根据问题选择查询、追问或拒答，核对停机时长并检查写入拦截。 | [看板实测](industrial-data-analyst/dashboard.md) · [工程文档](industrial-data-analyst/engineering.md) · [工具调用](industrial-data-analyst/tools.md) · [验收规则](industrial-data-analyst/README.md#验收规则) |
+| 07　[工业数据分析助手](industrial-data-analyst/README.md) · 在研 | 根据问题选择查询、追问或拒答，核对停机时长并检查写入拦截。 | [在线体验](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst) · [独立验收](industrial-data-analyst/acceptance.md) · [工程文档](industrial-data-analyst/engineering.md) |
 
 **从一个反例读起**　 [模型分别读出 55 和 45，却把差值答成 9](chart-vlm/overview.md#一次读对两端却答错差值的实测)。[售后回答四次都有出处，却两次选错政策](rag-baseline/overview.md#引用可追溯仍可能选错版本)。[排队保护降低响应时间，也让成功回复少了一半](local-inference/overview.md#限制排队究竟牺牲了多少完成量)。
 
@@ -28,7 +28,9 @@
 
 从[开发集基线](../daily/2026/12/2026-12-27-industrial-sql-baseline.md)和[逐题对照图](industrial-data-analyst/baseline.svg)可以看到，SQL 能执行也可能算错。接着看[工具调用与只读查询](../daily/2026/12/2026-12-28-industrial-sql-tools.md)，检查两处关键决策。指标不明时能否先追问？用户要求修改记录时，数据库能否保持原样？
 
-[运行与复验](industrial-data-analyst/dashboard.md#运行应用) · [项目介绍](industrial-data-analyst/README.md) · [工程总文档](industrial-data-analyst/engineering.md) · [实验索引 2 篇](industrial-data-analyst/engineering.md#实验索引) · [工具调用报告](industrial-data-analyst/tools.md)
+**当前发布范围**　[在线演示](https://huggingface.co/spaces/YueranCao2001/industrial-downtime-analyst)提供交互筛选和 16 个固定案例。独立查询中，周视图 SQL 通过 27/40，工具版通过 10/40。两版都没有达到开放问答门槛。[查看逐题对照和三个反例](industrial-data-analyst/acceptance.md)。
+
+[运行与复验](industrial-data-analyst/dashboard.md#运行应用) · [项目介绍](industrial-data-analyst/README.md) · [工程总文档](industrial-data-analyst/engineering.md) · [实验索引 3 篇](industrial-data-analyst/engineering.md#实验索引) · [工具调用报告](industrial-data-analyst/tools.md)
 
 ## 多模态模型与中文图表
 

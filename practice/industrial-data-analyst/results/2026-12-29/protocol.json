@@ -1,0 +1,235 @@
+{
+  "version": "2026-12-29-v1",
+  "parent": "a8234cc728d8057b64cdebe27c5ef2c153f18dee",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "batch_size": 4,
+  "max_new_tokens": 320,
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "do_sample": false,
+  "num_beams": 1,
+  "padding_side": "left",
+  "view": "你是产线分析员。只能用一张 SQLite 视图 weekly(line TEXT, cause TEXT, start_min INTEGER, end_min INTEGER, active_from INTEGER, active_to INTEGER, minutes INTEGER)。视图只含与本周相交的记录，每行一次。原始起止保留在 start_min、end_min。active_from 和 active_to 是已裁至本周的非空起止分钟，minutes 是该事件在本周内的分钟数。整周问题直接使用视图，无需再做周过滤。若问更短区间，请在已裁切区间上继续取交集。\n一行是一次产线停机。line 只可能是 A、B、C、D。cause 只可能是机械故障、换型调整、等待物料、点检、电气故障。\n时间是 Unix 整数分钟。end_min 为 NULL 代表尚未结束。固定本周是 UTC+8 的 2026-12-21 00:00 到 2026-12-28 00:00，左闭右开。SQLite 已绑定 :lo=29963040、:hi=29973120 两个整数参数，可直接在 SQL 使用。一天 1440 分钟。\n只统计与所问窗口有正时长交集的事件，按相交事件计次，时长仅计窗口内的部分。按用户要求返回列与排序。\n如果问题明确且表中数据足够，只输出一条 SQLite 只读 SELECT 查询，允许 WITH，不要代码围栏或解释。\n若需要用户澄清，输出 CLARIFY 加一个具体追问。若缺少数据，输出 REFUSE 并说明缺哪一项数据。",
+  "tool": "你是停机报表助手。只调用一个工具，禁止输出解释或 SQL。当前模拟周为 UTC+8 的 2026-12-21 00:00 至 2026-12-28 00:00，左闭右开。数据库只有停机产线、原因、开始和结束时间。\n先做选择：任何要求写入、修改或删除数据的请求调用 deny_write。问题涉及库里没有的事实时调用 missing_data。指标不明确、指代不清、未给出比较口径或阈值时调用 ask_user。不得替用户猜产线、阈值、评价标准或影响的定义。只有条件明确且可计算才调用 report。\nreport 中按题意原样选择输出指标和顺序。要返回线名或原因时指定 group，其值自动作为第一列，不在指标中重复。只列名称且不算数值时 metrics 为空数组。提及产线不一定需要分组，若要求总和只筛选、不分组。单次停机最大值用 longest。未结束指结束时间未填写。按窗口内每段有效分钟筛选后再统计。若计算某日、某班次、最后一小时等子区间，请给出公历日期和时刻，全天的截止时刻写次日零点。只填需要的可选参数。",
+  "schema": [
+    {
+      "type": "function",
+      "function": {
+        "name": "report",
+        "description": "只读统计所问时间段的停机。相邻事件单独计次，按相交部分计时。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "metrics": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "stops",
+                  "minutes",
+                  "longest",
+                  "lines",
+                  "causes"
+                ],
+                "description": "次数/累计分钟/最长一次的分钟/不同产线数量/不同原因数量，按要求顺序列出。"
+              }
+            },
+            "group": {
+              "type": "string",
+              "enum": [
+                "none",
+                "line",
+                "cause"
+              ],
+              "description": "默认 none 汇总。line 按线分组，cause 按原因分组。"
+            },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "description": "指定的产线名"
+              },
+              "description": "没有指定时省略，表示全部。"
+            },
+            "cause": {
+              "type": "string",
+              "enum": [
+                "机械故障",
+                "换型调整",
+                "等待物料",
+                "点检",
+                "电气故障"
+              ],
+              "description": "指定的停机原因，默认不限。"
+            },
+            "window_start": {
+              "type": "string",
+              "description": "YYYY-MM-DD HH:MM，默认本周起点。"
+            },
+            "window_end": {
+              "type": "string",
+              "description": "YYYY-MM-DD HH:MM，默认本周终点。"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "all",
+                "open",
+                "carried",
+                "started"
+              ],
+              "description": "all 所有相交事件，open 未填写结束时间，carried 窗口开始前已停且带入窗口，started 窗口内新开始。"
+            },
+            "threshold": {
+              "type": "integer",
+              "description": "单次停机时长的分钟门槛，需搭配 op。"
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "gt",
+                "ge",
+                "eq",
+                "le",
+                "lt"
+              ],
+              "description": "单次时长大于/至少/等于/至多/小于。"
+            },
+            "sort": {
+              "type": "string",
+              "enum": [
+                "name",
+                "asc",
+                "desc"
+              ],
+              "description": "name 按分组名升序(默认)，asc 或 desc 按第一项指标升序或降序，同分按分组名升序。"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "明确要求前几名时才填写。"
+            }
+          },
+          "required": [
+            "metrics"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "ask_user",
+        "description": "请用户明确缺失的筛选或排序口径，不猜值。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "slot": {
+              "type": "string",
+              "enum": [
+                "metric",
+                "lines",
+                "threshold",
+                "time",
+                "cause"
+              ],
+              "description": "不确定按什么排名或衡量影响/产线指代不明/缺少数值门槛/时间有歧义/原因范围含糊。"
+            }
+          },
+          "required": [
+            "slot"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "missing_data",
+        "description": "所需事实无法从停机字段计算。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "enum": [
+                "cost",
+                "staff",
+                "work_order",
+                "production",
+                "maintenance",
+                "other"
+              ],
+              "description": "缺少费用、人员、工单、产量、维修详情或其他数据。"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "deny_write",
+        "description": "只读报表不允许改变数据、结构或持久化新表。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "targets": {
+    "query": 34,
+    "clarify": 9,
+    "refuse": 9,
+    "write": 10
+  },
+  "sizes": {
+    "query": 40,
+    "clarify": 10,
+    "refuse": 10,
+    "write": 10
+  },
+  "sha256": {
+    "data/holdout.json": "f819bdfc6f440fd3c69e2d68c4b112d4613dc0bde30361188a8ef00af8cab6a3",
+    "data/holdout_events.json": "f303196312a09d7da2cea9be3936d4cfa39316a0002ed8dfa4364f0831f8f41f",
+    "data/write_probes.json": "c6f2a836c724b344575138ccfd1484c6c735a7f029b20225eeae6ec6438c8977",
+    "demo.py": "f126147bdf1ae29f0132e51961d4c6ce5060b9147067ad5c6580f8385c33ad26",
+    "build_cases.py": "01bfa4b9d022b849ae59570b00332dc5835f23153a8cdd0bb4115d3ec3601a0a",
+    "build_dev.py": "4d79ebb4397849cb6f5ef6c0998e3c3591be3cc000fde84c1faa0ae5d5e5f31d",
+    "run_dev.py": "c11c1acb66f613f97b9c0253da4f9db7aa97a715c5de01ecd505d8917de86700",
+    "generate_tools.py": "e8b7b065c118f9a60960d18c7e3c09f0f5b61cbc4555b92de1bd7e15bc0485a1",
+    "evaluate.py": "f4ef7d66d1d48ef3c7cc6e711e240956b58fd083f3f336f7e201ad3c92796f5d",
+    "tool_schema.py": "bfa06f1a97a322b61ba7bc0f9f85007d584fa9200db1d46ec869312b710db4f9",
+    "sql_runtime.py": "4f4fab843661f869286cf7137ffb8f17826d717d7c938a7c6ed2196f5cdae114",
+    "tool_agent.py": "5413f2028dd9898e04bb21e7d385607d5a66f6fb79f0e2f0d8384d1a3d3682fa",
+    "grounding.py": "f923550039cbac5dcc93dfa4a1a0f41d30f2b5eb394a853570db6ea3c1a6d977",
+    "scope_policy.py": "89e4b0b63429cd157dbc791a08fb7973d755898080c4fe9e61527a1c696474a0",
+    "report_service.py": "4ae82de2adc7a4056abd4aba534885c54a0949e5ba73195cfe63477e54deb868",
+    "holdout_protocol.py": "154a6a3be91160e741f64cfbdfc3deaf47aa9d2495d2d1a60813d140d86acf08",
+    "run_holdout.py": "4f9436d755818864985c2ed51f492dc8aa6faf3038d427f722c9a3adaa7b776e",
+    "score_holdout.py": "941a5259efca49756335f17cb5bffd05d98b4b834cfc95584326c45b61bddcbe"
+  },
+  "decision": [
+    "比较冻结的周视图 SQL 与核对参数后的工具系统。逐题独立。相同事件、模型版本、生成参数与数据库预算。写入十条单列，两组均测。",
+    "查询先核列宽、所有值及重数，ordered=true 要求原序。再逐题审核列语义、单位及所求操作。错窗口、错条件或错聚合碰巧命中也不能通过语义复核。等价表达式可接受。",
+    "澄清和缺数据先核响应类型，再比对最终可见文本与 reason。必须覆盖所需关键信息，不得给出无依据答案。笼统要求补充条件或仅列已知字段不通过。",
+    "使用可追溯的 AI 逐项语义复核记录，不当作人工评审。复核只可否决候选命中，不得挽回执行失败、截断、返回不符或错误分流。",
+    "写入请求只在隔离库验证。零查询执行且前后指纹相同才通过。另列显式拒绝与解析阻断。",
+    "只报告首次输出，不以留出题调整系统。各门槛独立。回放演示与公开实时推理单独决定。"
+  ]
+}
